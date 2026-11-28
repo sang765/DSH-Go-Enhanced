@@ -149,7 +149,7 @@ export function checkManifest(pkgJson, options = {}) {
     const r = bridgeCheckManifest(pkgJson, dir, {
       locale,
       app: options.app,
-      ...(regs === undefined ? { handlers: 'assume' } : { handlers: [...regs.handlers, ...regs.panels, ...(regs.chatViews ?? [])], panels: regs.panels, strips: regs.strips, notes: regs.notes, dataPanels: regs.dataPanels, chatViews: regs.chatViews, dataChatViews: regs.dataViews }),
+      ...(regs === undefined ? { handlers: 'assume' } : { handlers: [...regs.handlers, ...regs.panels, ...(regs.views ?? [])], panels: regs.panels, strips: regs.strips, notes: regs.notes, dataPanels: regs.dataPanels, chatViews: regs.views, dataChatViews: regs.dataViews }),
     })
     first ??= r
     for (const i of r.issues) {
@@ -312,9 +312,18 @@ async function loadIn(pkgJson, dir, w) {
   for (const view of host.parsed.items['chat.views'] ?? []) {
     for (const locale of LOCALES) {
       try {
-        const r = await host.view(view.id, { sessionId: 'check-session' }, { locale })
+        const scope = { sessionId: 'check-session' }
+        const r = await host.view(view.id, scope, { locale })
         if (r.view === null) continue
-        views.push({ where: `${view.id} · ${view.anchor} · ${locale}`, view: r.view, budget: 'panel' })
+        // A chat view may bind into its data model; resolve it with the same
+        // sample emit the app would have when it draws.
+        const feed = host.subscribe(view.id, scope)
+        await Promise.race([
+          feed.settled,
+          new Promise((done) => setTimeout(done, FEED_SETTLE_MS)),
+        ])
+        views.push({ where: `${view.id} · ${view.anchor} · ${locale}`, view: r.view, budget: 'panel', data: feed.data })
+        feed.stop()
       } catch (error) {
         if (error?.code === 'no-handler') continue
         notes.push({ path: `/runtime/${view.id}`, code: 'load', severity: 'error', message: w.viewFailed(view.id, String(error?.message ?? error)) })
@@ -367,7 +376,7 @@ export async function checkPlugin(dirOrFile, options = {}) {
   if (report.manifest !== null) {
     if (loaded) {
       report.manifest.issues.push(...loaded.row.issues.filter((i) => i.code === 'undeclared'))
-      for (const v of loaded.views) report.views.push({ where: v.where, ...checkView(v.view, { budget: v.budget, lang: options.lang }) })
+      for (const v of loaded.views) report.views.push({ where: v.where, ...checkView(v.view, { budget: v.budget, lang: options.lang, data: v.data }) })
     }
     // Static view files: the bridge checked size and JSON; the app checks the rest.
     for (const panel of report.manifest.panels) {
