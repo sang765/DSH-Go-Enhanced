@@ -67,6 +67,25 @@ test('view and invoke keep the card scope and action end to end', async t => {
   assert.deepEqual((await invoke.json()).effects, [{ type: 'link', url: 'https://github.com/a/b/pull/3' }]);
 });
 
+test('message.card and panel invocations resolve their contribution by wire surface', async t => {
+  const { base } = await fixture(t);
+  const invoke = async surface => {
+    const response = await fetch(`${base}/dsh-go/v1/invoke`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ v: 1, pkg: 'card-fixture', id: 'pr', surface, action: 'open', scope: { sessionId: 's', turnId: '3', messageId: 'a9' } }),
+    });
+    return { status: response.status, body: await response.json() };
+  };
+  const card = await invoke('message.card');
+  assert.equal(card.status, 200, JSON.stringify(card.body));
+  assert.deepEqual(card.body.effects, [{ type: 'link', url: 'https://github.com/a/b/pull/3' }]);
+  // A panel shares the invoke router but its manifest key is the plural "panels".
+  // Regression: using the wire name "panel" as the manifest key returned 404 and
+  // stranded callers waiting for the panel action to start.
+  const absent = await invoke('panel');
+  assert.equal(absent.status, 404, JSON.stringify(absent.body));
+});
+
 test('a card stream accepts a fully scoped message and publishes data', async t => {
   const { base } = await fixture(t);
   const ws = new WebSocket(`${base.replace('http', 'ws')}/dsh-go/v1/stream`);

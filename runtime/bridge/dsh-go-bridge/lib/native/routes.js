@@ -298,7 +298,8 @@ export function createNativeRoutes(core, { beginUsage = () => () => {} } = {}) {
 
     const rec = pluginOrFail(body.pkg);
     if (body.surface === "message.card" && (scope.scope.sessionId === undefined || scope.scope.turnId === undefined || scope.scope.messageId === undefined)) fail(400, "bad-request", "message.card needs sessionId, turnId and messageId");
-    const item = rec.parsed.items[body.surface]?.find((x) => x.id === body.id);
+    const itemKey = body.surface === "message.card" ? "message.card" : surfaceKey;
+    const item = rec.parsed.items[itemKey]?.find((x) => x.id === body.id);
     if (item === undefined) fail(404, "not-found", `${body.pkg} declares no ${body.surface} ${body.id}`);
     const capabilityConn = connById.get(body.stream);
     if (!(item.requires ?? []).every(x => capabilityConn?.features?.includes(x))) fail(409, "unsupported", "action requires negotiated capabilities");
