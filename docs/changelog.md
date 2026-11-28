@@ -3,6 +3,19 @@
 每个版本先中文、后英文。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
 
+## 1.4.0-sub.8 · 2026-11-28
+
+### 中文
+
+- **优化:弹层动画掉帧。** 开启灵动动效的手机上,弹层升起、落下或跟手拖动时,底层页面和叠放的弹层现在复用缓存图层,不再每一帧都跟着圆角裁剪重画整页。界面、动效时长和曲线都不变,只是少做无用功。
+- **验证情况。** 全量 CI 绿灯:Flutter 分析、三个测试分片、Android JVM、生成文件与工具检查、Kilo 代码审查都通过。帧率仍需装包后在真机用 release 构建确认,CI 不能替代实测。
+
+### English
+
+- **Improved: bottom-sheet animation frame drops.** On phones with fluid motion, the page beneath a sheet and a lower sheet in a stack now re-use a cached layer while the sheet rises, falls or tracks your finger, instead of repainting the whole subtree behind an animating rounded clip every frame. The layout, timing and curves are unchanged.
+- **Testing.** Full CI is green: Flutter analyze, all three test shards, Android JVM, generated files/tooling checks and the Kilo code review. Frame rate still needs an on-device check with a release build; CI cannot prove smoothness.
+
+
 ## 1.4.0-sub.7 · 2026-11-28
 
 ### 中文
