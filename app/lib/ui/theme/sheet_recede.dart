@@ -143,7 +143,9 @@ abstract final class SheetRecede {
 }
 
 /// Around a page. The tree stays the same whatever the amount, so nothing in the page rebuilds or
-/// loses its state.
+/// loses its state. The page is its own repaint boundary: only the transform and clip change on
+/// each frame of a sheet's rise / fall, so its pixels are reused instead of the whole page being
+/// painted again behind an anti-aliased clip.
 class SheetRecedePage extends StatelessWidget {
   const SheetRecedePage({super.key, required this.child});
 
@@ -156,7 +158,7 @@ class SheetRecedePage extends StatelessWidget {
     final top = MediaQuery.paddingOf(context).top;
     return ValueListenableBuilder<double>(
       valueListenable: SheetRecede._amount,
-      child: child,
+      child: RepaintBoundary(child: child),
       builder: (context, amount, child) {
         final t = sits ? amount : 0.0;
         final scale = 1 - (1 - SheetRecede.scale) * t;
@@ -233,6 +235,9 @@ class _SheetRecedeSheetState extends State<SheetRecedeSheet> {
     if (route != null) {
       child = ValueListenableBuilder<double>(
         valueListenable: SheetRecede.coveredFor(route),
+        // A sheet stacked above drives this notifier every frame. Keep the
+        // lower sheet's pixels cached so only the transform and clip change.
+        child: RepaintBoundary(child: child),
         builder: (context, covered, child) {
           if (covered <= 0) return child!;
           final scale = 1 - (1 - SheetRecede.coveredScale) * covered;
@@ -246,7 +251,6 @@ class _SheetRecedeSheetState extends State<SheetRecedeSheet> {
             ),
           );
         },
-        child: child,
       );
     }
     // The status bar reads the topmost region at its own height, which is outside the sheet's
