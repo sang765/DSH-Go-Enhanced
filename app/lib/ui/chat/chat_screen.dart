@@ -1151,6 +1151,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
   bool _pasteLongText(String text, TextEditingValue before) {
     final body = text.trim();
     if (body.isEmpty || !mounted) return false;
+    // Slash arguments and media descriptions have their own grammars and
+    // limits: a long insert there is not an attachment.
+    if (_input.text.trimLeft().startsWith('/')) return false;
+    if (ref.read(generateModeProvider).byKey[_draftKey] != null) return false;
     if (!canStageFiles(ref.read(activeConnectionProvider).value, ref.read(activeHostProvider))) return false;
     var name = copiedTextFileName;
     for (var n = 2; _drafts.any((a) => a.name == name); n++) {

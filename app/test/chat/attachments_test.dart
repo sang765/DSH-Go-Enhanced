@@ -153,7 +153,9 @@ void main() {
         selection: TextSelection.collapsed(offset: 5 + pasted.length),
       );
       await pumpFrames(tester);
-      expect(field.text, 'keep  keep');
+      // Taking the paste back out restores the text and selection from before
+      // it, including the words the paste had covered.
+      expect(field.text, 'keep REPLACE keep');
 
       await tester.tap(find.text(appL10n.chatPasteAsText));
       await pumpFrames(tester);

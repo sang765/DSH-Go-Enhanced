@@ -68,6 +68,8 @@ final _pastedBlockPattern = RegExp(r'\[(Pasted text_*)[^\]]*\]\n[\s\S]*?\n\[/\1\
 /// message for the model and for copy/edit, but the chip above the bubble
 /// already stands for that file, so the bubble stays short.
 String withoutPastedBlocks(String text) {
+  // Ordinary messages must keep every space and blank line exactly as sent.
+  if (!_pastedBlockPattern.hasMatch(text)) return text;
   final stripped = text.replaceAll(_pastedBlockPattern, '');
   final trimmed = stripped.trim();
   return trimmed.isEmpty ? '' : trimmed.replaceAll(RegExp(r'\n{3,}'), '\n\n');
