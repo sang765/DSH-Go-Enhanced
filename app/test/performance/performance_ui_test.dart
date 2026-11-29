@@ -105,7 +105,19 @@ class _SheetBundle extends CachingAssetBundle {
 }
 
 void main() {
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    // Runtime teardown cancels its event subscription; in a widget test there
+    // is no platform handler, so that cancel must not leak as an exception.
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('dsh/runtime/events'),
+      (call) async => null,
+    );
+  });
+  tearDown(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(const MethodChannel('dsh/runtime/events'), null);
+  });
 
   testWidgets('an unavailable native plugin never activates an event channel', (tester) async {
     final channel = PerformanceChannel();
