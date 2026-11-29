@@ -3767,6 +3767,11 @@ class L10nZh extends L10n {
   String get chatBackgroundTaskMessage => '后台任务消息';
 
   @override
+  String chatHeaderJobs(int count) {
+    return '$count 个后台任务';
+  }
+
+  @override
   String get chatDeclineQuestion => '不回答';
 
   @override
@@ -10639,6 +10644,12 @@ class L10nZh extends L10n {
 
   @override
   String get hubTabSubagents => '子代理';
+
+  @override
+  String get hubTabJobs => '后台';
+
+  @override
+  String get hubSessionJobs => '后台任务';
 
   @override
   String get hubPlugins => '插件';
@@ -20991,6 +21002,21 @@ class L10nZh extends L10n {
 
   @override
   String get shellPanelNoPlugins => '这段对话还没有插件面板';
+
+  @override
+  String shellPanelTokensUsed(String tokens) {
+    return '已用 $tokens tokens';
+  }
+
+  @override
+  String shellPanelMore(int count) {
+    return '还有 $count 个';
+  }
+
+  @override
+  String shellPanelTodosLeft(int count) {
+    return '还有 $count 项待办';
+  }
 
   @override
   String get shellQuickPanel => '快捷入口';
