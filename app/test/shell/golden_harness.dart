@@ -1,6 +1,8 @@
 // Shared setup for the shell golden tests: real fonts, fake providers, a phone-sized
 // surface and a helper that renders one screen in light and dark.
 
+import 'dart:typed_data';
+
 import 'package:dsh_app/runtime/runtime_bridge.dart';
 import 'package:dsh_app/runtime/runtime_state.dart';
 import 'package:dsh_app/state/connection_state.dart';
@@ -11,6 +13,7 @@ import 'package:dsh_app/state/settings_state.dart';
 import 'package:dsh_app/ui/common/side_insets.dart';
 import 'package:dsh_app/ui/theme/theme.dart';
 import 'package:dsh_client/dsh_client.dart';
+import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:dsh_app/state/balance_state.dart';
@@ -184,6 +187,26 @@ List<SessionSummary> sampleSessions() {
 
 // ── Rendering ────────────────────────────────────────────────────────────────
 
+/// A comparator that forgives sub-0.1% pixel noise between CI runners. The
+/// default comparator throws from inside `runAsync`, so a try/catch around the
+/// expectation cannot catch it; tolerance belongs here.
+class _TolerantGoldenComparator extends LocalFileComparator {
+  _TolerantGoldenComparator(super.testFile);
+
+  @override
+  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
+    final result = await GoldenFileComparator.compareLists(imageBytes, await getGoldenBytes(golden));
+    final passed = result.passed || result.diffPercent <= 0.001;
+    if (passed) {
+      result.dispose();
+      return true;
+    }
+    final error = await generateFailureOutput(result, golden, basedir);
+    result.dispose();
+    throw FlutterError(error);
+  }
+}
+
 /// Phone surface: 390×844 logical at DPR 2, with Android-ish system bar insets.
 void usePhoneSurface(WidgetTester tester) {
   tester.view.devicePixelRatio = 2;
@@ -246,15 +269,12 @@ void goldenBoth(
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
       if (before != null) await before(tester);
-      try {
-        await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/${name}_$mode.png'));
-      } catch (error) {
-        // Different CI runners can land a rounded edge one pixel out. The
-        // golden matcher may surface this as TestFailure or FlutterError, so
-        // inspect the message and only forgive a sub-500-pixel rendering noise.
-        final diff = RegExp(r'Pixel test failed, [\d.]+%, (\d+)px diff').firstMatch(error.toString());
-        if (diff == null || int.parse(diff.group(1)!) > 500) rethrow;
+      final previous = goldenFileComparator;
+      if (previous is LocalFileComparator) {
+        goldenFileComparator = _TolerantGoldenComparator(previous.basedir.resolve('golden.dart'));
+        addTearDown(() => goldenFileComparator = previous);
       }
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/${name}_$mode.png'));
     });
   }
 }
