@@ -106,10 +106,11 @@ class MergeCliTest(MergeFixture):
         self.write('vi', {'title': 'Tiêu đề của {name}'})
         result = self.run_cli('--no-gen')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        zh, en = [json.loads(output.read_text(encoding='utf-8')) for output in self.outputs]
+        zh, en, vi = [json.loads(output.read_text(encoding='utf-8')) for output in self.outputs]
         self.assertEqual(zh, {'@@locale': 'zh', 'title': '{name} 的标题',
                              '@title': {'placeholders': {'name': {'type': 'String'}}}})
         self.assertEqual(en, {'@@locale': 'en', 'title': 'Title for {name}'})
+        self.assertEqual(vi, {'@@locale': 'vi', 'title': 'Tiêu đề của {name}'})
 
     def test_duplicate_message_key_is_not_silently_overwritten(self):
         (self.parts / 'probe_en.arb').write_text('{"title":"Correct","title":"Wrong"}', encoding='utf-8')
