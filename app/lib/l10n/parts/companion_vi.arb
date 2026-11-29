@@ -1,21 +1,37 @@
 {
   "@@locale": "vi",
   "companionPhoneConnectionReplaced": "Một kết nối điện thoại mới hơn đã chiếm quyền phiên này. Hãy quay lại phiên bạn đồng hành hiện tại và thử lại.",
-  "@companionPhoneConnectionReplaced": {"description": "A newer callback owner replaced this pending phone connection."},
+  "@companionPhoneConnectionReplaced": {
+    "description": "A newer callback owner replaced this pending phone connection."
+  },
   "companionPhoneSessionUnavailable": "Máy chủ không tìm thấy phiên bạn đồng hành này, hoặc preset của nó đã thay đổi. Hãy mở lại phòng bạn đồng hành.",
-  "@companionPhoneSessionUnavailable": {"description": "The current session no longer resolves to the selected companion."},
+  "@companionPhoneSessionUnavailable": {
+    "description": "The current session no longer resolves to the selected companion."
+  },
   "companionPhoneToolsConflict": "Máy chủ không thể kết nối các công cụ điện thoại cho lượt này. Hãy mở lại phiên bạn đồng hành hiện tại và thử lại.",
-  "@companionPhoneToolsConflict": {"description": "An older host rejected the companion phone connection without a specific reason code."},
+  "@companionPhoneToolsConflict": {
+    "description": "An older host rejected the companion phone connection without a specific reason code."
+  },
   "companionHostSelectionChanged": "Lựa chọn phiên trên máy chủ đã thay đổi. Hãy kiểm tra phiên hiện tại trước khi gửi lại.",
-  "@companionHostSelectionChanged": {"description": "Companion session status displayed in the room."},
+  "@companionHostSelectionChanged": {
+    "description": "Companion session status displayed in the room."
+  },
   "companionLocalDisconnected": "Engine trên thiết bị đã bị ngắt kết nối. Hãy kiểm tra xem nó có đang chạy không.",
-  "@companionLocalDisconnected": {"description": "Companion session status displayed in the room."},
+  "@companionLocalDisconnected": {
+    "description": "Companion session status displayed in the room."
+  },
   "companionLocalUnavailable": "Engine trên thiết bị không thể mở phiên bạn đồng hành. Hãy kiểm tra engine và preset companion của nó.",
-  "@companionLocalUnavailable": {"description": "Companion session status displayed in the room."},
+  "@companionLocalUnavailable": {
+    "description": "Companion session status displayed in the room."
+  },
   "companionLocalModelUnavailable": "Engine trên thiết bị không thể dùng mô hình đã chọn trước đó của bạn đồng hành này. Hãy kiểm tra cài đặt mô hình của nó.",
-  "@companionLocalModelUnavailable": {"description": "Companion session status displayed in the room."},
+  "@companionLocalModelUnavailable": {
+    "description": "Companion session status displayed in the room."
+  },
   "companionContinuedOnPhone": "Máy chủ chưa nhận được tin nhắn này. Lượt này sẽ dùng chế độ nhẹ.",
-  "@companionContinuedOnPhone": {"description": "One-turn phone fallback after confirming the host prompt was never dispatched."},
+  "@companionContinuedOnPhone": {
+    "description": "One-turn phone fallback after confirming the host prompt was never dispatched."
+  },
   "companionLogOnDevice": "Lịch sử trên thiết bị",
   "@companionLogOnDevice": {
     "description": "Open this companion's local SQLite and earlier phone conversations."
@@ -23,7 +39,11 @@
   "companionSessionUsingTool": "Đang dùng {tool}",
   "@companionSessionUsingTool": {
     "description": "Current tool activity in a companion session, shown on a floating or notification surface.",
-    "placeholders": {"tool": {"type": "String"}}
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
   },
   "companionTitle": "Phòng bạn đồng hành",
   "companionEntrySubtitle": "Dành chút thời gian bên cô ấy",
@@ -1087,13 +1107,21 @@
   "companionScreenChatty": "Lắm chuyện",
   "companionScreenChattyHint": "Nói chuyện với bạn thường xuyên hơn",
   "companionScreenLive": "Trực tiếp",
-  "@companionScreenLive": {"description": "Highest screen-watching frequency: she keeps watching and may speak several times a minute."},
+  "@companionScreenLive": {
+    "description": "Highest screen-watching frequency: she keeps watching and may speak several times a minute."
+  },
   "companionScreenLiveHint": "Cứ tiếp tục xem và có thể lên tiếng vài lần mỗi phút",
-  "@companionScreenLiveHint": {"description": "Subtitle of the Live frequency option."},
+  "@companionScreenLiveHint": {
+    "description": "Subtitle of the Live frequency option."
+  },
   "companionScreenPerHour": "Số câu nhiều nhất mỗi giờ",
-  "@companionScreenPerHour": {"description": "Caption above the choices for how many times an hour she may speak while watching the screen; quips count too."},
+  "@companionScreenPerHour": {
+    "description": "Caption above the choices for how many times an hour she may speak while watching the screen; quips count too."
+  },
   "companionScreenPerHourNone": "Không giới hạn",
-  "@companionScreenPerHourNone": {"description": "Default choice: no hourly limit on what she says while watching the screen."},
+  "@companionScreenPerHourNone": {
+    "description": "Default choice: no hourly limit on what she says while watching the screen."
+  },
   "companionScreenUsageAccess": "Cho cô ấy biết bạn đang dùng ứng dụng nào",
   "companionScreenCost": "Khoảng ¥{amount} hôm nay",
   "@companionScreenCost": {
@@ -1235,5 +1263,21 @@
         "type": "String"
       }
     }
-  }
+  },
+  "companionLogSteps": "{count} bước",
+  "@companionLogSteps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionLogFilterAll": "Tất cả",
+  "companionLogFilterMedia": "Ảnh và tệp",
+  "companionLogFilterScreen": "Lời cô ấy nói nhìn màn hình",
+  "companionLogSearch": "Tìm trong nhật ký trò chuyện",
+  "companionLogNoMatch": "Không tìm thấy record nào liên quan.",
+  "companionLogScreenTag": "Xem màn hình",
+  "companionLogExpand": "Mở nhật ký trò chuyện",
+  "companionLogCollapse": "Về phòng bạn đồng hành"
 }
