@@ -15,6 +15,11 @@
 - **Added: on-device frame rate.** Settings → Help and about → Developer options → Native app debug log now writes one line per second with `fps / average / worst / frames over 16.7ms`; search `frame` to see it, and copy, export or share the log. The previous frame probe was debug/profile only and wrote to logcat, so release builds could not use it; this recorder needs no ADB.
 - **Testing.** Full CI is green: Flutter analyze, all three test shards, Android JVM, generated files/tooling checks and the Kilo code review. Frame numbers still need to be read from the on-device debug log after installing the build, before deciding on further sheet-animation work.
 
+### Tiếng Việt
+
+- **Thêm: đọc khung hình trên điện thoại.** Cài đặt → Trợ giúp & Giới thiệu → Tùy chọn nhà phát triển → Nhật ký gỡ lỗi native giờ ghi mỗi giây một dòng `fps / trung bình / chậm nhất / số khung vượt 16,7ms`; tìm `frame` là thấy ngay, có thể sao chép, xuất hoặc chia sẻ. Công cụ dò khung hình trước đây chỉ chạy trong bản debug/profile và ghi vào logcat nên bản release không dùng được; trình ghi mới không cần ADB.
+- **Kiểm chứng.** CI xanh toàn bộ: Flutter analyze, ba phân đoạn test, Android JVM, kiểm tra file sinh và công cụ, cùng review của Kilo. Cần đọc số khung hình trên máy thật sau khi cài build để quyết định có tối ưu tiếp hiệu ứng bottom sheet hay không.
+
 
 ## 1.4.0-sub.9 · 2026-11-29
 
