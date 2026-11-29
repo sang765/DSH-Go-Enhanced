@@ -103,6 +103,7 @@ class MergeCliTest(MergeFixture):
     def test_valid_merge_preserves_template_metadata(self):
         self.write('zh', {'title': '{name} 的标题', '@title': {'placeholders': {'name': {'type': 'String'}}}})
         self.write('en', {'title': 'Title for {name}'})
+        self.write('vi', {'title': 'Tiêu đề của {name}'})
         result = self.run_cli('--no-gen')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         zh, en = [json.loads(output.read_text(encoding='utf-8')) for output in self.outputs]
