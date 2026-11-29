@@ -3,6 +3,30 @@
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
 
+## 1.4.0-sub.11 · 2026-11-29
+
+### 中文
+
+- **新增:长文本粘贴自动变成文件。** 一次粘贴超过 1000 字或 10 行时,内容作为 `.txt` 附件放到输入框上方(文件名按界面语言本地化,中文为「复制的内容.txt」)。同一段文字也会写进消息正文,模型不用再调用读文件工具;提示条上的「按文本粘贴」可以撤销,连续粘贴会自动加 `(2)` 后缀。
+- **改进:伙伴看屏吐槽说完整。** 吐槽按时间插进当时主机会话的记录,点开就是她的那段对话;屏外气泡最多 8 行、按字数停留 15–40 秒,悬浮聊天框显示最近 40 条,可滚动、发完不关,三点表示正在输入,「去小屋」直达。
+- **优化:关掉玻璃模糊时跳过弹层回退动画。** 没有模糊可看时不再每帧重绘整页,顺带稳定了几处 golden 与 CI 检查。
+- **验证情况。** 全量 CI 绿灯:Flutter 分析、三个测试分片、Android JVM、运行时与桥接、Dart 包、生成文件与工具检查、OHOS 编译。真机仍需确认长按粘贴、GBoard 剪贴板、撤销、粘贴覆盖选区,以及跨后端粘贴后模型能否读到内容和多一轮后是否保留。
+
+### English
+
+- **Added: long pastes become files.** A single paste over 1000 characters or 10 lines now lands as a `.txt` attachment above the composer (the name is localized; e.g. `Copied Text.txt`). The same text is also included in the message body, so the model reads it without opening the file with a tool. The confirmation offers 「Paste as text」 to undo, and repeated copies get a `(2)` suffix.
+- **Improved: companion screen-reading remarks say the whole thought.** Remarks are saved into the phone-side copy and inserted into that conversation's history by time; tapping one opens her exact exchange. The off-app bubble shows up to 8 lines and stays 15–40 seconds by length, the floating chat shows the latest 40 messages with scrolling, stays open after sending, shows a typing indicator, and links straight to her room.
+- **Optimized: skip sheet recede when glass blur is off.** With no blur to look at there is no reason to repaint the whole page each frame; several golden and CI checks were stabilized alongside it.
+- **Testing.** Full CI is green: Flutter analyze, all three test shards, Android JVM, runtime/bridge, Dart packages, generated files/tooling and the OHOS compile. On-device checks remain for long-press Paste, the GBoard clipboard, undo, pasting over a selection, per-backend delivery and whether the pasted text is still in the history one turn later.
+
+### Tiếng Việt
+
+- **Thêm: paste dài tự thành file.** Một lần dán vượt 1000 ký tự hoặc 10 dòng giờ thành tệp `.txt` đứng ngay trên ô soạn (tên được bản địa hóa, tiếng Việt là `Nội Dung Được Sao Chép.txt`). Cùng đoạn chữ cũng nằm trong thân tin nhắn để model đọc thẳng, không cần gọi công cụ đọc tệp; nút 「Dán dạng text」 trên thông báo để hoàn tác, dán nhiều lần sẽ có hậu số `(2)`.
+- **Cải tiến: companion nói trọn câu khi đọc màn hình.** Lời nhắn được lưu vào bản sao trên máy và chèn đúng thời điểm vào lịch sử hội thoại; chạm vào là mở đúng đoạn đó. Bubble ngoài app tối đa 8 dòng, đứng 15–40 giây theo độ dài; khung chat nổi hiện 40 tin gần nhất, cuộn được, không đóng sau khi gửi, có dấu đang gõ và nút 「去小屋」.
+- **Tối ưu: bỏ qua hiệu ứng lùi của bottom sheet khi đã tắt glass blur.** Không còn blur để nhìn thì không cần vẽ lại cả trang mỗi khung hình; vài golden và check CI cũng được ổn định theo.
+- **Kiểm chứng.** CI xanh toàn bộ: Flutter analyze, ba phân đoạn test, Android JVM, runtime/bridge, Dart packages, kiểm tra file sinh/công cụ và bản dịch OHOS. Vẫn cần test máy: long-press Paste, clipboard GBoard, nút undo, paste đè vùng chọn, paste qua từng backend rồi hỏi model, và gửi thêm một lượt để chắc nội dung còn trong lịch sử.
+
+
 ## 1.4.0-sub.10 · 2026-11-29
 
 ### 中文
