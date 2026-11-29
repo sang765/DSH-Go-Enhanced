@@ -307,9 +307,13 @@ String releaseNotesFor(ReleaseInfo release, String language) {
   final split = release.notesByLocale;
   if (split[lang]?.trim() case final text? when text.isNotEmpty) return text;
   final sections = _notesSections(release.notes);
-  if (sections[lang]?.trim() case final text? when text.isNotEmpty) return text;
+  // Published manifests split only zh/en: Vietnamese lives in the notes'
+  // own section, so read it before falling back to the Chinese split.
+  if (lang == 'vi') {
+    if (sections['vi']?.trim() case final text? when text.isNotEmpty) return text;
+  }
   if (split['zh']?.trim() case final text? when text.isNotEmpty) return text;
-  return (sections['zh'] ?? release.notes).trim();
+  return (sections[lang] ?? sections['zh'] ?? release.notes).trim();
 }
 
 /// `### 中文` / `### English` / `### Tiếng Việt` sections of [notes]; empty
