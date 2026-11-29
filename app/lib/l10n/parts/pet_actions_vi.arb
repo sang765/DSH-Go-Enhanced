@@ -1,0 +1,12 @@
+{
+  "@@locale": "vi",
+  "petActionSending": "Đang gửi…",
+  "petActionTargetChanged": "Host đã đổi. Mở lại Quick ask; nội dung bạn nhập vẫn được giữ lại.",
+  "petActionSendFailed": "Không gửi được. Nội dung bạn nhập vẫn được giữ lại; thử lại nhé.",
+  "petActionBusy": "Cuộc trò chuyện này đang bận. Chọn Trò chuyện mới.",
+  "petActionVoiceMissing": "Hãy tải mô hình giọng nói ngoại tuyến trong ứng dụng trước.",
+  "petActionVoiceTitle": "Giọng nói cho Quick ask",
+  "petActionVoiceReturn": "Về với thú cưng",
+  "petActionVoiceStop": "Kết thúc ghi âm",
+  "petActionVoiceStart": "Ghi âm"
+}

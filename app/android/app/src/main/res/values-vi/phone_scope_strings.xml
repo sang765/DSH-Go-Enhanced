@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_scope_busy">Tài nguyên nền đang bận hoặc vẫn đang dọn dẹp. Hãy đợi tác vụ ban đầu kết thúc.</string>
+    <string name="phone_scope_history_full">Dịch vụ này đã giữ 256 bản ghi tác vụ hoàn tất. Hãy dọn tất cả tác vụ, tắt kênh rồi chọn lại thủ công. Kênh sẽ không tự khởi động lại.</string>
+    <string name="phone_scope_mode_mismatch">Dịch vụ này đang ở chế độ tương thích. Hãy dọn dẹp và tắt kênh trước khi kết nối lại thủ công.</string>
+</resources>

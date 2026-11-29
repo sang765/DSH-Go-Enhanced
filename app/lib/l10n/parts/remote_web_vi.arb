@@ -1,0 +1,17 @@
+{
+  "@@locale": "vi",
+  "remoteWebTitle": "DSH Web",
+  "remoteWebOpening": "Đang mở DSH Web…",
+  "remoteWebFailed": "Không mở được DSH Web",
+  "remoteWebRefresh": "Tải lại trang chủ",
+  "remoteWebBusy": "Đang có quá nhiều người dùng cùng lúc. Thử lại sau nhé.",
+  "remoteWebPairingRequired": "Ủy quyền kết nối đã hết hạn. Hãy kết nối lại hoặc ghép đôi lại Host.",
+  "remoteWebHostNotReady": "Trang web của Host chưa sẵn sàng. Hãy khởi động DSH Web và cập nhật plugin Remote lên 0.6.6 hoặc mới hơn.",
+  "remoteWebReconnect": "Đã mất kết nối. Hãy kết nối lại với Host trước khi mở lại.",
+  "remoteWebUnsafeUrl": "Không thể xác minh địa chỉ web. Việc mở trang đã bị dừng. Hãy kiểm tra cấu hình của Host.",
+  "remoteWebExchangeRejected": "Xác minh truy cập thất bại. Thử lại nhé.",
+  "remoteWebSessionExpired": "Kết nối web đã hết hạn. Thử lại nhé.",
+  "remoteWebPlatformUnavailable": "Nền tảng này chưa hỗ trợ cổng web này. Hãy dùng giao diện điều khiển từ xa trong ứng dụng.",
+  "remoteWebTryAgain": "Tạm thời không mở được trang. Hãy kiểm tra kết nối tới Host rồi thử lại.",
+  "remoteWebUnavailable": "Tạm thời không mở được. Thử lại sau nhé."
+}

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings of the phone-control accessibility service (phone/a11y). Own file so other
+     modules' string edits never collide with it. English here, Chinese in values-zh/. -->
+<resources>
+    <string name="phone_a11y_label">DSH · Điều khiển điện thoại</string>
+    <string name="phone_a11y_description">Chỉ hoạt động khi bạn nhờ DSH làm việc gì đó trên điện thoại: ứng dụng đọc chữ trên màn hình hiện tại (và chụp ảnh màn hình khi cần), rồi chạm, gõ và vuốt theo ý bạn. Nội dung màn hình được gửi tới mô hình DeepSeek mà bạn đã chọn trong DSH. Trong lúc chạy, một thanh ở đầu màn hình cho phép bạn tạm dừng, dừng hẳn hoặc xen ý bất cứ lúc nào; các thao tác như gửi, thanh toán hay xóa sẽ hỏi lại bạn trước. DSH không bao giờ tự điền mật khẩu hay mã xác nhận, không tự thanh toán, cũng không đổi cài đặt hệ thống hoặc quyền.</string>
+    <!-- The control: ball, capsule and card (phone/a11y/OverlayBall.kt, OverlayCapsule.kt); docs/design/phone-overlay.md. -->
+    <string name="overlay_ball_running">DSH đang dùng điện thoại của bạn. Chạm để mở rộng, giữ để dừng</string>
+    <string name="overlay_ball_paused">Đã tạm dừng. Chạm để mở rộng, giữ để dừng</string>
+    <string name="overlay_ball_waiting">DSH đang đợi bạn. Chạm để mở rộng</string>
+    <string name="overlay_ball_stopped">Đã dừng</string>
+    <string name="overlay_collapse">Ẩn chi tiết</string>
+    <string name="overlay_expand">Hiện chi tiết</string>
+    <string name="overlay_fold">Thu lại thành quả bóng</string>
+    <string name="overlay_fold_row">Thu lại thành quả bóng</string>
+    <string name="overlay_hold_hint">Giữ nút tạm dừng hoặc quả bóng khoảng 1 giây để dừng hẳn</string>
+    <string name="overlay_thought">DSH đang nghĩ gì</string>
+    <string name="overlay_stop_description">Dừng các thao tác của DSH</string>
+    <string name="overlay_back_description">Về DSH Go</string>
+    <string name="overlay_stop_row">Dừng</string>
+    <string name="overlay_step">Bước %1$d</string>
+    <string name="overlay_dsh_working">DSH đang thao tác</string>
+    <string name="overlay_screen_view">Màn hình nền, chỉ để xem. Chạm để đổi kích thước</string>
+    <string name="overlay_screen_minimize">Thu nhỏ màn hình nền</string>
+    <string name="overlay_screen_restore">Đã thu nhỏ màn hình nền. Chạm để mở rộng</string>
+    <string name="overlay_paused_short">Đã tạm dừng</string>
+    <string name="overlay_waiting">Đang đợi bạn ở bên dưới</string>
+    <string name="overlay_waived">Không cần duyệt</string>
+    <string name="overlay_meta_separator">" · "</string>
+    <string name="overlay_unlocks_review">Xem lại</string>
+    <string name="overlay_unlock_system">cài đặt hệ thống</string>
+    <string name="overlay_unlock_secrets">mật khẩu và mã xác nhận</string>
+    <string name="overlay_unlock_own_app">chính DSH Go</string>
+    <string name="overlay_list_separator">", "</string>
+    <!-- The ball's screen-reader action that stops the task. -->
+    <item type="id" name="overlay_action_stop" />
+    <!-- The capsule's screen-reader actions: where it rests (it can't be dragged by touch exploration), and folding. -->
+    <item type="id" name="overlay_action_left" />
+    <item type="id" name="overlay_action_centre" />
+    <item type="id" name="overlay_action_right" />
+    <item type="id" name="overlay_action_fold" />
+    <string name="overlay_move_left">Di chuyển sang trái</string>
+    <string name="overlay_move_centre">Di chuyển vào giữa</string>
+    <string name="overlay_move_right">Di chuyển sang phải</string>
+    <string name="overlay_preview_waiting">Đang đợi màn hình nền…</string>
+    <string name="overlay_preview_protected">Màn hình được bảo vệ. Đã ẩn bản xem trước.</string>
+    <string name="overlay_preview_unavailable">Không thể xem trước màn hình nền.</string>
+    <string name="overlay_control_rejected">Tác vụ không nhận thao tác điều khiển này.</string>
+    <string name="overlay_steer_rejected">Không gửi được. Tác vụ không còn nhận tin nhắn này; văn bản của bạn vẫn được giữ lại.</string>
+    <string name="overlay_preview_in_use">Đang xem trước một tác vụ khác</string>
+    <string name="background_parallel_limit_invalid">Chọn 1, 2 hoặc 3 tác vụ nền.</string>
+    <string name="background_parallel_limit_save_failed">Không lưu được giới hạn tác vụ nền. Thử lại nhé.</string>
+</resources>

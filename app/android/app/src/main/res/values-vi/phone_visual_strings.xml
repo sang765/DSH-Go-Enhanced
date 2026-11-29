@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_log_coordinate">Cử chỉ tọa độ %1$s · %2$s</string>
+    <string name="phone_confirm_coordinate_long">Nhấn giữ (%2$s, %3$s) trên ảnh chụp màn hình trong “%1$s”</string>
+    <string name="phone_confirm_coordinate_swipe">Vuốt từ (%2$d,%3$d) đến (%4$d,%5$d) trong “%1$s”, trong %6$d mili-giây</string>
+    <string name="phone_status_coordinate">Thực hiện cử chỉ trên ảnh chụp màn hình</string>
+</resources>

@@ -1,0 +1,86 @@
+{
+  "@@locale": "vi",
+  "androidShellTitle": "Android Shell",
+  "androidShellEntryHint": "Kênh lệnh hệ thống riêng, mặc định tắt",
+  "androidShellSubtitle": "Chạy lệnh hệ thống Android trên điện thoại này qua Shizuku hoặc ADB tự kết nối, không phải bash trong Ubuntu.",
+  "androidShellEnable": "Cho phép Android Shell",
+  "androidShellEnableHint": "Một công tắc riêng, không phụ thuộc chế độ không làm phiền và xác nhận trên màn hình. Nó chỉ thêm một kênh lệnh Android; các công cụ Ubuntu như bash và run_code vẫn chạy bình thường, có thể dùng cả hai cùng lúc.",
+  "androidShellConfirmationNote": "Mọi lệnh đều cần xác nhận và có thể thay đổi cài đặt cùng tệp của hệ thống.",
+  "androidShellMasterOff": "Bật Điều khiển điện thoại ở trang trước trước đã.",
+  "androidShellRiskTitle": "Cho phép lệnh hệ thống Android?",
+  "androidShellRiskBody": "Lệnh chạy bằng UID thực của kênh đã chọn và có thể thay đổi ứng dụng, cài đặt hệ thống cùng tệp dùng chung. Quy tắc ứng dụng trên màn hình không bảo vệ được hoàn toàn trước chúng. Mọi lệnh vẫn cần xác nhận riêng từ hệ thống. Chỉ cho phép những lệnh bạn hiểu và tin tưởng.",
+  "androidShellRiskAction": "Cho phép Android Shell",
+  "androidShellBackend": "Cách kết nối",
+  "androidShellDetails": "Chi tiết",
+  "androidShellReady": "Đã kết nối",
+  "androidShellShizukuHint": "Dùng Shizuku đã cài đặt, đang chạy và được cấp quyền rõ ràng. Không cần Android 14, Trợ năng hay chế độ không làm phiền.",
+  "androidShellAdb": "ADB tự kết nối",
+  "androidShellAdbHint": "Kết nối tới tính năng gỡ lỗi không dây của chính điện thoại này bằng định danh ADB riêng của ứng dụng. Không kết nối tới thiết bị nào khác.",
+  "androidShellInstalled": "Đã cài Shizuku",
+  "androidShellRunning": "Shizuku đang chạy",
+  "androidShellGranted": "Đã cấp quyền Shizuku",
+  "androidShellPaired": "Đã ghép đôi ADB",
+  "androidShellConnected": "Đã kết nối ADB",
+  "androidShellAuthorize": "Yêu cầu cấp quyền Shizuku",
+  "androidShellAuthorizeHint": "Cài đặt và khởi động Shizuku, rồi bấm nút này để cấp quyền cho dsh-Go. Việc mở hay làm mới trang này không bao giờ yêu cầu quyền.",
+  "androidShellStatus": "Trạng thái thực thi",
+  "androidShellUid": "UID thực tế",
+  "androidShellUidUnknown": "Chưa báo cáo",
+  "androidShellRefresh": "Làm mới trạng thái",
+  "androidShellStop": "Dừng Android Shell",
+  "androidShellStopHint": "Hủy các lệnh hiện tại và dừng kênh Shell riêng mà không tắt điều khiển màn hình.",
+  "androidShellPairingGuide": "Trong Tùy chọn nhà phát triển, bật Gỡ lỗi không dây rồi chọn Ghép đôi thiết bị bằng mã ghép đôi. Mã chỉ dùng cho lần ghép đôi này, không được lưu hay ghi log.",
+  "androidShellStartPairing": "Mở hướng dẫn ghép đôi",
+  "androidShellPair": "Nhập mã ghép đôi",
+  "androidShellPairSubmit": "Ghép đôi",
+  "androidShellPairCode": "Mã ghép đôi 6 chữ số",
+  "androidShellPairPort": "Cổng ghép đôi (không bắt buộc)",
+  "androidShellPairPortHint": "Dùng cổng trong hộp thoại ghép đôi, không phải cổng kết nối ở trang Gỡ lỗi không dây chính. Để trống để tự dò.",
+  "androidShellConnect": "Kết nối ADB",
+  "androidShellConnectChannel": "Kết nối kênh đã chọn",
+  "androidShellConnectPort": "Cổng kết nối (không bắt buộc)",
+  "androidShellConnectPortHint": "Dùng cổng trong mục Địa chỉ IP & cổng trên trang Gỡ lỗi không dây chính, không phải cổng ghép đôi. Chỉ điện thoại này được kết nối. Để trống để tự dò.",
+  "androidShellErrorCode": "Mã lỗi: {code}",
+  "@androidShellErrorCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "androidShellLimits": "Tối đa {seconds} giây và {bytes} byte đầu ra cho mỗi lệnh",
+  "@androidShellLimits": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      },
+      "bytes": {
+        "type": "int"
+      }
+    }
+  },
+  "androidShellErrorDisabled": "Android Shell đang tắt.",
+  "androidShellErrorNotConnected": "Kênh đã chọn chưa được kết nối.",
+  "androidShellErrorShizukuMissing": "Cài Shizuku trước đã.",
+  "androidShellErrorShizukuStopped": "Khởi động Shizuku, rồi làm mới trạng thái.",
+  "androidShellErrorPermissionRequired": "Cần cấp quyền rõ ràng trong Shizuku.",
+  "androidShellErrorAdbNotPaired": "Ghép đôi điện thoại này với gỡ lỗi không dây, rồi kết nối ADB.",
+  "androidShellErrorConnectFailed": "Kết nối thất bại. Kiểm tra kênh đã chọn và cổng kết nối gỡ lỗi không dây hiện tại, rồi thử lại.",
+  "androidShellErrorIdentityChanged": "Định danh của kênh đã thay đổi. Hãy dừng rồi cấp quyền hoặc kết nối lại.",
+  "androidShellErrorHelperStartFailed": "Trợ lý Android Shell không khởi động được. Lệnh đã không chạy.",
+  "androidShellErrorBusy": "Một thao tác khác vẫn đang chờ. Thử lại sau hoặc dừng Android Shell trước.",
+  "androidShellErrorInvalidArguments": "Dữ liệu không hợp lệ. Dùng mã ghép đôi 6 chữ số và cổng từ 1 đến 65535.",
+  "androidShellErrorCancelled": "Thao tác đã bị hủy.",
+  "androidShellErrorTimeout": "Thao tác hết thời gian chờ. Hãy kiểm tra kết quả trước; không bao giờ tự động thử lại lệnh đã gửi.",
+  "androidShellErrorConfirmationDenied": "Lệnh không được phê duyệt.",
+  "androidShellErrorCleanupFailed": "Dọn dẹp khi dừng chưa xong. Thử dừng lại trước khi chạy lệnh mới.",
+  "androidShellErrorLocked": "Điện thoại đang khóa. Mở khóa rồi thử lại.",
+  "androidShellErrorConfirmationUnavailable": "Không hiện được xác nhận hệ thống. Quay lại ứng dụng và kiểm tra quyền thông báo.",
+  "androidShellErrorTransportLost": "Kênh đã mất kết nối. Hãy kiểm tra kết quả trước; không bao giờ tự động thử lại lệnh đã gửi. Kết nối lại nếu cần.",
+  "androidShellErrorProtocolMismatch": "Module hệ thống không hỗ trợ giao thức Shell này. Hãy cập nhật ứng dụng.",
+  "androidShellErrorNativeUnavailable": "Module hệ thống Android Shell không có trong bản build này.",
+  "androidShellErrorInvalidResponse": "Không nhận được trạng thái hợp lệ từ hệ thống. Làm mới hoặc cập nhật ứng dụng.",
+  "androidShellErrorStopped": "Phiên này đã kết thúc hoặc đang tạm dừng. Bật lại rồi thử.",
+  "androidShellErrorStopFailed": "Chưa xác nhận được việc dừng. Làm mới trạng thái rồi thử dừng lại.",
+  "androidShellErrorUnknown": "Không xác nhận được kết quả. Hãy kiểm tra trước; không bao giờ tự động thử lại lệnh đã gửi."
+}

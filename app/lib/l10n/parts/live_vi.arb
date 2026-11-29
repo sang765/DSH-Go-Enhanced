@@ -1,0 +1,36 @@
+{
+  "@@locale": "vi",
+  "liveThinking": "Đang suy nghĩ",
+  "liveWorking": "Đang làm việc",
+  "liveJuggling": "Các subagent đang làm việc",
+  "liveSweeping": "Đang nén ngữ cảnh",
+  "liveRunsCount": "{count, plural, =1{1 cuộc trò chuyện đang chạy} other{{count} cuộc trò chuyện đang chạy}}",
+  "liveChipThinking": "Đang nghĩ",
+  "liveChipWorking": "Đang làm",
+  "liveChipJuggling": "Trợ lý",
+  "liveChipSweeping": "Dọn dẹp",
+  "liveChipApproval": "Duyệt",
+  "liveChipQuestion": "Trả lời",
+  "liveChipDone": "Xong",
+  "liveChipFailed": "Thất bại",
+  "livePublicRunning": "DSH đang làm việc",
+  "livePublicWaiting": "DSH đang đợi bạn",
+  "livePublicDone": "DSH đã xong",
+  "livePublicFailed": "DSH gặp lỗi",
+  "liveSettingsTitle": "Hoạt động trực tiếp",
+  "liveSettingsSwitch": "Hiện hoạt động trực tiếp",
+  "liveSettingsSubtitle": "Khi DSH làm việc, chờ bạn hoặc điều khiển điện thoại: trên chip thanh trạng thái, màn hình khóa, và trên “đảo” của những máy có tính năng này",
+  "liveSettingsFooter": "Android 16 Live Updates. Hiện trên Xiaomi HyperOS 3.1+, OPPO / OnePlus ColorOS 16, Honor MagicOS 10 và Pixel; Atomic Island của vivo và Now Bar của Samsung chỉ dành cho các ứng dụng được nhà sản xuất hợp tác.",
+  "liveUnsupported": "Hệ thống của điện thoại này chưa hỗ trợ hoạt động trực tiếp",
+  "liveBlockedTitle": "Hoạt động trực tiếp đang tắt cho DSH Go Enhanced",
+
+  "liveBlockedText": "Bật hoạt động trực tiếp cho DSH Go Enhanced trong Cài đặt hệ thống (một số máy gọi là “Hiện trên Live Alerts”)",
+
+  "liveStop": "Dừng",
+  "liveStale": "Không cập nhật · mở ứng dụng",
+  "liveIosSubtitle": "Khi DSH làm việc hoặc chờ bạn: thú cưng, tiến độ và thời gian trên Dynamic Island và màn hình khóa",
+  "liveIosFooter": "Cần iOS 16.2 trở lên. iPhone có Dynamic Island sẽ hiển thị ở đó; các máy khác chỉ trên màn hình khóa. Màn hình khóa không bao giờ hiện tiêu đề cuộc trò chuyện. Từ iOS 17, bạn có thể dừng lượt ngay trên thẻ. Khi iOS tạm ngưng ứng dụng, thẻ sẽ báo đã ngừng cập nhật.",
+  "liveIosUnsupported": "Cần iOS 16.2 trở lên",
+  "liveIosBlockedText": "Bật Live Activities trong Cài đặt → DSH Go Enhanced"
+
+}

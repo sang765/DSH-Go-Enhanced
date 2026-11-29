@@ -1,0 +1,17 @@
+{
+  "@@locale": "vi",
+  "phoneKeepTitle": "{mode, select, shizuku{Giữ kênh Shizuku} sui{Giữ kênh Sui} root{Giữ kênh root} adb{Giữ kênh Direct ADB} other{Giữ kênh này}}",
+  "phoneKeepRootDescription": "Sau khi rớt kết nối, khởi động lại ứng dụng hoặc khởi động lại máy, DSH Go Enhanced sẽ tự hỏi lại trình quản lý root của bạn. Quyền quyết định vẫn thuộc về trình quản lý đó.",
+
+  "phoneKeepSharedDescription": "Sau khi rớt kết nối, khởi động lại ứng dụng hoặc khởi động lại máy, DSH Go Enhanced tự kết nối lại bằng quyền đã có. Ứng dụng không bao giờ xin lại quyền.",
+
+  "phoneKeepAdbDescription": "Sau khi rớt kết nối, khởi động lại ứng dụng hoặc khởi động lại máy, DSH Go Enhanced tự kết nối lại qua Wi‑Fi bằng cặp ghép đôi có sẵn. Với quyền từ “Tự khôi phục trợ năng”, ứng dụng cũng thử bật gỡ lỗi không dây một lần.",
+
+  "phoneKeepRestoring": "Đang kết nối lại",
+  "phoneKeepWaiting": "Đang chờ kênh kết nối",
+  "phoneKeepWaitingService": "Đang chờ dịch vụ khởi động",
+  "phoneKeepWaitingPermission": "Chưa được cấp quyền. Sẽ kết nối lại ngay khi bạn cấp quyền.",
+  "phoneKeepWaitingNetwork": "Đang chờ Wi‑Fi",
+  "phoneKeepNotPaired": "Chưa ghép đôi. Hãy ghép đôi gỡ lỗi không dây trước.",
+  "phoneKeepFailed": "Không thể kết nối lại. Sẽ thử lại khi bạn mở ứng dụng hoặc bắt đầu một tác vụ."
+}

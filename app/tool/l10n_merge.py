@@ -2,7 +2,8 @@
 """Merges the per-area ARB parts and regenerates the L10n class.
 
   lib/l10n/parts/<area>_zh.arb  +  lib/l10n/parts/<area>_en.arb
-      -> lib/l10n/app_zh.arb (template) + lib/l10n/app_en.arb
+      +  lib/l10n/parts/<area>_vi.arb
+      -> lib/l10n/app_zh.arb (template) + app_en.arb + app_vi.arb
       -> flutter gen-l10n -> lib/l10n/gen/
 
 Checks, all fatal (exit 1, nothing written):
@@ -41,7 +42,7 @@ from collections import OrderedDict
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 L10N = os.path.join(APP, 'lib', 'l10n')
 PARTS = os.path.join(L10N, 'parts')
-LANGS = ('zh', 'en')
+LANGS = ('zh', 'en', 'vi')
 KEY_RE = re.compile(r'^[a-z][a-zA-Z0-9]*$')
 IDENT = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
 PLURAL_CASES = frozenset(('zero', 'one', 'two', 'few', 'many', 'other'))

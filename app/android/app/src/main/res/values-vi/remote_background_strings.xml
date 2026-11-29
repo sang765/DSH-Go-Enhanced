@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_background_channel">Kết nối từ xa</string>
+    <string name="remote_background_notification">Giữ cho kết nối từ xa của bạn luôn hoạt động trong nền.</string>
+</resources>

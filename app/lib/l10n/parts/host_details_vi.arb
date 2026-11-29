@@ -1,0 +1,5 @@
+{
+  "@@locale": "vi",
+  "hostDetailsConnectionType": "Loại kết nối",
+  "hostDetailsSshNetworkHint": "Dùng đường hầm SSH. Với kết nối này, không có tính năng kiểm tra định tuyến LAN / P2P hay đo độ trễ."
+}

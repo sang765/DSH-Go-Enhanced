@@ -1,0 +1,10 @@
+{
+  "@@locale": "vi",
+  "stateWorkspaceFilesHint": "Các tệp đã tải lên workspace hiện tại:",
+  "stateRemoteUploadNameInvalid": "Máy chủ từ chối tên tệp. Hãy rút gọn hoặc bỏ ký tự đặc biệt rồi thử lại.",
+  "stateRemoteUploadWorkspaceUnavailable": "Cuộc trò chuyện này không có thư mục làm việc có thể ghi",
+  "stateRemoteUploadWorkspaceChanged": "Thư mục làm việc đã thay đổi. Hãy kiểm tra trước khi tải lên lại.",
+  "stateRemoteUploadLimit": "Máy chủ từ chối lượt tải lên. Hãy kiểm tra kích thước tệp hoặc thử lại sau.",
+  "stateRemoteUploadUnsupported": "Máy chủ này không hỗ trợ tải tệp lên. Hãy cập nhật plugin Remote của máy chủ và kết nối lại.",
+  "stateRemoteUploadTooLarge": "Tệp vượt quá giới hạn kích thước của giao thức tải lên từ xa"
+}

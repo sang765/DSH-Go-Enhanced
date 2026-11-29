@@ -1,0 +1,67 @@
+{
+  "@@locale": "vi",
+  "pluginConfigUnsaved": "Chưa lưu",
+  "pluginConfigSecretSet": "Đã đặt",
+  "pluginConfigAdvanced": "Nâng cao",
+  "pluginConfigSearchHint": "Tìm kiếm cài đặt",
+  "pluginConfigNoMatch": "Không có cài đặt phù hợp",
+  "pluginConfigOpenWeb": "Cài đặt trên web",
+  "pluginConfigOpenWebHint": "Trang riêng của plugin",
+  "pluginConfigResetAll": "Đặt lại tất cả về mặc định",
+  "pluginConfigResetAllTitle": "Đặt lại tất cả về mặc định?",
+  "pluginConfigReset": "Đặt lại",
+  "pluginConfigChanges": "{count, plural, =1{1 thay đổi} other{{count} thay đổi}}",
+  "@pluginConfigChanges": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginConfigAppliesOnReload": "Lưu sẽ tải lại plugin",
+  "pluginConfigSaving": "Đang lưu…",
+  "pluginConfigReloading": "Đang tải lại…",
+  "pluginConfigApplied": "Đã áp dụng",
+  "pluginConfigFailed": "Không có hiệu lực",
+  "pluginConfigRestored": "Đã khôi phục cài đặt trước đó",
+  "pluginConfigStopped": "Không có hiệu lực và không khôi phục được cài đặt trước đó",
+  "pluginConfigRestore": "Khôi phục",
+  "pluginConfigDiscard": "Bỏ qua",
+  "pluginConfigNotStarted": "Plugin không khởi động",
+  "pluginConfigNone": "Không có gì để đặt",
+  "pluginConfigInvalidOperation": "Không thể áp dụng thay đổi này",
+  "pluginConfigGone": "Plugin không còn chạy. Đã làm mới.",
+  "pluginConfigUnknown": "Mất kết nối. Đã tải lại cài đặt.",
+  "pluginConfigUnsupported": "Chưa thể đặt ở đây",
+  "pluginConfigSecretUnbound": "Cần plugin hỗ trợ",
+  "pluginConfigListFailed": "Không đọc được danh sách plugin. Thử lại sau.",
+  "pluginConfigListUpdating": "Danh sách plugin đang cập nhật. Thử lại sau một lát.",
+  "pluginConfigFixed": "Được đặt bởi tệp cấu hình",
+  "pluginConfigFixedNote": "Được đặt bởi tệp cấu hình. Chỉ xem ở đây.",
+  "pluginConfigReadOnly": "Chỉ đọc",
+  "pluginConfigEntryTitle": "{bundle} · {entry}",
+  "@pluginConfigEntryTitle": {
+    "placeholders": {
+      "bundle": {
+        "type": "String"
+      },
+      "entry": {
+        "type": "String"
+      }
+    }
+  },
+  "pluginConfigNameSpeechToText": "Nhận dạng giọng nói",
+  "pluginConfigNameSenseVoice": "Nhận dạng SenseVoice",
+  "pluginConfigNameSpeechApi": "API chuyển giọng nói thành văn bản",
+  "pluginConfigNameTranslator": "Dịch vụ dịch thuật",
+  "pluginConfigNameSessionIndex": "Chỉ mục phiên",
+  "pluginConfigNameSessionSearchTool": "Công cụ tìm kiếm phiên",
+  "pluginConfigNameTerminalService": "Dịch vụ terminal",
+  "pluginConfigNameTerminalBash": "Terminal Bash",
+  "pluginConfigNameTerminalPwsh": "Terminal PowerShell",
+  "pluginConfigNameTerminalTools": "Công cụ terminal",
+  "pluginConfigNameWorktree": "Trình quản lý worktree",
+  "pluginConfigNameWorktreeTools": "Công cụ worktree",
+  "pluginConfigNameRalphWorkflow": "Engine workflow",
+  "pluginConfigNameRalphTools": "Công cụ Ralph"
+}

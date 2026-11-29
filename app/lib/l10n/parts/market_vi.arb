@@ -1,0 +1,112 @@
+{
+  "@@locale": "vi",
+  "marketDisclaimerTitle": "Rủi ro và tuyên bố miễn trừ của chợ plugin",
+  "marketDisclaimerBody": "Plugin bên thứ ba do chính nhà phát triển gửi lên và bảo trì. Việc được đưa vào danh sách hay qua kiểm tra tự động không phải là DSH Go bảo chứng hay đảm bảo về an toàn, quyền riêng tư hoặc khả năng tương thích. Các liên kết, quảng cáo và dịch vụ trả phí bên trong plugin không phải dịch vụ chính thức của DSH Go.\n\nPlugin có thể truy cập internet, tải nội dung từ xa, hoặc đọc, thay đổi và gửi dữ liệu trong phạm vi quyền chúng đang chạy. Trước khi cài đặt hoặc cập nhật, hãy kiểm tra nhà phát triển, nguồn mã, quyền và thông tin quyền riêng tư. Đừng chia sẻ mật khẩu, API key hay thông tin nhạy cảm khác với plugin không đáng tin, cũng đừng đăng nhập hoặc thanh toán qua liên kết lạ.\n\nNhà phát triển bên thứ ba chịu trách nhiệm với plugin và dịch vụ của họ theo quy định pháp luật. Tuyên bố này không hạn chế quyền hợp pháp của bạn cũng như không loại trừ trách nhiệm của DSH Go theo luật hiện hành. Nếu thấy có gì bất thường, hãy tắt plugin rồi báo tên, phiên bản và chuyện gì đã xảy ra qua kênh phản hồi của dự án. Đừng gửi kèm key hay log chưa che giấu thông tin nhạy cảm.",
+  "marketDisclaimerLeave": "Để sau",
+  "marketDisclaimerAccept": "Đã đọc. Tiếp tục",
+  "marketSectionOfficial": "Chính thức",
+  "marketSectionAdapted": "Dành riêng cho DSH Go",
+  "marketSectionAll": "Tất cả",
+  "marketSectionLoading": "Đang tải…",
+  "marketSectionFailed": "Không tải được danh mục chính thức",
+  "marketSectionEmpty": "Chưa có gì",
+  "marketTierOfficial": "Chính thức",
+  "marketTierAdapted": "Dành riêng cho DSH Go",
+  "marketRiskMedium": "Rủi ro trung bình",
+  "marketRiskHigh": "Rủi ro cao",
+  "marketFlagInstallScripts": "Chạy tập lệnh cài đặt",
+  "marketFlagInstallScriptsBody": "Chạy tập lệnh của chính gói trong lúc cài đặt (preinstall, install hoặc postinstall)",
+  "marketFlagNativeCode": "Mã native",
+  "marketFlagNativeCodeBody": "Chứa mã native đã biên dịch (.node, binding.gyp hoặc tệp nhị phân) không đọc được dưới dạng mã nguồn",
+  "marketFlagShell": "Chạy lệnh",
+  "marketFlagShellBody": "Mã của nó chạy lệnh hệ thống (child_process)",
+  "marketFlagNetwork": "Truy cập mạng",
+  "marketFlagNetworkBody": "Mã của nó gửi yêu cầu mạng (fetch, http, WebSocket)",
+  "marketFlagFilesystem": "Ghi ra ngoài workspace",
+  "marketFlagFilesystemBody": "Ghi vào đường dẫn ngoài workspace",
+  "marketFlagObfuscated": "Khó kiểm tra",
+  "marketFlagObfuscatedBody": "Có tệp lớn được rút gọn hoặc làm rối; khó biết chúng làm gì",
+  "marketFlagNotAdapted": "Không dành riêng cho DSH Go",
+  "marketFlagNotAdaptedBody": "Không khai báo giao thức native của DSH Go nên không có màn hình native trong ứng dụng",
+  "marketFlagOtherBody": "Một đặc điểm khác do kiểm tra tự động báo ra",
+  "marketChecksTitle": "Kiểm tra tự động",
+  "marketChecksClean": "Không tìm thấy đặc điểm rủi ro",
+  "marketChecksNote": "Các đặc điểm mà kiểm tra tự động tìm thấy; không có nghĩa là plugin độc hại",
+  "marketCheckedOn": "Đã kiểm tra {date}",
+  "@marketCheckedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "marketScreenshot": "Ảnh chụp màn hình {index}",
+  "@marketScreenshot": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "marketRiskConfirmTitle": "{name} có đặc điểm rủi ro",
+  "@marketRiskConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "marketRiskConfirmAction": "Vẫn cài đặt",
+  "marketPinnedVersion": "Phiên bản cố định",
+  "marketRequiresApp": "Cần DSH Go",
+  "marketNeedsApp": "Cần DSH Go {version} trở lên",
+  "@marketNeedsApp": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "marketUpdateAvailable": "Có bản cập nhật",
+  "marketBlockedTitle": "Phiên bản này đã bị thu hồi",
+  "marketBlockedMessage": "Phiên bản {version} đã cài đặt bị thu hồi khỏi chợ plugin. Nên gỡ cài đặt.",
+  "@marketBlockedMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "marketBlockedRow": "Phiên bản bị thu hồi: nên gỡ cài đặt",
+  "marketBlockedBadge": "Đã thu hồi",
+  "marketVerifying": "Đang kiểm tra phiên bản…",
+  "marketMismatchTitle": "Kiểm tra phiên bản thất bại",
+  "marketMismatchMessage": "{version} trên npm không phải gói mà chợ plugin đã kiểm tra. Không có gì được cài đặt.",
+  "@marketMismatchMessage": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "marketSubmit": "Gửi plugin",
+  "marketSubmitHint": "Trên GitHub; sẽ xuất hiện sau khi qua kiểm tra tự động",
+  "marketLinkNotFound": "{name} không có trong chợ plugin",
+  "@marketLinkNotFound": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "marketVerificationUnavailableTitle": "Không thể xác minh phiên bản",
+  "marketVerificationUnavailableBody": "npm không trả thông tin toàn vẹn. Chưa bắt đầu cài đặt. Hãy kiểm tra kết nối rồi thử lại.",
+  "marketCombinedCount": "{count} plugin",
+  "@marketCombinedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

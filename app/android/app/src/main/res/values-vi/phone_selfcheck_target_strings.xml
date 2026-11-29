@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_selfcheck_target_title">Tự kiểm tra điện thoại cục bộ</string>
+    <string name="phone_selfcheck_target_tap">Tăng bộ đếm thử nghiệm</string>
+    <string name="phone_selfcheck_target_input">Thử thay thế văn bản cố định</string>
+    <string name="phone_selfcheck_target_pattern">Mẫu pixel thử nghiệm cục bộ</string>
+</resources>

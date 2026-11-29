@@ -1,0 +1,26 @@
+{
+  "@@locale": "vi",
+  "voiceScribeReadFailed": "Không đọc được cài đặt giọng nói. Hãy thử lại.",
+  "voiceScribeSavedReadFailed": "Đã lưu. Hãy làm mới để xem cài đặt mới nhất.",
+  "voiceScribeSaveUnconfirmed": "Không xác nhận được việc lưu. Hãy làm mới hoặc thử lại.",
+  "voiceScribeTitle": "Cài đặt giọng nói",
+  "voiceScribePolishPrompt": "Prompt tinh chỉnh",
+  "voiceScribeLanguage": "Ngôn ngữ nhận dạng",
+  "voiceScribeRefresh": "Làm mới",
+  "voiceScribeHostChanged": "Kết nối đã thay đổi. Hãy mở lại để tiếp tục.",
+  "voiceScribeUnsupported": "Cài đặt giọng nói không khả dụng trên kết nối này.",
+  "voiceScribePluginDefault": "Mặc định",
+  "voiceScribeBuiltInPrompt": "Prompt có sẵn",
+  "voiceScribeProviders": "Dịch vụ nhận dạng",
+  "voiceScribeKeySet": "Đã có khóa",
+  "voiceScribeNoKey": "Chưa có khóa",
+  "voiceScribeHotwords": "Từ khóa ưu tiên",
+  "voiceScribeHotwordRules": "{count, plural, =1{1 quy tắc} other{{count} quy tắc}}",
+  "@voiceScribeHotwordRules": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

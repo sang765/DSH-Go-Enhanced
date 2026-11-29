@@ -1,0 +1,17 @@
+{
+  "@@locale": "vi",
+  "workspaceRecoveryTitle": "Khôi phục chỉ mục workspace",
+  "workspaceRecoveryEnable": "Dùng chỉ mục workspace dự phòng",
+  "workspaceRecoveryDisable": "Dùng lại chỉ mục gốc",
+  "workspaceRecoveryHint": "Chỉ trên điện thoại này: dùng một chỉ mục riêng để truy cập các cuộc trò chuyện còn đọc được khi chỉ mục workspace gốc gặp lỗi.",
+  "workspaceRecoveryActive": "Đang chọn chỉ mục khôi phục riêng. Cả chỉ mục gốc và chỉ mục khôi phục đều được giữ lại.",
+  "workspaceRecoveryWorking": "Đang xử lý…",
+  "workspaceRecoveryEnableBody": "Engine cục bộ sẽ dừng, chuyển sang một chỉ mục khôi phục riêng, rồi khởi động lại. Chỉ mục workspace gốc không bị thay đổi. Các tệp trò chuyện, plugin và thông tin đăng nhập không bị xóa.\n\nLần đầu dùng, chỉ mục mới được tạo từ các cuộc trò chuyện còn đọc được và có thư mục tồn tại. Tên workspace, thứ tự, giá trị mặc định, trạng thái lưu trữ và các ghim cũ sẽ không được kế thừa tự động. Các workspace trống và cuộc trò chuyện thiếu thư mục có thể không hiện ra. Cách nhóm cục bộ và tùy chọn ghim ban đầu vẫn được giữ lại.\n\nChỉ mục khôi phục được giữ lại và dùng lại vào lần tiếp theo bạn bật tính năng này. Cách này bỏ qua lỗi của chỉ mục gốc; nó không sửa chữa chỉ mục gốc.",
+  "workspaceRecoveryDisableBody": "Engine cục bộ sẽ dừng, quay lại chỉ mục workspace gốc, rồi khởi động lại. Lỗi cũ có thể xuất hiện trở lại.\n\nCác tệp trò chuyện tạo trong quá trình khôi phục và chỉ mục khôi phục đều được giữ lại. Việc thuộc về workspace và thứ tự không được đồng bộ giữa hai chỉ mục. Một số cuộc trò chuyện tạo trong lúc khôi phục có thể không hiện với chỉ mục gốc. Bật lại chỉ mục khôi phục nếu bạn muốn tiếp tục dùng nó.",
+  "workspaceRecoveryEnableStart": "Bật và khởi động lại",
+  "workspaceRecoveryDisableStart": "Dùng chỉ mục gốc và khởi động lại",
+  "workspaceRecoveryUnavailable": "Phiên bản này chưa hỗ trợ khôi phục chỉ mục workspace. Hãy kiểm tra trạng thái engine cục bộ và cập nhật ứng dụng.",
+  "workspaceRecoveryRestartIncomplete": "Chế độ chỉ mục đã đổi, nhưng chưa xác nhận engine đã dừng hoặc khởi động lại. Hãy đợi engine dừng hẳn rồi mới khởi động lại.",
+  "workspaceRecoverySaveFailed": "Không lưu được chế độ chỉ mục. Không có yêu cầu khởi động mới nào được gửi. Hãy kiểm tra trạng thái và nhật ký của engine cục bộ.",
+  "workspaceRecoveryFailed": "Thao tác chưa hoàn tất. Hãy kiểm tra trạng thái và nhật ký của engine cục bộ. Trang này cho biết chế độ chỉ mục đã đổi chưa."
+}

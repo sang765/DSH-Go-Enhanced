@@ -1,0 +1,24 @@
+{
+  "@@locale": "vi",
+  "nearbyThisChat": "Cuộc trò chuyện này",
+  "nearbyPermissionTitle": "Quyền của cuộc trò chuyện này",
+  "nearbyNewChatDefault": "Cuộc trò chuyện mới: {name}",
+  "@nearbyNewChatDefault": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbySetAsDefault": "Dùng cho cuộc trò chuyện mới",
+  "nearbyManageModels": "Quản lý mô hình",
+  "nearbyPermissionPill": "Quyền của cuộc trò chuyện này: {name}",
+  "@nearbyPermissionPill": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nearbyChange": "Thay đổi"
+}

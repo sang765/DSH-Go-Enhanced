@@ -1,0 +1,25 @@
+{
+  "@@locale": "vi",
+  "starPromptTitle": "{hours, plural, =0{Mình đã đồng hành cùng bạn trong DSH Go được nửa giờ rồi~} =1{Mình đã đồng hành cùng bạn trong DSH Go được một giờ rồi~} other{Mình đã đồng hành cùng bạn trong DSH Go được {hours} giờ rồi~}}",
+  "@starPromptTitle": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "starPromptBody": "DSH Go miễn phí và mã nguồn mở. Nếu ứng dụng làm chiếc điện thoại của bạn dễ chịu hơn một chút, hãy cho nó một Star nhé — chú cá voi nhỏ này trân trọng điều đó lắm!",
+  "starPromptPlea": "Năn nỉ nha~ Quan trọng lắm luôn!!",
+  "starPromptBody2": "Có vẻ bạn thích chỗ này rồi! Chỉ vài giây để gửi một Star, giúp nhiều người tìm thấy DSH Go hơn và giúp chú cá voi nhỏ này tiếp tục bơi!",
+  "starPromptPlea2": "Chỉ cần một Star từ bạn thôi~",
+  "starPromptBody3": "DSH Go miễn phí, không quảng cáo — Star là cách để nhiều người biết đến ứng dụng hơn. Nếu ứng dụng đã giúp ích cho bạn, bạn có muốn gửi chú cá voi nhỏ này một Star không?",
+  "starPromptPlea3": "Đợi ở đây với ánh mắt đầy kỳ vọng~",
+  "starPromptBody4": "Mình luôn ở đây từ đầu. Nếu DSH Go đã trở thành ứng dụng bạn mở mỗi ngày, thì một Star là lời cảm ơn tuyệt nhất mà người tạo ra nó có thể nhận được.",
+  "starPromptPlea4": "Năn nỉ nha, chỉ một chạm thôi~",
+  "starPromptBody5": "Đây là lần cuối mình hỏi nhé. Dù bạn gửi Star hay không, mình vẫn ở bên bạn như thường. Nhưng nếu bạn muốn, một Star sẽ làm chú cá voi nhỏ này vui lắm!",
+  "starPromptPlea5": "Lần cuối nha, năn nỉ luôn!",
+  "starPromptStar": "Gửi Star trên GitHub",
+  "starPromptDone": "Đã gửi Star rồi",
+  "starPromptLater": "Để sau đã",
+  "starSettingsTitle": "Gửi Star cho DSH Go trên GitHub"
+}

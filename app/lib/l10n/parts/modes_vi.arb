@@ -1,0 +1,10 @@
+{
+  "@@locale": "vi",
+  "modeSheetTitle": "Chế độ",
+  "modeKeyTooltip": "Chuyển chế độ",
+  "modeWork": "Làm việc",
+  "modeWorkSubtitle": "Hoàn thành công việc cùng DSH",
+  "modeCompanionShort": "Bạn đồng hành",
+  "modeTavernSubtitle": "Nhập thẻ nhân vật và bắt đầu cốt truyện",
+  "modeStartup": "Mở khi khởi động"
+}
