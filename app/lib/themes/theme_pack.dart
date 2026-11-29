@@ -108,8 +108,8 @@ String? _imageAsset(Object? value, String path) {
   return value as String;
 }
 
-/// Short copy a pack supplies itself. Packs only carry zh and en, so every
-/// other locale reads en first.
+/// Short copy a pack supplies itself. Packs only carry zh and en; English and
+/// Vietnamese read en first, other locales keep the old zh-first fallback.
 @immutable
 class ThemeLocalizedText {
   const ThemeLocalizedText({this.zh, this.en});
@@ -117,7 +117,8 @@ class ThemeLocalizedText {
   final String? zh;
   final String? en;
 
-  String? resolve(String? languageCode) => languageCode == 'zh' ? (zh ?? en) : (en ?? zh);
+  String? resolve(String? languageCode) =>
+      languageCode == 'en' || languageCode == 'vi' ? (en ?? zh) : (zh ?? en);
 
   static ThemeLocalizedText? parse(Object? raw, String path, int maxRunes) {
     if (raw == null) return null;
