@@ -43,7 +43,9 @@ void main() {
     await mount(tester);
     await enter(tester, '/');
     final slot = tester.element(find.byType(SlashPalette)).findAncestorWidgetOfExactType<LayoutId>()!.id;
-    await enter(tester, '字' * 2048);
+    // Keep the slash: this is more typing after it, not a fresh long insert.
+    await tester.enterText(composerInput, '${input(tester).text}${'字' * 2048}');
+    await pumpFrames(tester, 3);
     final controller = input(tester);
     var builds = 0;
     final previous = debugOnRebuildDirtyWidget;

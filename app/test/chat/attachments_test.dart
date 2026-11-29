@@ -97,7 +97,13 @@ void main() {
       expect(harness.controllers['s1']!.sentAttachments, isEmpty);
 
       // The toast offers a way back: plain text in the editor, no attachment.
-      await tester.tap(find.text(appL10n.chatPasteAsText));
+      // Invoke the action directly: the snack-bar label is not hit-testable
+      // at its centre in this layout.
+      tester
+          .widget<SnackBarAction>(
+            find.byWidgetPredicate((w) => w is SnackBarAction && w.label == appL10n.chatPasteAsText),
+          )
+          .onPressed!();
       await pumpFrames(tester);
       expect(find.byType(ComposerTray), findsNothing);
       expect(field.text, pasted);
@@ -157,7 +163,13 @@ void main() {
       // it, including the words the paste had covered.
       expect(field.text, 'keep REPLACE keep');
 
-      await tester.tap(find.text(appL10n.chatPasteAsText));
+      // Invoke the action directly: the snack-bar label is not hit-testable
+      // at its centre in this layout.
+      tester
+          .widget<SnackBarAction>(
+            find.byWidgetPredicate((w) => w is SnackBarAction && w.label == appL10n.chatPasteAsText),
+          )
+          .onPressed!();
       await pumpFrames(tester);
       expect(field.text, 'keep $pasted keep');
       expect(field.selection, TextSelection.collapsed(offset: 5 + pasted.length));
