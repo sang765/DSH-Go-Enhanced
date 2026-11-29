@@ -1,6 +1,6 @@
 # 更新日志 · Changelog
 
-每个版本先中文、后英文。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
+每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
 
 ## 1.4.0-sub.9 · 2026-11-29
@@ -14,6 +14,11 @@
 
 - **Added: full Vietnamese interface.** `Tiếng Việt` is now available under Settings → Language. Every native-app string, Android notification and permission text, and the settings guide is translated into natural Vietnamese, with placeholders and brand names preserved. System-language detection recognises Vietnamese too.
 - **Testing.** Full CI is green: Flutter analyze, all three test shards, Android JVM, generated files/tooling checks and the Kilo code review. On-device verification of the Vietnamese UI and notification text is still pending.
+
+### Tiếng Việt
+
+- **Thêm: giao diện tiếng Việt đầy đủ.** Cài đặt → Ngôn ngữ có thêm `Tiếng Việt`. Toàn bộ văn bản giao diện native, thông báo và quyền Android, cùng phần hướng dẫn cài đặt đều được dịch tự nhiên; placeholder và tên thương hiệu giữ nguyên. Khi chọn «Theo hệ thống», tiếng Việt cũng được nhận diện.
+- **Kiểm chứng.** CI xanh toàn bộ: Flutter analyze, ba phân đoạn test, Android JVM, kiểm tra file sinh và công cụ, cùng review của Kilo. Vẫn cần cài APK để kiểm tra trên máy thật phần hiển thị tiếng Việt và nội dung thông báo.
 
 
 ## 1.4.0-sub.8 · 2026-11-28

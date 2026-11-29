@@ -241,6 +241,7 @@ void main() {
   test('localized text prefers the matching language and falls back to the other', () {
     const both = ThemeLocalizedText(zh: '你好', en: 'Hello');
     expect(both.resolve('en'), 'Hello');
+    expect(both.resolve('vi'), 'Hello');
     expect(both.resolve('zh'), '你好');
     expect(both.resolve('ja'), '你好');
     expect(both.resolve(null), '你好');

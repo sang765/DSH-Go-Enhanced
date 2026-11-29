@@ -93,8 +93,9 @@ class CommunityPluginRow extends ConsumerWidget {
     final plugin = entry?.plugin;
     final bundles = ref.watch(installedPluginsProvider.select((s) => s.value));
     final job = plugin == null ? null : ref.watch(pluginInstallsProvider.select((jobs) => jobs[plugin.name]));
-    final title = plugin?.displayTitle() ?? pick.name;
-    final subtitle = pick.note ?? plugin?.displayDescription() ?? plugin?.author;
+    final lang = AppLocale.current.languageCode;
+    final title = plugin?.displayTitle(lang) ?? pick.name;
+    final subtitle = pick.noteIn(lang) ?? plugin?.displayDescription(lang) ?? plugin?.author;
     void open() => unawaited(showMarketPluginSheet(context, entry!));
     return ListPageRow(
       leading: PluginAvatar(name: pick.name, title: title, icon: plugin?.icon),
@@ -123,11 +124,12 @@ class CommunityGroupRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sheet = group.qrData != null || group.copy != null;
+    final lang = AppLocale.current.languageCode;
     return SettingsTile(
       icon: communityGroupIcon(group.kind),
       tint: CommunityHues.groups,
-      title: group.title,
-      subtitle: group.subtitle,
+      title: group.titleIn(lang),
+      subtitle: group.subtitleIn(lang),
       trailing: sheet ? Icon(AppIcons.qrCode, size: 20, color: DshColors.of(context).textTertiary) : null,
       onTap: () => sheet
           ? unawaited(showCommunityGroupSheet(context, group))
@@ -176,6 +178,7 @@ class _CommunityGroupSheetState extends State<CommunityGroupSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final lang = AppLocale.current.languageCode;
     final theme = Theme.of(context);
     final colors = DshColors.of(context);
     final group = widget.group;
@@ -207,7 +210,7 @@ class _CommunityGroupSheetState extends State<CommunityGroupSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SheetHeader(group.title),
+          SheetHeader(group.titleIn(lang)),
           if (qr != null) ...[
             const SizedBox(height: 8),
             Center(
@@ -228,13 +231,13 @@ class _CommunityGroupSheetState extends State<CommunityGroupSheet> {
                     size: CommunityGroupSheet.qrSize,
                     quietZone: 1,
                     logo: true,
-                    semanticLabel: l10n.botsQrCodeLabel(group.title),
+                    semanticLabel: l10n.botsQrCodeLabel(group.titleIn(lang)),
                   ),
                 ),
               ),
             ),
           ],
-          if (group.subtitle case final subtitle?) ...[
+          if (group.subtitleIn(lang) case final subtitle?) ...[
             const SizedBox(height: 16),
             Text(
               subtitle,

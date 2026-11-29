@@ -39,10 +39,13 @@ void main() {
       expect(feed.plugins, isNotEmpty);
       expect(feed.prompts, hasLength(6));
       expect(feed.groups.map((g) => g.title), ['问题反馈']);
+      expect(feed.taglineIn('vi'), 'Mã nguồn mở, nhớ star nhé');
+      expect(feed.prompts.first.titleIn('vi'), 'Tổng hợp báo cáo tuần');
+      expect(feed.groups.last.titleIn('vi'), 'Phản hồi lỗi');
     });
 
     test('wrong schema, missing revision or bad JSON are refused', () {
-      expect(() => CommunityFeed.parse('{"schema": 2, "revision": 1}'), throwsFormatException);
+      expect(() => CommunityFeed.parse('{"schema": 3, "revision": 1}'), throwsFormatException);
       expect(() => CommunityFeed.parse('{"schema": 1}'), throwsFormatException);
       expect(() => CommunityFeed.parse('[1, 2]'), throwsFormatException);
       expect(() => CommunityFeed.parse('{'), throwsFormatException);

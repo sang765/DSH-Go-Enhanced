@@ -174,7 +174,8 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
   @override
   Widget build(BuildContext context) {
     final english = AppLocale.isEnglish;
-    final lang = english ? 'en' : 'zh';
+    final vietnamese = AppLocale.current.languageCode == 'vi';
+    final lang = AppLocale.current.languageCode;
     final activeId = ref.watch(appearanceProvider.select((s) => s.themePackId));
     final userThemes = ref.watch(userThemesProvider).value ?? const <ThemePack>[];
     final workshopAvailable = ref.watch(workshopAvailableProvider);
@@ -186,8 +187,16 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
         ListPageRow(
           key: const ValueKey('theme-pack-default'),
           icon: AppIcons.theme,
-          title: english ? 'Mist Glass (Default)' : '晨雾玻璃（默认）',
-          subtitle: english ? 'Translucent glass chrome with ambient hue glow' : '半透明磨砂玻璃与柔和环境光晕',
+          title: vietnamese
+              ? 'Kính sương mai (Mặc định)'
+              : english
+              ? 'Mist Glass (Default)'
+              : '晨雾玻璃（默认）',
+          subtitle: vietnamese
+              ? 'Kính mờ nửa trong suốt với ánh sáng dịu quanh các cạnh'
+              : english
+              ? 'Translucent glass chrome with ambient hue glow'
+              : '半透明磨砂玻璃与柔和环境光晕',
           trailing: activeId == null
               ? Icon(AppIcons.selected, size: 18, color: Theme.of(context).colorScheme.primary)
               : null,
@@ -290,14 +299,14 @@ class _ThemePackRow extends StatelessWidget {
     final bgDot = bgOverride != null
         ? Color(bgOverride)
         : (dark ? NeutralTones.forAccent(accent).night : NeutralTones.forAccent(accent).mist);
-    final subtitle = pack.description.isNotEmpty
-        ? pack.description
+    final subtitle = pack.descriptionIn(languageCode).isNotEmpty
+        ? pack.descriptionIn(languageCode)
         : [
             pack.surfaces.preset.name,
             if (pack.typography.readingFont != 'system') pack.typography.readingFont,
-            ...pack.tags,
+            ...pack.tagsIn(languageCode),
           ].join(' · ');
-    final english = languageCode == 'en';
+    final english = languageCode != 'zh';
 
     return ListPageRow(
       leading: SizedBox(
