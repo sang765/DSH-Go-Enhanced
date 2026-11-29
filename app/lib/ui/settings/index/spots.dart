@@ -99,6 +99,8 @@ enum SettingsPageId {
   pluginInventory,
   allFeatures,
   diagnostics,
+  developerOptions,
+  nativeLog,
   about,
   account,
 }
@@ -665,6 +667,20 @@ final _pages = <SettingsPageMeta>[
     group: _help,
     keywords: (l) => l.searchKwDiagnostics,
     links: const ['diagnostics'],
+  ),
+  SettingsPageMeta(
+    SettingsPageId.developerOptions,
+    title: (l) => l.hubDeveloperOptions,
+    group: _help,
+    keywords: (l) => l.searchKwNativeLog,
+    links: const ['developer-options'],
+  ),
+  SettingsPageMeta(
+    SettingsPageId.nativeLog,
+    title: (l) => l.nativeLogTitle,
+    parent: SettingsPageId.developerOptions,
+    keywords: (l) => l.searchKwNativeLog,
+    links: const ['native-log'],
   ),
   SettingsPageMeta(
     SettingsPageId.about,

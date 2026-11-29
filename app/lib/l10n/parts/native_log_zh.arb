@@ -1,0 +1,49 @@
+{
+  "hubDeveloperOptions": "开发者选项",
+  "nativeLogTitle": "原生应用调试日志",
+  "nativeLogTileTitle": "原生应用调试日志",
+  "nativeLogTileSubtitle": "本应用自己的日志与错误",
+  "searchKwNativeLog": "原生应用, 调试日志, logcat, 开发者, 筛选, 错误",
+  "nativeLogLevelAll": "全部",
+  "nativeLogLevelDebug": "调试",
+  "nativeLogLevelInfo": "信息",
+  "nativeLogLevelWarning": "警告",
+  "nativeLogLevelError": "错误",
+  "nativeLogSearchHint": "搜索日志内容或来源标签",
+  "nativeLogCopy": "复制",
+  "nativeLogExport": "导出",
+  "nativeLogShare": "分享",
+  "nativeLogClear": "清空",
+  "nativeLogEmpty": "暂时没有日志。使用应用后再打开此页。",
+  "nativeLogCount": "{count} 行",
+  "@nativeLogCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "nativeLogCopied": "已复制 {count} 行",
+  "@nativeLogCopied": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "nativeLogExported": "已保存到 {where}",
+  "@nativeLogExported": {
+    "placeholders": {
+      "where": { "type": "String" }
+    }
+  },
+  "nativeLogExportFailed": "导出失败：{error}",
+  "@nativeLogExportFailed": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "nativeLogPrivacy": "日志里可能有路径或其他隐私信息，分享前请检查。引擎日志仍在「诊断」里。",
+  "nativeLogBuffer": "只在内存中保留最近 {count} 行；不导出就不会写入文件。",
+  "@nativeLogBuffer": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
+}
