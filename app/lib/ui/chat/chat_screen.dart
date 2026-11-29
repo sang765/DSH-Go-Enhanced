@@ -1149,8 +1149,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
   /// the model reads it as an attachment instead of a screenful of editor text.
   /// True only when the text was kept, so the watcher can take it back out.
   bool _pasteLongText(String text, TextEditingValue before) {
-    final body = text.trim();
-    if (body.isEmpty || !mounted) return false;
+    // Keep the pasted text verbatim: the file, the inline copy and undo must
+    // all carry the same bytes. Only a whitespace-only paste is ignored.
+    final body = text;
+    if (body.trim().isEmpty || !mounted) return false;
     // Slash arguments and media descriptions have their own grammars and
     // limits: a long insert there is not an attachment.
     if (_input.text.trimLeft().startsWith('/')) return false;
@@ -1170,7 +1172,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     }
     _addDrafts([file]);
     _composerToast(
-      appL10n.chatPastedAsFile(copiedTextFileName),
+      appL10n.chatPastedAsFile(file.name),
       actionLabel: appL10n.chatPasteAsText,
       onAction: () {
         if (!mounted) return;

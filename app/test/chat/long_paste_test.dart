@@ -55,6 +55,13 @@ void main() {
       expect(detected, isNot(contains('\uFFFD')));
     });
 
+    test('a trailing newline does not add a line', () {
+      final ten = 'x\n' * longPasteLines;
+      final eleven = 'x\n' * (longPasteLines + 1);
+      expect(longPasteInsertion(_value(''), _value(ten)), isNull);
+      expect(longPasteInsertion(_value(''), _value(eleven)), eleven);
+    });
+
     test('a replacement is not an insertion', () {
       expect(longPasteInsertion(_value('a' * longPasteChars), _value('b' * longPasteChars)), isNull);
     });

@@ -53,7 +53,9 @@ String? longPasteInsertion(
   final caret = after.selection.end;
   if (caret < prefix || caret > end) return null;
   final inserted = next.substring(prefix, caret);
-  final lines = 1 + '\n'.allMatches(inserted).length;
+  // A trailing newline ends the last line; it does not start another one.
+  final breaks = '\n'.allMatches(inserted).length;
+  final lines = inserted.isEmpty ? 0 : 1 + breaks - (inserted.endsWith('\n') ? 1 : 0);
   if (inserted.runes.length <= minChars && lines <= minLines) return null;
   return inserted;
 }
