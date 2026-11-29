@@ -168,7 +168,10 @@ class SheetRecedePage extends StatelessWidget {
           transform: Matrix4.translationValues(0, top * t, 0)..scaleByDouble(scale, scale, 1, 1),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(AppShape.lg * t),
-            clipBehavior: t == 0 ? Clip.none : Clip.antiAlias,
+            // An anti-aliased clip over the whole page has to build a mask on
+            // every frame its radius changes. Use a plain clip while moving;
+            // the smooth edge only matters once the page has landed.
+            clipBehavior: t == 0 ? Clip.none : (t >= 1 ? Clip.antiAlias : Clip.hardEdge),
             child: child,
           ),
         );
@@ -246,7 +249,7 @@ class _SheetRecedeSheetState extends State<SheetRecedeSheet> {
             transform: Matrix4.diagonal3Values(scale, scale, 1),
             child: ClipRRect(
               borderRadius: BorderRadius.vertical(top: Radius.circular(AppShape.lg * covered)),
-              clipBehavior: Clip.antiAlias,
+              clipBehavior: covered >= 1 ? Clip.antiAlias : Clip.hardEdge,
               child: child,
             ),
           );

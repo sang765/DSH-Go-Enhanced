@@ -207,7 +207,11 @@ class _SheetGlassState extends State<_SheetGlass> with SingleTickerProviderState
   void _sync() {
     if (!_route!.isCompleted || (widget.held?.value ?? 0) != 0) {
       if (_settled.value != 0) _settled.value = 0;
-    } else if (AppMotion.reduced(context)) {
+    } else if (AppMotion.reduced(context) ||
+        !DshSurfaces.of(context).blurEnabled ||
+        (MediaQuery.maybeHighContrastOf(context) ?? false)) {
+      // No blur to fade in: snapping avoids repainting the whole sheet for
+      // AppMotion.glassIn after every rise, on devices that never blur.
       _settled.value = 1;
     } else if (!_settled.isForwardOrCompleted) {
       unawaited(_settled.forward());
