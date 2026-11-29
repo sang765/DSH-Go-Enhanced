@@ -33,6 +33,8 @@
   "hubTabProgress": "Tiến độ",
   "hubTabContext": "Ngữ cảnh",
   "hubTabSubagents": "Subagent",
+  "hubTabJobs": "Tác vụ",
+  "hubSessionJobs": "Tác vụ nền",
   "hubPlugins": "Plugin",
   "hubSettingsFullAccessTitle": "Bật Full access?",
   "hubSettingsFullAccessBody": "AI sẽ không hỏi trước khi chạy lệnh hoặc thay đổi tệp.",

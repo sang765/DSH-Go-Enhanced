@@ -275,6 +275,9 @@
   "shellPanelHost": "Host",
   "shellPanelOpenFull": "Mở trang đầy đủ",
   "shellPanelNoPlugins": "Chưa có bảng plugin nào cho trò chuyện này",
+  "shellPanelTokensUsed": "Đã dùng {tokens} tokens",
+  "shellPanelMore": "{count, plural, =1{Thêm 1} other{Thêm {count}}}",
+  "shellPanelTodosLeft": "{count, plural, =1{Thêm 1 việc cần làm} other{Thêm {count} việc cần làm}}",
   "shellQuickPanel": "Lối tắt",
   "shellQuickPanelHint": "Thay đổi các lối tắt này trong {path}",
   "@shellQuickPanelHint": {

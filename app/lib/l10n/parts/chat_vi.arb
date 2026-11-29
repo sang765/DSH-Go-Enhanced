@@ -2,6 +2,7 @@
   "@@locale": "vi",
   "chatBackgroundTaskNotice": "Thông báo tác vụ nền",
   "chatBackgroundTaskMessage": "Tin nhắn tác vụ nền",
+  "chatHeaderJobs": "{count, plural, =1{1 tác vụ nền} other{{count} tác vụ nền}}",
   "chatDeclineQuestion": "Bỏ qua",
   "chatChats": "Các cuộc trò chuyện",
   "chatViewChatDetails": "Xem chi tiết cuộc trò chuyện",

@@ -3964,6 +3964,12 @@ class L10nVi extends L10n {
   String get chatBackgroundTaskMessage => 'Tin nhắn tác vụ nền';
 
   @override
+  String chatHeaderJobs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count tác vụ nền', one: '1 tác vụ nền');
+    return '$_temp0';
+  }
+
+  @override
   String get chatDeclineQuestion => 'Bỏ qua';
 
   @override
@@ -5521,6 +5527,36 @@ class L10nVi extends L10n {
 
   @override
   String get companionLogOlder => 'Tải tin nhắn trước đó';
+
+  @override
+  String companionLogSteps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count bước', one: '1 bước');
+    return '$_temp0';
+  }
+
+  @override
+  String get companionLogFilterAll => 'Tất cả';
+
+  @override
+  String get companionLogFilterMedia => 'Ảnh và tệp';
+
+  @override
+  String get companionLogFilterScreen => 'Lời cô ấy nói nhìn màn hình';
+
+  @override
+  String get companionLogSearch => 'Tìm trong nhật ký trò chuyện';
+
+  @override
+  String get companionLogNoMatch => 'Không tìm thấy record nào liên quan.';
+
+  @override
+  String get companionLogScreenTag => 'Xem màn hình';
+
+  @override
+  String get companionLogExpand => 'Mở nhật ký trò chuyện';
+
+  @override
+  String get companionLogCollapse => 'Về phòng bạn đồng hành';
 
   @override
   String get companionMenuHistory => 'Xem lịch sử trò chuyện';
@@ -11206,6 +11242,12 @@ class L10nVi extends L10n {
 
   @override
   String get hubTabSubagents => 'Subagent';
+
+  @override
+  String get hubTabJobs => 'Tác vụ';
+
+  @override
+  String get hubSessionJobs => 'Tác vụ nền';
 
   @override
   String get hubPlugins => 'Plugin';
@@ -22162,6 +22204,28 @@ class L10nVi extends L10n {
 
   @override
   String get shellPanelNoPlugins => 'Chưa có bảng plugin nào cho trò chuyện này';
+
+  @override
+  String shellPanelTokensUsed(String tokens) {
+    return 'Đã dùng $tokens tokens';
+  }
+
+  @override
+  String shellPanelMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Thêm $count', one: 'Thêm 1');
+    return '$_temp0';
+  }
+
+  @override
+  String shellPanelTodosLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Thêm $count việc cần làm',
+      one: 'Thêm 1 việc cần làm',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get shellQuickPanel => 'Lối tắt';
