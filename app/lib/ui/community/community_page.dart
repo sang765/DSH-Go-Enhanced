@@ -151,9 +151,10 @@ class _Prompts extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final lang = AppLocale.current.languageCode;
     void start(CommunityPrompt prompt) {
       HapticFeedback.selectionClick();
-      ref.read(repairDraftProvider.notifier).request(prompt.promptIn(AppLocale.current.languageCode));
+      ref.read(repairDraftProvider.notifier).request(prompt.promptIn(lang));
       Navigator.of(context).popUntil((route) => route.isFirst);
     }
 
