@@ -77,7 +77,7 @@ class NativeAppLog {
     _frameTimingInstalled = true;
     SchedulerBinding.instance.addTimingsCallback((timings) {
       for (final timing in timings) {
-        final ms = timing.duration.inMicroseconds / 1000;
+        final ms = timing.totalSpan.inMicroseconds / 1000;
         _frameCount++;
         _frameMsTotal += ms;
         if (ms > _frameMsWorst) _frameMsWorst = ms;
