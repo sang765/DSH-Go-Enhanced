@@ -20,8 +20,8 @@ const _lowerSheet = Key('lowerSheet');
 const _screen = 400.0;
 const _statusBar = 59.0;
 
-Widget _app({required bool fluid}) => MaterialApp(
-  theme: buildLightTheme(),
+Widget _app({required bool fluid, bool glassBlur = true}) => MaterialApp(
+  theme: buildLightTheme(glassBlur: glassBlur),
   builder: (context, child) => AppMotionScope(fluid: fluid, child: child!),
   // Every page says what the status bar should be.
   home: AnnotatedRegion<SystemUiOverlayStyle>(
@@ -260,6 +260,19 @@ void main() {
     await tester.tap(find.byKey(_open));
     await tester.pumpAndSettle();
     expect(tester.getRect(find.byKey(_page)).width, _screen);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+  testWidgets('without glass blur neither the page nor a stacked sheet sits back', (tester) async {
+    useScreen(tester);
+    await tester.pumpWidget(_app(fluid: true, glassBlur: false));
+    await tester.pump();
+    await tester.tap(find.byKey(_open));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(find.byKey(_page)).width, _screen);
+
+    await tester.tap(find.byKey(_stack));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(find.byKey(_lowerSheet)).width, _screen);
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
   testWidgets('on Android the page sits back while a sheet is up too', (tester) async {

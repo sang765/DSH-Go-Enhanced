@@ -1,6 +1,7 @@
 // The page sheet feel: while a sheet is up, the page under it sits back a little, its corners round
 // off and the status bar turns light over the dark edge that shows. It follows the sheet, finger
-// included. On the fluid tier and on phones only, on iOS and Android; nothing on desktop or web.
+// included. On the fluid tier with glass blur on, and on phones only, on iOS and Android; nothing
+// on desktop or web. Without blur the per-frame transform and clip of the whole page only cost frames.
 
 import 'dart:async';
 import 'dart:math' as math;
@@ -11,13 +12,16 @@ import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 
 import 'motion.dart';
 import 'shapes.dart';
+import 'surfaces.dart';
 
 bool get _available =>
     !kIsWeb && (defaultTargetPlatform == TargetPlatform.iOS || defaultTargetPlatform == TargetPlatform.android);
 
 /// Sheets take over the whole screen's attention on a phone. A tablet's float in the middle and
-/// leave the page where it is, as the system's do.
-bool _sitsBack(BuildContext context) => AppMotion.fluid(context) && MediaQuery.sizeOf(context).shortestSide < 600;
+/// leave the page where it is, as the system's do. Devices that turned glass blur off already
+/// paid for the expensive part of the effect; skipping the recede keeps their sheet cheap.
+bool _sitsBack(BuildContext context) =>
+    AppMotion.fluid(context) && DshSurfaces.of(context).blurEnabled && MediaQuery.sizeOf(context).shortestSide < 600;
 
 /// How far the open sheets have the page sat back, from 0 to 1.
 abstract final class SheetRecede {
