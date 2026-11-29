@@ -55,6 +55,7 @@ import 'about_page.dart';
 import 'appearance/appearance_page.dart';
 import 'background_guide_page.dart';
 import 'diagnostics_page.dart';
+import 'developer_options_page.dart';
 import 'interface_page.dart';
 import 'language_tile.dart';
 import 'linux_environment_page.dart';
@@ -329,6 +330,12 @@ class SettingsScreen extends ConsumerWidget {
               tint: SettingsHues.help,
               spot: SettingsIndex.entry(SettingsPageId.diagnostics),
               onTap: () => _push(context, const DiagnosticsPage()),
+            ),
+            SettingsTile(
+              icon: AppIcons.diagnostics,
+              tint: SettingsHues.help,
+              spot: SettingsIndex.entry(SettingsPageId.developerOptions),
+              onTap: () => _push(context, const DeveloperOptionsPage()),
             ),
             SettingsTile(
               icon: AppIcons.info,

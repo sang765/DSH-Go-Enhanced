@@ -13394,6 +13394,7 @@ class L10nEn extends L10n {
 
   @override
   String get modeStartup => 'Open on launch';
+
   @override
   String get hubDeveloperOptions => 'Developer options';
 
@@ -13463,7 +13464,8 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get nativeLogPrivacy => 'Logs may contain paths or other private details. Check them before sharing. Engine logs stay in Diagnostics.';
+  String get nativeLogPrivacy =>
+      'Logs may contain paths or other private details. Check them before sharing. Engine logs stay in Diagnostics.';
 
   @override
   String nativeLogBuffer(int count) {

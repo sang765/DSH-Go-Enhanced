@@ -12683,6 +12683,7 @@ class L10nZh extends L10n {
 
   @override
   String get modeStartup => '启动时进入';
+
   @override
   String get hubDeveloperOptions => '开发者选项';
 

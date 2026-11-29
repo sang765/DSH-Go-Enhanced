@@ -23567,6 +23567,7 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'启动时进入'**
   String get modeStartup;
+
   /// No description provided for @hubDeveloperOptions.
   ///
   /// In zh, this message translates to:
