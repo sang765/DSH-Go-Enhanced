@@ -407,7 +407,11 @@ void main() {
       expect(await execute(_effect('audio', 'play')), isFalse, reason: 'another clip is a new tap and lease');
       // The sentence is over: listening ends with the clip it guarded.
       platform.event('voice.speechEnd');
-      await _tick(250);
+      // The stopped notice is emitted by a short timer; poll instead of
+      // assuming it landed within one fixed delay on a busy CI runner.
+      for (var i = 0; i < 50 && !socket.events.contains('voice.stopped'); i++) {
+        await _tick(20);
+      }
       expect(platform.methods.where((m) => m == 'stopVoice').length, 1);
       expect(socket.events, ['voice.speechStart', 'voice.speechEnd', 'voice.stopped']);
       expect(socket.sent.lastWhere((m) => m['event'] == 'voice.stopped')['reason'], 'speech-ended');
