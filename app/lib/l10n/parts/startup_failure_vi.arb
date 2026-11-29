@@ -1,0 +1,14 @@
+{
+  "@@locale": "vi",
+  "phoneStartupFailureStopping": "Khởi động thất bại; đang dừng",
+  "phoneStartupFailureStoppingDetail": "Khởi động thất bại; đang dừng. {reason}",
+  "@phoneStartupFailureStoppingDetail": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneStartupTokenTimeout": "Khởi động quá thời gian: không nhận được token khởi động trong vòng 180 giây. Hãy kiểm tra nhật ký.",
+  "phoneStartupPortNotReady": "Đã nhận được token khởi động, nhưng cổng dịch vụ cục bộ chưa sẵn sàng. Hãy kiểm tra nhật ký."
+}

@@ -14,6 +14,7 @@ void main() {
     test('a fixed choice wins over the system', () {
       expect(AppLocale.resolve(AppLocale.en, const [Locale('zh', 'CN')]), AppLocale.en);
       expect(AppLocale.resolve(AppLocale.zhCN, const [Locale('en', 'US')]), AppLocale.zhCN);
+      expect(AppLocale.resolve(AppLocale.vi, const [Locale('en', 'US')]), AppLocale.vi);
     });
 
     test('any Chinese system language is Chinese', () {
@@ -29,6 +30,7 @@ void main() {
     test('the first Chinese or English system language decides; others are English', () {
       expect(AppLocale.resolve(null, const [Locale('ja'), Locale('zh')]), AppLocale.zhCN);
       expect(AppLocale.resolve(null, const [Locale('fr'), Locale('en')]), AppLocale.en);
+      expect(AppLocale.resolve(null, const [Locale('vi', 'VN')]), AppLocale.vi);
       expect(AppLocale.resolve(null, const [Locale('ja')]), AppLocale.en);
       expect(AppLocale.resolve(null, const []), AppLocale.zhCN);
     });
@@ -41,6 +43,9 @@ void main() {
     expect(appL10n.commonItemCount(1), '1 item');
     expect(appL10n.commonItemCount(3), '3 items');
     expect(appL10n.monthDay(DateTime(2026, 3, 5)), 'Mar 5');
+    AppLocale.use(AppLocale.vi);
+    expect(AppLocale.current, AppLocale.vi);
+    expect(appL10n.localeTitle, 'Ngôn ngữ');
     AppLocale.use(const Locale('zh'));
     expect(AppLocale.current, AppLocale.zhCN);
     expect(appL10n.monthDay(DateTime(2026, 3, 5)), '3月5日');
@@ -72,9 +77,12 @@ void main() {
       ),
     );
     expect(find.text('语言'), findsOneWidget);
-    await tester.tap(find.text('English'));
+    await tester.tap(find.text('Tiếng Việt'));
     await tester.pumpAndSettle();
     final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString(AppLanguageController.prefsKey), 'vi');
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
     expect(prefs.getString(AppLanguageController.prefsKey), 'en');
   });
 }

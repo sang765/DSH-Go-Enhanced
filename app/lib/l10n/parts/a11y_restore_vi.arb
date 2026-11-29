@@ -1,0 +1,19 @@
+{
+  "@@locale": "vi",
+  "a11yRestoreTitle": "Tự khôi phục trợ năng",
+  "searchKwA11yRestore": "trợ năng,khôi phục,kết nối lại,phục hồi tự động,quyền,ADB,Shizuku,Sui,root",
+  "a11yRestoreNeedsGrant": "Cần cấp quyền",
+  "a11yRestoreNotice": "Sau khi được cấp quyền, trợ năng sẽ được bật lại nếu bị tắt trong Cài đặt hệ thống. Để dừng điều khiển điện thoại, hãy tắt trong DSH Go Enhanced.",
+  "a11yRestoreForceStop": "Sau khi buộc dừng, hãy mở lại DSH Go Enhanced để khôi phục dịch vụ.",
+  "a11yRestoreGrant": "Cấp quyền và bật",
+  "a11yRestoreGrantShizuku": "Cấp với Shizuku",
+  "a11yRestoreGrantShizukuPermission": "Cấp quyền cho Shizuku, rồi cấp quyền",
+  "a11yRestoreGrantAdb": "Cấp với ADB trực tiếp",
+  "a11yRestoreRootNote": "Dùng kết nối root đã được cấp quyền để chỉ cấp riêng quyền này.",
+  "a11yRestoreSetup": "Thiết lập Shizuku hoặc gỡ lỗi không dây",
+  "a11yRestoreWaiting": "Cho phép yêu cầu trong Shizuku",
+  "a11yRestoreWaitingSui": "Cho phép yêu cầu trong Sui",
+  "a11yRestoreComputer": "Hoặc kết nối với máy tính và chạy một lần:",
+  "a11yRestoreCopy": "Sao chép lệnh",
+  "a11yRestoreCopied": "Đã sao chép lệnh"
+}

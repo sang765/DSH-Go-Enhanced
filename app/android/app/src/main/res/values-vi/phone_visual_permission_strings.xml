@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_prompt_allow_visual">Cho phép chạm theo ảnh chụp trong phạm vi này cho tác vụ này</string>
+    <string name="phone_confirm_visual_main">Cho phép tác vụ này chạm theo ảnh chụp vào các mục tiêu thông thường được xác định rõ trong cửa sổ hiện tại của “%1$s”? Các mục tiêu lạ hoặc nhạy cảm vẫn cần xác nhận từng lần.</string>
+    <string name="phone_confirm_visual_background">Cho phép tác vụ này chạm theo ảnh chụp vào các mục tiêu thông thường được xác định rõ trong phạm vi tác vụ nền hiện tại của “%1$s”? Các mục tiêu lạ hoặc nhạy cảm vẫn cần xác nhận từng lần. Thẻ này không chứa ảnh chụp gốc.</string>
+</resources>

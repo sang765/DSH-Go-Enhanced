@@ -1,0 +1,142 @@
+{
+  "@@locale": "vi",
+  "accessPickTitle": "DSH Go Enhanced nên giúp bạn việc gì?",
+
+  "accessPickMessage": "Chọn mấy cái bạn muốn, rồi bật từng cái một",
+  "accessPickConfirm": "Bật những cái đã chọn",
+  "accessSkip": "Bỏ qua",
+  "accessFeatureFiles": "Đọc và ghi tệp trên điện thoại",
+  "accessFeatureFilesNeeds": "Cần quyền truy cập tệp",
+  "accessFeaturePet": "Cho thú cưng hiện lên trên ứng dụng khác",
+  "accessFeaturePetNeeds": "Cần quyền hiện lên trên ứng dụng khác",
+  "accessFeaturePhone": "Điều khiển điện thoại",
+  "accessFeaturePhoneNeeds": "Cần Trợ năng và thông báo",
+  "accessFeatureBackground": "Chạy tiếp trong nền",
+  "accessFeatureBackgroundNeeds": "Báo cho bạn khi tác vụ xong; cần thông báo và quyền chạy nền",
+  "accessFeatureVoice": "Nhập bằng giọng nói",
+  "accessFeatureVoiceNeeds": "Cần micrô",
+  "accessFeatureAlerts": "Cảnh báo phản hồi",
+  "accessFeatureAlertsNeeds": "Cần thông báo",
+  "accessVoiceModel": "Hoạt động offline; tải về mô hình giọng nói khoảng {size} MB",
+  "@accessVoiceModel": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "accessVoiceMetered": "Bạn đang dùng dữ liệu di động; lượt tải sẽ dùng dữ liệu này",
+  "accessFilesRiskBody": "AI có thể đọc và chỉnh ảnh, tệp tải về và tài liệu của bạn.",
+  "accessStepCount": "{index} / {total}",
+  "@accessStepCount": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "accessTurnOn": "Bật",
+  "accessOpenSettings": "Mở Cài đặt",
+  "accessItsSet": "Đã thiết lập xong",
+  "accessOpenAgain": "Mở lại",
+  "accessIsOn": "Đang bật",
+  "accessNotOnYet": "Chưa bật",
+  "accessDidYouSet": "Bạn đã bật ở đó chưa?",
+  "accessWhere": "Ở đâu: {path}",
+  "@accessWhere": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "accessOpenFailed": "Không mở được Cài đặt hệ thống",
+  "accessMicTitle": "Cho phép dùng micrô",
+  "accessMicWhy": "Để nhập bằng giọng nói",
+  "accessStorageTitle": "Cho phép truy cập tệp",
+  "accessStorageWhy": "Cho AI đọc và ghi ảnh, tệp tải về và tài liệu",
+  "accessNotifyTitle": "Cho phép thông báo",
+  "accessNotifyWhy": "Báo cho bạn khi tác vụ xong hoặc cần bạn xử lý",
+  "accessBatteryTitle": "Cho phép chạy trong nền",
+  "accessBatteryWhy": "Tác vụ vẫn chạy khi bạn chuyển sang ứng dụng khác",
+  "accessVendorBackgroundWhy": "Tránh hệ thống cắt tác vụ khi chạy nền",
+  "accessAutostartTitle": "Cho phép tự khởi động",
+  "accessAutostartWhy": "Giúp DSH Go Enhanced chạy lại sau khi hệ thống dọn nó",
+
+  "accessVivoAutostartPath": "Quản lý quyền › Tự khởi động › {app}",
+  "@accessVivoAutostartPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "accessXiaomiAutostartPath": "Quản lý ứng dụng › {app} › Tự khởi động",
+  "@accessXiaomiAutostartPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "accessA11yTitle": "Bật Trợ năng",
+  "accessA11yWhy": "Điều khiển điện thoại đọc màn hình và chạm qua đó",
+  "accessPopupTitle": "Cho phép cửa sổ bật lên trong nền",
+  "accessPopupWhy": "Đưa bạn quay lại DSH Go Enhanced khi điều khiển điện thoại xong",
+
+  "accessVivoPopupPath": "Quản lý quyền › {app} › Hiện cửa sổ bật lên trong nền",
+  "@accessVivoPopupPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "accessXiaomiPopupPath": "Quản lý ứng dụng › {app} › Quyền khác › Hiện cửa sổ bật lên khi chạy trong nền",
+  "@accessXiaomiPopupPath": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "accessOverlayTitle": "Cho phép hiện lên trên ứng dụng khác",
+  "accessOverlayWhy": "Cho thú cưng của bạn hiện lên trên ứng dụng khác",
+  "accessOverlayGreyed": "Công tắc bị mờ?",
+  "accessRestrictedTitle": "Cho phép cài đặt bị hạn chế trước",
+  "accessRestrictedTap": "Trong Trợ năng, chạm “DSH Phone Control”; khi hiện “Cài đặt bị hạn chế”, chạm OK",
+  "accessRestrictedMenu": "Trong Thông tin ứng dụng, chạm ba dấu chấm ở góc trên bên phải rồi chọn “Cho phép cài đặt bị hạn chế”",
+  "accessRestrictedAdvanced": "Trong Thông tin ứng dụng, mở “Cài đặt nâng cao” rồi bật “Cho phép cài đặt bị hạn chế”",
+  "accessRestrictedBack": "Quay lại Trợ năng, bật “DSH Phone Control”",
+  "accessRestrictedHelp": "Xem cách làm",
+  "accessOpenA11y": "Mở Trợ năng",
+  "accessOpenAppInfo": "Mở thông tin ứng dụng",
+  "accessStateOn": "Bật",
+  "accessStateOff": "Tắt",
+  "accessStateVisited": "Đã vào",
+  "accessStateUnknown": "Cần thiết lập",
+  "accessSummaryAllSet": "Đã xong hết",
+  "accessSummaryLeft": "{count, plural, =1{1 cái chưa bật} other{{count} cái chưa bật}}",
+  "@accessSummaryLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accessSummaryMessage": "Bật phần còn lại bất cứ lúc nào trong Cài đặt › Chung › Quyền hệ thống",
+  "accessFinishFailed": "Không hoàn tất được thiết lập",
+  "accessVoiceDownload": "Mô hình giọng nói (khoảng {size} MB) sẽ bắt đầu tải khi engine sẵn sàng. Theo dõi trong Cài đặt › Chung › Nhập bằng giọng nói.",
+  "@accessVoiceDownload": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "accessPageTitle": "Quyền hệ thống",
+  "accessPageSubtitle": "Mỗi tính năng cần gì từ Android"
+}

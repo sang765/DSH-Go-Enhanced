@@ -4,7 +4,7 @@
 //  - Without a BuildContext (state, services, error mapping): `appL10n.xxx`,
 //    which always follows the language the app is showing.
 //
-// Strings live in lib/l10n/parts/<area>_{zh,en}.arb; tool/l10n_merge.py
+// Strings live in lib/l10n/parts/<area>_{zh,en,vi}.arb; tool/l10n_merge.py
 // merges them and regenerates lib/l10n/gen/.
 
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
@@ -22,10 +22,11 @@ bool get wordsForIos => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
 abstract final class AppLocale {
   static const zhCN = Locale('zh', 'CN');
   static const en = Locale('en');
+  static const vi = Locale('vi');
 
   /// Locales MaterialApp offers. zh_CN (not bare zh) keeps CJK glyphs
   /// Chinese on non-Chinese systems (typography.dart「汉字字形」).
-  static const supported = [zhCN, en];
+  static const supported = [zhCN, en, vi];
 
   static Locale _locale = zhCN;
   static L10n _l10n = lookupL10n(zhCN);
@@ -37,20 +38,32 @@ abstract final class AppLocale {
 
   static L10n get l10n => _l10n;
 
-  /// Switches [appL10n] to [locale] (zh_CN or en).
+  /// Switches [appL10n] to [locale] (zh_CN, en or vi).
   static void use(Locale locale) {
-    final next = locale.languageCode == 'en' ? en : zhCN;
+    final next = switch (locale.languageCode) {
+      'en' => en,
+      'vi' => vi,
+      _ => zhCN,
+    };
     if (next == _locale) return;
     _locale = next;
     _l10n = lookupL10n(next);
   }
 
-  /// Chinese for any Chinese system language, English for everything else.
+  /// Chinese for any Chinese system language, English or Vietnamese when the
+  /// system asks for them, English for everything else.
   static Locale resolve(Locale? chosen, List<Locale>? system) {
-    if (chosen != null) return chosen.languageCode == 'en' ? en : zhCN;
+    if (chosen != null) {
+      return switch (chosen.languageCode) {
+        'en' => en,
+        'vi' => vi,
+        _ => zhCN,
+      };
+    }
     for (final l in system ?? const <Locale>[]) {
       if (l.languageCode == 'zh') return zhCN;
       if (l.languageCode == 'en') return en;
+      if (l.languageCode == 'vi') return vi;
     }
     return (system == null || system.isEmpty) ? zhCN : en;
   }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_gate_checking">Đang kết nối kênh màn hình nền…</string>
+    <string name="background_setup_old_service">Một dịch vụ nền cũ từ trước lần cập nhật ứng dụng vẫn đang chạy và không thể thay thế. Hãy dừng dịch vụ DSH Go trong Shizuku rồi kết nối lại.</string>
+    <string name="background_setup_bind_timeout">Kết nối Shizuku quá thời gian. Hãy kiểm tra nó đang chạy rồi kết nối lại.</string>
+    <string name="background_setup_unbind_wait">Kết nối cũ vẫn đang đóng. Thử kết nối lại trong chút nữa.</string>
+    <string name="background_setup_unbind_failed">Không giải phóng được kết nối cũ. Hãy khởi động lại dịch vụ DSH Go trong Shizuku.</string>
+    <string name="background_setup_bind_failed">Không kết nối được dịch vụ nền của Shizuku. Hãy kết nối lại.</string>
+</resources>

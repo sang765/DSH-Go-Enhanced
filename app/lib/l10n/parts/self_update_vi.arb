@@ -1,0 +1,57 @@
+{
+  "@@locale": "vi",
+  "selfUpdateTransport": "Cách cài đặt",
+  "selfUpdateSystem": "Cài đặt bình thường (mặc định)",
+  "selfUpdateShizuku": "Shizuku",
+  "selfUpdateAdb": "ADB cục bộ",
+  "selfUpdateSecurityNote": "Mọi cách cài đặt đều vẫn chịu ảnh hưởng của chữ ký APK và chính sách bảo mật của Android / nhà sản xuất. Không đảm bảo bỏ qua được bước quét. Không hỗ trợ root; tuyệt đối không tự chuyển cách cài đặt sau khi thất bại.",
+  "selfUpdateNativeConfirm": "Chỉ cài đặt bản cập nhật đã được xác thực cho chính ứng dụng này, và vẫn cần xác nhận từ hệ thống. Cấp quyền Shizuku không đồng nghĩa với việc đồng ý cài đặt. Điều khiển điện thoại và AI Shell có thể để tắt.",
+  "selfUpdateAuthorize": "Yêu cầu Shizuku cấp quyền để cập nhật",
+  "selfUpdateRefresh": "Làm mới trạng thái cách cài đặt",
+  "selfUpdateShizukuStatus": "Shizuku: {status}",
+  "selfUpdateReady": "Đã được cấp quyền",
+  "selfUpdatePermissionRequired": "Hãy cài đặt, khởi động và cấp quyền cho Shizuku trước",
+  "selfUpdateUnsupportedIdentity": "Chỉ hỗ trợ shell UID 2000; không hỗ trợ root hay các danh tính khác",
+  "selfUpdateAdbHint": "Dùng danh tính gỡ lỗi không dây đã ghép đôi của chính điện thoại này; kết nối chỉ bắt đầu khi nhấn Cài đặt. Nếu chưa ghép đôi, mở trang ghép đôi Android Shell có sẵn mà không cần bật Điều khiển điện thoại hay AI Shell. Mã ghép đôi và cổng kết nối không được lưu lại hay ghi nhật ký.",
+  "selfUpdatePairing": "Mở hướng dẫn ghép đôi Android Shell",
+  "selfUpdateAdbPaired": "ADB cục bộ đã ghép đôi",
+  "selfUpdateAdbNotPaired": "ADB cục bộ chưa ghép đôi",
+  "selfUpdatePendingTitle": "Đang xác minh kết quả cài đặt",
+  "selfUpdatePendingMessage": "Quá trình cài đặt có thể vẫn đang chạy. Không có tự thử lại hay tự đổi cách cài đặt. Hãy kiểm tra các hộp thoại của hệ thống, rồi đọc trạng thái cài đặt thực tế.",
+  "selfUpdateUnknownTitle": "Không rõ kết quả cài đặt",
+  "selfUpdateUnknownMessage": "Hết giờ, mất kết nối hay tiến trình thoát ra không chứng minh là cài đặt thất bại. Không có tự thử lại hay tự đổi cách cài đặt. Hãy đọc trạng thái cài đặt thực tế trước.",
+  "selfUpdateReadResult": "Đọc trạng thái cài đặt thực tế",
+  "selfUpdateVerifiedTitle": "Đã xác minh phiên bản đã cài đặt",
+  "selfUpdateVerifiedVersion": "Phiên bản hiện tại {version} (build {code}) đã được lớp native xác minh.",
+  "selfUpdateFailedTitle": "Cài đặt chưa hoàn tất",
+  "selfUpdateFailedMessage": "Lớp native báo cài đặt này đã thất bại. Hãy kiểm tra hộp thoại của hệ thống và mã lỗi, rồi chọn rõ cách cài đặt.",
+  "selfUpdateErrorCode": "Mã lỗi: {code}",
+  "@selfUpdateShizukuStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "@selfUpdateVerifiedVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "@selfUpdateErrorCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "selfUpdateEndWaiting": "Dừng chờ",
+  "selfUpdateEndWaitingNote": "Chỉ dừng chờ sau khi xác nhận hệ thống không còn đang cài đặt. Xóa bản ghi này không hủy cài đặt của hệ thống, cũng không thử lại hay đổi cách cài đặt. Sẽ cần xác nhận lại từ lớp native.",
+  "selfUpdateOtherInstallers": "Các trình cài đặt khác đã cài sẵn",
+  "selfUpdateOtherInstallersHint": "Các ứng dụng này có thể mở tệp APK đã xác thực trên điện thoại. Chạm vào một ứng dụng sẽ chuyển cùng gói cài đặt đó sang nó; quá trình cài đặt vẫn cần xác nhận riêng từ ứng dụng đó."
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_diagnostics_consent_title">Thu thập bằng chứng bàn phím hệ thống?</string>
+    <string name="ime_diagnostics_consent_body">Lần đọc này chỉ dùng kênh quyền điều khiển điện thoại đã được kết nối sẵn. Ứng dụng sẽ đọc ngắn hạn tối đa 1.000 dòng nhật ký bàn phím hiện có với thẻ cố định, trong ngân sách 128 KiB; các dòng này có thể chứa dữ liệu riêng tư hoặc cũ hơn 2 phút. Chỉ giữ lại các sự kiện có cấu trúc đã biết do chính tiến trình ứng dụng này phát ra trong 2 phút gần nhất, mốc thời gian, cờ thao tác của người dùng (nếu có) và lý do cố định. Các tiến trình khác bị loại trừ, dù một dòng nhật ký có nhắc đến ứng dụng này. Không xuất văn bản đã gõ, gợi ý, nhật ký thô hay danh sách ứng dụng. Không mở màn hình, không chèn thao tác và không cấp quyền. Chuyển ứng dụng sang nền hoặc rời khỏi trang Chẩn đoán sẽ hủy yêu cầu và bỏ kết quả đang xử lý mà không đóng kênh dùng chung. Trong chế độ đa cửa sổ, việc đổi tiêu điểm khi trang Chẩn đoán vẫn hiển thị không thu hồi lần đọc đã được duyệt; kết quả chỉ nằm trong bộ nhớ cho đến khi bạn chủ động công bố hoặc xuất ra. Sau khi bắt đầu, tiến trình phụ đọc nhật ký chạy tối đa 1,5 giây; thời gian chờ kênh dùng chung không tính vào. Một số phiên bản Android (kể cả Android 12) không ghi các sự kiện này: có 0 sự kiện không có nghĩa là bàn phím đang ổn.</string>
+    <string name="ime_diagnostics_consent_cancel">Hủy</string>
+    <string name="ime_diagnostics_consent_collect">Chỉ thu thập lần này</string>
+</resources>

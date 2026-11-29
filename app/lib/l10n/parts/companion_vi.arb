@@ -1,0 +1,1239 @@
+{
+  "@@locale": "vi",
+  "companionPhoneConnectionReplaced": "Một kết nối điện thoại mới hơn đã chiếm quyền phiên này. Hãy quay lại phiên bạn đồng hành hiện tại và thử lại.",
+  "@companionPhoneConnectionReplaced": {"description": "A newer callback owner replaced this pending phone connection."},
+  "companionPhoneSessionUnavailable": "Máy chủ không tìm thấy phiên bạn đồng hành này, hoặc preset của nó đã thay đổi. Hãy mở lại phòng bạn đồng hành.",
+  "@companionPhoneSessionUnavailable": {"description": "The current session no longer resolves to the selected companion."},
+  "companionPhoneToolsConflict": "Máy chủ không thể kết nối các công cụ điện thoại cho lượt này. Hãy mở lại phiên bạn đồng hành hiện tại và thử lại.",
+  "@companionPhoneToolsConflict": {"description": "An older host rejected the companion phone connection without a specific reason code."},
+  "companionHostSelectionChanged": "Lựa chọn phiên trên máy chủ đã thay đổi. Hãy kiểm tra phiên hiện tại trước khi gửi lại.",
+  "@companionHostSelectionChanged": {"description": "Companion session status displayed in the room."},
+  "companionLocalDisconnected": "Engine trên thiết bị đã bị ngắt kết nối. Hãy kiểm tra xem nó có đang chạy không.",
+  "@companionLocalDisconnected": {"description": "Companion session status displayed in the room."},
+  "companionLocalUnavailable": "Engine trên thiết bị không thể mở phiên bạn đồng hành. Hãy kiểm tra engine và preset companion của nó.",
+  "@companionLocalUnavailable": {"description": "Companion session status displayed in the room."},
+  "companionLocalModelUnavailable": "Engine trên thiết bị không thể dùng mô hình đã chọn trước đó của bạn đồng hành này. Hãy kiểm tra cài đặt mô hình của nó.",
+  "@companionLocalModelUnavailable": {"description": "Companion session status displayed in the room."},
+  "companionContinuedOnPhone": "Máy chủ chưa nhận được tin nhắn này. Lượt này sẽ dùng chế độ nhẹ.",
+  "@companionContinuedOnPhone": {"description": "One-turn phone fallback after confirming the host prompt was never dispatched."},
+  "companionLogOnDevice": "Lịch sử trên thiết bị",
+  "@companionLogOnDevice": {
+    "description": "Open this companion's local SQLite and earlier phone conversations."
+  },
+  "companionSessionUsingTool": "Đang dùng {tool}",
+  "@companionSessionUsingTool": {
+    "description": "Current tool activity in a companion session, shown on a floating or notification surface.",
+    "placeholders": {"tool": {"type": "String"}}
+  },
+  "companionTitle": "Phòng bạn đồng hành",
+  "companionEntrySubtitle": "Dành chút thời gian bên cô ấy",
+  "companionDefaultName": "cô ấy",
+  "companionInputHint": "Nói gì đó với {name}",
+  "companionMenu": "Thêm",
+  "companionVoice": "Giọng nói",
+  "companionSystemAssistant": "Trợ lý ảo hệ thống",
+  "companionAssistantChoose": "Chọn trợ lý mặc định",
+  "companionAssistantChooseHint": "Chọn DSH Go Companion trong Cài đặt Android, rồi dùng cử chỉ hoặc nút trợ lý của điện thoại.",
+  "companionAssistantSelected": "Bạn đồng hành đang là mặc định. Mở Cài đặt Android tại đây để đổi trợ lý.",
+  "companionAssistantSettingsMissing": "Không mở được trình chọn trợ lý. Hãy tìm trợ lý ảo mặc định trong Cài đặt Android.",
+  "companionAssistantSharePage": "Đưa văn bản trang vào khi thức",
+  "companionAssistantSharePageHint": "Gửi văn bản mà Android cung cấp cho mô hình companion trong lượt này. Bạn có thể xóa trước khi gửi.",
+  "companionAssistantPageAttached": "Đã đính kèm văn bản trang",
+  "companionAssistantCalendarAccess": "Cho phép truy cập lịch",
+  "companionAssistantCalendarHint": "Cho bạn đồng hành và các công cụ điện thoại đọc các sự kiện hiển thị. Kết quả được gửi tới mô hình đang dùng.",
+  "companionAssistantCalendarAllowed": "Đã bật truy cập lịch. Chạm để quản lý trong quyền ứng dụng Android.",
+  "companionAssistantAppPermissions": "Mở quyền ứng dụng Android",
+  "companionStop": "Bảo cô ấy dừng lại",
+  "companionSend": "Gửi",
+  "companionNotConnected": "Mình chưa gọi được engine ngay lúc này. Nhắc mình lại sau một chút nhé?",
+  "companionSendFailed": "Chưa gửi được nhỉ. Nói lại lần nữa?",
+  "companionAgentRetryClosed": "Mình có thể đã bắt đầu việc đó rồi, và không muốn làm lại lần hai. Xem trong Nhiệm vụ đã, rồi bảo mình có tiếp tục không nhé?",
+  "companionPhoneRunStopped": "Công việc trên điện thoại mới làm dở nên mình đã tạm dừng thay vì làm lại một bước. Hãy kiểm tra điện thoại hiện tại, rồi bảo mình có nên tiếp tục không.",
+  "companionLogTitle": "Nhật ký",
+  "companionContextUnsupported": "Máy chủ này chưa nhận được ngữ cảnh của cô ấy: tên, tính cách, sự kiện gần đây và ký ức trên điện thoại sẽ không tới được với cô ấy, chỉ có lời bạn nói. Hãy cập nhật máy chủ hoặc chuyển sang chế độ nhẹ.",
+  "companionLogEmpty": "Chưa nói gì cả.",
+  "companionLogYou": "Bạn",
+  "companionLogOpenChat": "Mở trong trò chuyện",
+  "companionLogOlder": "Tải tin nhắn trước đó",
+  "companionMenuHistory": "Xem lịch sử trò chuyện",
+  "companionMenuRestart": "Bắt đầu lại",
+  "companionMenuRestartHint": "Bắt đầu một cuộc trò chuyện mới",
+  "companionMenuRestartConfirm": "Cô ấy sẽ quên cuộc trò chuyện này. Bản ghi cũ vẫn ở trên máy chủ và không bị xóa.",
+  "companionMenuRemovePack": "Xóa tài nguyên",
+  "companionMenuRemoveConfirm": "Tài nguyên nhân vật trên điện thoại này sẽ bị xóa. Tin nhắn không bị ảnh hưởng. Lần sau bạn sẽ cần nhập lại.",
+  "companionCreditAuthor": "Bởi {name}",
+  "companionSetupTitle": "Đón cô ấy về nhà",
+  "companionSetupBody": "Tài nguyên nhân vật không nằm trong ứng dụng và chỉ được tải về điện thoại khi bạn muốn. Hãy nhập một gói tài nguyên (zip) để gặp cô ấy.",
+  "companionSetupImport": "Nhập gói tài nguyên",
+  "companionFailedTitle": "Cô ấy chưa thể xuất hiện",
+  "companionFailedBody": "Tải trên điện thoại này thất bại ({reason}). Bạn có thể nhập lại gói tài nguyên và thử lại.",
+  "companionFailedBodyPlain": "Bạn đồng hành chưa tải được lúc nãy. Thử lại trước đã; nếu vẫn không được, hãy nhập lại gói tài nguyên.",
+  "companionPackBroken": "Không mở được tệp này. Có thể nó không phải gói tài nguyên, hoặc đã bị hỏng.",
+  "companionPackRuntimeMismatch": "Runtime trong gói này không khớp với phiên bản ứng dụng hiện tại.",
+  "companionPackNoRuntime": "Gói này chỉ có nhân vật và điện thoại chưa có runtime. Hãy nhập một gói tài nguyên đầy đủ trước.",
+  "companionPackNoModel": "Không tìm thấy mô hình Live2D (.model3.json) trong gói. Hãy nén toàn bộ thư mục của mô hình rồi thử lại.",
+  "companionPackUnsafe": "Gói có tệp hoặc đường dẫn không được phép, nên đã không được nhập.",
+  "companionPackTooLarge": "Gói tài nguyên này quá lớn.",
+  "companionPackStorage": "Không ghi được tệp. Hãy kiểm tra dung lượng trống của điện thoại.",
+  "companionGreetFirst": "Chào, mình là {name}. Mình ở đây rồi, rất vui được gặp bạn.",
+  "companionGreetMorning": "Buổi sáng! Đừng bỏ bữa sáng hôm nay nhé.",
+  "companionGreetNoon": "Trưa rồi đấy. Bạn ăn chưa?",
+  "companionGreetAfternoon": "Buổi chiều tốt lành. Mình vừa đang mơ mộng thôi.",
+  "companionGreetEvening": "Buổi tối tốt lành. Hôm nay của bạn thế nào?",
+  "companionGreetLate": "Vẫn thức muộn thế à?",
+  "companionGreetLong": "Lâu rồi nhỉ! Mình tưởng bạn quên mất rồi.",
+  "companionGreetBack": "Hm? Lại về rồi à.",
+  "companionWake": "Mm... mình không ngủ đâu. Chỉ nhắm mắt nghỉ một chút thôi.",
+  "companionPat1": "Hehe... bạn có thể vuốt tiếp một chút nữa.",
+  "companionPat2": "Mmm, dễ chịu quá.",
+  "companionPat3": "Bạn làm rối tóc mình rồi.",
+  "companionTapHead1": "Có chuyện gì?",
+  "companionTapHead2": "Hm?",
+  "companionTapFace1": "Đừng chọc vào mặt mình.",
+  "companionTapFace2": "Oa, tay bạn lạnh quá.",
+  "companionTapFace3": "Có cái gì trên mặt mình à?",
+  "companionTapBody1": "Ồ! Bạn làm mình giật mình.",
+  "companionTapBody2": "Là gì vậy?",
+  "companionTapBody3": "Mình vừa mới giặt cái tạp dề này!",
+  "companionTapTail1": "Đuôi không được sờ nha!",
+  "companionTapTail2": "Eek, ngứa quá.",
+  "companionTapTail3": "Đây là một cái đuôi rất quan trọng đấy.",
+  "companionTapLegs1": "Có cái gì trên sàn à?",
+  "companionTapLegs2": "Bạn đang nhìn chỗ nào vậy?",
+  "companionTease1": "Thôi đi, mình đang chóng mặt rồi.",
+  "companionTease2": "Thêm một cái chọc nữa là mình phớt lờ bạn đấy!",
+  "companionTease3": "Bạn có việc gì hay hơn để làm không?",
+  "companionShake1": "Oa, đừng lắc nữa!",
+  "companionShake2": "Mình chóng mặt quá… nước sóng sánh khắp nơi rồi.",
+  "companionShake3": "Tiếp tục thế là mình bắt đầu thổi bong bóng đấy!",
+  "companionShakeDizzy": "Đầu mình đang quay…",
+  "companionStatusIdle": "Đang mơ mộng",
+  "companionStatusListening": "Đang lắng nghe",
+  "companionStatusThinking": "Đang suy nghĩ",
+  "companionStatusSpeaking": "Đang nói chuyện",
+  "companionStatusSleeping": "Đang ngủ",
+  "companionStatusAway": "Vắng mặt",
+  "companionListening": "Đang lắng nghe…",
+  "companionTouchHint": "Thử vuốt đầu cô ấy xem",
+  "companionArriving": "Cô ấy đang bơi lại đây…",
+  "companionPrivacyLine": "Tài nguyên ở lại trên điện thoại này. Tin nhắn đi qua máy chủ hiện tại.",
+  "companionMemoryTitle": "Những gì cô ấy nhớ",
+  "companionMemoryCard": "Thẻ",
+  "companionMemoryPerson": "Nhân vật",
+  "companionMemoryDiary": "Nhật ký",
+  "companionMemoryImpression": "Ấn tượng của cô ấy về bạn",
+  "companionMemorySearchTitle": "Tìm kiếm ký ức",
+  "companionMemorySearchDescription": "Tải một mô hình khoảng 24 MB để tìm các ký ức liên quan trên điện thoại này.",
+  "companionMemorySearchDownload": "Tải mô hình",
+  "companionMemorySearchReady": "Mô hình cục bộ đã sẵn sàng",
+  "companionMemorySearchDownloading": "Đang tải…",
+  "companionMemorySearchFailed": "Không thể chuẩn bị mô hình cục bộ. Hãy thử tải lại.",
+  "companionMemorySearchUnavailable": "Tìm kiếm ký ức cục bộ không có sẵn trên thiết bị này.",
+  "companionMemoryScope": "Lưu trên {host}, dùng chung cho cả hai chế độ. Bạn có thể sửa hoặc quên bất cứ lúc nào.",
+  "companionMemoryAdd": "Thêm",
+  "companionMemoryEdit": "Cập nhật thông tin hiện tại",
+  "companionMemorySave": "Lưu",
+  "companionMemoryHint": "Ví dụ: mình thích trà không đường và không uống cà phê",
+  "companionMemoryForget": "Quên",
+  "companionMemoryForgetTitle": "Để cô ấy quên chuyện này?",
+  "companionMemoryEmpty": "Chưa lưu gì cả",
+  "companionMemoryEmptyHint": "Cô ấy tự nắm bắt những gì bạn nói chuyện. Nếu có điều gì bạn muốn cô ấy ghi nhớ, bạn có thể viết ở đây.",
+  "companionMemoryUnsupported": "Máy chủ này chưa lưu được ký ức của cô ấy",
+  "companionMemoryUnsupportedHint": "Không dùng được qua relay DSH Remote, hoặc bridge dsh-go của máy chủ này đã cũ.",
+  "companionMemoryLoadFailed": "Không tải được",
+  "companionMemoryRetry": "Thử lại",
+  "companionMemoryConflict": "Vừa được thay đổi ở chỗ khác, nên đã được làm mới",
+  "companionMemoryFull": "Danh sách đã đầy. Hãy xóa bớt trước đã",
+  "companionMemorySaveFailed": "Không lưu được. Thử lại nhé?",
+  "companionStatusSnacking": "Đang ăn vặt",
+  "companionStatusPlaying": "Đang chơi với bong bóng",
+  "companionStatusResting": "Đang nằm nghỉ trên gối",
+  "companionSnack1": "Nom! Ngon quá!",
+  "companionSnack2": "Vị rong biển. Cảm ơn bạn.",
+  "companionSnack3": "Mm... cho mình thêm một cái nữa nhé?",
+  "companionPlay1": "Này, bắt được rồi!",
+  "companionPlay2": "Bong bóng mềm quá. Vui quá!",
+  "companionPlay3": "Nó lại nổi về đây rồi.",
+  "companionRest1": "Vậy mình sẽ tựa ở đây một lát.",
+  "companionRest2": "Kể đi, mình đang nghe.",
+  "companionTouchHintHome": "Chạm vào vỏ sò, bong bóng và cái gối, hoặc kéo đồ ăn vặt tới miệng cô ấy",
+  "companionMenuMode": "Cách cô ấy nói chuyện",
+  "companionModeLight": "Nhẹ",
+  "companionModeLightHint": "Chỉ trò chuyện. Điện thoại nói chuyện với mô hình; không dùng engine",
+  "companionModeFull": "Đầy đủ",
+  "companionModeFullHint": "DSH trên máy chủ, có công cụ và điều khiển điện thoại",
+  "companionLightNoKey": "Chế độ nhẹ cần khóa API DeepSeek. Thêm một khóa trong Cài đặt là mình có thể nói chuyện được.",
+  "companionLightBadKey": "Khóa API có vẻ sai, hoặc đã hết hạn.",
+  "companionLightBusy": "Bên kia đang bận. Nhắc mình lại sau một chút nhé?",
+  "companionNotConnectedTryLight": "Mình chưa gọi được máy tính của bạn lúc này. Hãy kiểm tra kết nối, hoặc chuyển sang Nhẹ trong Cách cô ấy nói chuyện.",
+  "companionHostModelUnavailable": "Máy tính của bạn chưa có mô hình nào sẵn. Hãy chọn một mô hình để mình nói chuyện, hoặc chuyển sang Nhẹ trong Cách cô ấy nói chuyện.",
+  "companionHostUnavailable": "Mình chưa thể bắt đầu cuộc trò chuyện này qua máy tính của bạn. Hãy kiểm tra kết nối và bản cập nhật, hoặc chuyển sang Nhẹ trong Cách cô ấy nói chuyện.",
+  "companionMenuRestartLightHint": "Bắt đầu cuộc trò chuyện mới và giữ lại các bản ghi cũ",
+  "companionMenuRestartLightConfirm": "Bắt đầu một cuộc trò chuyện mới. Ký ức và bản ghi trò chuyện trước đó vẫn được giữ lại.",
+  "companionInviteRest": "Nằm nghỉ trên gối với mình một lát nhé?",
+  "companionInviteAccept": "Ừ nhé",
+  "companionInviteDecline": "Không phải lúc này",
+  "companionInviteYes1": "Hehe, chỉ một chút thôi.",
+  "companionInviteYes2": "Mình sẽ nằm thoải mái. Bạn cũng thư giãn đi.",
+  "companionMenuPace": "Tần suất cô ấy lên tiếng",
+  "companionPaceHint": "Cô ấy chỉ lên tiếng khi bạn ngồi yên bên cô ấy: rủ bạn cùng nghỉ ngơi, hoặc nhắc đến một cuộc trò chuyện khác. Không bao giờ vào đêm khuya và tối đa một lời mời mỗi lần ghé thăm.",
+  "companionPaceQuiet": "Yên tĩnh",
+  "companionPaceQuietHint": "Không bao giờ tự ý; cô ấy nói khi bạn nói với cô ấy",
+  "companionPaceRare": "Thỉnh thoảng",
+  "companionPaceRareHint": "Tối đa 2 lần một ngày, cách nhau ít nhất 6 giờ",
+  "companionPaceOften": "Thường xuyên",
+  "companionPaceOftenHint": "Tối đa 6 lần một ngày, cách nhau ít nhất 2 giờ",
+  "companionPaceChatty": "Lắm chuyện",
+  "companionPaceChattyHint": "Tối đa 12 lần một ngày, cách nhau ít nhất nửa giờ",
+  "companionSetupBundled": "Đón cô ấy về nhà",
+  "companionSetupBodyBundled": "Cô ấy có sẵn trong ứng dụng: chỉ một chạm là cô ấy có mặt ở đây, chỉ giải nén trên điện thoại này. Bạn cũng có thể nhập một gói tài nguyên khác, hoặc nén thư mục của mô hình Live2D rồi nhập.",
+  "companionSetupImportOther": "Nhập gói khác",
+  "companionMenuRemoveConfirmBundled": "Tài nguyên nhân vật đã giải nén trên điện thoại này sẽ bị xóa. Tin nhắn không bị ảnh hưởng. Bạn có thể đón cô ấy lại bất cứ lúc nào.",
+  "companionHug1": "Mm... một cái ôm.",
+  "companionHug2": "Mình thấy an toàn thế này.",
+  "companionHug3": "Thêm chút nữa thôi, chỉ một chút thôi.",
+  "companionBondTitle": "Hai đứa",
+  "companionBond0": "Mới gặp",
+  "companionBond1": "Quen biết",
+  "companionBond2": "Bạn bè",
+  "companionBond3": "Thân thiết",
+  "companionBond4": "Rất thân thiết",
+  "companionBond5": "Không thể tách rời",
+  "companionCloser1": "Mình nghĩ... mình không còn bồn chấn nữa.",
+  "companionCloser2": "Ở bên bạn thấy ngày càng dễ dàng hơn.",
+  "companionCloser3": "Nhớ ghé lại thường xuyên nhé? Mình sẽ nhớ bạn.",
+  "companionCloser4": "Ngồi yên cùng bạn ở đây cũng thấy dễ chịu rồi.",
+  "companionCloser5": "Không biết từ lúc nào, có bạn ở đây đã thành một phần trong ngày của mình.",
+  "companionPatClose": "Mình thích lúc bạn vuốt đầu mình lắm.",
+  "companionHugClose": "Bạn có thể ôm mình chặt hơn đấy, bạn biết không.",
+  "companionTaskDoneUntitled": "Nhiệm vụ của bạn bên kia đã xong rồi.",
+  "companionTaskFailedUntitled": "Nhiệm vụ của bạn bên kia có vẻ bị lỗi. Xem thử không?",
+  "companionTaskOpen": "Xem thử",
+  "companionMenuSignals": "Những gì cô ấy nhắc đến",
+  "companionAlwaysOn": "Ở lại với mình",
+  "companionAlwaysOnHint": "Cô ấy ở lại khi bạn rời phòng, trong một thông báo mà bạn có thể trả lời",
+  "companionAlwaysOnRunning": "Cô ấy đang ở với bạn trong thông báo",
+  "companionAlwaysOnNoNotify": "Thông báo đang tắt; hãy bật lên để trả lời cô ấy ở đó",
+  "companionAlwaysOnFailed": "Lần này cô ấy không ở lại được; thử bật lại nhé",
+  "companionSignalsHint": "Những lời này chỉ nói riêng với bạn, ở đây trong phòng cô ấy; không gì gửi tới mô hình. Tần suất đi theo Tần suất cô ấy lên tiếng, dùng chung với lời mời và không bao giờ vào đêm khuya. Ở chế độ Yên tĩnh cô ấy không nói gì.",
+  "companionSignalState": "Theo dõi các cuộc trò chuyện khác",
+  "companionSignalStateHint": "Cô ấy để ý khi một cuộc trò chuyện khác trên máy chủ này kết thúc hoặc thất bại",
+  "companionSignalSpeech": "Nhắc đến",
+  "companionSignalSpeechHint": "Cô ấy nói một câu ngắn lúc bạn đang yên",
+  "companionSignalVoice": "Nói thành tiếng",
+  "companionSignalVoiceHint": "Đọc câu đó thành tiếng khi đã bật giọng nói",
+  "companionSignalNight": "Nhắc nghỉ ngơi vào đêm khuya",
+  "companionSignalNightHint": "Sau một lúc trong phòng cô ấy vào đêm khuya, cô ấy sẽ nhẹ nhàng nhắc bạn một lần",
+  "companionSignalLateUse": "Muộn thế rồi mà bạn vẫn ở đây với mình... nghỉ một chút đi?",
+  "companionRecallTitle": "Ghi nhớ ở chế độ đầy đủ",
+  "companionRecallHint": "Bật tính năng này sẽ bắt đầu cuộc trò chuyện mới; thay đổi những gì cô ấy nhớ sẽ tắt tính năng này",
+  "companionRecallConfirm": "Khi đã bật, các ký ức đã xác nhận của cô ấy (tối đa 12) được gửi tới mô hình cùng với mỗi câu trả lời ở chế độ đầy đủ. Một cuộc trò chuyện mới sẽ bắt đầu; cuộc hiện tại vẫn nằm trong danh sách trò chuyện chính. Thay đổi ký ức của cô ấy sẽ tắt tính năng này, và bạn có thể bật lại.",
+  "companionRecallTurnOn": "Bật lên",
+  "companionRecallOn": "Từ cuộc trò chuyện mới này trở đi, mình sẽ ghi nhớ những gì bạn nhờ mình nhớ.",
+  "companionRecallBusy": "Một cuộc trò chuyện khác đang dùng tính năng ghi nhớ tự động. Hãy tắt ở đó trước.",
+  "companionRecallUnsupported": "Máy chủ này chưa thể bật ghi nhớ tự động lúc này",
+  "companionRecallFailed": "Không bật được ghi nhớ tự động. Thử lại nhé.",
+  "companionRecallOff": "Ghi nhớ tự động đã tắt. Tin nhắn tiếp theo của bạn sẽ bắt đầu cuộc trò chuyện mới.",
+  "companionRecallOffFailed": "Không tắt được ghi nhớ tự động. Thử lại nhé.",
+  "companionRecallStopped": "Ghi nhớ tự động đã dừng (những gì cô ấy nhớ đã thay đổi), nên một cuộc trò chuyện mới đã bắt đầu. Bạn có thể bật lại từ menu.",
+  "companionMenuVoice": "Giọng của cô ấy",
+  "companionMenuVoiceHint": "Đọc lời cô ấy thành tiếng bằng giọng có sẵn của điện thoại",
+  "companionVoiceHello": "Chào, đây là giọng của mình. Giữ nó bật nếu bạn thích nhé.",
+  "companionVoiceUnavailable": "Điện thoại này không có giọng tiếng Trung để dùng. Bạn có thể thêm trong Chuyển văn bản thành giọng nói ở cài đặt hệ thống.",
+  "companionWidgetWaiting": "Đang đợi bạn trong phòng",
+  "companionVoiceOn": "Cho cô ấy nói",
+  "companionVoiceOffHint": "Khi bạn bật lên, cô ấy sẽ chào bạn bằng giọng đã chọn trước.",
+  "companionVoiceOff": "Tắt",
+  "companionVoiceSource": "Giọng nói",
+  "companionVoiceSystem": "Giọng có sẵn của điện thoại",
+  "companionVoiceSystemHint": "Chuyển văn bản thành giọng nói của hệ thống, dùng được offline",
+  "companionVoiceOpenai": "API tương thích OpenAI",
+  "companionVoiceOpenaiHint": "OpenAI, SiliconFlow và hầu hết máy chủ GPT-SoVITS, CosyVoice hoặc edge-tts tự hosted",
+  "companionVoiceCustom": "HTTP tùy chỉnh",
+  "companionVoiceCustomHint": "Mọi thứ khác: mô tả yêu cầu và phản hồi",
+  "companionVoiceApi": "API",
+  "companionVoiceBase": "Địa chỉ",
+  "companionVoiceBaseHelper": "Tới /v1; ứng dụng sẽ thêm /audio/speech",
+  "companionVoiceKeyHelper": "Lưu trong bộ nhớ bảo mật của điện thoại này",
+  "companionVoiceModel": "Mô hình",
+  "companionVoiceVoice": "Giọng",
+  "companionVoiceVoiceHelper": "Tên giọng của dịch vụ, như alloy, hoặc một giọng trên máy chủ của bạn",
+  "companionVoiceRequest": "Yêu cầu",
+  "companionVoiceUrl": "URL yêu cầu",
+  "companionVoiceUrlHelper": "{text} cũng dùng được trong URL",
+  "companionVoiceMethod": "Phương thức",
+  "companionVoiceHeaders": "Header",
+  "companionVoiceHeadersHelper": "Mỗi cái một dòng; lưu trong bộ nhớ bảo mật",
+  "companionVoiceBody": "Nội dung",
+  "companionVoiceBodyHelper": "{text} trở thành lời cô ấy nói",
+  "companionVoiceField": "Trường âm thanh",
+  "companionVoiceFieldHelper": "Nếu phản hồi là JSON: vị trí chứa âm thanh (base64 hoặc liên kết), như data.audio. Để trống khi phản hồi trả về âm thanh",
+  "companionVoicePrivacy": "Lời cô ấy nói được gửi tới dịch vụ bạn nhập.",
+  "companionVoicePreview": "Xem trước",
+  "companionVoicePreviewing": "Đang yêu cầu…",
+  "companionVoicePreviewOk": "Được rồi. Bạn có nghe thấy cô ấy không?",
+  "companionVoicePreviewFailed": "Không được: {reason}",
+  "companionVoiceNotSetUp": "Điền địa chỉ ở trên trước đã.",
+  "companionVoiceFallback": "Không gọi được dịch vụ giọng của cô ấy, nên giọng có sẵn của điện thoại đã thay thế",
+  "companionGreetFirstNameless": "Chào, mình ở đây rồi. Rất vui được gặp bạn.",
+  "companionRenamed": "\"{name}\"... được rồi, từ giờ tên mình là thế nhé.",
+  "companionVoicePreset": "Dịch vụ phổ biến",
+  "companionVoicePresetHint": "Xiaomi MiMo, OpenAI, SiliconFlow, Alibaba Model Studio: chỉ cần thêm khóa",
+  "companionVoiceService": "Dịch vụ",
+  "companionVoiceKeyWhere": "Lấy một khóa tại {site}; lưu trong bộ nhớ bảo mật của điện thoại này",
+  "companionVoiceVoiceCustomHelper": "Chọn một, hoặc nhập ID giọng mà dịch vụ cấp cho bạn",
+  "companionVoiceStyle": "Phong cách nói",
+  "companionVoiceStyleHelper": "Mô tả giọng điệu của cô ấy và dịch vụ sẽ đọc theo; để trống để dùng giọng nữ nhẹ nhàng mặc định",
+  "companionVoiceFemale": "nữ",
+  "companionVoiceMale": "nam",
+  "companionClonePreset": "Giọng có sẵn",
+  "companionCloneMine": "Nhân bản giọng",
+  "companionVoicePresetVoice": "Giọng có sẵn",
+  "companionCloneRecording": "Bản ghi âm",
+  "companionCloneHelper": "5–30 giây một người nói không có tiếng ồn nền, mp3 hoặc wav, tối đa 7 MB. Chỉ dùng giọng của bạn, hoặc giọng mà chủ nhân đã đồng ý. Mỗi câu cô ấy nói đều gửi bản ghi này tới Xiaomi.",
+  "companionCloneNone": "Chưa có bản ghi âm",
+  "companionCloneReady": "Đã tải lên · {detail}",
+  "companionCloneSeconds": "{n} s",
+  "companionClonePick": "Chọn bản ghi âm",
+  "companionCloneReplace": "Thay thế",
+  "companionCloneTooLarge": "Bản ghi âm quá lớn (tối đa 7 MB). Hãy cắt bớt rồi thử lại.",
+  "companionCloneNotAudio": "Chỉ dùng được bản ghi mp3 hoặc wav.",
+  "companionCloneFailed": "Không đọc được bản ghi đó.",
+  "companionMenuPersona": "Về cô ấy",
+  "companionPersonaName": "Tên",
+  "companionPersonaNameHelper": "Để trống để dùng tên của gói",
+  "companionPersonaCallMe": "Cách cô ấy gọi bạn",
+  "companionPersonaCallMeHint": "vd: Sam",
+  "companionPersonaCallMeHelper": "Để trống nếu không gọi cụ thể",
+  "companionPersonaText": "Tính cách",
+  "companionPersonaTextLabel": "Cô ấy là ai và cách cô ấy nói chuyện",
+  "companionPersonaTextHelper": "Tính cách, cô ấy là ai, cách cô ấy nói, những gì cô ấy không nói: tất cả là do bạn viết hoặc xóa. Ứng dụng chỉ thêm định dạng cho các ký hiệu biểu cảm của cô ấy.",
+  "companionPersonaReset": "Đặt lại",
+  "companionPersonaFooter": "Chế độ nhẹ dùng từ câu trả lời tiếp theo của cô ấy; chế độ đầy đủ báo cho cô ấy qua tin nhắn tiếp theo của bạn.",
+  "companionMenuMoves": "Cử động và biểu cảm",
+  "companionMovesHint": "Những cái này đi kèm mô hình. Những cái được bật sẽ được đưa cho AI (tối đa 24 biểu cảm và 24 cử động, theo thứ tự danh sách) và cô ấy dùng trong câu trả lời; chạm vào tên để đặt tên rõ hơn, chạm ▶ để thử trên cô ấy.",
+  "companionMovesNone": "Mô hình này không có biểu cảm hay cử động riêng; cô ấy dùng những cái có sẵn.",
+  "companionMovesRename": "Đổi tên",
+  "companionMovesTry": "Thử xem",
+  "companionPackLegacyModel": "Đây là mô hình Cubism 2 cũ (.moc và model.json); runtime trên điện thoại chỉ đọc .moc3 từ Cubism 3 trở lên. Hãy mở trong Cubism Editor, xuất ra moc3 rồi nhập cái đó.",
+  "companionFailedMocVersion": "Mô hình này được xuất bởi Cubism mới hơn (phiên bản moc {version}); runtime trên điện thoại đọc tới {latest}. Hãy xuất cho phiên bản cũ hơn trong Cubism Editor rồi nhập cái đó.",
+  "companionMenuAdapt": "Chỉnh mô hình này",
+  "companionAdaptHint": "Mô hình của riêng bạn (khóa của bạn, tính phí theo yêu cầu) sẽ đọc nhân vật này và đối chiếu đầu, mắt, biểu cảm và các chỗ có thể chạm vào. Được gửi: tên mô hình, danh sách tham số, tên các biểu cảm, cử động và bộ phận, nội dung bạn viết bên dưới và trạng thái chỉnh hiện tại. Không bao giờ gửi tệp mô hình hay texture.",
+  "companionAdaptOffer": "Mô hình này cần được chỉnh: mô hình của bạn đọc danh sách tham số và tên các biểu cảm, cử động (không bao giờ là tệp mô hình), dùng khóa của bạn một lần. Các mô hình mới sau đó sẽ tự được chỉnh; bạn có thể tắt trong menu.",
+  "companionAdaptOfferYes": "Chỉnh đi",
+  "companionAdaptOfferNo": "Không phải lúc này",
+  "companionAdaptNote": "Chỗ nào chưa ổn? (không bắt buộc)",
+  "companionAdaptNoteHint": "Ví dụ: vuốt đầu cô ấy không có tác dụng, mặt cô ấy tối đi khi vui",
+  "companionAdaptRun": "Để AI chỉnh",
+  "companionAdaptUndo": "Hoàn tác phần chỉnh",
+  "companionAdaptAuto": "Tự chỉnh mô hình mới khi nhập",
+  "companionAdaptStart": "Để mình làm quen với cơ thể mới này đã…",
+  "companionAdaptDone": "Được rồi, mình đã nắm được cơ thể này rồi.",
+  "companionAdaptDoneNote": "Được rồi, mình đã nắm được cơ thể này rồi. {note}",
+  "companionAdaptUndone": "OK, trở lại như cũ rồi.",
+  "companionAdaptNoKey": "Để chỉnh mình bằng mô hình của bạn, hãy thêm khóa API trong Cài đặt trước.",
+  "companionAdaptFailed": "Không được ({reason}). Bạn có thể thử lại từ Chỉnh mô hình này trong menu.",
+  "companionAdaptUnreadable": "câu trả lời của mô hình vô nghĩa",
+  "companionAdaptEmpty": "mô hình không tìm thấy gì để đối chiếu",
+  "companionAdaptNetwork": "không có kết nối",
+  "companionMemoryMigrationPending": "Một số ký ức cũ chưa được chuyển. Bản gốc vẫn được giữ. Bạn có thể thử lại sau.",
+  "companionMemoryWaiting": "Trích xuất ký ức đang chờ. Lời gốc của bạn được lưu trên điện thoại này.",
+  "companionMemoryWidgetPending": "Câu cũ trên tiện ích sẽ sớm biến mất.",
+  "companionMemoryConfiguration": "Kênh này chưa sẵn sàng tự lưu ký ức mới. Lời của bạn vẫn được giữ; bạn vẫn có thể sửa ký ức.",
+  "companionMemoryWording": "Chỉ sửa cách diễn đạt",
+  "companionMemoryPin": "Ghim",
+  "companionMemoryUnpin": "Bỏ ghim",
+  "companionMemoryConfirmReality": "Điều này đúng trong đời thực của mình",
+  "companionMemorySources": "Lời gốc của mình",
+  "companionMemoryEditSource": "Sửa những lời này",
+  "companionMemoryDeleteSource": "Xóa bản trên điện thoại",
+  "companionMemoryDeleteSourceHint": "Xóa những lời này khỏi điện thoại và các ký ức chỉ dựa vào chúng. Cuộc trò chuyện cũ trên máy chủ và các bản sao riêng vẫn còn.",
+  "companionMemoryNoSource": "Chuyện này được viết tay, hoặc nguồn gốc không còn nữa.",
+  "companionMemoryCleanupUnknown": "Mình không xác nhận được tất cả tin nhắn gốc cần xóa. Không có gì bị xóa cả.",
+  "companionMemoryTooLong": "Quá dài nên phiên bản này không tự trích xuất được",
+  "companionMemoryNotExtracted": "Đợt này không được lưu thành ký ức",
+  "companionMemoryPending": "Chưa xử lý",
+  "companionMemorySourceKept": "Giữ lời gốc",
+  "companionMemoryDisplayOnly": "Bản ghi cũ, giữ để xem",
+  "companionMemoryCancelled": "Kế hoạch đã hủy",
+  "companionMemoryLess": "Nhắc đến chuyện này ít đi",
+  "companionMemoryNever": "Đừng nhắc đến chuyện này",
+  "companionMemoryNormal": "Có thể nhắc lại được",
+  "companionMemoryCancelPlan": "Hủy kế hoạch này",
+  "companionMemoryActions": "Tùy chọn cho ký ức này",
+  "companionMemoryWhich": "Ý bạn là cái nào?",
+  "companionMemoryForgotten": "Ừ, mình quên rồi.",
+  "companionMemoryNeverDone": "Ừ, mình sẽ không nhắc đến nữa.",
+  "companionMemoryLessDone": "Ừ, mình sẽ nhắc ít đi.",
+  "companionMemoryNormalDone": "Ừ, mình có thể nói về chuyện đó bất cứ lúc bạn muốn.",
+  "companionMemoryCancelledDone": "Ừ, mình sẽ không chờ để hỏi bạn về chuyện đó nữa.",
+  "companionMemoryCorrected": "Ồ, mình nhầm rồi.",
+  "companionMemoryHostSourceRemaining": "Bản trên điện thoại đã xóa. Cuộc trò chuyện cũ trên máy chủ vẫn còn; bạn có thể xóa cuộc đó khỏi danh sách trò chuyện.",
+  "companionMemoryHostRestarted": "Máy chủ đã khởi động lại. Tin nhắn của bạn đã được lưu; chạm Gửi lại để tiếp tục.",
+  "companionMemoryUsage": "Mức dùng mô hình",
+  "companionMemoryUsageHint": "Bản ghi các yêu cầu gần đây. Không rõ không có nghĩa là miễn phí; chi phí chỉ là ước tính theo đơn giá đã xác minh, không phải hóa đơn của nhà cung cấp. Bản ghi máy chủ chỉ bao gồm các lượt trò chuyện companion được ghi lại.",
+  "companionMemoryUsageUnknown": "Không rõ",
+  "companionMemoryUsageExtract": "Trích xuất ký ức",
+  "companionMemoryUsageOrganize": "Gộp ký ức",
+  "companionMemoryUsageChat": "Trò chuyện",
+  "companionMemoryUsageWaiting": "Đang chờ bản ghi sử dụng",
+  "companionMemoryUsageIncomplete": "Phạm vi bản ghi chưa đầy đủ; các bản ghi đã biết vẫn được giữ",
+  "companionMemoryUsageInput": "Đầu vào không được lưu đệm",
+  "companionMemoryUsageCacheRead": "Đọc bộ nhớ đệm",
+  "companionMemoryUsageCacheWrite": "Ghi bộ nhớ đệm",
+  "companionMemoryUsageOutput": "Đầu ra",
+  "companionMemoryUsageCost": "Chi phí ước tính",
+  "companionMemoryUsageNotSent": "Không gửi cục bộ",
+  "companionMemoryUsageEmpty": "Chưa ghi nhận mức sử dụng nào",
+  "companionMemoryHostUnsupported": "Máy chủ này hơi cũ, nên ở đây cô ấy không nhớ lại được những gì bạn đã nói. Cập nhật máy chủ là sẽ ổn.",
+  "companionMemoryPostponedDone": "Ừ, mình sẽ nhắc lại khi bạn có thời gian mới nhé.",
+  "companionTasksTitle": "Việc vặt",
+  "companionTasksEmpty": "Bạn chưa nhờ mình làm gì cả.",
+  "companionTasksEarlier": "Việc vặt trước đó",
+  "companionTaskMissing": "Mình không tìm thấy cái này nữa.",
+  "companionTaskChanged": "Cái này đã được đổi sau. Mình sẽ theo bản mới nhất.",
+  "companionReminderEdit": "Đổi lời nhắc",
+  "companionReminderCancel": "Đừng nhắc mình",
+  "companionReminderText": "Nhắc bạn về",
+  "companionReminderWhen": "Ngày và giờ",
+  "companionReminderWhenHint": "Như 2026-11-21 08:00",
+  "companionReminderZone": "Múi giờ",
+  "companionReminderZoneHint": "Như Asia/Shanghai hoặc +08:00",
+  "companionReminderQueued": "Ừ, mình đã lưu yêu cầu nhắc giờ. Chưa xác nhận là đã đặt được đâu.",
+  "companionReminderDone": "Xong rồi. Mình sẽ nhắc bạn đúng giờ.",
+  "companionReminderUnknown": "Mình không chắc cái này đã được đặt chưa. Bạn kiểm tra báo thức hệ thống giúp mình nhé?",
+  "companionReminderFailed": "Xin lỗi, mình không đặt được cái này.",
+  "companionReminderCancelled": "Ừ, mình sẽ không nhắc bạn về chuyện này nữa.",
+  "companionReminderTextMissing": "Mình nên nhắc bạn về chuyện gì?",
+  "companionReminderDateMissing": "Mình nên nhắc bạn vào ngày nào?",
+  "companionReminderTimeMissing": "Mấy giờ trong ngày đó?",
+  "companionReminderZoneMissing": "Mình dùng múi giờ nào?",
+  "companionReminderGap": "Giờ đó bị bỏ qua trong ngày hôm đó (giờ mùa hè). Chọn giờ khác nhé?",
+  "companionReminderOverlap": "Giờ đó diễn ra hai lần trong ngày. Lần nào?",
+  "companionReminderFirst": "Lần đầu",
+  "companionReminderSecond": "Lần thứ hai",
+  "companionReminderNotificationsMissing": "Đã đặt, nhưng thông báo đang tắt nên mình không gọi được bạn khi đến giờ. Hãy bật trong cài đặt hệ thống.",
+  "companionReminderChannelMissing": "Đã đặt, nhưng thông báo nhắc giờ đang tắt nên mình không gọi được bạn khi đến giờ. Hãy bật trong cài đặt hệ thống.",
+  "companionReminderGroupMissing": "Đã đặt, nhưng nhóm thông báo cho lời nhắc đang tắt nên mình không gọi được bạn khi đến giờ. Hãy bật trong cài đặt hệ thống.",
+  "companionReminderTimePassed": "Giờ đó đã qua rồi, nên mình không báo trễ.",
+  "companionReminderInvalidTime": "Mình chưa hiểu rõ giờ đó. Bạn nói lại ngày, giờ và múi giờ nhé?",
+  "companionReminderCancelUnknown": "Yêu cầu hủy của bạn đã được lưu. Mình chưa xác nhận là lời nhắc này đã được xóa chưa.",
+  "companionReminderWhich": "Ý bạn là cái nào? Chạm vào nó trong Việc vặt.",
+  "companionReminderSyntax": "Hãy nói ngày và giờ, kiểu như “Nhắc mình ngày mai 08:00 mang theo CMND”.",
+  "companionReminderSaveFailed": "Không lưu được. Những gì bạn viết vẫn ở đây. Thử lại nhé?",
+  "companionReminderSettings": "Mở cài đặt hệ thống",
+  "companionReminderCheck": "Làm mới",
+  "companionReminderUnknownNotification": "Lời nhắc này có thể đã báo từ trước rồi. Mình không chắc.",
+  "companionReminderUnhandled": "Mình chưa giúp được phần này: {text}",
+  "companionReminderCancelSource": "Hủy lời nhắc về {text}",
+  "@companionReminderUnhandled": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "@companionReminderCancelSource": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReminderNotHere": "Cái này không được đặt trên điện thoại này, nên mình không đổi hay hủy được ở đây.",
+  "companionReminderPlatformUnavailable": "Mình chưa thấy lời nhắc trên điện thoại của bạn lúc này. Xem lại sau một chút nhé?",
+  "companionReminderPastRegistration": "Nó được đặt từ trước rồi.",
+  "companionLookupAccepted": "Ừ, mình sẽ tra cứu và để kết quả trong Việc vặt.",
+  "companionLookupSyntax": "Bảo tàng hay thư viện nào, vào ngày nào? Hãy nói tên đầy đủ và ngày.",
+  "companionLookupDateMissing": "Mình nên tra ngày nào? Hãy cho mình một ngày cụ thể.",
+  "companionLookupZoneMissing": "Ở múi giờ nào? Hãy nói ngày và múi giờ cùng nhau.",
+  "companionLookupWhich": "Mình nên bỏ tra cứu nào? Chạm vào nó trong Việc vặt.",
+  "companionLookupQueued": "Mình đang tra cứu. Một chút nhé.",
+  "companionLookupDone": "Tìm thấy rồi. Nguồn mình đọc ở bên dưới.",
+  "companionLookupPartial": "Mình tìm được một phần, nhưng vẫn chưa dám chắc về ngày đó.",
+  "companionLookupFailed": "Lần này mình không tìm được gì chắc chắn, nên không dám nói.",
+  "companionLookupUnknown": "Lần này mình không có câu trả lời rõ. Tạm thời mình sẽ không tra lại nữa.",
+  "companionLookupCancelled": "Ừ, mình sẽ không tra nữa.",
+  "companionLookupCancelUnknown": "Yêu cầu dừng của bạn đã được lưu. Mình chưa xác nhận là cuộc tra cứu trước đó đã dừng chưa.",
+  "companionLookupUnavailable": "Mình chưa gọi được nguồn nào để tra cứu lúc này, nên chưa có câu trả lời.",
+  "companionLookupDeadline": "Thời gian mình hẹn đã qua, nên mình dừng ở đây.",
+  "companionLookupInputLimit": "Có quá nhiều để đọc cùng lúc, nên đây là những chỗ mình đã xem.",
+  "companionLookupQueryLong": "Tên đó hơi dài. Có tên ngắn hơn để mình không nhầm không?",
+  "companionLookupAnswerIncomplete": "Mình tìm thấy các trang nhưng chưa ghép lại được. Đây là chỗ mình đã xem.",
+  "companionLookupNotHere": "Chuyện này không được tra trên điện thoại này, nên mình chỉ cho bạn thấy những gì mình tìm được.",
+  "companionLookupSources": "Nơi mình đã xem",
+  "companionLookupSearchOnly": "Chỉ thấy đoạn trích kết quả; không mở trang",
+  "companionLookupNoTitle": "Không có tiêu đề",
+  "companionLookupCancel": "Đừng tra cứu",
+  "companionLookupSaveFailed": "Chưa gửi được. Thử lại sau một chút nhé?",
+  "companionLookupCancelSource": "Hủy tra cứu cho {name}",
+  "@companionLookupCancelSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionLookupObservedAt": "Đọc lúc {time}",
+  "@companionLookupObservedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionLookupViewSources": "Xem nơi mình đã đọc · {name}",
+  "@companionLookupViewSources": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesTitle": "Biến ghi chú thành danh sách việc cần làm",
+  "companionNotesView": "Xem thử",
+  "companionNotesSyntax": "Ghi chú của ngày nào mình nên dọn dẹp, và máy tính có tiếp tục sau khi bạn rời đi không? Sau đó bạn chọn thư mục nhé.",
+  "companionNotesDateMissing": "Ngày, múi giờ hoặc hạn chưa rõ. Bạn nói lại nhé?",
+  "companionNotesConnect": "Kết nối máy tính có ghi chú của bạn trước, rồi chọn thư mục.",
+  "companionNotesOriginalHost": "Cái này nằm trên máy tính bạn dùng trước đó. Kết nối tới đó và mình sẽ tiếp tục.",
+  "companionNotesUnavailable": "Máy tính này chưa làm được việc này lúc này.",
+  "companionNotesNoDirectory": "Chưa chọn thư mục nào, nên mình chưa bắt đầu.",
+  "companionNotesChooseDirectory": "Chọn thư mục ghi chú",
+  "companionNotesChooseOutput": "Chọn nơi lưu",
+  "companionNotesKeepDirectory": "Cùng thư mục ghi chú",
+  "companionNotesKeepOutput": "Cùng thư mục lưu",
+  "companionNotesWhich": "Mình nên bỏ cái nào? Chạm vào nó trong Việc vặt.",
+  "companionNotesQueued": "Hiểu rồi. Đang chờ máy tính nhận lấy.",
+  "companionNotesRunning": "Máy tính đã nhận nhiệm vụ này. Kết quả chưa sẵn.",
+  "companionNotesDone": "Xong rồi. Danh sách việc cần làm đã được lưu thành tệp mới. Chạm để đọc.",
+  "companionNotesPartial": "Nó dừng giữa chừng. Bạn có thể xem những gì có tới giờ.",
+  "companionNotesFailed": "Cái này không được rồi.",
+  "companionNotesWaiting": "Việc này chưa tiếp tục được. Yêu cầu vẫn ở đây.",
+  "companionNotesUnknown": "Mình không rõ máy tính đang thế nào lúc này.",
+  "companionNotesCancelUnknown": "Yêu cầu dừng của bạn đã được lưu, nhưng mình chưa xác nhận máy tính đã dừng chưa. Các tệp nó đã ghi vẫn còn.",
+  "companionNotesCancelled": "Ừ, mình đã dừng. Các tệp đã ghi vẫn còn đó.",
+  "companionNotesPauseUnavailable": "Bạn bảo dừng khi bạn rời đi, nhưng mình không biết ngay lúc này bạn đã đi chưa, nên mình chưa bắt đầu. Bạn có muốn nó tiếp tục sau khi bạn rời đi không?",
+  "companionNotesOpportunityLost": "Mình bỏ lỡ mất chuyển giao cho máy tính, và bạn bảo đừng đợi nó lên mạng. Báo mình nếu bạn vẫn muốn làm nhé.",
+  "companionNotesDeadline": "Hạn mình hẹn đã qua, nên mình sẽ không tiếp tục nữa.",
+  "companionNotesOriginalPending": "Máy tính đã nhận thay đổi của bạn. Cho nó một chút để bắt kịp.",
+  "companionNotesSaveFailed": "Chưa gửi được. Nó vẫn ở đây. Thử lại sau một chút nhé?",
+  "companionNotesModifiedDay": "Mình sẽ biến các ghi chú trong thư mục này thay đổi ngày đó (Markdown và văn bản thuần) thành danh sách việc cần làm. Tệp của bạn giữ nguyên.",
+  "companionNotesNoInputs": "Không có ghi chú nào trong thư mục này thay đổi ngày đó, nên không có danh sách việc cần làm.",
+  "companionNotesOutputExists": "Đã có tệp trùng tên, nên mình không đụng vào. Hãy chọn tên mới.",
+  "companionNotesFileCountLimit": "Có hơn 20 ghi chú khớp. Nhiều quá đấy. Thử thư mục nhỏ hơn, hoặc chia nhỏ ra?",
+  "companionNotesFileSizeLimit": "Một ghi chú trên 64 KiB, dài quá với mình. Hãy thu hẹp lại; mình không muốn chỉ đọc một nửa.",
+  "companionNotesTotalSizeLimit": "Các ghi chú này cộng lại hơn 256 KiB. Thu hẹp lại, hoặc chia nhỏ ra?",
+  "companionNotesModelLimit": "Cái đó nhiều hơn mình có thể đọc cùng lúc. Thu hẹp lại đi; mình không muốn chỉ đọc một nửa.",
+  "companionNotesPause": "Dừng khi mình rời đi",
+  "companionNotesForegroundStart": "Tiếp tục ở đây",
+  "companionNotesForegroundReady": "Mình sẽ nhờ máy tính tiếp tục khi bạn vẫn ở đây. Khi bạn rời đi, mình sẽ nhờ nó tạm dừng; khi bạn quay lại mình sẽ kiểm tra tiến độ.",
+  "companionNotesForegroundUnknown": "Mình chưa xác nhận tiến độ của máy tính. Hãy làm mới để kiểm tra.",
+  "companionNotesContinue": "Tiếp tục sau khi mình rời đi",
+  "companionNotesAllowQueue": "Nếu máy tính ngoại tuyến, hãy đợi nó",
+  "companionNotesNoQueue": "Nếu máy tính ngoại tuyến, đừng đợi",
+  "companionNotesApproval": "Máy tính cần bạn đồng ý để tiếp tục.",
+  "companionNotesOpenFile": "Đọc danh sách việc cần làm",
+  "companionNotesFileMissing": "Mình không tìm thấy tệp này nữa, và cũng không làm lại.",
+  "companionNotesFileChanged": "Tệp này đã được đổi sau; không còn là thứ mình viết nữa.",
+  "companionNotesFileUnknown": "Mình không mở được tệp này lúc này.",
+  "companionNotesCancel": "Đừng làm",
+  "companionNotesEdit": "Đổi nó",
+  "companionNotesDate": "Ghi chú ngày nào",
+  "companionNotesFilename": "Tên tệp mới (.md hoặc .txt)",
+  "companionNotesDeadlineField": "Hạn mới (để trống để giữ nguyên)",
+  "companionNotesClearDeadline": "Không có hạn",
+  "companionNotesKeepDeadline": "Cùng hạn",
+  "companionNotesSourceDirectory": "Ghi chú trong: {path}",
+  "@companionNotesSourceDirectory": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesOutputDirectory": "Lưu tại: {path}",
+  "@companionNotesOutputDirectory": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesDue": "Xong trước {time}",
+  "@companionNotesDue": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesCancelSource": "Hủy nhiệm vụ ghi chú cho “{name}”",
+  "@companionNotesCancelSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesAmendSource": "Đổi nhiệm vụ ghi chú: ghi chú từ {date}, lưu thành “{name}”, hạn: {deadline}; {afterExit}; {queue}; {source}; {output}.",
+  "@companionNotesAmendSource": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      },
+      "afterExit": {
+        "type": "String"
+      },
+      "queue": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotesRetry": "Để máy tính tiếp tục",
+  "companionNotesSubmitSaved": "Chuyển cho máy tính ngay",
+  "companionNotesResendOriginal": "Chuyển cho máy tính lại",
+  "companionNotesResendCancel": "Báo máy tính dừng lại",
+  "companionNotesResendAmend": "Gửi lại thay đổi cho máy tính",
+  "companionMapChoose": "Bạn muốn dùng ứng dụng bản đồ nào?",
+  "companionMapSystemChoice": "Để mình chọn trong hệ thống",
+  "companionMapDone": "Địa chỉ đã được chuyển cho ứng dụng bản đồ.",
+  "companionMapUnknown": "Mình chưa biết bản đồ đã mở chưa. Mình sẽ không tự mở lại.",
+  "companionMapCancelled": "Lần mở này đã bị hủy. Nếu bản đồ đã mở, nó sẽ còn mở.",
+  "companionMapUnavailable": "Bản đồ chưa dùng được lúc này. Bạn vẫn có thể sao chép địa chỉ.",
+  "companionMapNotHere": "Bản ghi này từ trước đó. Bạn có thể sao chép địa chỉ hoặc mở lại nếu cần ngay.",
+  "companionMapFailed": "Bản đồ không mở được. Địa chỉ ở đây để bạn sao chép.",
+  "companionMapChoiceWaiting": "Màn hình chọn ứng dụng đã mở. Mình chưa biết ứng dụng bản đồ nào nhận được địa chỉ.",
+  "companionMapWaiting": "Lần này bản đồ chưa mở. Địa chỉ đã được lưu.",
+  "companionMapQueued": "Địa chỉ đã được lưu. Bản đồ chưa mở.",
+  "companionMapSyntax": "Hãy đưa một địa chỉ đầy đủ, ví dụ: 在地图打开“文华路 18 号东门”. Chọn một nếu có nhiều địa chỉ.",
+  "companionMapWhich": "Địa chỉ nào bạn muốn đổi hoặc mở lại? Bạn có thể chọn trong nhiệm vụ của mình.",
+  "companionMapNoTarget": "Không có bản đồ nào được chọn, nên chưa mở gì cả.",
+  "companionMapSaveFailed": "Mình không xác nhận được bản đồ đã mở chưa. Mình sẽ không tự thử lại.",
+  "companionMapTarget": "Bản đồ đã chọn: {label}",
+  "@companionMapTarget": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "companionMapCopy": "Sao chép địa chỉ gốc",
+  "companionMapView": "Xem địa chỉ",
+  "companionMapReopen": "Mở lại",
+  "companionMapCancel": "Hủy lần mở này",
+  "companionMapReopenSource": "Mở lại địa chỉ này trong bản đồ",
+  "companionMapCancelSource": "Hủy mở địa chỉ này trong bản đồ",
+  "companionFindTitle": "Tìm bản nháp",
+  "companionFindSyntax": "Hãy nói thư mục nào cần tìm ở cấp này, bản nháp được sửa khi nào, và có tiếp tục sau khi bạn rời đi không. Nếu có hạn thì đưa luôn.",
+  "companionFindWhich": "Bạn muốn dừng cuộc tìm nào? Bạn có thể chọn trong nhiệm vụ của mình.",
+  "companionFindConnect": "Máy tính này chưa chọn thư mục nào. Hãy kết nối và chọn một thư mục trước.",
+  "companionFindSavedDirectory": "Chọn một thư mục bạn từng dùng",
+  "companionFindSeven": "Ý bạn là 7 giờ sáng hay 7 giờ tối?",
+  "companionFindMorningSeven": "07:00 sáng",
+  "companionFindEveningSeven": "19:00 tối",
+  "companionFindDeadlineMissing": "Hạn chưa được xác định, nên cuộc tìm này chưa bắt đầu.",
+  "companionFindChooseDirectory": "Chọn thư mục “{name}”",
+  "@companionFindChooseDirectory": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindChooseAgain": "Chọn thư mục khác",
+  "companionFindKeepDirectory": "Giữ nguyên thư mục",
+  "companionFindUnavailable": "Máy tính này chưa tìm và mở được bản nháp của bạn.",
+  "companionFindNoDirectory": "Chưa chọn thư mục nào, nên cuộc tìm này chưa bắt đầu.",
+  "companionFindDone": "Tìm xong rồi. Kết quả ở bên dưới.",
+  "companionFindPartial": "Mình không tìm hết được. Các bản nháp tìm được và chỗ chưa xong được liệt kê bên dưới.",
+  "companionFindFailed": "Cuộc tìm này không hoàn tất được. Bản ghi trước đó vẫn ở đây.",
+  "companionFindWaiting": "Cuộc tìm chưa tiếp tục được. Bạn có thể kiểm tra lại sau.",
+  "companionFindCancelled": "Cuộc tìm đã dừng. Kết quả trước đó vẫn ở đây.",
+  "companionFindCancelUnknown": "Yêu cầu dừng của bạn đã được lưu, nhưng mình chưa xác nhận máy tính đã dừng chưa. Kết quả trước đó vẫn còn.",
+  "companionFindCancel": "Dừng tìm",
+  "companionFindCancelSource": "Hủy cuộc tìm bản nháp này",
+  "companionFindAmendSource": "Đổi cuộc tìm này: chỉ các tệp {formats} được sửa ngày {date} ở cấp này. Hạn: {deadline}; {afterExit}; {queue}; {source}.",
+  "@companionFindAmendSource": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "formats": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      },
+      "afterExit": {
+        "type": "String"
+      },
+      "queue": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindDate": "Ngày sửa bản nháp",
+  "companionFindScope": "Chỉ các tệp {formats} được sửa ngày này ở cấp này. Bản gốc giữ nguyên.",
+  "@companionFindScope": {
+    "placeholders": {
+      "formats": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindSourceDirectory": "Thư mục tìm: {path}",
+  "@companionFindSourceDirectory": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindReport": "Bản nháp tìm được lần này",
+  "companionFindPreviousReport": "Kết quả tìm trước đó",
+  "companionFindCoverage": "Đã kiểm tra {entries} mục, trong đó {supported} mục thuộc định dạng đã chọn, và tìm thấy {matches} bản nháp khớp ngày.",
+  "@companionFindCoverage": {
+    "placeholders": {
+      "entries": {
+        "type": "String"
+      },
+      "supported": {
+        "type": "String"
+      },
+      "matches": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindEnumerationComplete": "Tên tệp ở cấp này đã được kiểm tra. Xem bên dưới để biết tệp nào mở được. Các tệp thêm trong lúc tìm có thể không được tính vào.",
+  "companionFindEnumerationPartial": "Một số khu vực chưa được tìm hết.",
+  "companionFindEntryLimit": "Cuộc tìm này kiểm tra tối đa 200 mục. Các mục còn lại chưa được kiểm tra.",
+  "companionFindCandidateLimit": "Có hơn 20 bản nháp khớp ngày. 20 cái đầu được liệt kê ở đây.",
+  "companionFindEmpty": "Không tìm thấy bản nháp nào thuộc định dạng và ngày đã chọn trong khu vực đã tìm.",
+  "companionFindGap": "Mục này vẫn cần kiểm tra: {name}",
+  "@companionFindGap": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindModified": "Đã sửa: {time}",
+  "@companionFindModified": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionFindWasOpenable": "Bản nháp này mở được lúc đó. Mở lại bây giờ sẽ kiểm tra xem nó có thay đổi không.",
+  "companionFindWasUnreadable": "Bản nháp này không đọc được lúc đó.",
+  "companionFindOpenSource": "Mở bản gốc này",
+  "companionFindSourceOffline": "Danh sách vẫn ở đây. Hãy kết nối tới máy tính gốc để mở bản nháp.",
+  "companionFindSourceMissing": "Không còn tìm thấy bản nháp này. Danh sách tìm trước đó vẫn ở đây.",
+  "companionFindSourceChanged": "Bản nháp này đã được thay thế hoặc sửa. Mình không xác nhận được nó vẫn là bản cũ.",
+  "companionFindSourceUnreadable": "Không mở được bản nháp này trọn vẹn. Nó không bị thay bằng tệp khác.",
+  "companionFindSourceUnknown": "Bản nháp này chưa mở được lúc này. Hãy kết nối tới máy tính gốc và thử lại.",
+  "companionFindDeadline": "Hạn đã hẹn đã qua. Không có cuộc tìm mới nào bắt đầu. Kết quả hiện có vẫn ở đây.",
+  "companionFindOriginalPending": "Máy tính đã nhận thay đổi và vẫn cần xác nhận cuộc tìm gốc.",
+  "companionFindUnknown": "Mình chưa xác nhận máy tính có nhận cuộc tìm này không hay nó đã tiến được đến đâu.",
+  "companionCompareTitle": "So sánh hai bản nháp",
+  "companionCompareA": "A · bản nháp trước",
+  "companionCompareB": "B · bản nháp sau",
+  "companionCompareSyntax": "Hãy chọn A là bản nháp trước và B là bản nháp sau, rồi nói có đợi máy tính và tiếp tục sau khi bạn rời đi không. Nếu có hạn thì đưa luôn.",
+  "companionCompareWhich": "Cuộc so sánh nào cần dừng? Mở nhiệm vụ đó và chọn Dừng.",
+  "companionCompareDeadlineMissing": "Hạn chưa rõ. Hãy nêu rõ ngày, giờ và múi giờ.",
+  "companionCompareUnavailable": "Máy tính này chưa so sánh được hai bản nháp.",
+  "companionCompareConnect": "Hãy kết nối máy tính gốc để chọn A và B trước. Chưa có bản nháp nào đã chọn trước đó dùng được khi ngoại tuyến.",
+  "companionCompareAmbiguousFile": "Có hơn một bản nháp đã chọn trùng tên này. Hãy kết nối tới máy tính gốc để chọn lại.",
+  "companionCompareNoInputs": "Cả hai bản nháp gốc chưa được chọn, nên cuộc so sánh chưa bắt đầu.",
+  "companionCompareOriginalHost": "Thỏa thuận và mọi kết quả hiện có vẫn được giữ. Hãy kết nối máy tính gốc để kiểm tra lại.",
+  "companionCompareSaveFailed": "Chưa xác nhận được cuộc so sánh. Hãy kiểm tra lại nhiệm vụ này sau.",
+  "companionCompareSaved": "Chọn {side} đã được chọn trước đó",
+  "@companionCompareSaved": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareChooseDirectory": "Chọn thư mục chứa {side}",
+  "@companionCompareChooseDirectory": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareFilename": "Nhập tên tệp cho {side}",
+  "@companionCompareFilename": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareFileLimit": "Nhập đúng tên trong thư mục đã chọn. Hỗ trợ tệp Markdown và txt, mỗi tệp tối đa 64 KiB. Bản gốc sẽ không bị thay đổi.",
+  "companionCompareFilenameMissing": "Hãy nhập tên tệp.",
+  "companionCompareQueued": "Cả hai bản nháp đã được lưu, đang chờ máy tính.",
+  "companionCompareRunning": "Máy tính đã nhận nhiệm vụ này. Kết quả so sánh chưa sẵn.",
+  "companionCompareDone": "Kết quả so sánh hai bản nháp đã sẵn sàng.",
+  "companionComparePartial": "Cuộc so sánh mới hoàn tất một phần. Các thay đổi đã xác minh và chỗ còn thiếu được hiện bên dưới.",
+  "companionCompareCancelled": "Việc so sánh tiếp đã dừng. Mọi kết quả so sánh trước đó vẫn được giữ.",
+  "companionCompareCancelUnknown": "Yêu cầu dừng đã được lưu, nhưng máy tính chưa xác nhận. Kết quả hiện có vẫn được giữ.",
+  "companionCompareWaiting": "Cuộc so sánh này chưa tiếp tục được. Lựa chọn và thỏa thuận ban đầu vẫn được giữ.",
+  "companionCompareUnknown": "Tiến độ của máy tính chưa rõ. Cuộc so sánh sẽ không tự khởi động lại.",
+  "companionCompareFailed": "Không hoàn tất được cuộc so sánh. Nhiệm vụ này không sửa tệp gốc.",
+  "companionCompareDeadline": "Hạn gốc đã qua. Cuộc so sánh này sẽ không dời sang thời gian khác.",
+  "companionCompareOriginalPending": "Thay đổi đã được lưu, nhưng thỏa thuận so sánh gốc vẫn cần được chuyển đi.",
+  "companionCompareReport": "Cuộc so sánh này",
+  "companionCompareUnfinishedReport": "Một cuộc so sánh chưa xong",
+  "companionComparePreviousReport": "So sánh trước đó",
+  "companionCompareUnread": "Bản nháp này chưa được đọc hết.",
+  "companionCompareChanged": "Bản nháp này đã được đọc, nhưng không xác nhận được phiên bản gốc khi chuẩn bị kết quả.",
+  "companionCompareIncomplete": "Một số phần vẫn chưa xong. Các thay đổi văn bản đã xác minh vẫn được giữ.",
+  "companionCompareIdentical": "Hai bản nháp đã đọc cho cuộc so sánh này không có thay đổi văn bản nào.",
+  "companionCompareCoverage": "Cuộc so sánh này tìm được {total} nhóm thay đổi văn bản và hiển thị {shown} trong số đó.",
+  "@companionCompareCoverage": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareSourceOrder": "Các thay đổi đã xác minh bên dưới theo đúng thứ tự trong văn bản. Thứ ưu tiên diễn tập chưa được xếp hạng.",
+  "companionCompareDifference": "Thay đổi văn bản {number}",
+  "@companionCompareDifference": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareNoExcerpt": "Không có đoạn trích ngắn từ bản gốc để hiện ở phía này.",
+  "companionCompareSuggestions": "Gợi ý diễn tập",
+  "companionComparePractice": "Thay đổi {number}: {practice}",
+  "@companionComparePractice": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "practice": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareSuggestionsUnknown": "Gợi ý diễn tập vẫn chưa được xác nhận. Các thay đổi văn bản đã xác minh vẫn được giữ.",
+  "companionCompareSuggestionsMissing": "Gợi ý diễn tập chưa sẵn. Các thay đổi văn bản đã xác minh vẫn được giữ.",
+  "companionCompareParagraph": "Đoạn {range}",
+  "@companionCompareParagraph": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareBetween": "Giữa các đoạn {before} và {after}",
+  "@companionCompareBetween": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareAfter": "Sau đoạn {number}",
+  "@companionCompareAfter": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareBefore": "Trước đoạn {number}",
+  "@companionCompareBefore": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareLines": "Gần dòng {range}",
+  "@companionCompareLines": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareCancel": "Dừng so sánh",
+  "companionCompareCancelSource": "Hủy cuộc so sánh này và giữ mọi kết quả đã trả về.",
+  "companionCompareAmendSource": "Đổi cuộc so sánh này: {deadline}; {exit}; {queue}; {inputs}. Giữ nguyên cả hai tệp gốc.",
+  "@companionCompareAmendSource": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      },
+      "exit": {
+        "type": "String"
+      },
+      "queue": {
+        "type": "String"
+      },
+      "inputs": {
+        "type": "String"
+      }
+    }
+  },
+  "companionCompareChooseAgain": "Chọn lại A và B",
+  "companionCompareKeepInputs": "Giữ A và B đã chọn ban đầu",
+  "companionCompareNewDeadline": "Hạn mới dùng múi giờ địa phương của lần đổi này. Để trống để giữ hạn gốc.",
+  "companionReceiptTitle": "Bảng hóa đơn",
+  "companionReceiptSyntax": "Hãy nêu rõ bốn hóa đơn, tên bảng tính mới, và có tiếp tục sau khi bạn rời đi không. Mình tạo tệp mới chứ không ghi đè tệp cũ.",
+  "companionReceiptUnavailable": "Máy tính này chưa chuẩn bị được bảng hóa đơn này.",
+  "companionReceiptConnect": "Hãy kết nối máy tính gốc để chọn cả bốn hóa đơn và thư mục lưu. Mình không đoán được bản gốc chưa từng được chọn.",
+  "companionReceiptWhich": "Bảng nào cần dừng? Mở nhiệm vụ đó và hủy ở đó.",
+  "companionReceiptSaveFailed": "Yêu cầu này chưa được chuyển giao thành công. Lời của bạn vẫn được giữ để thử lại.",
+  "companionReceiptOriginalHost": "Hãy kết nối lại máy tính gốc để tiếp tục hoặc kiểm tra kết quả.",
+  "companionReceiptNoInputs": "Chưa chọn đủ bốn hóa đơn và thư mục lưu. Chưa chuyển giao gì cả.",
+  "companionReceiptInput": "Hóa đơn {index}",
+  "@companionReceiptInput": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptSavedInput": "Chọn hóa đơn đã chọn trước đó cho vị trí {index}",
+  "@companionReceiptSavedInput": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptChooseDirectory": "Thư mục nào chứa hóa đơn {index}?",
+  "@companionReceiptChooseDirectory": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptFilename": "Tên tệp của hóa đơn {index}",
+  "@companionReceiptFilename": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptFormats": "Máy tính này đọc được {formats}, mỗi tệp tối đa 4 MiB. Hãy nhập tên tệp trong thư mục đã chọn.",
+  "@companionReceiptFormats": {
+    "placeholders": {
+      "formats": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptSavedOutput": "Thư mục đã chọn trước đó nào sẽ chứa bảng tính mới?",
+  "companionReceiptQueued": "Đã lưu trên điện thoại; chưa chuyển cho máy tính.",
+  "companionReceiptRunning": "Máy tính đã nhận yêu cầu; bảng tính chưa sẵn.",
+  "companionReceiptDone": "Bảng tính mới đã sẵn và các trường yêu cầu đã được xác minh.",
+  "companionReceiptPartial": "Bảng tính mới đã sẵn, với các trường chưa xác minh được ghi chú trong đó.",
+  "companionReceiptCancelled": "Không làm thêm nữa. Bảng tính đã ghi vẫn còn.",
+  "companionReceiptFailed": "Không giao được bảng tính mới. Các quan sát đã ghi vẫn được giữ bên dưới.",
+  "companionReceiptWaiting": "Nhiệm vụ này đang chờ những thứ cần thiết; bảng tính chưa sẵn.",
+  "companionReceiptUnknown": "Chưa rõ bảng tính đã được ghi chưa. Hãy kiểm tra nhiệm vụ gốc trước khi tạo cái khác.",
+  "companionReceiptCancelUnknown": "Yêu cầu dừng đã được lưu. Máy tính gốc vẫn cần xác nhận bảng tính đã được ghi chưa.",
+  "companionReceiptNoFields": "Bốn hóa đơn này hiện không có trường nào đã xác minh cho bảng tính, nên không tạo bảng tính trống.",
+  "companionReceiptOutputExists": "Đã có tệp trùng tên. Nó không bị ghi đè; bạn có thể chọn tên mới.",
+  "companionReceiptDeadline": "Hạn đã hẹn đã qua. Không bắt đầu việc mới, nhưng vẫn có thể kiểm tra kết quả trước đó.",
+  "companionReceiptOriginalPending": "Máy tính chưa nhận đủ yêu cầu gốc và sẽ chưa bắt đầu làm bảng tính.",
+  "companionReceiptReport": "Các trường hóa đơn đã quan sát",
+  "companionReceiptPreviousReport": "Quan sát hóa đơn trước đó",
+  "companionReceiptCoverage": "Trong kết quả này, {count} trong bốn hóa đơn có trường đã xác minh.",
+  "@companionReceiptCoverage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptImageScope": "Chỉ đọc lớp văn bản của PDF. Ngày hoặc các trường khác trong hình ảnh vẫn chưa được xác minh.",
+  "companionReceiptUnread": "Bản gốc này chưa được đọc hết.",
+  "companionReceiptParseFailed": "Không trích xuất hết văn bản từ bản gốc này.",
+  "companionReceiptChanged": "Không xác nhận được phiên bản gốc trước khi công bố. Không thể coi dòng này là đã xác minh.",
+  "companionReceiptDate": "Ngày",
+  "companionReceiptItem": "Mục",
+  "companionReceiptAmount": "Số tiền",
+  "companionReceiptUnverified": "Chưa xác minh: {reason}",
+  "@companionReceiptUnverified": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptFieldUnknown": "văn bản gốc không xác lập được trường này",
+  "companionReceiptSourcePosition": "Dòng {from}–{to}",
+  "@companionReceiptSourcePosition": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptPdfPosition": "Trang {page}, dòng văn bản trích xuất {from}–{to}",
+  "@companionReceiptPdfPosition": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptOpenWorkbook": "Mở {name}",
+  "@companionReceiptOpenWorkbook": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptOpenFailed": "Không mở được bảng tính gốc lúc này. Bản ghi hoàn thành trước đó vẫn được giữ; nó sẽ không được tạo lại tự động.",
+  "companionReceiptChooseAgain": "Chọn lại bốn hóa đơn",
+  "companionReceiptKeepInputs": "Giữ nguyên bốn hóa đơn",
+  "companionReceiptOutputName": "Tên tệp bảng tính mới (.xlsx)",
+  "companionReceiptCancelSource": "Hủy nhiệm vụ hóa đơn này; dừng việc chưa xong và giữ bảng tính đã ghi.",
+  "companionReceiptAmendSource": "Đổi nhiệm vụ hóa đơn này để tạo {name}; hạn: {deadline}; sau khi rời đi: {afterExit}; đợi máy tính: {queue}; bản gốc: {inputs}; thư mục lưu: {output}.",
+  "@companionReceiptAmendSource": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      },
+      "afterExit": {
+        "type": "String"
+      },
+      "queue": {
+        "type": "String"
+      },
+      "inputs": {
+        "type": "String"
+      },
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "companionReceiptNoText": "Không đọc được lớp văn bản nào dùng được. Các trường trong hình ảnh vẫn chưa xác minh.",
+  "companionReceiptPassword": "Bản gốc cần mật khẩu nên không đọc được.",
+  "companionReceiptPdfUnavailable": "Máy tính này chưa trích xuất được văn bản PDF.",
+  "companionReceiptLimit": "Tệp vượt quá giới hạn kích thước, số trang hoặc văn bản của nhiệm vụ này.",
+  "companionReceiptDateUnknown": "Không xác minh được ngày đầy đủ, hoặc ngày bị mơ hồ.",
+  "companionReceiptItemUnknown": "Không xác minh được mô tả mục rõ ràng.",
+  "companionReceiptAmountUnknown": "Không xác nhận được số tiền hoặc đơn vị tiền tệ.",
+  "companionReceiptKeepOutput": "Giữ thư mục lưu gốc",
+  "companionReceiptPriorResult": "Tìm thấy bảng tính từ thỏa thuận trước; thỏa thuận mới chưa hoàn tất.",
+  "companionLegacyConversation": "Cuộc trò chuyện trước đó (không ghi nhận nhân vật)",
+  "companionScreen": "Xem màn hình cùng mình",
+  "companionScreenHint": "Cô ấy xem màn hình cùng bạn và lên tiếng khi có gì đó làm cô ấy chú ý; bản thân màn hình không được lưu, chỉ vài lời nhận xét gần nhất của cô ấy",
+  "companionScreenNeedsAccess": "Hãy bật dịch vụ trợ năng của điều khiển điện thoại trước, hoặc cho cô ấy ghi màn hình",
+  "companionScreenAllowProjection": "Cho phép ghi màn hình",
+  "companionScreenVision": "Cho phép hình ảnh màn hình",
+  "companionScreenVisionHint": "Hình ảnh được kiểm tra riêng tư bằng nhận dạng văn bản trên thiết bị (OCR) trước, nên tính năng đó phải bật. Tối đa 512 px ở cạnh dài nhất, không bao giờ được lưu",
+  "companionScreenVisionTextOnly": "Cách chụp này chỉ đọc văn bản; hình ảnh cần chụp qua trợ năng với nhận dạng văn bản trên thiết bị được bật",
+  "companionScreenVisionModel": "Mô hình cho hình ảnh màn hình",
+  "companionScreenVisionChoose": "Chọn mô hình nhận được hình ảnh",
+  "companionScreenVisionAvailable": "Mô hình đã chọn nhìn được hình ảnh; hình chỉ được gửi khi nhận dạng văn bản trên thiết bị đang bật và không bao giờ được lưu",
+  "companionScreenVisionChecking": "Đang kiểm tra mô hình đã chọn; hiện chỉ dùng văn bản",
+  "companionScreenVisionUnavailable": "Kết nối hoặc mô hình này không nhận được hình ảnh, nên xem màn hình dùng văn bản",
+  "companionScreenFrequency": "Tần suất cô ấy nói",
+  "companionScreenQuiet": "Yên tĩnh",
+  "companionScreenQuietHint": "Hiếm, chỉ khi cần thiết",
+  "companionScreenNormal": "Bình thường",
+  "companionScreenNormalHint": "Một câu khi có gì đó làm cô ấy chú ý",
+  "companionScreenChatty": "Lắm chuyện",
+  "companionScreenChattyHint": "Nói chuyện với bạn thường xuyên hơn",
+  "companionScreenLive": "Trực tiếp",
+  "@companionScreenLive": {"description": "Highest screen-watching frequency: she keeps watching and may speak several times a minute."},
+  "companionScreenLiveHint": "Cứ tiếp tục xem và có thể lên tiếng vài lần mỗi phút",
+  "@companionScreenLiveHint": {"description": "Subtitle of the Live frequency option."},
+  "companionScreenPerHour": "Số câu nhiều nhất mỗi giờ",
+  "@companionScreenPerHour": {"description": "Caption above the choices for how many times an hour she may speak while watching the screen; quips count too."},
+  "companionScreenPerHourNone": "Không giới hạn",
+  "@companionScreenPerHourNone": {"description": "Default choice: no hourly limit on what she says while watching the screen."},
+  "companionScreenUsageAccess": "Cho cô ấy biết bạn đang dùng ứng dụng nào",
+  "companionScreenCost": "Khoảng ¥{amount} hôm nay",
+  "@companionScreenCost": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNotices": "Cô ấy để ý đến thông báo của bạn",
+  "companionNoticesHint": "Khi một ứng dụng bạn chọn có thông báo, cô ấy sẽ xem và chỉ lên tiếng nếu thấy quan trọng",
+  "companionNoticesNeedsAccess": "Thêm một bước: cho DSH Go đọc thông báo",
+  "companionNoticesAllow": "Cho phép",
+  "companionNoticesApps": "Các ứng dụng cô ấy xem",
+  "companionNoticesAppsEmpty": "Khi đã bật, các ứng dụng gửi thông báo cho bạn sẽ hiện ở đây",
+  "companionNoticesAppCount": "{count, plural, =1{1 trong 7 ngày qua} other{{count} trong 7 ngày qua}}",
+  "@companionNoticesAppCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionNoticesQuiet": "Không có thông báo gần đây",
+  "companionNoticesToday": "{received} thông báo đến hôm nay · cô ấy đã lên tiếng {said, plural, =1{một lần} other{{said} lần}}",
+  "@companionNoticesToday": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "said": {
+        "type": "int"
+      }
+    }
+  },
+  "companionNoticesFooter": "Thông báo được gửi tới mô hình bạn thiết lập cho cô ấy (hiện là DeepSeek), và chỉ từ các ứng dụng bạn chọn. Bản thân nội dung không được lưu, chỉ vài ghi chú cô ấy tạo ra, bạn có thể xem và xóa trên trang ký ức; điện thoại này cũng lưu số lần, mức sử dụng và dấu hiệu để tránh lặp lại. Cô ấy không xem khi điện thoại bị khóa.",
+  "companionNoticesFailed": "Chưa gửi được; thử lại nhé",
+  "companionNoticeLevelOff": "Tắt",
+  "companionNoticeLevelOffHint": "Cô ấy không đọc thông báo của ứng dụng này",
+  "companionNoticeLevelGlance": "Liếc qua",
+  "companionNoticeLevelGlanceHint": "Chỉ để quyết định có báo cho bạn không; quên ngay sau đó",
+  "companionNoticeLevelRemember": "Ghi nhớ",
+  "companionNoticeLevelRememberHint": "Tin đáng lưu, cô ấy ghi lại",
+  "companionMemoryAll": "Tất cả",
+  "companionMemoryFromNotices": "Từ thông báo",
+  "companionMemoryNoticesClear": "Xóa tất cả",
+  "companionMemoryNoticesClearTitle": "Quên những gì cô ấy thấy trong thông báo?",
+  "companionMemoryNoticesClearBody": "Mọi ghi chú cô ấy tạo từ thông báo sẽ bị xóa, và những chuyện đó sẽ không được ghi lại nữa.",
+  "companionPanelCompany": "Bạn đồng hành",
+  "companionPanelHer": "Cô ấy",
+  "companionPanelTalk": "Trò chuyện",
+  "companionPanelMore": "Thêm",
+  "companionDrawerHere": "Luôn ở đây",
+  "companionDrawerRoom": "Phòng bạn đồng hành",
+  "companionTabRoom": "Phòng",
+  "companionTabMemory": "Ký ức",
+  "companionTabTasks": "Việc vặt",
+  "companionTabHer": "Cô ấy",
+  "companionDrawerReminderToday": "Nhắc giờ {time}",
+  "@companionDrawerReminderToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionDrawerReminderTomorrow": "Ngày mai {time}",
+  "@companionDrawerReminderTomorrow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companionDrawerReminderLater": "Nhắc ngày {date}",
+  "@companionDrawerReminderLater": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "companionRawEraseAsk": "Xóa luôn lời gốc — “{quote}”? Không hoàn tác được đâu.",
+  "@companionRawEraseAsk": {
+    "placeholders": {
+      "quote": {
+        "type": "String"
+      }
+    }
+  },
+  "companionRawEraseAskMany": "Xóa luôn lời gốc — “{quote}” và tổng cộng {count} dòng? Không hoàn tác được đâu.",
+  "@companionRawEraseAskMany": {
+    "placeholders": {
+      "quote": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionRawEraseYes": "Xóa",
+  "companionRawEraseNo": "Giữ",
+  "companionRawErased": "Xong, lời gốc cũng biến mất rồi.",
+  "companionRawKept": "Ừ, lời gốc vẫn ở lại.",
+  "companionRawEraseGone": "Lần này muộn rồi; lời gốc vẫn còn ở đây.",
+  "@companionShakeDizzy": {
+    "description": "What she says when the phone is shaken, for any character."
+  },
+  "companionSetupWorkshop": "Tìm một bạn trong Xưởng",
+  "@companionSetupWorkshop": {
+    "description": "On the companion setup screen: open the Workshop on its companions to download one."
+  },
+  "companionRosterTitle": "Các bạn đồng hành",
+  "companionRosterHere": "Đang trong phòng",
+  "companionRosterAdd": "Thêm bạn đồng hành",
+  "companionRosterBring": "Đưa cô ấy vào phòng",
+  "companionRosterRemove": "Xóa khỏi điện thoại này",
+  "companionRosterRemoveConfirm": "Xóa “{name}” khỏi điện thoại này? Tệp của cô ấy sẽ bị xóa; ký ức và lời nhắc vẫn còn.",
+  "@companionRosterTitle": {
+    "description": "Her page's group listing every companion installed on the phone."
+  },
+  "@companionRosterHere": {
+    "description": "Under the companion who is in the room now."
+  },
+  "@companionRosterAdd": {
+    "description": "Row that adds another companion (from a file or the Workshop)."
+  },
+  "@companionRosterBring": {
+    "description": "Switch to this companion: she moves into the room, the current one is kept."
+  },
+  "@companionRosterRemove": {
+    "description": "Delete a kept (not active) companion from the phone."
+  },
+  "@companionRosterRemoveConfirm": {
+    "description": "Confirmation before deleting a kept companion.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

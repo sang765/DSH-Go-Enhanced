@@ -1,0 +1,9 @@
+{
+  "@@locale": "vi",
+  "seamsTitle": "Giao diện trong ứng dụng",
+  "seamsOverlay": "Lớp phủ trò chuyện",
+  "seamsOverlayNote": "Nổi trên trò chuyện và tự nhường chỗ khi bộ nhớ căng",
+  "seamsSidebarPage": "Mục trong thanh bên",
+  "seamsSettingsPage": "Trang Cài đặt plugin",
+  "seamsDetailPage": "Mở rộng trang chi tiết plugin"
+}

@@ -1,0 +1,15 @@
+{
+  "@@locale": "vi",
+  "mediaImageLoading": "Đang tải hình ảnh",
+  "mediaImageReload": "Tải lại hình ảnh",
+  "mediaImageReloadHint": "Đọc lại tệp; không tạo lại và không phát sinh phí tạo nội dung",
+  "mediaVideoNoPoster": "Chạm để phát video",
+  "mediaSavedFilesCount": "Đã lưu {count} tệp vào thư viện",
+  "@mediaSavedFilesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "@@locale": "vi",
+  "mediaVideoLoading": "Đang tải video…",
+  "mediaVideoCannotPlay": "Không thể phát video này tại đây. Hãy thử lại hoặc mở bằng ứng dụng khác.",
+  "mediaVideoUnsupported": "Bản dựng này không hỗ trợ phát video trong ứng dụng. Hãy lưu video hoặc mở bằng ứng dụng khác.",
+  "mediaVideoPlay": "Phát",
+  "mediaVideoPause": "Tạm dừng",
+  "mediaVideoSaveFailed": "Không lưu được video. Hãy thử lại."
+}

@@ -1,0 +1,14 @@
+{
+  "@@locale": "vi",
+  "setupAppearanceTitle": "Chọn giao diện",
+  "setupAppearanceMessage": "Bạn có thể đổi bất cứ lúc nào trong Cài đặt",
+  "setupLightMode": "Chế độ gọn nhẹ",
+  "setupCapsulePreparing": "Đang chuẩn bị runtime",
+  "setupCapsuleProgress": "Runtime {percent}%",
+  "setupCapsuleProgressSemantics": "Đang chuẩn bị runtime, hoàn thành {percent}%",
+  "setupCapsuleReady": "Runtime sẵn sàng",
+  "setupCapsuleFailed": "Cài đặt thất bại",
+  "setupWaitingBody": "Sẽ tự tiếp tục khi sẵn sàng",
+  "setupNotifyWhenDone": "Sẽ có thông báo cho bạn khi xong",
+  "setupAwaitSignIn": "Màn hình đăng nhập DeepSeek sẽ mở khi sẵn sàng"
+}

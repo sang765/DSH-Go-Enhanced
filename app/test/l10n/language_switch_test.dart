@@ -85,6 +85,21 @@ void main() {
     expect(AppLocale.current, AppLocale.zhCN);
   });
 
+  testWidgets('Vietnamese takes over the whole screen at once and is stored', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await pump(tester);
+    expect(find.text('ctx 取消'), findsOneWidget);
+
+    await tester.tap(find.text('Tiếng Việt'));
+    await tester.pumpAndSettle();
+    expect(find.text('ctx ${appL10n.commonCancel}'), findsOneWidget);
+    expect(AppLocale.current, AppLocale.vi);
+    expect(Localizations.localeOf(tester.element(find.byType(_Page))), AppLocale.vi);
+    expect(appL10n.localeTitle, 'Ngôn ngữ');
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString(AppLanguageController.prefsKey), 'vi');
+  });
+
   testWidgets('a stored choice is there from the first frame', (tester) async {
     SharedPreferences.setMockInitialValues({AppLanguageController.prefsKey: 'en'});
     await AppLanguageController.load();

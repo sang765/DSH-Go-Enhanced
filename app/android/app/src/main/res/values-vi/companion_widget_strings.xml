@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 伙伴小屋's home-screen widget (companion/CompanionWidget.kt). The app sends what she is
+     doing and saying in its own language; these are for before it has, and for the picker. -->
+<resources>
+    <string name="companion_widget_label">Phòng bạn đồng hành</string>
+    <string name="companion_widget_description">Cô ấy đang ở trên màn hình chính. Chạm để ghé thăm.</string>
+    <string name="companion_widget_name">Cô gái cá voi</string>
+    <string name="companion_widget_waiting">Đang đợi bạn trong phòng</string>
+    <string name="companion_widget_asleep">Đang ngủ</string>
+</resources>

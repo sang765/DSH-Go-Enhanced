@@ -1,0 +1,40 @@
+{
+  "@@locale": "vi",
+  "mediaConfigKeySaved": "Đã lưu · chưa xác minh",
+  "mediaConfigKeyUnknown": "Không có trạng thái",
+  "mediaConfigKeyNote": "Sự hiện diện của khóa do máy chủ báo cáo. Việc lưu khóa không xác minh được xác thực hay quyền truy cập mô hình.",
+  "mediaConfigConsumers": "Các dịch vụ phương tiện dùng khóa này: {services}. Thay đổi hoặc xóa khóa sẽ ảnh hưởng đến tất cả; các tích hợp khác trên máy chủ cũng có thể dùng khóa này.",
+  "mediaConfigCheck": "Kiểm tra cấu hình đã lưu",
+  "mediaConfigCheckNote": "Chỉ là ảnh chụp cục bộ; không gửi yêu cầu tới provider hay tính phí tạo nội dung. Không xác minh khóa, kết nối, số dư, quyền truy cập mô hình hay khu vực. Máy chủ vẫn là nơi quyết định cấu hình được chấp nhận.",
+  "mediaConfigCheckReady": "Không phát hiện vấn đề cấu hình cục bộ",
+  "mediaConfigCheckMissingKey": "Máy chủ chưa báo cáo khóa nào được lưu.",
+  "mediaConfigCheckModels": "Chưa chọn mô hình nào, hoặc một số mô hình đã chọn bị thiếu hoặc dùng giao thức khác.",
+  "mediaConfigCheckDisabled": "Dịch vụ này đang tắt.",
+  "mediaConfigUrlInvalid": "Nhập gốc API HTTPS có tên máy chủ, không chứa thông tin xác thực, truy vấn, đoạn neo hay khoảng trắng.",
+  "mediaConfigUrlEndpoint": "Đây có vẻ là một điểm cuối của yêu cầu. Hãy nhập gốc API thay thế; máy chủ sẽ tự nối đường dẫn yêu cầu vào.",
+  "mediaConfigUrlRoot": "Giao thức này chỉ cần nguồn gốc (https://host), không có đường dẫn API.",
+  "mediaConfigUrlHint": "Nhập gốc API, không phải điểm cuối tạo nội dung. Các gốc tương thích OpenAI giữ nguyên tiền tố (ví dụ /v1).",
+  "mediaConfigPreview": "Xem trước yêu cầu tạo",
+  "mediaConfigPreviewNote": "Chỉ cho yêu cầu tạo nội dung; yêu cầu chỉnh sửa và kiểm tra trạng thái có thể dùng đường dẫn khác. Bản xem trước không chứng minh được kết nối hay việc máy chủ chấp nhận.",
+  "mediaConfigPreviewUnavailable": "Không có đường dẫn yêu cầu trong danh mục của máy chủ này.",
+  "mediaConfigTargetTitle": "Dùng lại khóa ở một mục tiêu khác?",
+  "mediaConfigTargetBody": "Mục tiêu thay đổi từ {before} sang {after}. Các yêu cầu sau này có thể gửi khóa được tham chiếu tới mục tiêu mới. Chỉ tiếp tục nếu bạn tin tưởng mục tiêu này. Máy chủ vẫn sẽ kiểm tra thay đổi.",
+  "mediaConfigTargetConfirm": "Tin tưởng mục tiêu và tiếp tục",
+  "@mediaConfigConsumers": {
+    "placeholders": {
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "@mediaConfigTargetBody": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  }
+}

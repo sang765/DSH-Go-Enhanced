@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_system_start_attempted">Đã thử %1$s. Hãy kiểm tra màn hình thực tế; lệnh hệ thống trả về không có nghĩa là đã hoàn tất.</string>
+    <string name="phone_system_start_rejected">Đã thử %1$s nhưng lệnh hệ thống thất bại. Hãy kiểm tra trạng thái thực tế trước khi thử lại.</string>
+    <string name="phone_system_review_notice">Hãy kiểm tra xem thao tác ban đầu đã hoàn tất chưa. Nếu chưa, bạn tự làm xong rồi chạm Tiếp tục. DSH sẽ không gửi lại yêu cầu cũ.</string>
+    <string name="phone_system_review_unavailable">Không thể kiểm tra thủ công lúc này. Yêu cầu ban đầu đã được thử và sẽ không lặp lại; hãy xem trực tiếp màn hình đích.</string>
+    <string name="phone_system_review_timeout">Kiểm tra thủ công quá thời gian. Kết quả thực của thao tác ban đầu vẫn chưa rõ; hãy tự kiểm tra trước khi gửi yêu cầu tiếp.</string>
+    <string name="phone_system_review_continued">Bạn đã chạm Tiếp tục. Hãy dựa vào màn hình hiện tại để kiểm tra trạng thái; yêu cầu ban đầu không được gửi lại.</string>
+    <string name="phone_system_handler_unconfirmed">Lần đọc màn hình sau đó không xác nhận ứng dụng xử lý dự kiến đang ở trước; thao tác sẽ không lặp lại.</string>
+    <string name="phone_system_attempt_stopped">%1$s (đã thử; sau đó đã dừng)</string>
+    <string name="phone_system_choose_handler">Chọn một ứng dụng</string>
+    <string name="phone_system_unknown_app">Ứng dụng không xác định</string>
+    <string name="phone_system_confirm_unknown">Không xác định được ứng dụng xử lý. Cho phép thao tác này (%1$s)?</string>
+    <string name="phone_system_intent_unavailable">Không chuẩn bị được thao tác hệ thống này. Không có yêu cầu nào được gửi.</string>
+</resources>

@@ -1,0 +1,11 @@
+{
+  "@@locale": "vi",
+  "fileImageName": "hình ảnh",
+  "fileSharedText": "Văn bản đã chia sẻ.txt",
+  "fileChatFallback": "trò chuyện",
+  "fileUploadToHost": "Gửi tệp tới máy tính",
+  "fileUploadToHostHint": "Vào workspace của cuộc trò chuyện này trên máy tính, không nén",
+  "fileUploadProgress": "Đang gửi {done}/{total}: {name}",
+  "fileUploadDone": "Đã gửi tới máy tính: {names}",
+  "fileUploadFailed": "Không gửi được tới máy tính"
+}

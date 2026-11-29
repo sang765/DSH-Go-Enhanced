@@ -1,0 +1,8 @@
+{
+  "@@locale": "vi",
+  "phoneRuntimeUpgradeBase": "Không thể xác nhận engine mới tương thích với môi trường Linux của bạn, nên bản cập nhật đã dừng lại. Môi trường và các công cụ đã cài đặt không bị xóa. Hãy sao lưu đầy đủ và liên hệ người bảo trì để di chuyển; không đặt lại hay gỡ cài đặt ứng dụng.",
+  "phoneRuntimeUpgradeManifest": "Không thể xác định an toàn tệp kê khai cập nhật runtime. Bản cập nhật đã dừng và môi trường của bạn vẫn được giữ nguyên. Hãy kiểm tra APK và liên hệ người bảo trì; không đặt lại môi trường.",
+  "phoneRuntimeUpgradeInterrupted": "Việc nâng cấp runtime chưa hoàn tất. Dữ liệu và trạng thái khôi phục của bạn vẫn được giữ lại. Hãy thử cài đặt lại. Nếu vẫn thất bại, hãy xuất nhật ký chẩn đoán và liên hệ người bảo trì; không đặt lại hay xóa các thư mục khôi phục.",
+  "phoneRuntimeUpgradeSymlink": "Một đường dẫn hệ thống đã bị thay bằng liên kết tùy chỉnh, nên không thể cập nhật môi trường một cách an toàn. Môi trường của bạn vẫn được giữ lại. Hãy sao lưu và liên hệ người bảo trì.",
+  "phoneRuntimeUpgradeRunning": "Chưa xác nhận engine hay tiến trình còn sót đã dừng hẳn. Bản cập nhật chưa bắt đầu. Hãy dừng engine cục bộ và đợi dọn dẹp xong rồi thử lại; không đặt lại môi trường."
+}

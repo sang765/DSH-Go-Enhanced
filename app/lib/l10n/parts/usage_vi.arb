@@ -1,0 +1,15 @@
+{
+  "@@locale": "vi",
+  "usageStatsTitle": "Gửi thống kê sử dụng ẩn danh",
+  "usageStatsSection": "Cải thiện DSH Go Enhanced",
+
+  "usageStatsFooter": "Công tắc này điều khiển số liệu thống kê riêng của dsh-go: số lượt dùng tính năng (bao gồm tin nhắn trong tavern, lượt vào phòng bạn đồng hành và cuộc gọi thoại), số token mà mô hình báo cáo trong câu trả lời, phiên bản, hãng sản xuất và mẫu điện thoại, cùng phiên bản hệ thống. Không chứa trò chuyện, thẻ nhân vật, tệp hay tài khoản nào, và không ảnh hưởng đến số liệu của Google ML Kit SDK.",
+  "usageNoticeBody": "Không chứa trò chuyện hay thông tin cá nhân.\nTắt bất cứ lúc nào.",
+  "usageUpgradeNotice": "Mới: thống kê sử dụng ẩn danh, để giúp cải thiện DSH Go Enhanced.\nKhông chứa trò chuyện hay thông tin cá nhân.",
+
+  "usageV4Welcome": "Số lượt dùng và token mỗi ngày. Không chứa trò chuyện. Tắt bất cứ lúc nào.",
+  "usageV4Notice": "Thống kê ẩn danh tóm tắt kết quả tính năng, mức dùng mô hình và các lần thoát bất thường. Không chứa trò chuyện.",
+  "usageUpgradeLearn": "Tìm hiểu thêm",
+  "usageUpgradeOff": "Tắt",
+  "usageStatsAndroidFooter": "Thống kê ẩn danh báo cáo cách một số tính năng được dùng (không chứa trò chuyện, tệp hay thông tin tài khoản). Khi tắt, Android chỉ thu thập dữ liệu hoạt động hàng ngày."
+}

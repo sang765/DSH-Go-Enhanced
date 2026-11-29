@@ -1,0 +1,164 @@
+{
+  "@@locale": "vi",
+  "plugViewInvalid": "Giao diện plugin bị lỗi",
+  "plugViewEmpty": "Chưa có dữ liệu",
+  "plugViewImageUnavailable": "Không hiển thị được ảnh",
+  "plugViewUnavailableList": "Không hiển thị được danh sách",
+  "plugViewUnavailableKeyValue": "Không hiển thị được chi tiết",
+  "plugViewUnavailableProgress": "Không hiển thị được tiến trình",
+  "plugViewUnavailableTable": "Không hiển thị được bảng",
+  "plugViewUnavailableActions": "Không hiển thị được các nút",
+  "plugViewFrom": "Từ {name}",
+  "@plugViewFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewUnknownTone": "Tông màu {value} không rõ, đã bỏ qua; có sẵn: good, warn, bad, info, muted",
+  "@plugViewUnknownTone": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewBadActionId": "ID hành động {value} không hợp lệ; phần tử này không thể chạm được",
+  "@plugViewBadActionId": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewBadAction": "Hành động phải là chuỗi id hoặc {shape}; đã bỏ qua",
+  "@plugViewBadAction": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewArgsLimit": "Đối số hành động vượt quá {limit, plural, =1{1 byte} other{{limit} byte}}; đã bỏ qua",
+  "@plugViewArgsLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewUnknownIcon": "Biểu tượng {value} không rõ; dùng biểu tượng mặc định",
+  "@plugViewUnknownIcon": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewExpectedItems": "Dự kiến một mảng gồm {shape}",
+  "@plugViewExpectedItems": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewSkippedItem": "Dự kiến {shape}; đã bỏ qua phần tử",
+  "@plugViewSkippedItem": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewBadMax": "max phải là số lớn hơn 0; dùng 100",
+  "plugViewColumnLimit": "{first, plural, =1{1 cột} other{{first} cột}}, vượt quá giới hạn {second}",
+  "@plugViewColumnLimit": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "second": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewFirstColumns": "Chỉ hiện {limit, plural, =1{1 cột} other{{limit} cột}} đầu tiên",
+  "@plugViewFirstColumns": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewFirstRows": "Chỉ hiện {limit, plural, =1{1 dòng} other{{limit} dòng}} đầu tiên",
+  "@plugViewFirstRows": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewOnePrimary": "Một giao diện có tối đa một nút chính; nút này được vẽ dạng thường",
+  "plugViewBadImageSource": "Ảnh cần một tài nguyên plugin (asset:<path>, png, jpg, webp hoặc gif) hoặc URL data:image/…",
+  "plugViewBadAspect": "aspect phải là số từ 0.25 đến 4; đã bỏ qua",
+  "plugViewImageTooLarge": "Ảnh data: vượt quá {limit, plural, =1{1 byte} other{{limit} byte}}",
+  "@plugViewImageTooLarge": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewImageDecode": "Không giải mã được ảnh (chỉ PNG, JPEG, WebP hoặc GIF)",
+  "plugViewImagePixels": "Ảnh vượt quá giới hạn kích thước: 4096 mỗi cạnh, tổng 4 triệu điểm ảnh",
+  "plugViewTooDeep": "JSON lồng sâu hơn {limit, plural, =1{1 cấp} other{{limit} cấp}}",
+  "@plugViewTooDeep": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "plugViewV2Content": "Nội dung plugin",
+  "plugViewVersionFallback": "Không hỗ trợ phiên bản giao diện {version}; dùng giao diện tương thích",
+  "@plugViewVersionFallback": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewStyleInvalid": "Kiểu không hợp lệ; dự kiến {values}",
+  "@plugViewStyleInvalid": {
+    "placeholders": {
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewStyleReserved": "Kiểu hiển thị này được dành riêng cho ứng dụng; đã bỏ qua",
+  "plugViewStyleContainerOnly": "Kiểu này chỉ dùng được trên stack và row",
+  "plugViewStyleTextOnly": "Kiểu này chỉ dùng được trên text, metric và callout",
+  "plugViewContrastAdjusted": "{mode}: {before} đã điều chỉnh thành {after}, độ tương phản ít nhất {minimum}:1",
+  "@plugViewContrastAdjusted": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      },
+      "minimum": {
+        "type": "String"
+      }
+    }
+  },
+  "plugViewRichLimit": "Văn bản có định dạng vượt quá giới hạn; đã cắt bớt",
+  "plugViewBadTrend": "trend nhận 2–{max} số (cho phép null); đã bỏ qua",
+  "plugViewGalleryPicture": "Ảnh {index}"
+}
