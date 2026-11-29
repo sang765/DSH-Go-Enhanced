@@ -4,6 +4,7 @@
 
 import 'package:dsh_app/ui/chat/long_paste.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show TextEditingController;
 import 'package:flutter_test/flutter_test.dart';
 
 TextEditingValue _value(String text, {int? caret}) =>
@@ -46,7 +47,7 @@ void main() {
     });
 
     test('shared surrogate halves stay with the inserted run', () {
-      final pasted = '😁' + ('x' * (longPasteChars + 1));
+      final pasted = '😁${'x' * (longPasteChars + 1)}';
       final before = 'A😀B';
       final after = 'A😀$pasted' 'B';
       final detected = longPasteInsertion(_value(before, caret: 3), _value(after, caret: 3 + pasted.length));
@@ -72,7 +73,7 @@ void main() {
     });
 
     test('surrogate pairs around the paste are kept intact', () {
-      final pasted = '🐳' + ('c' * longPasteChars);
+      final pasted = '🐳${'c' * longPasteChars}';
       expect(longPasteInsertion(_value('🐳'), _value('🐳$pasted')), pasted);
     });
   });

@@ -3,7 +3,8 @@
 // a keyboard's own clipboard commit arrive as one editor update, so this reads
 // the edit itself instead of peeking at the clipboard.
 
-import 'package:flutter/services.dart' show TextEditingController, TextEditingValue;
+import 'package:flutter/services.dart' show TextEditingValue;
+import 'package:flutter/widgets.dart' show TextEditingController;
 
 /// Either limit turns a paste into a file: the chat box should stay short even
 /// when a pasted block is only a few hundred characters across many lines.
@@ -60,9 +61,7 @@ String? longPasteInsertion(
 /// Watches the composer for a long paste and hands the text to [onPaste].
 /// The text is taken back out only when the callback kept it as a file.
 class LongPasteWatcher {
-  LongPasteWatcher(this._input, {required bool Function(String text, TextEditingValue before) onPaste})
-    : _onPaste = onPaste,
-      _last = _input.value {
+  LongPasteWatcher(this._input, {required this._onPaste}) : _last = _input.value {
     _input.addListener(_changed);
   }
 

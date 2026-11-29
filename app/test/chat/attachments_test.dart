@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:dsh_app/l10n/l10n.dart';
 import 'package:dsh_app/state/attachments.dart';
 import 'package:dsh_app/state/chat_state.dart';
@@ -146,7 +144,7 @@ void main() {
       await pumpScreen(tester, harness);
       final field = tester.widget<TextField>(find.byType(TextField)).controller!;
       await tester.enterText(find.byType(TextField), 'keep REPLACE keep');
-      field.selection = const TextSelection(start: 5, end: 13);
+      field.selection = const TextSelection(baseOffset: 5, extentOffset: 13);
       await tester.pump();
 
       final pasted = 'z' * (longPasteChars + 1);
