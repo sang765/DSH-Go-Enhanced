@@ -43,7 +43,18 @@ void main() {
     await mount(tester);
     await enter(tester, '/');
     final slot = tester.element(find.byType(SlashPalette)).findAncestorWidgetOfExactType<LayoutId>()!.id;
-    await enter(tester, '字' * 2048);
+    // A long *ordinary* draft: one character at a time, so nothing looks
+    // like a single bulk paste to the composer.
+    await enter(tester, '');
+    final typed = StringBuffer();
+    for (var i = 0; i < 2048; i++) {
+      typed.write('字');
+      final text = typed.toString();
+      tester.testTextInput.updateEditingValue(
+        TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length)),
+      );
+    }
+    await pumpFrames(tester, 3);
     final controller = input(tester);
     var builds = 0;
     final previous = debugOnRebuildDirtyWidget;

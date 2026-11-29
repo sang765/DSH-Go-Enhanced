@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:gpt_markdown/gpt_markdown.dart' show InlinePattern;
 
 import '../../../l10n/l10n.dart';
+import '../../../state/compose_inbox.dart' show withoutPastedBlocks;
 import '../../../state/composer_quote.dart' show splitQuote;
 import '../../common/expand_reveal.dart';
 import '../../theme/app_icons.dart';
@@ -152,7 +153,9 @@ class _UserBubbleState extends State<UserBubble> {
     // line): the description is the bubble, the parameters a small line under
     // the bubble; the header itself is for the host's plugin.
     final generate = GenerateHeader.parse(widget.text);
-    final shown = generate?.description ?? widget.text;
+    // The model still gets the full text (and copy/edit keep it in _shown);
+    // only the bubble hides the pasted block, whose file chip is right above.
+    final shown = withoutPastedBlocks(generate?.description ?? widget.text);
     final (:quote, :body) = splitQuote(shown);
     final interactive = widget.pendingLabel == null;
     final markdown = !_raw && looksLikeMarkdown(body);

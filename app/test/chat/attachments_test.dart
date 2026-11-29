@@ -1,12 +1,14 @@
-import 'dart:typed_data';
-
+import 'package:dsh_app/l10n/l10n.dart';
 import 'package:dsh_app/state/attachments.dart';
 import 'package:dsh_app/state/chat_state.dart';
+import 'package:dsh_app/state/compose_inbox.dart' show copiedTextFileName, numberedFileName;
 import 'package:dsh_app/ui/chat/chat_screen.dart';
+import 'package:dsh_app/ui/chat/long_paste.dart' show longPasteChars;
 import 'package:dsh_app/ui/chat/empty_state.dart';
 import 'package:dsh_app/ui/chat/widgets/attachments.dart';
 import 'package:dsh_app/ui/theme/app_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/harness.dart';
@@ -77,6 +79,100 @@ void main() {
       expect(find.byType(ComposerTray), findsOneWidget);
       expect(find.text('notes.md'), findsOneWidget);
       expect(find.text('MD · 5 B'), findsOneWidget);
+    });
+
+    testWidgets('a long paste waits in the tray as a copied-text file', (tester) async {
+      final harness = ChatHarness(session: 's1');
+      await pumpScreen(tester, harness);
+      final field = tester.widget<TextField>(find.byType(TextField)).controller!;
+      // A system long-press Paste and a keyboard clipboard both commit the
+      // whole text in one editor update, which is what setting the value does.
+      final pasted = 'log line\n' * ((longPasteChars ~/ 9) + 1);
+      field.value = TextEditingValue(text: pasted, selection: TextSelection.collapsed(offset: pasted.length));
+      await pumpFrames(tester);
+
+      expect(field.text, isEmpty);
+      expect(find.byType(ComposerTray), findsOneWidget);
+      expect(find.text(copiedTextFileName), findsOneWidget);
+      expect(harness.controllers['s1']!.sentAttachments, isEmpty);
+
+      // The toast offers a way back: plain text in the editor, no attachment.
+      // Invoke the action directly: the snack-bar label is not hit-testable
+      // at its centre in this layout.
+      tester
+          .widget<SnackBarAction>(
+            find.byWidgetPredicate((w) => w is SnackBarAction && w.label == appL10n.chatPasteAsText),
+          )
+          .onPressed();
+      await pumpFrames(tester);
+      expect(find.byType(ComposerTray), findsNothing);
+      expect(field.text, pasted);
+    });
+
+    testWidgets('a pasted file sends its text with the message, not just a handle', (tester) async {
+      final harness = ChatHarness(session: 's1');
+      await pumpScreen(tester, harness);
+      final field = tester.widget<TextField>(find.byType(TextField)).controller!;
+      await tester.enterText(find.byType(TextField), 'đọc giúp');
+      final pasted = 'log line\n' * ((longPasteChars ~/ 9) + 1);
+      field.value = TextEditingValue(text: pasted, selection: TextSelection.collapsed(offset: pasted.length));
+      await pumpFrames(tester);
+
+      await tester.tap(find.byIcon(AppIcons.send));
+      await pumpFrames(tester);
+      final sent = harness.controllers['s1']!.sent.single;
+      expect(sent, contains('đọc giúp'));
+      expect(sent, contains('[Pasted text "'));
+      expect(sent, contains(pasted));
+
+      // The prompt carries it for the model, but the bubble stays short: the
+      // file card above it is the visible representation.
+      expect(find.text(pasted), findsNothing);
+      expect(find.textContaining('[Pasted text'), findsNothing);
+    });
+
+    testWidgets('two long pastes get different file names', (tester) async {
+      final harness = ChatHarness(session: 's1');
+      await pumpScreen(tester, harness);
+      final field = tester.widget<TextField>(find.byType(TextField)).controller!;
+      final pasted = 'q' * (longPasteChars + 1);
+      field.value = TextEditingValue(text: pasted, selection: TextSelection.collapsed(offset: pasted.length));
+      await pumpFrames(tester);
+      field.value = TextEditingValue(text: pasted, selection: TextSelection.collapsed(offset: pasted.length));
+      await pumpFrames(tester);
+
+      expect(find.text(copiedTextFileName), findsOneWidget);
+      expect(find.text(numberedFileName(copiedTextFileName, 2)), findsOneWidget);
+    });
+
+    testWidgets('pasting over a selection can be undone to that selection', (tester) async {
+      final harness = ChatHarness(session: 's1');
+      await pumpScreen(tester, harness);
+      final field = tester.widget<TextField>(find.byType(TextField)).controller!;
+      await tester.enterText(find.byType(TextField), 'keep REPLACE keep');
+      field.selection = const TextSelection(baseOffset: 5, extentOffset: 12);
+      await tester.pump();
+
+      final pasted = 'z' * (longPasteChars + 1);
+      field.value = TextEditingValue(
+        text: 'keep $pasted keep',
+        selection: TextSelection.collapsed(offset: 5 + pasted.length),
+      );
+      await pumpFrames(tester);
+      // Taking the paste back out restores the text and selection from before
+      // it, including the words the paste had covered.
+      expect(field.text, 'keep REPLACE keep');
+
+      // Invoke the action directly: the snack-bar label is not hit-testable
+      // at its centre in this layout.
+      tester
+          .widget<SnackBarAction>(
+            find.byWidgetPredicate((w) => w is SnackBarAction && w.label == appL10n.chatPasteAsText),
+          )
+          .onPressed();
+      await pumpFrames(tester);
+      expect(field.text, 'keep $pasted keep');
+      expect(field.selection, TextSelection.collapsed(offset: 5 + pasted.length));
     });
 
     testWidgets('an attachment alone can be sent, and the tray empties', (tester) async {

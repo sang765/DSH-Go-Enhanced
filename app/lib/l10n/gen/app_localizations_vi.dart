@@ -5124,6 +5124,14 @@ class L10nVi extends L10n {
   }
 
   @override
+  String get chatPasteAsText => 'Dán dạng text';
+
+  @override
+  String chatPastedAsFile(String name) {
+    return 'Văn bản đã dán dài được đính kèm thành $name';
+  }
+
+  @override
   String chatArtifactSemantics(String name, String description) {
     return '$name, $description';
   }
@@ -10686,6 +10694,9 @@ class L10nVi extends L10n {
 
   @override
   String get fileSharedText => 'Văn bản đã chia sẻ.txt';
+
+  @override
+  String get fileCopiedText => 'Nội Dung Được Sao Chép.txt';
 
   @override
   String get fileChatFallback => 'trò chuyện';

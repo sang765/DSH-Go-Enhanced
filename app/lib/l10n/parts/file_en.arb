@@ -1,6 +1,7 @@
 {
   "fileImageName": "image",
   "fileSharedText": "Shared text.txt",
+  "fileCopiedText": "Copied Text.txt",
   "fileChatFallback": "chat",
   "fileUploadToHost": "Send files to the computer",
   "fileUploadToHostHint": "Into this conversation’s workspace on the computer, uncompressed",

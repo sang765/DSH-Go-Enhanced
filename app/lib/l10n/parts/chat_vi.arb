@@ -323,5 +323,7 @@
   "chatGoalStateSemantics": "Mục tiêu, {objective}, {state}",
   "chatTodoItemSemantics": "{content}, {state}",
   "chatMentionSemantics": "{kind}: {label}",
-  "chatArtifactSemantics": "{name}, {description}"
+  "chatArtifactSemantics": "{name}, {description}",
+  "chatPastedAsFile": "Văn bản đã dán dài được đính kèm thành {name}",
+  "chatPasteAsText": "Dán dạng text"
 }

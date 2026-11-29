@@ -22,10 +22,20 @@ import 'connection_state.dart';
 /// upload on hosts that support it) and referenced by its receipt. Which one
 /// is decided from the bytes, not the file name.
 class DraftAttachment {
-  DraftAttachment({required this.name, required this.bytes, this.mediaType}) : id = _nextId++;
+  DraftAttachment({required this.name, required this.bytes, this.mediaType, this.pastedText = false})
+    : id = _nextId++;
 
   factory DraftAttachment.sniff(String name, Uint8List bytes) =>
       DraftAttachment(name: name, bytes: bytes, mediaType: inlineImageType(bytes));
+
+  /// Text pasted into the composer: the model gets it inline with the message,
+  /// not only a file handle it would have to open with a tool. Still a file in
+  /// the tray, so the original text is kept verbatim in the workspace too.
+  factory DraftAttachment.pastedText(String name, String text) => DraftAttachment(
+    name: name,
+    bytes: Uint8List.fromList(utf8.encode(text)),
+    pastedText: true,
+  );
 
   static int _nextId = 0;
 
@@ -36,6 +46,10 @@ class DraftAttachment {
 
   /// Set for inline images; null for files.
   final String? mediaType;
+
+  /// True only for the file made from a long paste, whose text is also put
+  /// into the message body so the model sees it without opening the file.
+  final bool pastedText;
 
   bool get isImage => mediaType != null;
   int get size => bytes.length;

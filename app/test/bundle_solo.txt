@@ -11,6 +11,7 @@ test/runtime/runtime_controller_test.dart
 test/companion/companion_session_tools_test.dart
 test/settings/voice_model_card_test.dart
 test/settings/voice_settings_test.dart
+test/chat/stop_reconnect_test.dart
 test/share/share_card_golden_test.dart
 test/terminal/terminal_geometry_test.dart
 test/terminal/terminal_golden_test.dart

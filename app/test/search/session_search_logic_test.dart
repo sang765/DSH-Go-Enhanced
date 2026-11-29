@@ -4,6 +4,7 @@
 
 import 'dart:async';
 
+import 'package:dsh_app/state/compose_inbox.dart' show pastedTextPrompt;
 import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/session_search.dart';
 import 'package:dsh_app/state/sessions_state.dart';
@@ -685,6 +686,25 @@ void main() {
       expect(page.items.map((h) => h.sessionId), ['s1', 's2', 's3']);
       expect(page.items.first.snippet, contains('Shizuku'));
       expect(page.hasMore, isFalse);
+    });
+
+    test('a term found only inside a pasted block still shows in the snippet', () {
+      final s = searchSession('s', 'title', DateTime(2026, 10, 20));
+      final block = pastedTextPrompt('x.txt', 'zebra log');
+      final corpus = <String, SessionSearchCorpusEntry>{
+        's': SessionSearchCorpusEntry(userMessages: ['đọc giúp\n\n$block']),
+      };
+      final hit = searchSessionCorpus('zebra', [s], corpus).items.single;
+      expect(hit.snippet, contains('zebra'));
+      // A term in the person's own words still gets the clean excerpt.
+      final own = searchSessionCorpus('đọc', [s], corpus).items.single;
+      expect(own.snippet, contains('đọc'));
+      expect(own.snippet, isNot(contains('[Pasted text')));
+      // Terms arrive already folded: an uppercase accented query still takes
+      // the clean branch instead of dragging the pasted block into the snippet.
+      final upper = searchSessionCorpus('ĐỌC', [s], corpus).items.single;
+      expect(upper.snippet, contains('đọc'));
+      expect(upper.snippet, isNot(contains('[Pasted text')));
     });
 
     testWidgets('HostContentSearch falls back to user corpus when Host SQLite index is disabled', (tester) async {

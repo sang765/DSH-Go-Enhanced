@@ -763,6 +763,15 @@
       }
     }
   },
+  "chatPasteAsText": "按文本粘贴",
+  "chatPastedAsFile": "粘贴的长文本已作为 {name} 附加",
+  "@chatPastedAsFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "chatArtifactSemantics": "{name}，{description}",
   "@chatArtifactSemantics": {
     "placeholders": {

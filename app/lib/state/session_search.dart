@@ -17,12 +17,23 @@ import 'package:flutter/services.dart' show TextEditingValue;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../share_code/guest_fs.dart';
+import 'compose_inbox.dart' show withoutPastedBlocks;
 import 'connection_state.dart';
 import 'hosts_state.dart';
 import 'sessions_state.dart';
 
 /// One Host content hit: the session and a plain-text excerpt around the match.
 typedef ContentHit = ({String sessionId, String snippet});
+
+/// Matching uses the full message, but the excerpt must not show a 64k pasted
+/// block. Fall back to raw text when the stripped version has no search term
+/// (the match may live inside the paste), or when it is empty altogether.
+String _searchPreview(String text, List<String> terms) {
+  final shown = withoutPastedBlocks(text);
+  if (shown.isEmpty || terms.isEmpty) return shown.isEmpty ? text : shown;
+  final folded = foldForSearch(shown);
+  return terms.any(folded.contains) ? shown : text;
+}
 
 /// A half-open UTF-16 range `[start, end)` in the original text.
 typedef MatchRange = ({int start, int end});
@@ -664,7 +675,7 @@ bool _isLowSurrogate(int unit) => unit >= 0xDC00 && unit <= 0xDFFF;
   return (
     items: [
       for (final hit in hits.take(limit))
-        (sessionId: hit.session.sessionId, snippet: buildSearchSnippet(hit.text, distinctTerms)),
+        (sessionId: hit.session.sessionId, snippet: buildSearchSnippet(_searchPreview(hit.text, distinctTerms), distinctTerms)),
     ],
     hasMore: hasMore,
   );
