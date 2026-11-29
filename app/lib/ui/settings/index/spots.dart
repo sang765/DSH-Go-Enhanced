@@ -99,6 +99,7 @@ enum SettingsPageId {
   pluginInventory,
   allFeatures,
   diagnostics,
+  nativeLog,
   about,
   account,
 }
@@ -665,6 +666,13 @@ final _pages = <SettingsPageMeta>[
     group: _help,
     keywords: (l) => l.searchKwDiagnostics,
     links: const ['diagnostics'],
+  ),
+  SettingsPageMeta(
+    SettingsPageId.nativeLog,
+    title: (l) => l.nativeLogTitle,
+    group: _help,
+    keywords: (l) => l.searchKwNativeLog,
+    links: const ['native-log'],
   ),
   SettingsPageMeta(
     SettingsPageId.about,
@@ -1281,6 +1289,13 @@ abstract final class Spots {
     title: (l) => l.hubSettingsLicenses,
     keywords: (l) => l.searchKwLicenses,
   );
+  static final nativeLog = SettingSpot(
+    'native-log',
+    page: SettingsPageId.about,
+    title: (l) => l.nativeLogTileTitle,
+    keywords: (l) => l.searchKwNativeLog,
+    opens: SettingsPageId.nativeLog,
+  );
 }
 
 final _rows = <SettingSpot>[
@@ -1366,4 +1381,5 @@ final _rows = <SettingSpot>[
   Spots.updateAuto,
   Spots.star,
   Spots.licenses,
+  Spots.nativeLog,
 ];

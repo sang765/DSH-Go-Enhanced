@@ -17,6 +17,7 @@ import '../star/star_prompt_dialog.dart' show openStarProject;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import '../update/update_tiles.dart';
+import 'native_app_log_page.dart';
 import 'settings_widgets.dart';
 
 /// The installed version as the app shows it: `0.9.6 (10271234)`.
@@ -71,6 +72,21 @@ class AboutPage extends ConsumerWidget {
                 applicationVersion: version,
                 applicationIcon: const Padding(padding: EdgeInsets.all(12), child: BrandMark(size: 56, tile: true)),
                 applicationLegalese: AppInfo.disclaimer,
+              ),
+            ),
+          ],
+        ),
+        _AboutHeader(title: l10n.hubDeveloperOptions),
+        SettingsSection(
+          children: [
+            SettingsTile(
+              icon: AppIcons.diagnostics,
+              tint: SettingsHues.help,
+              spot: Spots.nativeLog,
+              title: l10n.nativeLogTileTitle,
+              subtitle: l10n.nativeLogTileSubtitle,
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const NativeAppLogPage()),
               ),
             ),
           ],

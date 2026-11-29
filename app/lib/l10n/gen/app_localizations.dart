@@ -23567,6 +23567,137 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'启动时进入'**
   String get modeStartup;
+  /// No description provided for @hubDeveloperOptions.
+  ///
+  /// In zh, this message translates to:
+  /// **'开发者选项'**
+  String get hubDeveloperOptions;
+
+  /// No description provided for @nativeLogTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'原生应用调试日志'**
+  String get nativeLogTitle;
+
+  /// No description provided for @nativeLogTileTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'原生应用调试日志'**
+  String get nativeLogTileTitle;
+
+  /// No description provided for @nativeLogTileSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'本应用自己的日志与错误'**
+  String get nativeLogTileSubtitle;
+
+  /// No description provided for @searchKwNativeLog.
+  ///
+  /// In zh, this message translates to:
+  /// **'原生应用, 调试日志, logcat, 开发者, 筛选, 错误'**
+  String get searchKwNativeLog;
+
+  /// No description provided for @nativeLogLevelAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部'**
+  String get nativeLogLevelAll;
+
+  /// No description provided for @nativeLogLevelDebug.
+  ///
+  /// In zh, this message translates to:
+  /// **'调试'**
+  String get nativeLogLevelDebug;
+
+  /// No description provided for @nativeLogLevelInfo.
+  ///
+  /// In zh, this message translates to:
+  /// **'信息'**
+  String get nativeLogLevelInfo;
+
+  /// No description provided for @nativeLogLevelWarning.
+  ///
+  /// In zh, this message translates to:
+  /// **'警告'**
+  String get nativeLogLevelWarning;
+
+  /// No description provided for @nativeLogLevelError.
+  ///
+  /// In zh, this message translates to:
+  /// **'错误'**
+  String get nativeLogLevelError;
+
+  /// No description provided for @nativeLogSearchHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索日志内容或来源标签'**
+  String get nativeLogSearchHint;
+
+  /// No description provided for @nativeLogCopy.
+  ///
+  /// In zh, this message translates to:
+  /// **'复制'**
+  String get nativeLogCopy;
+
+  /// No description provided for @nativeLogExport.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出'**
+  String get nativeLogExport;
+
+  /// No description provided for @nativeLogShare.
+  ///
+  /// In zh, this message translates to:
+  /// **'分享'**
+  String get nativeLogShare;
+
+  /// No description provided for @nativeLogClear.
+  ///
+  /// In zh, this message translates to:
+  /// **'清空'**
+  String get nativeLogClear;
+
+  /// No description provided for @nativeLogEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂时没有日志。使用应用后再打开此页。'**
+  String get nativeLogEmpty;
+
+  /// No description provided for @nativeLogCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 行'**
+  String nativeLogCount(int count);
+
+  /// No description provided for @nativeLogCopied.
+  ///
+  /// In zh, this message translates to:
+  /// **'已复制 {count} 行'**
+  String nativeLogCopied(int count);
+
+  /// No description provided for @nativeLogExported.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存到 {where}'**
+  String nativeLogExported(String where);
+
+  /// No description provided for @nativeLogExportFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出失败：{error}'**
+  String nativeLogExportFailed(String error);
+
+  /// No description provided for @nativeLogPrivacy.
+  ///
+  /// In zh, this message translates to:
+  /// **'日志里可能有路径或其他隐私信息，分享前请检查。引擎日志仍在「诊断」里。'**
+  String get nativeLogPrivacy;
+
+  /// No description provided for @nativeLogBuffer.
+  ///
+  /// In zh, this message translates to:
+  /// **'只在内存中保留最近 {count} 行；不导出就不会写入文件。'**
+  String nativeLogBuffer(int count);
 
   /// No description provided for @nearbyThisChat.
   ///

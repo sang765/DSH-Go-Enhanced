@@ -13394,6 +13394,81 @@ class L10nEn extends L10n {
 
   @override
   String get modeStartup => 'Open on launch';
+  @override
+  String get hubDeveloperOptions => 'Developer options';
+
+  @override
+  String get nativeLogTitle => 'Native app debug log';
+
+  @override
+  String get nativeLogTileTitle => 'Native app debug log';
+
+  @override
+  String get nativeLogTileSubtitle => 'This app\'s own log lines and errors';
+
+  @override
+  String get searchKwNativeLog => 'native app, debug log, logcat, developer, filter, error';
+
+  @override
+  String get nativeLogLevelAll => 'All';
+
+  @override
+  String get nativeLogLevelDebug => 'Debug';
+
+  @override
+  String get nativeLogLevelInfo => 'Info';
+
+  @override
+  String get nativeLogLevelWarning => 'Warning';
+
+  @override
+  String get nativeLogLevelError => 'Error';
+
+  @override
+  String get nativeLogSearchHint => 'Search log text or source tag';
+
+  @override
+  String get nativeLogCopy => 'Copy';
+
+  @override
+  String get nativeLogExport => 'Export';
+
+  @override
+  String get nativeLogShare => 'Share';
+
+  @override
+  String get nativeLogClear => 'Clear';
+
+  @override
+  String get nativeLogEmpty => 'No log lines yet. Open this page again after using the app.';
+
+  @override
+  String nativeLogCount(int count) {
+    return '$count lines';
+  }
+
+  @override
+  String nativeLogCopied(int count) {
+    return 'Copied $count lines';
+  }
+
+  @override
+  String nativeLogExported(String where) {
+    return 'Saved to $where';
+  }
+
+  @override
+  String nativeLogExportFailed(String error) {
+    return 'Export failed: $error';
+  }
+
+  @override
+  String get nativeLogPrivacy => 'Logs may contain paths or other private details. Check them before sharing. Engine logs stay in Diagnostics.';
+
+  @override
+  String nativeLogBuffer(int count) {
+    return 'Keeps the last $count lines in memory only; nothing is written unless you export it.';
+  }
 
   @override
   String get nearbyThisChat => 'This chat';
