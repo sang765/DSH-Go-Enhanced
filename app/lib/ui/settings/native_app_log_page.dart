@@ -14,6 +14,7 @@ import '../../../l10n/l10n.dart';
 import '../../../state/artifacts.dart' show filesChannelProvider;
 import '../common/search_capsule.dart';
 import '../shell/page_frame.dart';
+import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 
 class NativeAppLogPage extends ConsumerStatefulWidget {
@@ -55,19 +56,19 @@ class _NativeAppLogPageState extends ConsumerState<NativeAppLogPage> {
     final scheme = Theme.of(context).colorScheme;
     return ValueListenableBuilder<int>(
       valueListenable: nativeAppLog.revision,
-      builder: (context, _, __) {
+      builder: (context, _, _) {
         final visible = _visible();
         return AppPage.list(
           title: l10n.nativeLogTitle,
           actions: [
             IconButton(
               tooltip: l10n.nativeLogCopy,
-              icon: const Icon(Icons.copy_all_outlined),
+              icon: const Icon(AppIcons.copy),
               onPressed: () => _copy(visible),
             ),
             IconButton(
               tooltip: l10n.nativeLogShare,
-              icon: const Icon(Icons.share_outlined),
+              icon: const Icon(AppIcons.share),
               onPressed: () => _share(visible),
             ),
           ],
@@ -116,12 +117,12 @@ class _NativeAppLogPageState extends ConsumerState<NativeAppLogPage> {
                   const Spacer(),
                   TextButton.icon(
                     onPressed: visible.isEmpty ? null : () => _export(visible),
-                    icon: const Icon(Icons.download_outlined, size: 18),
+                    icon: const Icon(AppIcons.download, size: 18),
                     label: Text(l10n.nativeLogExport),
                   ),
                   TextButton.icon(
                     onPressed: nativeAppLog.snapshot().isEmpty ? null : () => setState(nativeAppLog.clear),
-                    icon: const Icon(Icons.delete_outline, size: 18),
+                    icon: const Icon(AppIcons.delete, size: 18),
                     label: Text(l10n.nativeLogClear),
                   ),
                 ],

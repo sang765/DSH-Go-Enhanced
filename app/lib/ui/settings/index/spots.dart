@@ -670,6 +670,7 @@ final _pages = <SettingsPageMeta>[
   SettingsPageMeta(
     SettingsPageId.nativeLog,
     title: (l) => l.nativeLogTitle,
+    parent: SettingsPageId.about,
     group: _help,
     keywords: (l) => l.searchKwNativeLog,
     links: const ['native-log'],
@@ -1289,13 +1290,6 @@ abstract final class Spots {
     title: (l) => l.hubSettingsLicenses,
     keywords: (l) => l.searchKwLicenses,
   );
-  static final nativeLog = SettingSpot(
-    'native-log',
-    page: SettingsPageId.about,
-    title: (l) => l.nativeLogTileTitle,
-    keywords: (l) => l.searchKwNativeLog,
-    opens: SettingsPageId.nativeLog,
-  );
 }
 
 final _rows = <SettingSpot>[
@@ -1381,5 +1375,4 @@ final _rows = <SettingSpot>[
   Spots.updateAuto,
   Spots.star,
   Spots.licenses,
-  Spots.nativeLog,
 ];

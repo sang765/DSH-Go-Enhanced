@@ -76,21 +76,6 @@ class AboutPage extends ConsumerWidget {
             ),
           ],
         ),
-        _AboutHeader(title: l10n.hubDeveloperOptions),
-        SettingsSection(
-          children: [
-            SettingsTile(
-              icon: AppIcons.diagnostics,
-              tint: 7, // SettingsHues.help (settings_screen.dart)
-              spot: Spots.nativeLog,
-              title: l10n.nativeLogTileTitle,
-              subtitle: l10n.nativeLogTileSubtitle,
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const NativeAppLogPage()),
-              ),
-            ),
-          ],
-        ),
         _AboutHeader(title: l10n.hubAboutAuthor),
         SettingsSection(
           children: [
@@ -139,6 +124,21 @@ class AboutPage extends ConsumerWidget {
               AppInfo.forkUrl,
               icon: AppIcons.code,
               tint: 6,
+            ),
+          ],
+        ),
+        _AboutHeader(title: l10n.hubDeveloperOptions),
+        SettingsSection(
+          children: [
+            SettingsTile(
+              icon: AppIcons.diagnostics,
+              tint: 7, // SettingsHues.help (settings_screen.dart)
+              spot: SettingsIndex.entry(SettingsPageId.nativeLog),
+              title: l10n.nativeLogTileTitle,
+              subtitle: l10n.nativeLogTileSubtitle,
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const NativeAppLogPage()),
+              ),
             ),
           ],
         ),
