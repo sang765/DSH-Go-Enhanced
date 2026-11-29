@@ -5530,8 +5530,7 @@ class L10nVi extends L10n {
 
   @override
   String companionLogSteps(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count bước', one: '1 bước');
-    return '$_temp0';
+    return '$count bước';
   }
 
   @override
