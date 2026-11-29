@@ -12688,6 +12688,82 @@ class L10nZh extends L10n {
   String get modeStartup => '启动时进入';
 
   @override
+  String get hubDeveloperOptions => '开发者选项';
+
+  @override
+  String get nativeLogTitle => '原生应用调试日志';
+
+  @override
+  String get nativeLogTileTitle => '原生应用调试日志';
+
+  @override
+  String get nativeLogTileSubtitle => '本应用自己的日志与错误';
+
+  @override
+  String get searchKwNativeLog => '原生应用, 调试日志, logcat, 开发者, 筛选, 错误';
+
+  @override
+  String get nativeLogLevelAll => '全部';
+
+  @override
+  String get nativeLogLevelDebug => '调试';
+
+  @override
+  String get nativeLogLevelInfo => '信息';
+
+  @override
+  String get nativeLogLevelWarning => '警告';
+
+  @override
+  String get nativeLogLevelError => '错误';
+
+  @override
+  String get nativeLogSearchHint => '搜索日志内容或来源标签';
+
+  @override
+  String get nativeLogCopy => '复制';
+
+  @override
+  String get nativeLogExport => '导出';
+
+  @override
+  String get nativeLogShare => '分享';
+
+  @override
+  String get nativeLogClear => '清空';
+
+  @override
+  String get nativeLogEmpty => '暂时没有日志。使用应用后再打开此页。';
+
+  @override
+  String nativeLogCount(int count) {
+    return '$count 行';
+  }
+
+  @override
+  String nativeLogCopied(int count) {
+    return '已复制 $count 行';
+  }
+
+  @override
+  String nativeLogExported(String where) {
+    return '已保存到 $where';
+  }
+
+  @override
+  String nativeLogExportFailed(String error) {
+    return '导出失败：$error';
+  }
+
+  @override
+  String get nativeLogPrivacy => '日志里可能有路径或其他隐私信息，分享前请检查。引擎日志仍在「诊断」里。';
+
+  @override
+  String nativeLogBuffer(int count) {
+    return '只在内存中保留最近 $count 行；不导出就不会写入文件。';
+  }
+
+  @override
   String get nearbyThisChat => '本对话';
 
   @override

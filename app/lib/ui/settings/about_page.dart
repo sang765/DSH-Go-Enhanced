@@ -126,6 +126,7 @@ class AboutPage extends ConsumerWidget {
             ),
           ],
         ),
+
         Padding(
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
           child: Column(

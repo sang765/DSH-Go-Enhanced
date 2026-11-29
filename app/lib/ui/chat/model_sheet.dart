@@ -468,6 +468,21 @@ Future<void> showModelSheet(
   );
 }
 
+/// Only this tiny wrapper depends on the keyboard inset. Reading it in
+/// [_ModelSheet.build] would rebuild every model card on every frame of the
+/// keyboard opening or closing, which stalls the sheet's own transition.
+class _KeyboardInsetPad extends StatelessWidget {
+  const _KeyboardInsetPad({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+        child: child,
+      );
+}
+
 /// ```
 ///                    ───
 ///   选择模型                               (×)
@@ -633,8 +648,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
     // SafeArea the way ModelPickerSheet does it.
     final sheet = SafeArea(
       top: false,
-      child: Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: _KeyboardInsetPad(
         child: SingleChildScrollView(
           padding: const EdgeInsets.only(bottom: 20),
           child: Column(

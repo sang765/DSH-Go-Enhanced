@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart';
 
 import 'diagnostics_channel.dart';
+import 'native_app_log.dart';
 import 'redact.dart';
 
 enum AppErrorSource { flutter, platform, session }
@@ -63,6 +64,8 @@ class AppErrorLog {
       );
       if (_records.length == maxRecords) _records.removeFirst();
       _records.addLast(record);
+      // The developer log shows errors next to ordinary app lines.
+      nativeAppLog.add(NativeLogLevel.error, source.name, record.message);
       _changed();
       unawaited(_persist(record, error));
     } catch (_) {

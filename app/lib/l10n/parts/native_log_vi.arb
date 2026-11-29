@@ -1,0 +1,50 @@
+{
+  "@@locale": "vi",
+  "hubDeveloperOptions": "Tùy chọn nhà phát triển",
+  "nativeLogTitle": "Nhật ký gỡ lỗi của ứng dụng",
+  "nativeLogTileTitle": "Nhật ký gỡ lỗi của ứng dụng",
+  "nativeLogTileSubtitle": "Dòng nhật ký và lỗi của chính ứng dụng này",
+  "searchKwNativeLog": "ứng dụng, nhật ký gỡ lỗi, logcat, nhà phát triển, lọc, lỗi",
+  "nativeLogLevelAll": "Tất cả",
+  "nativeLogLevelDebug": "Debug",
+  "nativeLogLevelInfo": "Info",
+  "nativeLogLevelWarning": "Warning",
+  "nativeLogLevelError": "Error",
+  "nativeLogSearchHint": "Tìm nội dung hoặc nhãn nguồn",
+  "nativeLogCopy": "Sao chép",
+  "nativeLogExport": "Xuất",
+  "nativeLogShare": "Chia sẻ",
+  "nativeLogClear": "Xóa",
+  "nativeLogEmpty": "Chưa có dòng nhật ký nào. Mở lại trang này sau khi dùng ứng dụng nhé.",
+  "nativeLogCount": "{count} dòng",
+  "@nativeLogCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "nativeLogCopied": "Đã sao chép {count} dòng",
+  "@nativeLogCopied": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "nativeLogExported": "Đã lưu vào {where}",
+  "@nativeLogExported": {
+    "placeholders": {
+      "where": { "type": "String" }
+    }
+  },
+  "nativeLogExportFailed": "Xuất thất bại: {error}",
+  "@nativeLogExportFailed": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "nativeLogPrivacy": "Nhật ký có thể chứa đường dẫn hoặc thông tin riêng tư khác. Hãy kiểm tra trước khi chia sẻ. Nhật ký engine vẫn nằm trong Chẩn đoán.",
+  "nativeLogBuffer": "Chỉ giữ {count} dòng gần nhất trong bộ nhớ; không ghi gì vào tệp trừ khi bạn xuất ra.",
+  "@nativeLogBuffer": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
+}

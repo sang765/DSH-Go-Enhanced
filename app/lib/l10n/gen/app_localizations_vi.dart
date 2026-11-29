@@ -13386,6 +13386,83 @@ class L10nVi extends L10n {
   String get modeStartup => 'Mở khi khởi động';
 
   @override
+  String get hubDeveloperOptions => 'Tùy chọn nhà phát triển';
+
+  @override
+  String get nativeLogTitle => 'Nhật ký gỡ lỗi của ứng dụng';
+
+  @override
+  String get nativeLogTileTitle => 'Nhật ký gỡ lỗi của ứng dụng';
+
+  @override
+  String get nativeLogTileSubtitle => 'Dòng nhật ký và lỗi của chính ứng dụng này';
+
+  @override
+  String get searchKwNativeLog => 'ứng dụng, nhật ký gỡ lỗi, logcat, nhà phát triển, lọc, lỗi';
+
+  @override
+  String get nativeLogLevelAll => 'Tất cả';
+
+  @override
+  String get nativeLogLevelDebug => 'Debug';
+
+  @override
+  String get nativeLogLevelInfo => 'Info';
+
+  @override
+  String get nativeLogLevelWarning => 'Warning';
+
+  @override
+  String get nativeLogLevelError => 'Error';
+
+  @override
+  String get nativeLogSearchHint => 'Tìm nội dung hoặc nhãn nguồn';
+
+  @override
+  String get nativeLogCopy => 'Sao chép';
+
+  @override
+  String get nativeLogExport => 'Xuất';
+
+  @override
+  String get nativeLogShare => 'Chia sẻ';
+
+  @override
+  String get nativeLogClear => 'Xóa';
+
+  @override
+  String get nativeLogEmpty => 'Chưa có dòng nhật ký nào. Mở lại trang này sau khi dùng ứng dụng nhé.';
+
+  @override
+  String nativeLogCount(int count) {
+    return '$count dòng';
+  }
+
+  @override
+  String nativeLogCopied(int count) {
+    return 'Đã sao chép $count dòng';
+  }
+
+  @override
+  String nativeLogExported(String where) {
+    return 'Đã lưu vào $where';
+  }
+
+  @override
+  String nativeLogExportFailed(String error) {
+    return 'Xuất thất bại: $error';
+  }
+
+  @override
+  String get nativeLogPrivacy =>
+      'Nhật ký có thể chứa đường dẫn hoặc thông tin riêng tư khác. Hãy kiểm tra trước khi chia sẻ. Nhật ký engine vẫn nằm trong Chẩn đoán.';
+
+  @override
+  String nativeLogBuffer(int count) {
+    return 'Chỉ giữ $count dòng gần nhất trong bộ nhớ; không ghi gì vào tệp trừ khi bạn xuất ra.';
+  }
+
+  @override
   String get nearbyThisChat => 'Cuộc trò chuyện này';
 
   @override
