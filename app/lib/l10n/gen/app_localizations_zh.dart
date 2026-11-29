@@ -4821,6 +4821,14 @@ class L10nZh extends L10n {
   }
 
   @override
+  String get chatPasteAsText => '按文本粘贴';
+
+  @override
+  String chatPastedAsFile(String name) {
+    return '粘贴的长文本已作为 $name 附加';
+  }
+
+  @override
   String chatArtifactSemantics(String name, String description) {
     return '$name，$description';
   }
@@ -10119,6 +10127,9 @@ class L10nZh extends L10n {
 
   @override
   String get fileSharedText => '分享的文字.txt';
+
+  @override
+  String get fileCopiedText => '复制的内容.txt';
 
   @override
   String get fileChatFallback => '对话';

@@ -5,6 +5,7 @@
 // floating-composer height sync and the "content scrolls under glass" layout.
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:dsh_client/dsh_client.dart';
@@ -103,6 +104,7 @@ import 'composer_toast.dart';
 import 'dock/chat_dock.dart';
 import 'dock/dock_stack.dart';
 import 'empty_state.dart';
+import 'long_paste.dart';
 import 'new_chat_options.dart';
 import 'media/generate_mode.dart';
 import 'media/generate_sheet.dart';
@@ -199,6 +201,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
   }
 
   final _input = MentionTextController();
+
+  /// Long pastes (system menu or keyboard clipboard) become .txt attachments.
+  late final LongPasteWatcher _longPaste;
 
   /// The composer as plugin controls and ui.json capsules see it.
   late final _nativeHost = _ChatComposerHost(this);
@@ -344,9 +349,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
   void _showDraft(ChatDraft? draft) {
     _drafts = draft?.attachments ?? const [];
     final text = draft?.text ?? '';
-    _input.value = TextEditingValue(
-      text: text,
-      selection: TextSelection.collapsed(offset: text.length),
+    _longPaste.put(
+      TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length)),
     );
   }
 
@@ -429,6 +433,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     // Start reading what earlier sessions still owe before the first send.
     ref.read(owedSetupsProvider.notifier);
     _input.addListener(_updateSlashDraft);
+    _longPaste = LongPasteWatcher(_input, onPaste: _pasteLongText);
     _showDraft(ref.read(draftStoreProvider).drafts[_draftKey]);
     _input.addListener(_saveDraft);
     ref.listenManual(currentSessionProvider, (_, next) {
@@ -468,10 +473,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     final text = ref.read(repairDraftProvider.notifier).take();
     if (text == null || !mounted) return;
     ref.read(currentSessionProvider.notifier).select(null);
-    _input.value = TextEditingValue(
-      text: text,
-      selection: TextSelection.collapsed(offset: text.length),
-    );
+    _longPaste.put(TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length)));
     _focus.requestFocus();
   }
 
@@ -503,7 +505,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     }
     _switchDraft(insert.sessionId);
     if (insert.skill case final name?) _handedSkills.add(name);
-    _input.value = insertComposerToken(_input.value, insert.token);
+    _longPaste.put(insertComposerToken(_input.value, insert.token));
     _focus.requestFocus();
     _composerToast(composerInsertedText);
   }
@@ -557,6 +559,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     _input.removeListener(_updateSlashDraft);
     _slashDraft.dispose();
     _input.removeListener(_saveDraft);
+    _longPaste.dispose();
     _mentions.dispose();
     _voice.removeListener(_reportVoice);
     _voice.dispose();
@@ -733,6 +736,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
       return;
     }
     final text = written?.text ?? asked;
+    // The engine sends attachments as a file handle the model must open. A
+    // paste is different: the person wants that text read with the message,
+    // so its file also rides inline in the prompt (up to a bounded prefix).
+    final pasted = [for (final a in drafts) if (a.pastedText) a];
+    final sentText = [
+      if (text.isNotEmpty) text,
+      for (final a in pasted) pastedTextPrompt(a.name, utf8.decode(a.bytes)),
+    ].join('\n\n');
 
     // With attachments or a quote the line is a message, even if it starts
     // with "/".
@@ -787,7 +798,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     setState(() => _drafts = const []);
     // A new message: the reply being read aloud is old news.
     ref.read(readAloudProvider.notifier).stop();
-    _input.clear();
+    _longPaste.put(const TextEditingValue());
     // An already empty field does not notify, and the saved draft still holds the attachments.
     _saveDraft();
     ref.read(composerQuoteProvider.notifier).clear(sessionId);
@@ -804,7 +815,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
             current.openApproval == null) {
       ok = await chat.answer(request, [QuestionAnswer(request.questions.single.id, custom: text)]);
     } else {
-      ok = await chat.send(text, attachments: drafts, mode: mode);
+      ok = await chat.send(sentText, attachments: drafts, mode: mode);
       // A generation request, counted on top of its turn.
       if (ok && generate != null && mounted) ref.read(usageStatsProvider.notifier).count(UsageCount.gen);
     }
@@ -838,10 +849,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     }
     if (_drafts.isEmpty) setState(() => _drafts = attachments);
     if (_input.text.isEmpty) {
-      _input.value = TextEditingValue(
-        text: text,
-        selection: TextSelection.collapsed(offset: text.length),
-      );
+      _longPaste.put(TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length)));
     }
     _saveDraft();
   }
@@ -885,10 +893,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
       ref.read(composerQuoteProvider.notifier).set(_draftKey, quote);
     }
     final shown = quote == null ? text : body;
-    _input.value = TextEditingValue(
-      text: shown,
-      selection: TextSelection.collapsed(offset: shown.length),
-    );
+    _longPaste.put(TextEditingValue(text: shown, selection: TextSelection.collapsed(offset: shown.length)));
     if (focus) _focus.requestFocus();
   }
 
@@ -1045,7 +1050,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
       if (quote != null && ref.read(composerQuoteProvider)[sessionId] == null) {
         ref.read(composerQuoteProvider.notifier).set(sessionId, quote);
       }
-      _input.text = quote == null ? prompt.text : body;
+      final restoredText = quote == null ? prompt.text : body;
+      _longPaste.put(
+        TextEditingValue(text: restoredText, selection: TextSelection.collapsed(offset: restoredText.length)),
+      );
       restored = true;
     }
     if (_drafts.isEmpty && prompt.attachments.isNotEmpty) {
@@ -1135,6 +1143,54 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     } finally {
       hostChanges.close();
     }
+  }
+
+  /// A long paste from the system menu or a keyboard clipboard becomes a file:
+  /// the model reads it as an attachment instead of a screenful of editor text.
+  /// True only when the text was kept, so the watcher can take it back out.
+  bool _pasteLongText(String text, TextEditingValue before) {
+    final body = text.trim();
+    if (body.isEmpty || !mounted) return false;
+    if (!canStageFiles(ref.read(activeConnectionProvider).value, ref.read(activeHostProvider))) return false;
+    var name = copiedTextFileName;
+    for (var n = 2; _drafts.any((a) => a.name == name); n++) {
+      name = numberedFileName(copiedTextFileName, n);
+    }
+    final file = DraftAttachment.pastedText(name, body);
+    final problem = attachmentProblem(file) ??
+        attachmentBudgetProblem(totalAttachmentBytes(_drafts), file) ??
+        (_drafts.length >= maxAttachments ? appL10n.chatAttachmentLimit(maxAttachments) : null);
+    if (problem != null) {
+      _toast(problem);
+      return false;
+    }
+    _addDrafts([file]);
+    _composerToast(
+      appL10n.chatPastedAsFile(copiedTextFileName),
+      actionLabel: appL10n.chatPasteAsText,
+      onAction: () {
+        if (!mounted) return;
+        _removeDraft(file);
+        // Undo only changes the composer; anything typed since the paste
+        // stays, and the text lands at the caret rather than over it.
+        final current = _input.value;
+        final unchanged = current.text == before.text && current.selection == before.selection;
+        final start = unchanged && before.selection.isValid
+            ? before.selection.start
+            : current.selection.isValid
+            ? current.selection.end
+            : current.text.length;
+        final end = unchanged && before.selection.isValid ? before.selection.end : start;
+        _longPaste.put(
+          TextEditingValue(
+            text: current.text.replaceRange(start, end, text),
+            selection: TextSelection.collapsed(offset: start + text.length),
+          ),
+        );
+        _focus.requestFocus();
+      },
+    );
+    return true;
   }
 
   /// An image from the keyboard (screenshot, sticker): into the tray, not sent.
@@ -1434,9 +1490,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
       final prefix = '${value.text.substring(0, leading)}/${command.name}';
       final separator = suffix.isEmpty || !RegExp(r'^\s').hasMatch(suffix) ? ' ' : '';
       final text = '$prefix$separator$suffix';
-      _input.value = TextEditingValue(
-        text: text,
-        selection: TextSelection.collapsed(offset: (prefix.length + 1).clamp(0, text.length)),
+      _longPaste.put(
+        TextEditingValue(
+          text: text,
+          selection: TextSelection.collapsed(offset: (prefix.length + 1).clamp(0, text.length)),
+        ),
       );
       _focus.requestFocus();
       return;
@@ -1448,7 +1506,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     HapticFeedback.selectionClick();
     switch (command.kind) {
       case SlashCommandKind.app:
-        _input.clear();
+        _longPaste.put(const TextEditingValue());
         switch (command.name) {
           case 'new':
             ref.read(currentSessionProvider.notifier).select(null);
@@ -1485,7 +1543,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
             ref.read(composerQuoteProvider)[sessionId] != quote) {
           return;
         }
-        _input.clear();
+        _longPaste.put(const TextEditingValue());
         await ref.read(chatProvider(sessionId).notifier).runCommand(line);
     }
   }
@@ -1563,9 +1621,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
   }
 
   void _onSuggestion(ChatSuggestion suggestion) {
-    _input.value = TextEditingValue(
-      text: suggestion.prompt,
-      selection: TextSelection.collapsed(offset: suggestion.prompt.length),
+    _longPaste.put(
+      TextEditingValue(text: suggestion.prompt, selection: TextSelection.collapsed(offset: suggestion.prompt.length)),
     );
     _focus.requestFocus();
   }
@@ -2463,7 +2520,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
   /// A capsule or a plugin's `insert`: into the composer at the caret as a
   /// word of its own, focused. Never sent.
   void _insertText(String text) {
-    _input.value = insertComposerToken(_input.value, text);
+    _longPaste.put(insertComposerToken(_input.value, text));
     _focus.requestFocus();
   }
 

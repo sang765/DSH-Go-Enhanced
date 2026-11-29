@@ -8877,6 +8877,18 @@ abstract class L10n {
   /// **'{kind}：{label}'**
   String chatMentionSemantics(String kind, String label);
 
+  /// No description provided for @chatPasteAsText.
+  ///
+  /// In zh, this message translates to:
+  /// **'按文本粘贴'**
+  String get chatPasteAsText;
+
+  /// No description provided for @chatPastedAsFile.
+  ///
+  /// In zh, this message translates to:
+  /// **'粘贴的长文本已作为 {name} 附加'**
+  String chatPastedAsFile(String name);
+
   /// No description provided for @chatArtifactSemantics.
   ///
   /// In zh, this message translates to:
@@ -18720,6 +18732,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'分享的文字.txt'**
   String get fileSharedText;
+
+  /// No description provided for @fileCopiedText.
+  ///
+  /// In zh, this message translates to:
+  /// **'复制的内容.txt'**
+  String get fileCopiedText;
 
   /// No description provided for @fileChatFallback.
   ///

@@ -5139,6 +5139,14 @@ class L10nEn extends L10n {
   }
 
   @override
+  String get chatPasteAsText => 'Paste as text';
+
+  @override
+  String chatPastedAsFile(String name) {
+    return 'Long pasted text attached as $name';
+  }
+
+  @override
   String chatArtifactSemantics(String name, String description) {
     return '$name, $description';
   }
@@ -10703,6 +10711,9 @@ class L10nEn extends L10n {
 
   @override
   String get fileSharedText => 'Shared text.txt';
+
+  @override
+  String get fileCopiedText => 'Copied Text.txt';
 
   @override
   String get fileChatFallback => 'chat';
