@@ -36,6 +36,8 @@ abstract final class AppLocale {
 
   static bool get isEnglish => _locale.languageCode == 'en';
 
+  static bool get isChinese => _locale.languageCode == 'zh';
+
   static L10n get l10n => _l10n;
 
   /// Switches [appL10n] to [locale] (zh_CN, en or vi).

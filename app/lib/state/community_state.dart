@@ -22,7 +22,7 @@ import '../update/update_http.dart';
 /// tries a self-hosted copy first.
 
 const communityAsset = 'assets/community/community.json';
-const communitySchema = 1;
+const communitySchema = 2;
 
 /// How often the hub asks the network (opening the page more often is free).
 const communityRefreshInterval = Duration(hours: 6);
@@ -62,23 +62,41 @@ class CommunitySource {
 /// A recommended plugin; installed through the plugin market
 /// (looked up by [name] in the market index).
 class CommunityPlugin {
-  const CommunityPlugin({required this.name, this.note});
+  const CommunityPlugin({required this.name, this.note, this.noteVi});
 
   /// npm package name, as in the market index.
   final String name;
 
   /// One line on why (replaces the plugin's own description in the row).
   final String? note;
+  final String? noteVi;
+
+  String? noteIn(String languageCode) => languageCode == 'vi' ? noteVi ?? note : note;
 }
 
 /// A prompt idea: opens a new conversation with [prompt] in the composer,
 /// not sent.
 class CommunityPrompt {
-  const CommunityPrompt({required this.title, required this.prompt, this.summary, this.icon});
+  const CommunityPrompt({
+    required this.title,
+    required this.prompt,
+    this.summary,
+    this.icon,
+    this.titleVi,
+    this.summaryVi,
+    this.promptVi,
+  });
 
   final String title;
   final String? summary;
   final String prompt;
+  final String? titleVi;
+  final String? summaryVi;
+  final String? promptVi;
+
+  String titleIn(String languageCode) => languageCode == 'vi' ? titleVi ?? title : title;
+  String? summaryIn(String languageCode) => languageCode == 'vi' ? summaryVi ?? summary : summary;
+  String promptIn(String languageCode) => languageCode == 'vi' ? promptVi ?? prompt : prompt;
 
   /// A name from the hub's small icon set (`code`, `chart`, …).
   final String? icon;
@@ -86,13 +104,27 @@ class CommunityPrompt {
 
 /// Where people talk: a QQ / WeChat / Telegram group, a forum.
 class CommunityGroup {
-  const CommunityGroup({required this.kind, required this.title, this.subtitle, this.url, this.qr, this.copy});
+  const CommunityGroup({
+    required this.kind,
+    required this.title,
+    this.subtitle,
+    this.url,
+    this.qr,
+    this.copy,
+    this.titleVi,
+    this.subtitleVi,
+  });
 
   /// `qq`, `wechat`, `telegram`, `discord`, `forum`, `github`, or anything
   /// else (a link).
   final String kind;
   final String title;
   final String? subtitle;
+  final String? titleVi;
+  final String? subtitleVi;
+
+  String titleIn(String languageCode) => languageCode == 'vi' ? titleVi ?? title : title;
+  String? subtitleIn(String languageCode) => languageCode == 'vi' ? subtitleVi ?? subtitle : subtitle;
 
   /// Opened in the browser / the app that handles it (https only).
   final String? url;
@@ -108,12 +140,24 @@ class CommunityGroup {
 
 /// One line of news.
 class CommunityUpdate {
-  const CommunityUpdate({required this.date, required this.title, this.summary, this.url});
+  const CommunityUpdate({
+    required this.date,
+    required this.title,
+    this.summary,
+    this.url,
+    this.titleVi,
+    this.summaryVi,
+  });
 
   final DateTime date;
   final String title;
   final String? summary;
   final String? url;
+  final String? titleVi;
+  final String? summaryVi;
+
+  String titleIn(String languageCode) => languageCode == 'vi' ? titleVi ?? title : title;
+  String? summaryIn(String languageCode) => languageCode == 'vi' ? summaryVi ?? summary : summary;
 }
 
 /// A parsed `community.json`.
@@ -122,6 +166,7 @@ class CommunityFeed {
     required this.revision,
     this.updatedAt,
     this.tagline,
+    this.taglineVi,
     this.plugins = const [],
     this.prompts = const [],
     this.groups = const [],
@@ -134,6 +179,9 @@ class CommunityFeed {
 
   /// The overview card's second line.
   final String? tagline;
+  final String? taglineVi;
+
+  String? taglineIn(String languageCode) => languageCode == 'vi' ? taglineVi ?? tagline : tagline;
   final List<CommunityPlugin> plugins;
   final List<CommunityPrompt> prompts;
   final List<CommunityGroup> groups;
@@ -148,7 +196,9 @@ class CommunityFeed {
   static CommunityFeed parse(String text) {
     final Object? json = jsonDecode(text);
     if (json is! Map<String, Object?>) throw const FormatException('not an object');
-    if (json['schema'] != communitySchema) throw FormatException('schema ${json['schema']}');
+    if (json['schema'] != 1 && json['schema'] != communitySchema) {
+      throw FormatException('schema ${json['schema']}');
+    }
     final revision = json['revision'];
     if (revision is! int || revision < 0) throw const FormatException('revision');
 
@@ -162,10 +212,11 @@ class CommunityFeed {
       revision: revision,
       updatedAt: _date(json['updatedAt']),
       tagline: _text(json['tagline'], 40),
+      taglineVi: _text(json['taglineVi'], 40),
       plugins: list('plugins', (m) {
         final name = _text(m['name'], 214);
         if (name == null || !_packageName.hasMatch(name)) return null;
-        return CommunityPlugin(name: name, note: _text(m['note'], 60));
+        return CommunityPlugin(name: name, note: _text(m['note'], 60), noteVi: _text(m['noteVi'], 60));
       }),
       prompts: list('prompts', (m) {
         final title = _text(m['title'], 24);
@@ -176,6 +227,9 @@ class CommunityFeed {
           prompt: prompt,
           summary: _text(m['summary'], 40),
           icon: _text(m['icon'], 24),
+          titleVi: _text(m['titleVi'], 24),
+          summaryVi: _text(m['summaryVi'], 40),
+          promptVi: _text(m['promptVi'], 4000, multiline: true),
         );
       }),
       groups: list('groups', (m) {
@@ -190,6 +244,8 @@ class CommunityFeed {
           kind: _text(m['kind'], 16)?.toLowerCase() ?? 'link',
           title: title,
           subtitle: _text(m['subtitle'], 40),
+          titleVi: _text(m['titleVi'], 24),
+          subtitleVi: _text(m['subtitleVi'], 40),
           url: url,
           qr: qr,
           copy: copy,
@@ -199,7 +255,14 @@ class CommunityFeed {
         final date = _date(m['date']);
         final title = _text(m['title'], 40);
         if (date == null || title == null) return null;
-        return CommunityUpdate(date: date, title: title, summary: _text(m['summary'], 120), url: _https(m['url']));
+        return CommunityUpdate(
+          date: date,
+          title: title,
+          summary: _text(m['summary'], 120),
+          url: _https(m['url']),
+          titleVi: _text(m['titleVi'], 40),
+          summaryVi: _text(m['summaryVi'], 120),
+        );
       }),
     );
   }

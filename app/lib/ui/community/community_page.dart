@@ -37,9 +37,10 @@ class CommunityPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final lang = AppLocale.current.languageCode;
     final community = ref.watch(communityProvider);
     final feed = community.value?.feed;
-    final children = <Widget>[_Overview(onOpenForum: onOpenForum, tagline: feed?.tagline)];
+    final children = <Widget>[_Overview(onOpenForum: onOpenForum, tagline: feed?.taglineIn(lang))];
     if (feed == null) {
       // The bundled copy loads in a frame or two; nothing to spin for.
     } else if (feed.isEmpty) {
@@ -152,7 +153,7 @@ class _Prompts extends ConsumerWidget {
     final l10n = context.l10n;
     void start(CommunityPrompt prompt) {
       HapticFeedback.selectionClick();
-      ref.read(repairDraftProvider.notifier).request(prompt.prompt);
+      ref.read(repairDraftProvider.notifier).request(prompt.promptIn(AppLocale.current.languageCode));
       Navigator.of(context).popUntil((route) => route.isFirst);
     }
 
@@ -176,8 +177,8 @@ class _Prompts extends ConsumerWidget {
                 FeatureCard(
                   icon: communityPromptIcon(prompt.icon),
                   tint: CommunityHues.prompts,
-                  title: prompt.title,
-                  subtitle: prompt.summary,
+                  title: prompt.titleIn(lang),
+                  subtitle: prompt.summaryIn(lang),
                   onTap: () => start(prompt),
                 ),
             ],
@@ -203,8 +204,8 @@ class _Updates extends StatelessWidget {
       children: [
         for (final update in sorted.take(8))
           ListPageRow(
-            title: update.title,
-            subtitle: update.summary,
+            title: update.titleIn(AppLocale.current.languageCode),
+            subtitle: update.summaryIn(AppLocale.current.languageCode),
             subtitleMaxLines: 2,
             meta: communityDate(update.date),
             chevron: false,
