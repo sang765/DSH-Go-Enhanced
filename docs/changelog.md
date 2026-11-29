@@ -3,6 +3,33 @@
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
 
+## 1.4.0-sub.12 · 2026-11-30
+
+### 中文
+
+- **新增:右侧栏信息页改成卡片。** 点开对话信息后能看到并直接修改基本信息;详情页和顶栏会显示还在跑的后台任务。窄屏大字时侧栏数字改成两两一行,设置项的值放到名字下面,不再挤在一起。
+- **新增:伙伴小屋里能看聊天记录。** 她不用离场,聊天记录就在小屋里,图片、文件和组件都能从这里打开;看屏吐槽会记进当时那段对话,晚到的记录也不会冲掉刚发的话。
+- **修复:越南语界面的「有什么新功能」不再显示中文。** 更新窗口现在会按 App 语言读取 `update.json` 里的 `### Tiếng Việt` 段落;其他语言的原有回退顺序不变。
+- **优化:解包零页写成空洞,离开图片预览时驱逐解码图。** 冷启动也会保留桌宠设置,减少一次无谓的重置。
+- **验证情况。** 修复所在 PR 的全量 CI 绿灯,Kilo 代码审查没有发现问题;合并后主分支 CI 同样通过。真机仍需确认侧栏信息页、伙伴小屋聊天记录和越南语更新窗口的实际观感。
+
+### English
+
+- **Added: the chat side panel's info page is now a set of cards.** Basic info can be viewed and edited in place, and background jobs show up on the detail page and in the top bar. On narrow screens with large text, the counters sit two per row and setting values move under their labels instead of crowding them.
+- **Added: the companion room can show the chat log.** She stays in the room while the log opens there, with images, files and components all openable from it. Screen-reading remarks are saved into the conversation they belong to, so a late arrival cannot overwrite what was just said.
+- **Fixed: "What's new" no longer shows Chinese in the Vietnamese app.** The update sheet now reads the `### Tiếng Việt` section of `update.json` in the app's language; the existing fallback order for other languages is unchanged.
+- **Optimized: zero-filled unpack pages become sparse holes, and decoded images are evicted when leaving the preview.** Pet settings also survive a cold start instead of being reset once for no reason.
+- **Testing.** The fix's PR passed the full CI with no Kilo review findings, and main is green after the merge. The side panel, companion room log and Vietnamese update sheet still need an on-device look.
+
+### Tiếng Việt
+
+- **Thêm: trang thông tin ở thanh bên phải giờ là các thẻ.** Có thể xem và sửa thông tin cơ bản ngay tại chỗ; các tác vụ nền đang chạy hiện ở trang chi tiết và thanh trên cùng. Trên màn hình hẹp với chữ lớn, các con số xếp hai cái một hàng và giá trị cài đặt chuyển xuống dưới tên, không còn bị chèn ép.
+- **Thêm: xem nhật ký trò chuyện trong phòng bạn đồng hành.** Cô ấy không phải rời phòng, nhật ký mở ngay tại đó, ảnh/tệp/component đều mở được từ đây. Lời nhắn khi đọc màn hình được lưu đúng vào đoạn hội thoại tương ứng, nên record đến muộn cũng không ghi đè câu vừa nói.
+- **Sửa: mục "Có gì mới" không còn hiện tiếng Trung khi App ở tiếng Việt.** Cửa sổ cập nhật giờ đọc đoạn `### Tiếng Việt` trong `update.json` theo ngôn ngữ của App; thứ tự dự phòng của các ngôn ngữ khác giữ nguyên.
+- **Tối ưu: trang giải nén toàn số không được ghi thành lỗ trống, và giải phóng ảnh đã giải mã khi rời bản xem trước.** Thiết lập thú cưng cũng được giữ lại sau khi khởi động nguội, không bị reset vô lý.
+- **Kiểm chứng.** PR chứa bản sửa đã xanh toàn bộ CI, Kilo không tìm thấy vấn đề; main sau khi merge cũng xanh. Vẫn cần check trên máy: trang thông tin thanh bên, nhật ký trong phòng bạn đồng hành và cửa sổ cập nhật tiếng Việt.
+
+
 ## 1.4.0-sub.11 · 2026-11-29
 
 ### 中文
