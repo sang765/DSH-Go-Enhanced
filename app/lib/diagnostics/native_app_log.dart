@@ -6,6 +6,7 @@
 // the page. Captured text goes through the diagnostics redactor before it is
 // kept, because a debugPrint can still contain a path or a credential.
 
+import 'dart:async';
 import 'dart:collection';
 
 import 'package:flutter/foundation.dart';

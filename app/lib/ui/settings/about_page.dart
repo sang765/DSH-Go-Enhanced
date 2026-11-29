@@ -81,7 +81,7 @@ class AboutPage extends ConsumerWidget {
           children: [
             SettingsTile(
               icon: AppIcons.diagnostics,
-              tint: SettingsHues.help,
+              tint: 7, // SettingsHues.help (settings_screen.dart)
               spot: Spots.nativeLog,
               title: l10n.nativeLogTileTitle,
               subtitle: l10n.nativeLogTileSubtitle,

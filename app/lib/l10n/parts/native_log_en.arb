@@ -16,9 +16,34 @@
   "nativeLogClear": "Clear",
   "nativeLogEmpty": "No log lines yet. Open this page again after using the app.",
   "nativeLogCount": "{count} lines",
+  "@nativeLogCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
   "nativeLogCopied": "Copied {count} lines",
+  "@nativeLogCopied": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
   "nativeLogExported": "Saved to {where}",
+  "@nativeLogExported": {
+    "placeholders": {
+      "where": { "type": "String" }
+    }
+  },
   "nativeLogExportFailed": "Export failed: {error}",
+  "@nativeLogExportFailed": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
   "nativeLogPrivacy": "Logs may contain paths or other private details. Check them before sharing. Engine logs stay in Diagnostics.",
-  "nativeLogBuffer": "Keeps the last {count} lines in memory only; nothing is written unless you export it."
+  "nativeLogBuffer": "Keeps the last {count} lines in memory only; nothing is written unless you export it.",
+  "@nativeLogBuffer": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }
