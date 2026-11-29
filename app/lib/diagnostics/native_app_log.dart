@@ -10,6 +10,7 @@ import 'dart:async';
 import 'dart:collection';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/scheduler.dart';
 
 import 'redact.dart';
 
@@ -48,7 +49,13 @@ class NativeAppLog {
   final ValueNotifier<int> revision = ValueNotifier<int>(0);
   bool _pending = false;
   bool _installed = false;
+  bool _frameTimingInstalled = false;
   DebugPrintCallback? _previousDebugPrint;
+  int _frameCount = 0;
+  double _frameMsTotal = 0;
+  double _frameMsWorst = 0;
+  int _jankyFrames = 0;
+  DateTime? _frameWindow;
 
   /// Redirects `debugPrint` once, keeping the framework's throttling callback.
   void install() {
@@ -59,6 +66,44 @@ class NativeAppLog {
       capture(message ?? '');
       _previousDebugPrint?.call(message, wrapWidth: wrapWidth);
     };
+  }
+
+  /// A one-line-per-second frame summary that also works in release builds.
+  /// The dart-define frame probe is debug/profile only and writes to logcat;
+  /// this feeds the in-app developer log instead, so the numbers can be read
+  /// on a shipped phone without ADB.
+  void installFrameTiming() {
+    if (_frameTimingInstalled) return;
+    _frameTimingInstalled = true;
+    SchedulerBinding.instance.addTimingsCallback((timings) {
+      for (final timing in timings) {
+        final ms = timing.totalSpan.inMicroseconds / 1000;
+        _frameCount++;
+        _frameMsTotal += ms;
+        if (ms > _frameMsWorst) _frameMsWorst = ms;
+        if (ms > 16.7) _jankyFrames++;
+      }
+      final now = _clock();
+      _frameWindow ??= now;
+      final seconds = now.difference(_frameWindow!).inMilliseconds / 1000;
+      if (seconds < 1) return;
+      final count = _frameCount;
+      if (count > 0) {
+        add(
+          NativeLogLevel.debug,
+          'frame',
+          'fps ${(count / seconds).toStringAsFixed(0)} '
+              'avg ${(_frameMsTotal / count).toStringAsFixed(1)}ms '
+              'worst ${_frameMsWorst.toStringAsFixed(1)}ms '
+              'over16.7ms $_jankyFrames/$count',
+        );
+      }
+      _frameWindow = now;
+      _frameCount = 0;
+      _frameMsTotal = 0;
+      _frameMsWorst = 0;
+      _jankyFrames = 0;
+    });
   }
 
   void capture(String text) {

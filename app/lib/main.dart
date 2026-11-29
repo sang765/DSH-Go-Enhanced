@@ -28,6 +28,7 @@ Future<void> _startApp() async {
   // Capture the app's own log lines from the very first frame; errors join
   // through AppErrorCapture below.
   nativeAppLog.install();
+  nativeAppLog.installFrameTiming();
   appErrorCapture.install();
   // The first frame is already in the chosen language (设置 → 语言), and is the launch
   // window's own picture (启动画面, lib/launch/launch_state.dart).
