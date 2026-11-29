@@ -3,6 +3,19 @@
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
 
+## 1.4.0-sub.10 · 2026-11-29
+
+### 中文
+
+- **新增:在手机上读取帧率。** 设置 → 帮助与关于 → 开发者选项 → 原生应用调试日志现在每秒记录一行 `fps / 平均 / 最慢 / 超过 16.7ms 的帧数`,按 `frame` 搜索即可查看;可复制、导出或分享。之前的帧探针只在 debug/profile 构建并写入 logcat,release 包无法使用,这个记录器不需要 ADB。
+- **验证情况。** 全量 CI 绿灯:Flutter 分析、三个测试分片、Android JVM、生成文件与工具检查、Kilo 代码审查都通过。真机帧率数值需要在装包后从调试日志读取,再决定是否进一步优化弹层动画。
+
+### English
+
+- **Added: on-device frame rate.** Settings → Help and about → Developer options → Native app debug log now writes one line per second with `fps / average / worst / frames over 16.7ms`; search `frame` to see it, and copy, export or share the log. The previous frame probe was debug/profile only and wrote to logcat, so release builds could not use it; this recorder needs no ADB.
+- **Testing.** Full CI is green: Flutter analyze, all three test shards, Android JVM, generated files/tooling checks and the Kilo code review. Frame numbers still need to be read from the on-device debug log after installing the build, before deciding on further sheet-animation work.
+
+
 ## 1.4.0-sub.9 · 2026-11-29
 
 ### 中文
