@@ -103,7 +103,7 @@ void main() {
           .widget<SnackBarAction>(
             find.byWidgetPredicate((w) => w is SnackBarAction && w.label == appL10n.chatPasteAsText),
           )
-          .onPressed!();
+          .onPressed();
       await pumpFrames(tester);
       expect(find.byType(ComposerTray), findsNothing);
       expect(field.text, pasted);
@@ -150,7 +150,7 @@ void main() {
       await pumpScreen(tester, harness);
       final field = tester.widget<TextField>(find.byType(TextField)).controller!;
       await tester.enterText(find.byType(TextField), 'keep REPLACE keep');
-      field.selection = const TextSelection(baseOffset: 5, extentOffset: 13);
+      field.selection = const TextSelection(baseOffset: 5, extentOffset: 12);
       await tester.pump();
 
       final pasted = 'z' * (longPasteChars + 1);
@@ -169,7 +169,7 @@ void main() {
           .widget<SnackBarAction>(
             find.byWidgetPredicate((w) => w is SnackBarAction && w.label == appL10n.chatPasteAsText),
           )
-          .onPressed!();
+          .onPressed();
       await pumpFrames(tester);
       expect(field.text, 'keep $pasted keep');
       expect(field.selection, TextSelection.collapsed(offset: 5 + pasted.length));
