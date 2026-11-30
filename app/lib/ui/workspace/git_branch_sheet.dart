@@ -468,10 +468,13 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
       if (mounted) ScaffoldMessenger.maybeOf(context)?.showBriefNotice(l10n.commonDone);
       return;
     }
-    if (action == 'checkout' && !isCurrent && busyBranch == null) {
+    // The tap path disables rows for every in-flight git action; the menu must
+    // not open a second one while fetch/pull/worktree/checkout/delete is busy.
+    final busy = busyBranch != null || busyAction != null || busyWorktree != null || busyDelete != null;
+    if (action == 'checkout' && !isCurrent && !busy) {
       await switchBranch(branch);
     }
-    if (action == 'delete' && !isCurrent && busyDelete == null) {
+    if (action == 'delete' && !isCurrent && !busy) {
       await _confirmDeleteBranch(branch);
     }
   }
