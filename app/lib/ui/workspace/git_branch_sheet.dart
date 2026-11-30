@@ -16,6 +16,7 @@ import '../../l10n/l10n.dart';
 import '../../state/connection_state.dart';
 import '../../state/git_branch_state.dart';
 import '../../state/git_repository_state.dart';
+import '../common/app_dialog.dart';
 import '../common/app_sheet.dart';
 import '../common/brief_notice.dart';
 import '../common/list_page_row.dart';
@@ -135,6 +136,25 @@ mixin GitBranchSwitching<T extends ConsumerStatefulWidget> on ConsumerState<T> {
         mounted &&
         identical(container.read(activeConnectionProvider).value, connection) &&
         client.mux.generation == generation;
+    // A checkout with a dirty tree can fail or carry edits across; ask before
+    // sending the command, not after git has already refused it.
+    if (!create) {
+      final info = container.read(gitBranchProvider(gitBranchScope)).value;
+      if (info != null && info.dirty) {
+        final proceed = await showAppDialog<bool>(
+          context: context,
+          builder: (dialog) => AlertDialog(
+            title: Text(l10n.remoteGitBranchDirty(info.changedFiles!)),
+            content: Text('${l10n.remoteGitBranch}: $branch'),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
+              FilledButton(onPressed: () => Navigator.pop(dialog, true), child: Text(l10n.commonContinue)),
+            ],
+          ),
+        );
+        if (proceed != true || !current()) return;
+      }
+    }
     setState(() {
       busyBranch = branch;
       problem = null;

@@ -1,12 +1,49 @@
+import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/git_branch_state.dart';
+import 'package:dsh_app/state/git_repository_state.dart';
 import 'package:dsh_app/ui/common/list_page_row.dart';
 import 'package:dsh_app/ui/common/row_marks.dart';
 import 'package:dsh_app/ui/workspace/git_branch_sheet.dart';
 import 'package:dsh_app/ui/workspace/git_remote_branches_page.dart';
+import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/harness.dart';
+
+class _CheckoutService implements GitHostService {
+  final checkedOut = <String>[];
+
+  @override
+  Future<GitProbeState?> probe({
+    required DshClient client,
+    required String sessionId,
+    required bool Function() stillCurrent,
+  }) async =>
+      null;
+
+  @override
+  Future<GitCloneOutcome> clone({
+    required DshClient client,
+    required GitRepoSpec spec,
+    required String parentPath,
+    required bool Function() stillCurrent,
+    void Function(String)? onProgress,
+  }) =>
+      throw UnimplementedError();
+
+  @override
+  Future<GitCheckoutOutcome> checkout({
+    required DshClient client,
+    required String cwd,
+    required String branch,
+    required bool Function() stillCurrent,
+    bool create = false,
+  }) async {
+    checkedOut.add(branch);
+    return GitCheckoutOutcome(branch: branch, exitCode: 0, output: '');
+  }
+}
 
 void main() {
   const scope = GitScope.session('s');
@@ -139,5 +176,47 @@ void main() {
     await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
     expect(find.text('分支名不可用'), findsOneWidget);
+  });
+
+  testWidgets('a dirty tree asks before switching and cancel keeps the branch', (tester) async {
+    const folderScope = GitScope.session('s', workspacePath: '/w');
+    final service = _CheckoutService();
+    final client = DshClient(DshConnection(Uri.parse('http://127.0.0.1:9')));
+    addTearDown(client.close);
+    await tester.pumpWidget(
+      testApp(
+        const Scaffold(body: Center(child: GitBranchChip(scope: folderScope))),
+        overrides: [
+          activeConnectionProvider.overrideWithValue(
+            AsyncData(HostConnection(client: client, isLocal: true)),
+          ),
+          gitBranchProvider(folderScope).overrideWith(
+            (ref) async => const GitBranchInfo(
+              isRepo: true,
+              branch: 'main',
+              branches: ['main', 'develop'],
+              changedFiles: 2,
+            ),
+          ),
+          gitHostServiceProvider.overrideWithValue(service),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('composer-branch')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('develop'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsOneWidget);
+    await tester.tap(find.text('取消'));
+    await tester.pumpAndSettle();
+    expect(service.checkedOut, isEmpty);
+
+    await tester.tap(find.text('develop'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('继续'));
+    await tester.pumpAndSettle();
+    expect(service.checkedOut, ['develop']);
   });
 }
