@@ -10,15 +10,19 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/connection_state.dart';
 import '../../state/git_branch_state.dart';
 import '../../state/git_repository_state.dart';
+
 import '../common/app_dialog.dart';
 import '../common/app_sheet.dart';
 import '../common/brief_notice.dart';
+import '../common/choice_sheet.dart';
+import '../common/fluid_bits.dart';
 import '../common/list_page_row.dart';
 import '../common/row_marks.dart';
 import '../common/search_capsule.dart';
@@ -279,6 +283,8 @@ class GitBranchSheet extends ConsumerStatefulWidget {
 class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchSwitching<GitBranchSheet> {
   String? busyWorktree;
   String? worktreeProblem;
+  String? busyDelete;
+  String? deleteProblem;
   Future<void> _addWorktree() async {
     final l10n = context.l10n;
     final branch = await showTextPrompt(
@@ -443,6 +449,135 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
     await switchBranch(name, create: true);
   }
 
+  Future<void> _showBranchActions(String branch) async {
+    final l10n = context.l10n;
+    final current = ref.read(gitBranchProvider(widget.scope)).value?.branch;
+    final isCurrent = branch == current;
+    final action = await showChoiceSheet<String>(
+      context,
+      title: branch,
+      selected: '',
+      choices: [
+        if (!isCurrent) Choice('checkout', 'git checkout', icon: AppIcons.fork),
+        Choice('copy', l10n.commonCopy, icon: AppIcons.copy),
+        if (!isCurrent) Choice('delete', l10n.commonDelete, icon: AppIcons.delete),
+      ],
+    );
+    if (action == null || !mounted) return;
+    if (action == 'copy') {
+      await Clipboard.setData(ClipboardData(text: branch));
+      if (mounted) ScaffoldMessenger.maybeOf(context)?.showBriefNotice(l10n.commonDone);
+      return;
+    }
+    // The tap path disables rows for every in-flight git action; the menu must
+    // not open a second one while fetch/pull/worktree/checkout/delete is busy.
+    final busy = busyBranch != null || busyAction != null || busyWorktree != null || busyDelete != null;
+    if (action == 'checkout' && !isCurrent && !busy) {
+      await switchBranch(branch);
+    }
+    if (action == 'delete' && !isCurrent && !busy) {
+      await _confirmDeleteBranch(branch);
+    }
+  }
+
+  Future<void> _confirmDeleteBranch(String branch) async {
+    final l10n = context.l10n;
+    var deleteRemote = false;
+    final confirmed = await showAppSheet<bool>(
+      context,
+      isScrollControlled: true,
+      builder: (sheet) => StatefulBuilder(
+        builder: (_, setSheetState) => SafeArea(
+          top: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SheetTitleBar(l10n.tavernBranchDeleteTitle),
+              SheetGroup(
+                margin: const EdgeInsets.fromLTRB(SheetTitleBar.inset, 0, SheetTitleBar.inset, 12),
+                children: [
+                  ListPageRow(icon: AppIcons.fork, title: branch, onTap: null, chevron: false),
+                  CheckboxListTile(
+                    value: deleteRemote,
+                    onChanged: (value) => setSheetState(() => deleteRemote = value ?? false),
+                    title: Text('${l10n.commonDelete} · ${l10n.remoteGitBranchRemote}'),
+                  ),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: SheetTitleBar.inset, vertical: 8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    TextButton(onPressed: () => Navigator.pop(sheet, false), child: Text(l10n.commonCancel)),
+                    const SizedBox(width: 8),
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: DshColors.of(sheet).danger,
+                        foregroundColor: DshColors.of(sheet).onDanger,
+                      ),
+                      onPressed: () => Navigator.pop(sheet, true),
+                      child: Text(l10n.commonDelete),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    final container = ProviderScope.containerOf(context, listen: false);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final connection = container.read(activeConnectionProvider).value;
+    final client = connection?.client;
+    final generation = client?.mux.generation;
+    if (client == null) return;
+    bool current() =>
+        mounted &&
+        identical(container.read(activeConnectionProvider).value, connection) &&
+        client.mux.generation == generation;
+    final cwd = await gitScopeCwd(client, widget.scope);
+    if (!current()) return;
+    if (cwd == null || cwd.isEmpty) {
+      setState(() => deleteProblem = l10n.remoteGitBranchNoFolder);
+      return;
+    }
+    setState(() {
+      busyDelete = branch;
+      deleteProblem = null;
+    });
+    try {
+      final result = await container.read(gitHostServiceProvider).deleteBranch(
+        client: client,
+        cwd: cwd,
+        branch: branch,
+        deleteRemote: deleteRemote,
+        stillCurrent: current,
+      );
+      if (!current()) return;
+      container.invalidate(gitBranchProvider(widget.scope));
+      if (result.ok) {
+        messenger?.showBriefNotice(l10n.commonDone);
+      } else {
+        setState(() => deleteProblem = result.output.isEmpty ? l10n.remoteGitBranchFailed : result.output);
+      }
+    } on GitCommandException catch (e) {
+      if (!current()) return;
+      setState(() {
+        deleteProblem = e.code == 'terminalUnavailable' ? l10n.remoteWorkspaceCloneTerminalOff : e.code;
+      });
+    } on Object catch (e) {
+      if (!current()) return;
+      setState(() => deleteProblem = '$e');
+    } finally {
+      if (current()) setState(() => busyDelete = null);
+    }
+  }
+
   void _openRemoteBranches() {
     unawaited(
       Navigator.of(context).push<void>(
@@ -476,7 +611,7 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
       error: (_, _) => _note(context, l10n.remoteGitBranchNotRepo),
       data: (info) {
         if (!info.isRepo) return _note(context, l10n.remoteGitBranchNotRepo);
-        final busy = busyBranch != null || busyAction != null || busyWorktree != null;
+        final busy = busyBranch != null || busyAction != null || busyWorktree != null || busyDelete != null;
         final query = _search.text.trim().toLowerCase();
         // A case-insensitive substring keeps nested names like `feature/x`
         // findable from any segment, without hiding the current branch.
@@ -525,12 +660,15 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
                   )
                 else
                   for (final branch in branches)
-                    ListPageRow(
-                      icon: AppIcons.fork,
-                      title: branch,
-                      subtitle: gitBranchSubtitle(info, branch),
-                      trailing: RowCheck(visible: branch == info.branch),
-                      onTap: branch == info.branch || busy ? null : () => switchBranch(branch),
+                    HoldLift(
+                      onLongPress: () => _showBranchActions(branch),
+                      child: ListPageRow(
+                        icon: AppIcons.fork,
+                        title: branch,
+                        subtitle: gitBranchSubtitle(info, branch),
+                        trailing: RowCheck(visible: branch == info.branch),
+                        onTap: branch == info.branch || busy ? null : () => switchBranch(branch),
+                      ),
                     ),
               ],
             ),
@@ -602,6 +740,7 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
               GitBranchSwitchStatus(busyBranch: busyBranch, problem: problem),
               GitBranchSwitchStatus(busyBranch: busyAction, problem: actionProblem),
               GitBranchSwitchStatus(busyBranch: busyWorktree, problem: worktreeProblem),
+              GitBranchSwitchStatus(busyBranch: busyDelete, problem: deleteProblem),
               const SizedBox(height: 8),
             ],
           ),

@@ -185,6 +185,15 @@ class _ProbeService implements GitHostService {
     required bool Function() stillCurrent,
   }) => throw UnimplementedError();
   @override
+  Future<GitCommandResult> deleteBranch({
+    required DshClient client,
+    required String cwd,
+    required String branch,
+    required bool deleteRemote,
+    required bool Function() stillCurrent,
+  }) =>
+      throw UnimplementedError();
+  @override
   Future<GitCommandResult> log({
     required DshClient client,
     required String cwd,
