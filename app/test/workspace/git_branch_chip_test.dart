@@ -74,6 +74,13 @@ class _RecordingGitService implements GitHostService {
     return const GitCommandResult(exitCode: 0, output: '');
   }
 
+  @override
+  Future<GitCommandResult> log({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  }) =>
+      throw UnimplementedError();
 }
 
 class _CheckoutService implements GitHostService {
@@ -131,6 +138,13 @@ class _CheckoutService implements GitHostService {
     required String cwd,
     required String branch,
     required String path,
+    required bool Function() stillCurrent,
+  }) =>
+      throw UnimplementedError();
+  @override
+  Future<GitCommandResult> log({
+    required DshClient client,
+    required String cwd,
     required bool Function() stillCurrent,
   }) =>
       throw UnimplementedError();
