@@ -31,6 +31,8 @@ List<CommitGraphRow> commitGraphRows(List<GitCommit> commits) {
     for (var p = 0; p < commit.parents.length; p++) {
       final parent = commit.parents[p];
       final to = indexOf[parent];
+    // Parents are older, so they should sit further down the list; ignore
+    // anything outside that ordering rather than drawing a backwards edge.
       if (to == null || to <= i) continue;
       // The first parent keeps the child's lane; merge parents open new ones.
       laneOf.putIfAbsent(parent, () => p == 0 ? lane : nextLane++);
@@ -43,6 +45,7 @@ List<CommitGraphRow> commitGraphRows(List<GitCommit> commits) {
     for (var p = 0; p < commit.parents.length; p++) {
       final to = indexOf[commit.parents[p]];
       if (to == null || to <= i) continue;
+      // laneOf[hash] was assigned in the first pass above.
       segments.add((
         lane: p == 0 ? laneOf[commit.hash]! : laneOf[commit.parents[p]]!,
         from: i,
@@ -59,7 +62,12 @@ List<CommitGraphRow> commitGraphRows(List<GitCommit> commits) {
       if (segment.from < k && segment.to >= k) before.add(segment.lane);
       if (segment.from <= k && segment.to > k) after.add(segment.lane);
     }
-    rows.add(CommitGraphRow(lane: laneOf[commits[k].hash]!, before: before, after: after));
+    rows.add(CommitGraphRow(
+      // Every commit was assigned a lane in the first pass.
+      lane: laneOf[commits[k].hash]!,
+      before: before,
+      after: after,
+    ));
   }
   return rows;
 }
@@ -86,25 +94,30 @@ class CommitGraphCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final visible = lanes.clamp(1, 8);
+    final step = 16.0 / (visible > 8 ? visible / 8 : 1);
     final width = 16.0 * visible;
     return SizedBox(
       width: width,
       height: height,
-      child: CustomPaint(painter: _CommitGraphPainter(row: row, height: height)),
+      child: CustomPaint(painter: _CommitGraphPainter(row: row, height: height, lanes: lanes, step: step)),
     );
   }
 }
 
 class _CommitGraphPainter extends CustomPainter {
-  const _CommitGraphPainter({required this.row, required this.height});
+  const _CommitGraphPainter({required this.row, required this.height, required this.lanes, required this.step});
 
   final CommitGraphRow row;
   final double height;
+  final int lanes;
+  final double step;
 
   @override
   void paint(Canvas canvas, Size size) {
     final centerY = height / 2;
-    double x(int lane) => 8.0 + 16.0 * (lane % 8);
+    // Every lane keeps its own slot, so no two lanes ever overlap; beyond
+    // eight lanes the spacing shrinks instead of wrapping lane identity.
+    double x(int lane) => 8.0 + step * lane;
     for (final lane in row.before) {
       canvas.drawLine(
         Offset(x(lane), 0),
