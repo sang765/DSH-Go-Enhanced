@@ -258,104 +258,6 @@ class GitBranchSheet extends ConsumerStatefulWidget {
 class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchSwitching<GitBranchSheet> {
   String? busyWorktree;
   String? worktreeProblem;
-  String? busyAction;
-  String? actionProblem;
-  final _search = TextEditingController();
-
-  @override
-  GitScope get gitBranchScope => widget.scope;
-
-  Future<void> _runRemoteAction(bool pull) async {
-    if (busyBranch != null || busyAction != null) return;
-    final l10n = context.l10n;
-    final container = ProviderScope.containerOf(context, listen: false);
-    final messenger = ScaffoldMessenger.maybeOf(context);
-    final connection = container.read(activeConnectionProvider).value;
-    final client = connection?.client;
-    final generation = client?.mux.generation;
-    if (client == null) return;
-    bool current() =>
-        mounted &&
-        identical(container.read(activeConnectionProvider).value, connection) &&
-        client.mux.generation == generation;
-    final name = pull ? 'git pull' : 'git fetch';
-    setState(() {
-      busyAction = name;
-      actionProblem = null;
-    });
-    try {
-      final cwd = await gitScopeCwd(client, widget.scope);
-      if (!current()) return;
-      if (cwd == null || cwd.isEmpty) {
-        setState(() {
-          busyAction = null;
-          actionProblem = l10n.remoteGitBranchNoFolder;
-        });
-        return;
-      }
-      final service = container.read(gitHostServiceProvider);
-      final result = pull
-          ? await service.pull(client: client, cwd: cwd, stillCurrent: current)
-          : await service.fetch(client: client, cwd: cwd, stillCurrent: current);
-      if (!current()) return;
-      container.invalidate(gitBranchProvider(widget.scope));
-      if (result.ok) {
-        messenger?.showBriefNotice(l10n.commonDone);
-      } else {
-        setState(() {
-          actionProblem = result.output.isEmpty ? l10n.remoteGitBranchFailed : result.output;
-        });
-      }
-    } on GitCommandException catch (e) {
-      if (!current()) return;
-      setState(() {
-        actionProblem = e.code == 'terminalUnavailable' ? l10n.remoteWorkspaceCloneTerminalOff : e.code;
-      });
-    } on Object catch (e) {
-      if (!current()) return;
-      setState(() => actionProblem = '$e');
-    } finally {
-      if (current()) setState(() => busyAction = null);
-    }
-  }
-
-  @override
-  void dispose() {
-    _search.dispose();
-    super.dispose();
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    // The composer's chip can keep this provider alive with an old snapshot.
-    // Re-read right after the sheet's first frame so what is shown is current.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) ref.invalidate(gitBranchProvider(widget.scope));
-    });
-  }
-
-  Future<void> _createBranch() async {
-    final l10n = context.l10n;
-    final name = await showTextPrompt(
-      context,
-      title: l10n.remoteGitBranchCreate,
-      hint: l10n.remoteGitBranchCreateName,
-      maxLength: 200,
-      validate: (text) => isValidGitRefName(text) ? null : l10n.remoteGitBranchCreateInvalid,
-    );
-    if (name == null || !mounted) return;
-    await switchBranch(name, create: true);
-  }
-
-  void _openRemoteBranches() {
-    unawaited(
-      Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(builder: (_) => GitRemoteBranchesPage(scope: widget.scope)),
-      ),
-    );
-  }
-
   Future<void> _addWorktree() async {
     final l10n = context.l10n;
     final branch = await showTextPrompt(
@@ -428,6 +330,73 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
     } finally {
       if (current()) setState(() => busyWorktree = null);
     }
+  }
+
+  String? busyAction;
+  String? actionProblem;
+  final _search = TextEditingController();
+
+  @override
+  GitScope get gitBranchScope => widget.scope;
+
+  Future<void> _runRemoteAction(bool pull) async {
+    if (busyBranch != null || busyAction != null) return;
+    final l10n = context.l10n;
+    final container = ProviderScope.containerOf(context, listen: false);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final connection = container.read(activeConnectionProvider).value;
+    final client = connection?.client;
+    final generation = client?.mux.generation;
+    if (client == null) return;
+    bool current() =>
+        mounted &&
+        identical(container.read(activeConnectionProvider).value, connection) &&
+        client.mux.generation == generation;
+    final name = pull ? 'git pull' : 'git fetch';
+    setState(() {
+      busyAction = name;
+      actionProblem = null;
+    });
+    try {
+      final cwd = await gitScopeCwd(client, widget.scope);
+      if (!current()) return;
+      if (cwd == null || cwd.isEmpty) {
+        setState(() {
+          busyAction = null;
+          actionProblem = l10n.remoteGitBranchNoFolder;
+        });
+        return;
+      }
+      final service = container.read(gitHostServiceProvider);
+      final result = pull
+          ? await service.pull(client: client, cwd: cwd, stillCurrent: current)
+          : await service.fetch(client: client, cwd: cwd, stillCurrent: current);
+      if (!current()) return;
+      container.invalidate(gitBranchProvider(widget.scope));
+      if (result.ok) {
+        messenger?.showBriefNotice(l10n.commonDone);
+      } else {
+        setState(() {
+          actionProblem = result.output.isEmpty ? l10n.remoteGitBranchFailed : result.output;
+        });
+      }
+    } on GitCommandException catch (e) {
+      if (!current()) return;
+      setState(() {
+        actionProblem = e.code == 'terminalUnavailable' ? l10n.remoteWorkspaceCloneTerminalOff : e.code;
+      });
+    } on Object catch (e) {
+      if (!current()) return;
+      setState(() => actionProblem = '$e');
+    } finally {
+      if (current()) setState(() => busyAction = null);
+    }
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
   }
 
   @override
