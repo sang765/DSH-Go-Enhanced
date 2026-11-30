@@ -118,6 +118,16 @@ class GitCommandResult {
   bool get ok => exitCode == 0;
 }
 
+/// Tracking and last commit of one local branch, as reported by git itself.
+/// Counts stay zero when the branch has no upstream.
+class GitBranchStatus {
+  const GitBranchStatus({this.ahead = 0, this.behind = 0, this.subject = ''});
+
+  final int ahead;
+  final int behind;
+  final String subject;
+}
+
 /// What one structured git probe reports (see [gitProbeCommand]).
 class GitProbeState {
   const GitProbeState({
@@ -126,6 +136,7 @@ class GitProbeState {
     required this.branches,
     required this.remotes,
     required this.worktree,
+    this.branchStatus = const {},
   });
 
   /// Current branch; null on a detached HEAD.
@@ -144,6 +155,10 @@ class GitProbeState {
   /// True in a linked worktree (`git worktree add`), where `.git` is a file.
   final bool worktree;
 
+  /// Per-branch upstream counts and last commit subject; empty when the
+  /// terminal did not answer the second section.
+  final Map<String, GitBranchStatus> branchStatus;
+
   bool get dirty => changedFiles > 0;
 }
 
@@ -153,7 +168,7 @@ class GitProbeState {
 /// Raw on purpose: `%(refname:short)` and `$?` must reach the shell as written.
 /// Ref names cannot contain a space, so the two branch lists join on one.
 const String gitProbeCommand =
-    r'''git rev-parse --git-dir >/dev/null 2>&1 && cd "$(git rev-parse --show-toplevel 2>/dev/null)" && printf '\n__DSH_GITSTATE__%s|%s|%s|%s|%s\n' "$(git rev-parse --abbrev-ref HEAD 2>/dev/null)" "$(git status --porcelain 2>/dev/null | wc -l | tr -d ' ')" "$(git for-each-ref --count=200 --format='%(refname:short)' refs/heads 2>/dev/null | tr '\n' ' ')" "$(git for-each-ref --count=200 --format='%(refname:short)' refs/remotes 2>/dev/null | tr '\n' ' ')" "$([ "$(git rev-parse --git-dir 2>/dev/null)" = "$(git rev-parse --git-common-dir 2>/dev/null)" ] && printf main || printf worktree)"''';
+    r'''git rev-parse --git-dir >/dev/null 2>&1 && cd "$(git rev-parse --show-toplevel 2>/dev/null)" && printf '\n__DSH_GITSTATE__%s|%s|%s|%s|%s\n' "$(git rev-parse --abbrev-ref HEAD 2>/dev/null)" "$(git status --porcelain 2>/dev/null | wc -l | tr -d ' ')" "$(git for-each-ref --count=200 --format='%(refname:short)' refs/heads 2>/dev/null | tr '\n' ' ')" "$(git for-each-ref --count=200 --format='%(refname:short)' refs/remotes 2>/dev/null | tr '\n' ' ')" "$([ "$(git rev-parse --git-dir 2>/dev/null)" = "$(git rev-parse --git-common-dir 2>/dev/null)" ] && printf main || printf worktree)" && git for-each-ref --count=200 --format='__DSH_GITBRANCH__%(refname:short)|%(upstream:short)|%(upstream:track)|%(contents:subject)' refs/heads''';
 
 final _probeMarker = RegExp(r'__DSH_GITSTATE__([^\r\n]*)');
 
@@ -162,10 +177,36 @@ final _probeMarker = RegExp(r'__DSH_GITSTATE__([^\r\n]*)');
 /// the echoed source is full of `%s`, quotes and `$(`.
 final _probeField = RegExp(r'^[A-Za-z0-9._/ -]*$');
 
+final _branchMarker = RegExp(r'__DSH_GITBRANCH__([^\r\n]*)');
+final _aheadCount = RegExp(r'ahead (\d+)');
+final _behindCount = RegExp(r'behind (\d+)');
+
+/// Reads the per-branch lines the second section prints. The echoed command
+/// contains the marker too, but its first "name" is a format placeholder and
+/// [isValidGitRefName] refuses it.
+Map<String, GitBranchStatus> _parseBranchStatus(String text) {
+  final result = <String, GitBranchStatus>{};
+  for (final match in _branchMarker.allMatches(text)) {
+    final parts = match.group(1)!.split('|');
+    if (parts.length < 4) continue;
+    final name = parts.first.trim();
+    if (!isValidGitRefName(name)) continue;
+    final track = parts[2];
+    final subject = parts.skip(3).join('|').trim().replaceAll(RegExp(r'[\r\n\t]'), ' ');
+    result[name] = GitBranchStatus(
+      ahead: int.tryParse(_aheadCount.firstMatch(track)?.group(1) ?? '') ?? 0,
+      behind: int.tryParse(_behindCount.firstMatch(track)?.group(1) ?? '') ?? 0,
+      subject: subject.length > 120 ? subject.substring(0, 120) : subject,
+    );
+  }
+  return result;
+}
+
 /// Reads the line [gitProbeCommand] prints; null when there is none — no
 /// repository in that folder, or a terminal that could not run git.
 GitProbeState? parseGitProbe(String text) {
   GitProbeState? found;
+  final branchStatus = _parseBranchStatus(text);
   for (final match in _probeMarker.allMatches(text)) {
     final parts = match.group(1)!.split('|');
     if (parts.length != 5 || !parts.every(_probeField.hasMatch)) continue;
@@ -180,6 +221,7 @@ GitProbeState? parseGitProbe(String text) {
       branches: _probeRefs(parts[2]),
       remotes: _probeRefs(parts[3]).where((name) => !name.endsWith('/HEAD')).toList(),
       worktree: parts[4] == 'worktree',
+      branchStatus: branchStatus,
     );
   }
   return found;
@@ -392,6 +434,17 @@ class GitCheckoutOutcome {
   bool get ok => exitCode == 0;
 }
 
+bool isValidGitFolderName(String name) =>
+    name.isNotEmpty && name.length <= 200 && !name.contains('/') && isValidGitRefName(name);
+
+String? gitWorktreeSiblingPath(String cwd, String name) {
+  if (!isValidGitFolderName(name)) return null;
+  final trimmed = cwd.replaceFirst(RegExp(r'/+$'), '');
+  final slash = trimmed.lastIndexOf('/');
+  if (slash <= 0) return null;
+  return '${trimmed.substring(0, slash)}/$name';
+}
+
 /// Clone, branch switching and branch state against the active Host.
 abstract interface class GitHostService {
   Future<GitCloneOutcome> clone({
@@ -417,6 +470,29 @@ abstract interface class GitHostService {
   Future<GitProbeState?> probe({
     required DshClient client,
     required String sessionId,
+    required bool Function() stillCurrent,
+  });
+
+  /// Runs `git fetch` in [cwd]; the caller shows git's own answer.
+  Future<GitCommandResult> fetch({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  });
+
+  /// Runs `git pull` in [cwd]; the caller shows git's own answer.
+  Future<GitCommandResult> pull({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  });
+
+  /// Checks out [branch] into a new sibling folder on the Host.
+  Future<GitCommandResult> addWorktree({
+    required DshClient client,
+    required String cwd,
+    required String branch,
+    required String path,
     required bool Function() stillCurrent,
   });
 }
@@ -483,4 +559,50 @@ class HostGitService implements GitHostService {
     }
     return parseGitProbe(result.raw);
   }
+
+  @override
+  Future<GitCommandResult> fetch({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  }) =>
+      const GitHostTerminal().run(
+        client: client,
+        cwd: cwd,
+        command: 'git fetch',
+        stillCurrent: stillCurrent,
+      );
+
+  @override
+  Future<GitCommandResult> pull({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  }) =>
+      const GitHostTerminal().run(
+        client: client,
+        cwd: cwd,
+        command: 'git pull',
+        stillCurrent: stillCurrent,
+      );
+
+  @override
+  Future<GitCommandResult> addWorktree({
+    required DshClient client,
+    required String cwd,
+    required String branch,
+    required String path,
+    required bool Function() stillCurrent,
+  }) {
+    final name = path.split('/').last;
+    if (!isValidGitRefName(branch)) throw const GitCommandException('invalidBranch');
+    if (gitWorktreeSiblingPath(cwd, name) != path) throw const GitCommandException('invalidPath');
+    return const GitHostTerminal().run(
+      client: client,
+      cwd: cwd,
+      command: "git worktree add '$path' '$branch'",
+      stillCurrent: stillCurrent,
+    );
+  }
+
 }
