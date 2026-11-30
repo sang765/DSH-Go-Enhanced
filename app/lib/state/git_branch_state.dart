@@ -20,7 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'connection_state.dart';
 import 'git_repository_state.dart'
-    show GitHostService, gitHostServiceProvider, isValidGitRefName;
+    show GitBranchStatus, GitHostService, gitHostServiceProvider, isValidGitRefName;
 
 /// What a git probe is keyed by: a conversation (its session id) or the
 /// workspace a not-yet-created conversation will start in.
@@ -61,6 +61,7 @@ class GitBranchInfo {
     this.remotes = const [],
     this.worktree = false,
     this.changedFiles,
+    this.branchStatus = const {},
   });
 
   static const notRepo = GitBranchInfo(isRepo: false);
@@ -85,6 +86,9 @@ class GitBranchInfo {
 
   /// Entries git reports as changed; null while only files could be read.
   final int? changedFiles;
+
+  /// Upstream counts and last commit per branch; empty without a terminal.
+  final Map<String, GitBranchStatus> branchStatus;
 
   bool get detached => isRepo && branch == null;
 
@@ -170,6 +174,7 @@ Future<GitBranchInfo> readGitBranch(
         remotes: probe.remotes,
         worktree: probe.worktree,
         changedFiles: probe.changedFiles,
+        branchStatus: probe.branchStatus,
       );
     }
   }
