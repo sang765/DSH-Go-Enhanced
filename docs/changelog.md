@@ -3,6 +3,26 @@
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
 
+## 1.4.0-sub.13 · 2026-11-30
+
+### 中文
+
+- **新增:Git 分支面板更好用了。** 分支列表可以按名字搜索(不区分大小写),每行显示与上游的领先/落后数和最近一次提交说明;面板里可以直接 `fetch`、`pull`,也能从某个分支创建新工作树。
+- **改进:切换分支前会确认。** 工作区还有未提交改动时,切换分支会先弹出提示,取消就保持原分支,不再让 git 自己报错。
+- **验证情况。** 五个改动各自有独立 PR,全部 CI 绿灯(Kilo 对有评论的 PR 也复核无阻断问题);真机仍需确认面板里的搜索、提交信息、fetch/pull、工作树与确认弹窗的实际观感。
+
+### English
+
+- **Improved: the Git branch sheet is easier to use.** The branch list can be filtered by name (case-insensitively), and each row shows ahead/behind counts against its upstream plus the last commit subject. `fetch` and `pull` are available in the same sheet, and a new worktree can be created from a branch.
+- **Improved: switching branches now asks first.** When the working tree has uncommitted changes, a confirmation appears before checkout; cancelling keeps the current branch instead of letting git refuse the switch.
+- **Testing.** Each change landed as its own PR with a green CI; the Kilo review on the PR with comments found no blocking issues. On-device checks remain for search, commit info, fetch/pull, worktree creation and the confirmation dialog.
+
+### Tiếng Việt
+
+- **Thêm: panel Nhánh Git dễ dùng hơn.** Có thể gõ tên để lọc danh sách nhánh (không phân biệt hoa thường); mỗi dòng hiện số commit hơn/kém so với upstream và nội dung commit cuối. Nút `fetch` / `pull` ngay trong panel, và có thể tạo worktree mới từ một nhánh.
+- **Cải tiến: chuyển nhánh giờ hỏi trước.** Khi còn thay đổi chưa commit, App hiện xác nhận trước khi checkout; bấm Hủy thì giữ nguyên nhánh hiện tại, thay vì để git tự từ chối.
+- **Kiểm chứng.** Mỗi thay đổi là một PR riêng, đều xanh CI; comment của Kilo trên PR có review cũng đã được xử lý. Vẫn cần check trên máy: thanh tìm kiếm, thông tin commit, fetch/pull, tạo worktree và hộp thoại xác nhận.
+
 ## 1.4.0-sub.12 · 2026-11-30
 
 ### 中文
