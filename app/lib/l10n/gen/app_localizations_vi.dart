@@ -16760,6 +16760,23 @@ class L10nVi extends L10n {
   String get pluginsSettingsReadOnly => 'Cài đặt của host này chỉ đọc';
 
   @override
+  String get pluginsImportLocal => 'Nhập từ tệp trong máy';
+
+  @override
+  String pluginsImportLocalConfirm(String name, String version) {
+    return 'Gói: $name · Phiên bản: $version\n\nMã plugin sẽ chạy trong engine ngay trên điện thoại này.\n\nChỉ cài đặt gói bạn tin tưởng.';
+  }
+
+  @override
+  String get pluginsImportLocalInvalid => 'Chọn gói plugin .tgz được đóng bằng npm pack.';
+
+  @override
+  String get pluginsImportLocalTooLarge => 'Gói quá lớn: tệp nén tối đa 32 MB, sau khi giải nén tối đa 128 MB.';
+
+  @override
+  String get pluginsImportLocalReadFailed => 'Không đọc hoặc lưu được gói. Hãy chọn lại tệp.';
+
+  @override
   String get pluginsImportLocalOnly => 'Chỉ có thể nhập vào điện thoại này';
 
   @override
@@ -18331,6 +18348,171 @@ class L10nVi extends L10n {
   String plugViewGalleryPicture(int index) {
     return 'Ảnh $index';
   }
+
+  @override
+  String get pullRequestRowTitle => 'PR';
+
+  @override
+  String get pullRequestDraft => 'Bản nháp';
+
+  @override
+  String get pullRequestMerged => 'Đã merge';
+
+  @override
+  String get pullRequestClosed => 'Đã đóng';
+
+  @override
+  String pullRequestChecksShort(int passed, int total) {
+    return 'CI $passed/$total';
+  }
+
+  @override
+  String get pullRequestConflicts => 'Xung đột';
+
+  @override
+  String get pullRequestChangesRequested => 'Yêu cầu sửa';
+
+  @override
+  String get pullRequestApproved => 'Đã duyệt';
+
+  @override
+  String get pullRequestReviewRequired => 'Cần review';
+
+  @override
+  String get pullRequestSignInValue => 'Đăng nhập để xem';
+
+  @override
+  String get pullRequestNoAccessValue => 'Không có quyền';
+
+  @override
+  String get pullRequestRateLimitedValue => 'GitHub giới hạn request';
+
+  @override
+  String get pullRequestCiFailing => 'Có check thất bại';
+
+  @override
+  String get pullRequestCiRunning => 'Check đang chạy';
+
+  @override
+  String get pullRequestCiPassing => 'Tất cả check đều xanh';
+
+  @override
+  String get pullRequestCiCancelled => 'Có check bị hủy';
+
+  @override
+  String get pullRequestChecks => 'Check';
+
+  @override
+  String pullRequestChecksFailed(int count) {
+    return '$count thất bại';
+  }
+
+  @override
+  String pullRequestChecksRunning(int count) {
+    return '$count đang chạy';
+  }
+
+  @override
+  String pullRequestChecksPassed(int count) {
+    return '$count xanh';
+  }
+
+  @override
+  String pullRequestChecksCancelled(int count) {
+    return '$count bị hủy';
+  }
+
+  @override
+  String pullRequestChecksSkipped(int count) {
+    return '$count bị bỏ qua';
+  }
+
+  @override
+  String get pullRequestChecksNone => 'Commit này không có check nào';
+
+  @override
+  String get pullRequestChecksTruncated => 'Chỉ liệt kê 100 check đầu';
+
+  @override
+  String get pullRequestReview => 'Review';
+
+  @override
+  String get pullRequestReviewNone => 'Chưa có review';
+
+  @override
+  String get pullRequestReviewWaiting => 'Đang chờ review';
+
+  @override
+  String get pullRequestMerge => 'Merge';
+
+  @override
+  String get pullRequestMergeReady => 'Sẵn sàng merge';
+
+  @override
+  String get pullRequestMergeConflicts => 'Còn xung đột cần giải quyết';
+
+  @override
+  String get pullRequestMergeBlocked => 'Bị chặn bởi bảo vệ nhánh';
+
+  @override
+  String pullRequestMergeBehind(String base) {
+    return 'Thiếu $base';
+  }
+
+  @override
+  String get pullRequestMergeUnknown => 'GitHub vẫn đang kiểm tra';
+
+  @override
+  String get pullRequestOpenOnGitHub => 'Mở trên GitHub';
+
+  @override
+  String get pullRequestOpenFailed => 'Không mở được trình duyệt';
+
+  @override
+  String get pullRequestRefresh => 'Làm mới';
+
+  @override
+  String get pullRequestStale => 'Hiện không kết nối được GitHub. Đây là kết quả lần trước.';
+
+  @override
+  String pullRequestRateLimited(String time) {
+    return 'Chưa đăng nhập, GitHub cho 60 request/giờ cho mỗi mạng; thêm ở $time. Đã đăng nhập thì 5000 request/giờ.';
+  }
+
+  @override
+  String pullRequestSignInNeeded(String repo) {
+    return '$repo có thể là kho riêng. Đăng nhập GitHub để xem PR và check của kho này.';
+  }
+
+  @override
+  String pullRequestNoAccess(String login, String repo) {
+    return 'Tài khoản GitHub @$login không thấy $repo. Tổ chức có thể cần duyệt app này trên GitHub trước, hoặc hãy dùng tài khoản có quyền.';
+  }
+
+  @override
+  String get pullRequestSignIn => 'Đăng nhập GitHub';
+
+  @override
+  String get pullRequestSwitchAccount => 'Dùng tài khoản khác';
+
+  @override
+  String pullRequestSignedIn(String login) {
+    return 'Đã kiểm tra với @$login trên GitHub';
+  }
+
+  @override
+  String get pullRequestAnonymous =>
+      'Chưa đăng nhập GitHub: chỉ xem được kho công khai, tối đa 60 request/giờ cho mỗi mạng';
+
+  @override
+  String get pullRequestSignOut => 'Đăng xuất';
+
+  @override
+  String get pullRequestSignInTitle => 'Đăng nhập GitHub để xem PR';
+
+  @override
+  String get pullRequestSignInLead =>
+      'Khi đã đăng nhập sẽ thấy cả PR và CI của kho riêng. Quyền repo của GitHub cũng cho phép ghi; app chỉ dùng để đọc PR, check và review. Token chỉ nằm trên thiết bị này và chỉ gửi tới api.github.com. Có thể thu hồi bất kỳ lúc nào trong Settings › Applications của GitHub.';
 
   @override
   String get readListUpdating => 'Đang cập nhật · kết quả trước';
