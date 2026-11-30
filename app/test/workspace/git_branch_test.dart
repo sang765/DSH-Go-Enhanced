@@ -161,6 +161,20 @@ class _ProbeService implements GitHostService {
     required bool Function() stillCurrent,
     bool create = false,
   }) => throw UnimplementedError();
+
+  @override
+  Future<GitCommandResult> fetch({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<GitCommandResult> pull({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  }) => throw UnimplementedError();
 }
 
 /// The active connection, switchable mid-test to model a reconnect that

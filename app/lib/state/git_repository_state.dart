@@ -419,6 +419,20 @@ abstract interface class GitHostService {
     required String sessionId,
     required bool Function() stillCurrent,
   });
+
+  /// Runs `git fetch` in [cwd]; the caller shows git's own answer.
+  Future<GitCommandResult> fetch({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  });
+
+  /// Runs `git pull` in [cwd]; the caller shows git's own answer.
+  Future<GitCommandResult> pull({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  });
 }
 
 final gitHostServiceProvider = Provider<GitHostService>((_) => const HostGitService());
@@ -483,4 +497,30 @@ class HostGitService implements GitHostService {
     }
     return parseGitProbe(result.raw);
   }
+
+  @override
+  Future<GitCommandResult> fetch({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  }) =>
+      const GitHostTerminal().run(
+        client: client,
+        cwd: cwd,
+        command: 'git fetch',
+        stillCurrent: stillCurrent,
+      );
+
+  @override
+  Future<GitCommandResult> pull({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  }) =>
+      const GitHostTerminal().run(
+        client: client,
+        cwd: cwd,
+        command: 'git pull',
+        stillCurrent: stillCurrent,
+      );
 }

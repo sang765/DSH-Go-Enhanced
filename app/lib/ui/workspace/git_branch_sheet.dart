@@ -242,8 +242,65 @@ class GitBranchSheet extends ConsumerStatefulWidget {
 }
 
 class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchSwitching<GitBranchSheet> {
+  String? busyAction;
+  String? actionProblem;
+
   @override
   GitScope get gitBranchScope => widget.scope;
+
+  Future<void> _runRemoteAction(bool pull) async {
+    if (busyBranch != null || busyAction != null) return;
+    final l10n = context.l10n;
+    final container = ProviderScope.containerOf(context, listen: false);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final connection = container.read(activeConnectionProvider).value;
+    final client = connection?.client;
+    final generation = client?.mux.generation;
+    if (client == null) return;
+    bool current() =>
+        mounted &&
+        identical(container.read(activeConnectionProvider).value, connection) &&
+        client.mux.generation == generation;
+    final name = pull ? 'git pull' : 'git fetch';
+    setState(() {
+      busyAction = name;
+      actionProblem = null;
+    });
+    try {
+      final cwd = await gitScopeCwd(client, widget.scope);
+      if (!current()) return;
+      if (cwd == null || cwd.isEmpty) {
+        setState(() {
+          busyAction = null;
+          actionProblem = l10n.remoteGitBranchNoFolder;
+        });
+        return;
+      }
+      final service = container.read(gitHostServiceProvider);
+      final result = pull
+          ? await service.pull(client: client, cwd: cwd, stillCurrent: current)
+          : await service.fetch(client: client, cwd: cwd, stillCurrent: current);
+      if (!current()) return;
+      container.invalidate(gitBranchProvider(widget.scope));
+      if (result.ok) {
+        messenger?.showBriefNotice(l10n.commonDone);
+      } else {
+        setState(() {
+          actionProblem = result.output.isEmpty ? l10n.remoteGitBranchFailed : result.output;
+        });
+      }
+    } on GitCommandException catch (e) {
+      if (!current()) return;
+      setState(() {
+        actionProblem = e.code == 'terminalUnavailable' ? l10n.remoteWorkspaceCloneTerminalOff : e.code;
+      });
+    } on Object catch (e) {
+      if (!current()) return;
+      setState(() => actionProblem = '$e');
+    } finally {
+      if (current()) setState(() => busyAction = null);
+    }
+  }
 
   @override
   void initState() {
@@ -293,7 +350,7 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
       error: (_, _) => _note(context, l10n.remoteGitBranchNotRepo),
       data: (info) {
         if (!info.isRepo) return _note(context, l10n.remoteGitBranchNotRepo);
-        final busy = busyBranch != null;
+        final busy = busyBranch != null || busyAction != null;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
@@ -342,6 +399,20 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
                   title: l10n.remoteGitBranchRemote,
                   onTap: busy ? null : _openRemoteBranches,
                 ),
+                // Command names stay literal, like branch names: no translation
+                // needed, and the git CLI vocabulary is what the user runs.
+                ListPageRow(
+                  icon: AppIcons.fetchModels,
+                  title: 'git fetch',
+                  onTap: busy ? null : () => _runRemoteAction(false),
+                  chevron: false,
+                ),
+                ListPageRow(
+                  icon: AppIcons.refresh,
+                  title: 'git pull',
+                  onTap: busy ? null : () => _runRemoteAction(true),
+                  chevron: false,
+                ),
               ],
             ),
           ],
@@ -360,6 +431,7 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
               SheetTitleBar(l10n.remoteGitBranch),
               body,
               GitBranchSwitchStatus(busyBranch: busyBranch, problem: problem),
+              GitBranchSwitchStatus(busyBranch: busyAction, problem: actionProblem),
               const SizedBox(height: 8),
             ],
           ),
