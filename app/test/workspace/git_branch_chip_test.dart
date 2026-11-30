@@ -74,6 +74,15 @@ class _RecordingGitService implements GitHostService {
     return const GitCommandResult(exitCode: 0, output: '');
   }
 
+  @override
+  Future<GitCommandResult> deleteBranch({
+    required DshClient client,
+    required String cwd,
+    required String branch,
+    required bool deleteRemote,
+    required bool Function() stillCurrent,
+  }) =>
+      throw UnimplementedError();
 }
 
 class _CheckoutService implements GitHostService {
@@ -131,6 +140,15 @@ class _CheckoutService implements GitHostService {
     required String cwd,
     required String branch,
     required String path,
+    required bool Function() stillCurrent,
+  }) =>
+      throw UnimplementedError();
+  @override
+  Future<GitCommandResult> deleteBranch({
+    required DshClient client,
+    required String cwd,
+    required String branch,
+    required bool deleteRemote,
     required bool Function() stillCurrent,
   }) =>
       throw UnimplementedError();
@@ -430,5 +448,39 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('git checkout'), findsOneWidget);
     expect(find.text('复制'), findsOneWidget);
+    expect(find.text('删除'), findsOneWidget);
+  });
+
+  testWidgets('deleting a branch asks first and offers the remote checkbox', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        const Scaffold(body: Center(child: GitBranchChip(scope: scope))),
+        overrides: [
+          gitBranchProvider(scope).overrideWith(
+            (ref) async => const GitBranchInfo(
+              isRepo: true,
+              branch: 'main',
+              branches: ['main', 'develop'],
+            ),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('composer-branch')));
+    await tester.pumpAndSettle();
+
+    await tester.longPress(find.text('develop'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('删除'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('删掉这条分支？'), findsOneWidget);
+    expect(find.text('删除 · 远程分支'), findsOneWidget);
+    expect(find.byType(CheckboxListTile), findsOneWidget);
+
+    await tester.tap(find.text('取消'));
+    await tester.pumpAndSettle();
+    expect(find.text('删掉这条分支？'), findsNothing);
   });
 }

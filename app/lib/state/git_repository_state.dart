@@ -487,6 +487,15 @@ abstract interface class GitHostService {
     required bool Function() stillCurrent,
   });
 
+  /// Deletes a local branch, optionally its remote-tracking branch too.
+  Future<GitCommandResult> deleteBranch({
+    required DshClient client,
+    required String cwd,
+    required String branch,
+    required bool deleteRemote,
+    required bool Function() stillCurrent,
+  });
+
   /// Checks out [branch] into a new sibling folder on the Host.
   Future<GitCommandResult> addWorktree({
     required DshClient client,
@@ -585,6 +594,31 @@ class HostGitService implements GitHostService {
         command: 'git pull',
         stillCurrent: stillCurrent,
       );
+
+  @override
+  Future<GitCommandResult> deleteBranch({
+    required DshClient client,
+    required String cwd,
+    required String branch,
+    required bool deleteRemote,
+    required bool Function() stillCurrent,
+  }) async {
+    if (!isValidGitRefName(branch)) throw const GitCommandException('invalidBranch');
+    final terminal = const GitHostTerminal();
+    final local = await terminal.run(
+      client: client,
+      cwd: cwd,
+      command: "git branch -d '$branch'",
+      stillCurrent: stillCurrent,
+    );
+    if (!local.ok || !deleteRemote) return local;
+    return terminal.run(
+      client: client,
+      cwd: cwd,
+      command: "git push origin --delete '$branch'",
+      stillCurrent: stillCurrent,
+    );
+  }
 
   @override
   Future<GitCommandResult> addWorktree({
