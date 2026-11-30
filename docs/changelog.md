@@ -3,6 +3,26 @@
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
 
+## 1.4.0-sub.14 · 2026-11-30
+
+### 中文
+
+- **新增:提交历史与分支图。** Git 分支面板里打开 `git log`,可以看到最近的提交列表,左侧用泳道图按父提交画出分支与合并;每行显示提交说明、短哈希和作者。
+- **新增:长按分支弹出操作菜单。** 长按分支可以切换、复制分支名,或删除分支;删除前会弹出确认底部面板,还能勾选是否连同远端分支一起删除。
+- **验证情况。** 两个改动各自独立 PR,CI 全绿;Kilo 对第二个 PR 的评论已逐条核对并处理。真机仍需确认提交图、长按菜单和删除确认面板的实际观感。
+
+### English
+
+- **Added: commit history with a branch graph.** Open `git log` from the Git branch sheet to see recent commits; a swimlane graph on the left draws branches and merges from parent ids, and each row shows the subject, short hash and author.
+- **Added: long press a branch for actions.** The menu offers switch, copy branch name, and delete. Deletion opens a confirmation sheet with a checkbox to also delete the branch on the remote.
+- **Testing.** Each change landed as its own PR with green CI; the Kilo review comments on the second PR were verified and addressed. On-device checks remain for the graph, the long-press menu and the delete confirmation sheet.
+
+### Tiếng Việt
+
+- **Thêm: lịch sử commit và biểu đồ nhánh.** Mở `git log` từ panel Nhánh Git để xem các commit gần đây; bên trái là biểu đồ swimlane vẽ nhánh/merge từ parent id, mỗi dòng hiện nội dung commit, hash ngắn và tác giả.
+- **Thêm:长按 nhánh mở menu thao tác.** Long-press một nhánh để chuyển, sao chép tên, hoặc xóa; trước khi xóa có bottom sheet xác nhận kèm checkbox xóa luôn nhánh trên remote.
+- **Kiểm chứng.** Hai PR riêng đều xanh CI; comment của Kilo trên PR thứ hai đã được đối chiếu xử lý. Vẫn cần check máy: biểu đồ commit, menu long-press và bảng xác nhận xóa.
+
 ## 1.4.0-sub.13 · 2026-11-30
 
 ### 中文
