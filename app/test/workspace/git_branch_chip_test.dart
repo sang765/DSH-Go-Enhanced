@@ -1,4 +1,5 @@
 import 'package:dsh_app/state/git_branch_state.dart';
+import 'package:dsh_app/state/git_repository_state.dart';
 import 'package:dsh_app/ui/common/list_page_row.dart';
 import 'package:dsh_app/ui/common/row_marks.dart';
 import 'package:dsh_app/ui/workspace/git_branch_sheet.dart';
@@ -142,6 +143,32 @@ void main() {
     await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
     expect(find.text('分支名不可用'), findsOneWidget);
+  });
+
+  testWidgets('branch rows show upstream counts and the last commit', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        const Scaffold(body: Center(child: GitBranchChip(scope: scope))),
+        overrides: [
+          gitBranchProvider(scope).overrideWith(
+            (ref) async => const GitBranchInfo(
+              isRepo: true,
+              branch: 'main',
+              branches: ['main'],
+              branchStatus: {
+                'main': GitBranchStatus(ahead: 2, behind: 1, subject: 'fix: parse the probe'),
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('composer-branch')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('↑2 · ↓1 · fix: parse the probe'), findsOneWidget);
+    expect(gitBranchSubtitle(const GitBranchInfo(isRepo: true), 'main'), isNull);
   });
 
   testWidgets('typing a query filters branches case-insensitively', (tester) async {

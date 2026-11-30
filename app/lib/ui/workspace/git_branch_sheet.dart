@@ -28,6 +28,19 @@ import '../theme/theme.dart';
 import 'git_remote_branches_page.dart';
 import 'text_prompt.dart';
 
+/// Upstream counts and last commit for a row. Arrows are language-neutral, so
+/// this needs no new UI strings and stays absent when the Host has no terminal.
+String? gitBranchSubtitle(GitBranchInfo info, String branch) {
+  final status = info.branchStatus[branch];
+  if (status == null) return null;
+  final parts = <String>[
+    if (status.ahead > 0) '↑${status.ahead}',
+    if (status.behind > 0) '↓${status.behind}',
+    if (status.subject.isNotEmpty) status.subject,
+  ];
+  return parts.isEmpty ? null : parts.join(' · ');
+}
+
 Future<void> showGitBranchSheet(BuildContext context, GitScope scope) => showAppSheet<void>(
   context,
   isScrollControlled: true,
@@ -354,6 +367,7 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
                     ListPageRow(
                       icon: AppIcons.fork,
                       title: branch,
+                      subtitle: gitBranchSubtitle(info, branch),
                       trailing: RowCheck(visible: branch == info.branch),
                       onTap: branch == info.branch || busy ? null : () => switchBranch(branch),
                     ),
