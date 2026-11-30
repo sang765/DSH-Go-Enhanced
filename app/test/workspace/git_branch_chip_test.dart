@@ -135,7 +135,10 @@ void main() {
     expect(find.byType(AlertDialog), findsOneWidget);
     expect(find.text('分支名'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextField), 'bad name');
+    await tester.enterText(
+      find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)),
+      'bad name',
+    );
     await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
     expect(find.text('分支名不可用'), findsOneWidget);
