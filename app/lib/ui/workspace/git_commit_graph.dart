@@ -94,7 +94,9 @@ class CommitGraphCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final visible = lanes.clamp(1, 8);
-    final step = 16.0 / (visible > 8 ? visible / 8 : 1);
+    // When there are more than eight lanes the spacing shrinks so every lane
+    // keeps its own slot instead of overlapping; use `lanes`, not the clamp.
+    final step = lanes > 8 ? 16.0 * 8 / lanes : 16.0;
     final width = 16.0 * visible;
     return SizedBox(
       width: width,
