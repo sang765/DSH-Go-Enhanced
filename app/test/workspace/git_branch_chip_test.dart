@@ -76,6 +76,66 @@ class _RecordingGitService implements GitHostService {
 
 }
 
+class _CheckoutService implements GitHostService {
+  final checkedOut = <String>[];
+
+  @override
+  Future<GitProbeState?> probe({
+    required DshClient client,
+    required String sessionId,
+    required bool Function() stillCurrent,
+  }) async =>
+      null;
+
+  @override
+  Future<GitCloneOutcome> clone({
+    required DshClient client,
+    required GitRepoSpec spec,
+    required String parentPath,
+    required bool Function() stillCurrent,
+    void Function(String)? onProgress,
+  }) =>
+      throw UnimplementedError();
+
+  @override
+  Future<GitCheckoutOutcome> checkout({
+    required DshClient client,
+    required String cwd,
+    required String branch,
+    required bool Function() stillCurrent,
+    bool create = false,
+  }) async {
+    checkedOut.add(branch);
+    return GitCheckoutOutcome(branch: branch, exitCode: 0, output: '');
+  }
+
+  @override
+  Future<GitCommandResult> fetch({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  }) =>
+      throw UnimplementedError();
+
+  @override
+  Future<GitCommandResult> pull({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  }) =>
+      throw UnimplementedError();
+
+  @override
+  Future<GitCommandResult> addWorktree({
+    required DshClient client,
+    required String cwd,
+    required String branch,
+    required String path,
+    required bool Function() stillCurrent,
+  }) =>
+      throw UnimplementedError();
+}
+
 void main() {
   const scope = GitScope.session('s');
 
@@ -305,4 +365,47 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.descendant(of: sheet, matching: find.text('没有找到「zzz」')), findsOneWidget);
   });
+  testWidgets('a dirty tree asks before switching and cancel keeps the branch', (tester) async {
+    const folderScope = GitScope.session('s', workspacePath: '/w');
+    final service = _CheckoutService();
+    final client = DshClient(DshConnection(Uri.parse('http://127.0.0.1:9')));
+    addTearDown(client.close);
+    await tester.pumpWidget(
+      testApp(
+        const Scaffold(body: Center(child: GitBranchChip(scope: folderScope))),
+        overrides: [
+          activeConnectionProvider.overrideWithValue(
+            AsyncData(HostConnection(client: client, isLocal: true)),
+          ),
+          gitBranchProvider(folderScope).overrideWith(
+            (ref) async => const GitBranchInfo(
+              isRepo: true,
+              branch: 'main',
+              branches: ['main', 'develop'],
+              changedFiles: 2,
+            ),
+          ),
+          gitHostServiceProvider.overrideWithValue(service),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('composer-branch')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('develop'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsOneWidget);
+    await tester.tap(find.text('取消'));
+    await tester.pumpAndSettle();
+    expect(service.checkedOut, isEmpty);
+
+    await tester.tap(find.text('develop'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('继续'));
+    await tester.pumpAndSettle();
+    expect(service.checkedOut, ['develop']);
+  });
+
+
 }
