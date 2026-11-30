@@ -7,6 +7,7 @@ import 'package:dsh_app/ui/workspace/git_branch_sheet.dart';
 import 'package:dsh_app/ui/workspace/git_remote_branches_page.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/harness.dart';
