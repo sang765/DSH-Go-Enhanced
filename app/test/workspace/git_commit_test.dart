@@ -47,6 +47,9 @@ __DSH_GITLOG__${'%'}|%H|%P|%an|%at|%s
       expect(rows.map((row) => row.lane), [0, 0, 0]);
       expect(rows.first.before, isEmpty);
       expect(rows.first.after, {0});
+      expect(rows[1].before, {0});
+      expect(rows[1].after, {0});
+      expect(rows.last.before, {0});
       expect(rows.last.after, isEmpty);
     });
 
@@ -60,7 +63,18 @@ __DSH_GITLOG__${'%'}|%H|%P|%an|%at|%s
       expect(rows.first.after, {0, 1});
       expect(rows[1].lane, 0);
       expect(rows[2].lane, 1);
+      expect(rows[1].before, {0, 1});
+      expect(rows[1].after, {1});
+      expect(rows[2].before, {1});
       expect(rows.last.after, isEmpty);
+    });
+
+    test('a parent outside the loaded window does not leave a dangling line', () {
+      final rows = commitGraphRows([
+        const GitCommit(hash: a, parents: [d], author: 'Umi', time: 1, subject: 'top'),
+      ]);
+      expect(rows.single.after, isEmpty);
+      expect(rows.single.before, isEmpty);
     });
   });
 
