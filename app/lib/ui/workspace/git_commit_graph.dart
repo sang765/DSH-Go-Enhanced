@@ -14,30 +14,52 @@ class CommitGraphRow {
   final Set<int> after;
 }
 
+/// Draws a line only between two commits that are both on the page. A parent
+/// outside the loaded window ends its lane at the child, so there are no long
+/// dangling columns crossing unrelated rows.
 List<CommitGraphRow> commitGraphRows(List<GitCommit> commits) {
-  final laneOf = <String, int>{};
-  final active = <int, String>{};
-  final rows = <CommitGraphRow>[];
-  var nextLane = 0;
+  final indexOf = <String, int>{};
+  for (var i = 0; i < commits.length; i++) {
+    indexOf.putIfAbsent(commits[i].hash, () => i);
+  }
 
-  for (final commit in commits) {
-    final before = active.keys.toSet();
+  final laneOf = <String, int>{};
+  var nextLane = 0;
+  for (var i = 0; i < commits.length; i++) {
+    final commit = commits[i];
     final lane = laneOf.putIfAbsent(commit.hash, () => nextLane++);
-    if (lane >= nextLane) nextLane = lane + 1;
-    // The lane's previous tip has been consumed by this commit.
-    for (final entry in active.entries.where((entry) => entry.value == commit.hash).toList()) {
-      active.remove(entry.key);
+    for (var p = 0; p < commit.parents.length; p++) {
+      final parent = commit.parents[p];
+      final to = indexOf[parent];
+      if (to == null || to <= i) continue;
+      // The first parent keeps the child's lane; merge parents open new ones.
+      laneOf.putIfAbsent(parent, () => p == 0 ? lane : nextLane++);
     }
-    if (commit.parents.isNotEmpty) {
-      active[lane] = commit.parents.first;
-      laneOf[commit.parents.first] = lane;
-      for (final parent in commit.parents.skip(1)) {
-        final extra = nextLane++;
-        laneOf[parent] = extra;
-        active[extra] = parent;
-      }
+  }
+
+  final segments = <({int lane, int from, int to})>[];
+  for (var i = 0; i < commits.length; i++) {
+    final commit = commits[i];
+    for (var p = 0; p < commit.parents.length; p++) {
+      final to = indexOf[commit.parents[p]];
+      if (to == null || to <= i) continue;
+      segments.add((
+        lane: p == 0 ? laneOf[commit.hash]! : laneOf[commit.parents[p]]!,
+        from: i,
+        to: to,
+      ));
     }
-    rows.add(CommitGraphRow(lane: lane, before: before, after: active.keys.toSet()));
+  }
+
+  final rows = <CommitGraphRow>[];
+  for (var k = 0; k < commits.length; k++) {
+    final before = <int>{};
+    final after = <int>{};
+    for (final segment in segments) {
+      if (segment.from < k && segment.to >= k) before.add(segment.lane);
+      if (segment.from <= k && segment.to > k) after.add(segment.lane);
+    }
+    rows.add(CommitGraphRow(lane: laneOf[commits[k].hash]!, before: before, after: after));
   }
   return rows;
 }
@@ -63,7 +85,8 @@ class CommitGraphCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = 16.0 * lanes.clamp(1, 8);
+    final visible = lanes.clamp(1, 8);
+    final width = 16.0 * visible;
     return SizedBox(
       width: width,
       height: height,
@@ -81,20 +104,27 @@ class _CommitGraphPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final centerY = height / 2;
+    double x(int lane) => 8.0 + 16.0 * (lane % 8);
     for (final lane in row.before) {
-      final paint = Paint()
-        ..color = graphLaneColor(lane)
-        ..strokeWidth = 2;
-      canvas.drawLine(Offset(8.0 + 16.0 * lane, 0), Offset(8.0 + 16.0 * lane, centerY), paint);
+      canvas.drawLine(
+        Offset(x(lane), 0),
+        Offset(x(lane), centerY),
+        Paint()
+          ..color = graphLaneColor(lane)
+          ..strokeWidth = 2,
+      );
     }
     for (final lane in row.after) {
-      final paint = Paint()
-        ..color = graphLaneColor(lane)
-        ..strokeWidth = 2;
-      canvas.drawLine(Offset(8.0 + 16.0 * lane, centerY), Offset(8.0 + 16.0 * lane, height), paint);
+      canvas.drawLine(
+        Offset(x(lane), centerY),
+        Offset(x(lane), height),
+        Paint()
+          ..color = graphLaneColor(lane)
+          ..strokeWidth = 2,
+      );
     }
     canvas.drawCircle(
-      Offset(8.0 + 16.0 * row.lane, centerY),
+      Offset(x(row.lane), centerY),
       5,
       Paint()..color = graphLaneColor(row.lane),
     );

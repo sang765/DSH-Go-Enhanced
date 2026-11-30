@@ -32,8 +32,7 @@ class GitCommitHistoryPage extends ConsumerWidget {
         final rows = commitGraphRows(commits);
         var lanes = 1;
         for (final row in rows) {
-          if (row.lane >= lanes) lanes = row.lane + 1;
-          for (final lane in row.after) {
+          for (final lane in {...row.before, ...row.after, row.lane}) {
             if (lane >= lanes) lanes = lane + 1;
           }
         }
@@ -47,7 +46,7 @@ class GitCommitHistoryPage extends ConsumerWidget {
                   CommitGraphCell(row: rows[i], lanes: lanes),
                   Expanded(
                     child: ListPageRow(
-                      icon: AppIcons.fork,
+                      icon: null,
                       title: commits[i].subject,
                       subtitle: '${commits[i].hash.substring(0, 7)} · ${commits[i].author}',
                       onTap: null,
