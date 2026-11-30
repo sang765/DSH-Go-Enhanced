@@ -192,12 +192,14 @@ void main() {
     expect(find.byType(AlertDialog), findsOneWidget);
     expect(find.text('分支名'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextField), 'bad name');
+    await tester.enterText(
+      find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)),
+      'bad name',
+    );
     await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
     expect(find.text('分支名不可用'), findsOneWidget);
   });
-
   testWidgets('the fetch and pull rows run git in the folder', (tester) async {
     const folderScope = GitScope.workspace('w', workspacePath: '/w');
     final service = _RecordingGitService();
@@ -228,5 +230,68 @@ void main() {
     await tester.tap(find.text('git pull'));
     await tester.pumpAndSettle();
     expect(service.calls, ['fetch:/w', 'pull:/w']);
+  });
+
+  testWidgets('branch rows show upstream counts and the last commit', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        const Scaffold(body: Center(child: GitBranchChip(scope: scope))),
+        overrides: [
+          gitBranchProvider(scope).overrideWith(
+            (ref) async => const GitBranchInfo(
+              isRepo: true,
+              branch: 'main',
+              branches: ['main'],
+              branchStatus: {
+                'main': GitBranchStatus(ahead: 2, behind: 1, subject: 'fix: parse the probe'),
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('composer-branch')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('↑2 · ↓1 · fix: parse the probe'), findsOneWidget);
+    expect(gitBranchSubtitle(const GitBranchInfo(isRepo: true), 'main'), isNull);
+  });
+
+  testWidgets('typing a query filters branches case-insensitively', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        const Scaffold(body: Center(child: GitBranchChip(scope: scope))),
+        overrides: [
+          gitBranchProvider(scope).overrideWith(
+            (ref) async => const GitBranchInfo(
+              isRepo: true,
+              branch: 'main',
+              branches: ['main', 'feature/search', 'fix/nope'],
+            ),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('composer-branch')));
+    await tester.pumpAndSettle();
+
+    final sheet = find.byType(GitBranchSheet);
+    final field = find.descendant(
+      of: find.byKey(const ValueKey('git-branch-search')),
+      matching: find.byType(TextField),
+    );
+    expect(find.descendant(of: sheet, matching: find.text('feature/search')), findsOneWidget);
+
+    await tester.enterText(field, 'SEARCH');
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: sheet, matching: find.text('feature/search')), findsOneWidget);
+    expect(find.descendant(of: sheet, matching: find.text('main')), findsNothing);
+    expect(find.descendant(of: sheet, matching: find.text('fix/nope')), findsNothing);
+
+    await tester.enterText(field, 'zzz');
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: sheet, matching: find.text('没有找到「zzz」')), findsOneWidget);
   });
 }

@@ -20,12 +20,26 @@ import '../common/app_sheet.dart';
 import '../common/brief_notice.dart';
 import '../common/list_page_row.dart';
 import '../common/row_marks.dart';
+import '../common/search_capsule.dart';
 import '../common/sheet_title_bar.dart';
 import '../features/feature_kit.dart' show QuietSpinner;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'git_remote_branches_page.dart';
 import 'text_prompt.dart';
+
+/// Upstream counts and last commit for a row. Arrows are language-neutral, so
+/// this needs no new UI strings and stays absent when the Host has no terminal.
+String? gitBranchSubtitle(GitBranchInfo info, String branch) {
+  final status = info.branchStatus[branch];
+  if (status == null) return null;
+  final parts = <String>[
+    if (status.ahead > 0) '↑${status.ahead}',
+    if (status.behind > 0) '↓${status.behind}',
+    if (status.subject.isNotEmpty) status.subject,
+  ];
+  return parts.isEmpty ? null : parts.join(' · ');
+}
 
 Future<void> showGitBranchSheet(BuildContext context, GitScope scope) => showAppSheet<void>(
   context,
@@ -244,6 +258,7 @@ class GitBranchSheet extends ConsumerStatefulWidget {
 class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchSwitching<GitBranchSheet> {
   String? busyAction;
   String? actionProblem;
+  final _search = TextEditingController();
 
   @override
   GitScope get gitBranchScope => widget.scope;
@@ -303,6 +318,12 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
   }
 
   @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  @override
   void initState() {
     super.initState();
     // The composer's chip can keep this provider alive with an old snapshot.
@@ -351,10 +372,32 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
       data: (info) {
         if (!info.isRepo) return _note(context, l10n.remoteGitBranchNotRepo);
         final busy = busyBranch != null || busyAction != null;
+        final query = _search.text.trim().toLowerCase();
+        // A case-insensitive substring keeps nested names like `feature/x`
+        // findable from any segment, without hiding the current branch.
+        final branches = query.isEmpty
+            ? info.branches
+            : info.branches.where((branch) => branch.toLowerCase().contains(query)).toList();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (info.branches.isNotEmpty)
+              SheetGroup(
+                margin: margin,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: SheetTitleBar.inset, vertical: 6),
+                    child: SearchCapsule(
+                      key: const ValueKey('git-branch-search'),
+                      controller: _search,
+                      hint: l10n.remoteForumSearch,
+                      onChanged: (_) => setState(() {}),
+                      onClear: () => setState(_search.clear),
+                    ),
+                  ),
+                ],
+              ),
             if (info.worktree)
               SheetGroup(
                 margin: margin,
@@ -367,11 +410,20 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
               children: [
                 if (info.branches.isEmpty)
                   ListPageRow(icon: AppIcons.fork, title: l10n.remoteGitBranchDetached, onTap: null, chevron: false)
+                else if (branches.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      l10n.remoteForumNoSearchResults(_search.text.trim()),
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  )
                 else
-                  for (final branch in info.branches)
+                  for (final branch in branches)
                     ListPageRow(
                       icon: AppIcons.fork,
                       title: branch,
+                      subtitle: gitBranchSubtitle(info, branch),
                       trailing: RowCheck(visible: branch == info.branch),
                       onTap: branch == info.branch || busy ? null : () => switchBranch(branch),
                     ),
