@@ -204,7 +204,11 @@ internal class AskBarView(
         minHeight = context.dp(40f)
         setPadding(context.dp(14f), context.dp(9f), context.dp(14f), context.dp(9f))
         inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
-        imeOptions = EditorInfo.IME_ACTION_SEND or EditorInfo.IME_FLAG_NO_EXTRACT_UI
+        // Keep the full InputConnection contract: Gboard's Text editing / Select mode
+        // reads extracted text (with the live selection) to place its cursor and to
+        // extend the selection with the arrow keys. NO_EXTRACT_UI makes it work from
+        // stale selection metadata, so the highlight collapses or jumps on the next key.
+        imeOptions = EditorInfo.IME_ACTION_SEND
         maxLines = 4
         filters = arrayOf(InputFilter.LengthFilter(MAX_TEXT))
         setOnEditorActionListener { _, action, _ ->
