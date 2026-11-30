@@ -42,7 +42,7 @@ __DSH_GITLOG__${'%'}|%H|%P|%an|%at|%s
       final rows = commitGraphRows([
         const GitCommit(hash: a, parents: [b], author: 'Umi', time: 1, subject: 'a'),
         const GitCommit(hash: b, parents: [c], author: 'Umi', time: 2, subject: 'b'),
-        const GitCommit(hash: c, parents: const [], author: 'Umi', time: 3, subject: 'c'),
+        const GitCommit(hash: c, parents: [], author: 'Umi', time: 3, subject: 'c'),
       ]);
       expect(rows.map((row) => row.lane), [0, 0, 0]);
       expect(rows.first.before, isEmpty);
@@ -53,8 +53,8 @@ __DSH_GITLOG__${'%'}|%H|%P|%an|%at|%s
     test('a merge keeps the second parent on a new lane', () {
       final rows = commitGraphRows([
         const GitCommit(hash: d, parents: [a, b], author: 'Umi', time: 1, subject: 'merge'),
-        const GitCommit(hash: a, parents: const [], author: 'Umi', time: 2, subject: 'a'),
-        const GitCommit(hash: b, parents: const [], author: 'Umi', time: 3, subject: 'b'),
+        const GitCommit(hash: a, parents: [], author: 'Umi', time: 2, subject: 'a'),
+        const GitCommit(hash: b, parents: [], author: 'Umi', time: 3, subject: 'b'),
       ]);
       expect(rows.first.lane, 0);
       expect(rows.first.after, {0, 1});
