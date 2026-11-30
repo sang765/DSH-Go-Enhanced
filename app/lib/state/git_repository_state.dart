@@ -232,6 +232,51 @@ List<String> _probeRefs(String field) => [
     if (name.isNotEmpty && isValidGitRefName(name)) name,
 ];
 
+/// One commit from the structured git log (see [gitLogCommand]).
+class GitCommit {
+  const GitCommit({
+    required this.hash,
+    required this.parents,
+    required this.author,
+    required this.time,
+    required this.subject,
+  });
+
+  final String hash;
+  final List<String> parents;
+  final String author;
+  final int time;
+  final String subject;
+}
+
+/// One marker-prefixed line per commit; the echoed command is rejected by the
+/// 40-hex hash check in [parseGitLog]. Subject may contain `|`, so it is the
+/// last field and gets joined back together.
+const String gitLogCommand =
+    r"git --no-pager log --max-count=60 --date-order --format='__DSH_GITLOG__%H|%P|%an|%at|%s'";
+
+final _logMarker = RegExp(r'__DSH_GITLOG__([^\r\n]*)');
+final _hashPattern = RegExp(r'^[0-9a-f]{40}$');
+
+List<GitCommit> parseGitLog(String text) {
+  final commits = <GitCommit>[];
+  for (final match in _logMarker.allMatches(text)) {
+    final parts = match.group(1)!.split('|');
+    if (parts.length < 5) continue;
+    final hash = parts.first.trim();
+    if (!_hashPattern.hasMatch(hash)) continue;
+    final parents = parts[1].trim().split(' ').where(_hashPattern.hasMatch).toList();
+    commits.add(GitCommit(
+      hash: hash,
+      parents: parents,
+      author: parts[2].trim(),
+      time: int.tryParse(parts[3].trim()) ?? 0,
+      subject: parts.skip(4).join('|').trim(),
+    ));
+  }
+  return commits;
+}
+
 class GitCommandException implements Exception {
   const GitCommandException(this.code, [this.detail = '']);
 
@@ -487,6 +532,13 @@ abstract interface class GitHostService {
     required bool Function() stillCurrent,
   });
 
+  /// Reads recent commits in [cwd] for the history page.
+  Future<GitCommandResult> log({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  });
+
   /// Checks out [branch] into a new sibling folder on the Host.
   Future<GitCommandResult> addWorktree({
     required DshClient client,
@@ -583,6 +635,19 @@ class HostGitService implements GitHostService {
         client: client,
         cwd: cwd,
         command: 'git pull',
+        stillCurrent: stillCurrent,
+      );
+
+  @override
+  Future<GitCommandResult> log({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  }) =>
+      const GitHostTerminal().run(
+        client: client,
+        cwd: cwd,
+        command: gitLogCommand,
         stillCurrent: stillCurrent,
       );
 
