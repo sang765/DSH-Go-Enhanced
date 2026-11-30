@@ -83,6 +83,13 @@ class _RecordingGitService implements GitHostService {
     required bool Function() stillCurrent,
   }) =>
       throw UnimplementedError();
+  @override
+  Future<GitCommandResult> log({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  }) =>
+      throw UnimplementedError();
 }
 
 class _CheckoutService implements GitHostService {
@@ -149,6 +156,13 @@ class _CheckoutService implements GitHostService {
     required String cwd,
     required String branch,
     required bool deleteRemote,
+    required bool Function() stillCurrent,
+  }) =>
+      throw UnimplementedError();
+  @override
+  Future<GitCommandResult> log({
+    required DshClient client,
+    required String cwd,
     required bool Function() stillCurrent,
   }) =>
       throw UnimplementedError();

@@ -32,6 +32,26 @@ import 'widgets/quote_chip.dart' show ClosingTrayChild;
 /// The editor's line height, as a multiple of its font size.
 const _lineHeight = 1.45;
 
+bool _isShiftKey(LogicalKeyboardKey key) =>
+    key == LogicalKeyboardKey.shiftLeft || key == LogicalKeyboardKey.shiftRight;
+
+/// One arrow step in Gboard's Select mode, keeping surrogate pairs whole.
+@visibleForTesting
+int imeSelectExtent(String text, int extent, {required bool forward}) {
+  var next = extent + (forward ? 1 : -1);
+  if (next > 0 && next < text.length) {
+    final here = text.codeUnitAt(next - (forward ? 1 : 0));
+    final other = text.codeUnitAt(next - (forward ? 0 : 1));
+    final pair = forward
+        ? here >= 0xD800 && here <= 0xDBFF && other >= 0xDC00 && other <= 0xDFFF
+        : here >= 0xDC00 && here <= 0xDFFF && other >= 0xD800 && other <= 0xDBFF;
+    if (pair) next += forward ? 1 : -1;
+  }
+  if (next < 0) return 0;
+  if (next > text.length) return text.length;
+  return next;
+}
+
 /// 输入条:chrome 玻璃 + 28 圆角,1–6 行自动增高,右下角发送 / 停止。
 ///
 /// 两颗 36 圆键是胶囊的"端盖":四周都留 [_keyGap],单行时胶囊高 48、
@@ -184,6 +204,13 @@ const double _fontSize = 15.0;
 
 class _ComposerState extends ConsumerState<Composer> with SingleTickerProviderStateMixin {
   Duration? _lastEscape;
+
+  // Flutter 3.47.x drops the synthesized SHIFT modifier from software key
+  // events (flutter/flutter#185849). Gboard's Select mode sends SHIFT down/up
+  // and then DPAD with META_SHIFT_ON, so latch the SHIFT tap here and take
+  // over the arrow keys. A real SHIFT+arrow chord stays with the framework.
+  bool _imeSelectLatch = false;
+  bool _shiftHadArrow = false;
   // Keep the editor and its input connection when the footer changes the layout.
   final _fieldKey = GlobalKey();
 
@@ -262,6 +289,35 @@ class _ComposerState extends ConsumerState<Composer> with SingleTickerProviderSt
   /// Two consecutive Esc presses within 500 ms stop the turn. The pair is
   /// local to the focused, eligible editor; a single Esc never leaves it.
   KeyEventResult _hardwareKey(FocusNode node, KeyEvent event) {
+    final key = event.logicalKey;
+
+    // Gboard Select: SHIFT down/up, then arrow keys whose modifier the engine
+    // no longer reports. Keep the anchor, move only the extent. This has to
+    // run before the KeyDown-only filter below: the latch is set on SHIFT UP.
+    if (_isShiftKey(key)) {
+      if (event is KeyDownEvent) {
+        _imeSelectLatch = false;
+        _shiftHadArrow = false;
+      } else if (event is KeyUpEvent) {
+        if (!_shiftHadArrow) _imeSelectLatch = true;
+        return KeyEventResult.ignored;
+      }
+    } else if (_imeSelectLatch &&
+        (key == LogicalKeyboardKey.arrowLeft || key == LogicalKeyboardKey.arrowRight)) {
+      if (event is KeyDownEvent || event is KeyRepeatEvent) {
+        if (HardwareKeyboard.instance.isShiftPressed) {
+          // A physical SHIFT chord: the framework already handles this arrow.
+          _shiftHadArrow = true;
+          _imeSelectLatch = false;
+          return KeyEventResult.ignored;
+        }
+        _extendImeSelection(forward: key == LogicalKeyboardKey.arrowRight);
+      }
+      return KeyEventResult.handled;
+    } else if (_imeSelectLatch && event is KeyDownEvent) {
+      _imeSelectLatch = false;
+    }
+
     if (event is! KeyDownEvent && event is! KeyRepeatEvent) return KeyEventResult.ignored;
     final composing = widget.controller.value.composing;
     if (composing.isValid && !composing.isCollapsed) {
@@ -269,7 +325,6 @@ class _ComposerState extends ConsumerState<Composer> with SingleTickerProviderSt
       return KeyEventResult.ignored;
     }
     final keys = HardwareKeyboard.instance;
-    final key = event.logicalKey;
     if (key != LogicalKeyboardKey.escape) _lastEscape = null;
     final sendEnter =
         keys.isControlPressed ||
@@ -298,6 +353,17 @@ class _ComposerState extends ConsumerState<Composer> with SingleTickerProviderSt
       _stop();
     }
     return KeyEventResult.handled;
+  }
+
+  void _extendImeSelection({required bool forward}) {
+    final value = widget.controller.value;
+    final selection = value.selection;
+    if (!selection.isValid || value.text.isEmpty) return;
+    widget.controller.selection = TextSelection(
+      baseOffset: selection.baseOffset,
+      extentOffset: imeSelectExtent(value.text, selection.extentOffset, forward: forward),
+      affinity: selection.affinity,
+    );
   }
 
   @override
@@ -502,7 +568,11 @@ class _ComposerState extends ConsumerState<Composer> with SingleTickerProviderSt
               skipTraversal: true,
               onKeyEvent: _hardwareKey,
               onFocusChange: (hasFocus) {
-                if (!hasFocus) _lastEscape = null;
+                if (!hasFocus) {
+                  _lastEscape = null;
+                  _imeSelectLatch = false;
+                  _shiftHadArrow = false;
+                }
               },
               child: Focus(
                 canRequestFocus: false,

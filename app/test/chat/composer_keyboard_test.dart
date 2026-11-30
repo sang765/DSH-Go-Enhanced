@@ -154,6 +154,49 @@ void main() {
     expect(stops, 1);
   });
 
+  test('one software arrow step never splits an emoji', () {
+    // '😀' is two UTF-16 units: a collapsed caret at 3 steps back to 1.
+    expect(imeSelectExtent('a😀b', 3, forward: false), 1);
+    expect(imeSelectExtent('a😀b', 1, forward: true), 3);
+    expect(imeSelectExtent('ab', 1, forward: true), 2);
+    expect(imeSelectExtent('ab', 0, forward: false), 0);
+    expect(imeSelectExtent('ab', 2, forward: true), 2);
+  });
+
+  testWidgets('a software SHIFT tap latches Gboard Select arrows into a selection', (tester) async {
+    final (input, node) = await pump(tester, text: 'abcd');
+    input.selection = const TextSelection.collapsed(offset: 2);
+    final focus = tester.widget<Focus>(
+      find.byWidgetPredicate((w) => w is Focus && !w.canRequestFocus && w.skipTraversal && w.onKeyEvent != null).first,
+    );
+    KeyEventResult send(LogicalKeyboardKey key, {bool up = false}) => focus.onKeyEvent!(
+      node,
+      up
+          ? KeyUpEvent(physicalKey: PhysicalKeyboardKey.shiftLeft, logicalKey: key, timeStamp: Duration.zero)
+          : KeyDownEvent(physicalKey: PhysicalKeyboardKey.shiftLeft, logicalKey: key, timeStamp: Duration.zero),
+    );
+
+    // Without the SHIFT tap an arrow is left to the framework.
+    expect(send(LogicalKeyboardKey.arrowLeft), KeyEventResult.ignored);
+    expect(input.selection.isCollapsed, isTrue);
+
+    // Gboard sends SHIFT down/up, then DPAD with a modifier Flutter 3.47 loses.
+    expect(send(LogicalKeyboardKey.shiftLeft), KeyEventResult.ignored);
+    expect(send(LogicalKeyboardKey.shiftLeft, up: true), KeyEventResult.ignored);
+    expect(send(LogicalKeyboardKey.arrowLeft), KeyEventResult.handled);
+    expect(input.selection.baseOffset, 2);
+    expect(input.selection.extentOffset, 1);
+    expect(send(LogicalKeyboardKey.arrowLeft), KeyEventResult.handled);
+    expect(input.selection.extentOffset, 0);
+    expect(send(LogicalKeyboardKey.arrowRight), KeyEventResult.handled);
+    expect(input.selection.extentOffset, 1);
+    expect(input.text, 'abcd');
+
+    // Any other key releases the latch.
+    expect(send(LogicalKeyboardKey.keyX), KeyEventResult.ignored);
+    expect(send(LogicalKeyboardKey.arrowRight), KeyEventResult.ignored);
+  });
+
   testWidgets('idle Escape and composing Enter are ignored', (tester) async {
     final (input, node) = await pump(tester);
     final focus = tester.widget<Focus>(

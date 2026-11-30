@@ -30,6 +30,7 @@ import '../common/sheet_title_bar.dart';
 import '../features/feature_kit.dart' show QuietSpinner;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
+import 'git_commit_history_page.dart';
 import 'git_remote_branches_page.dart';
 import 'text_prompt.dart';
 
@@ -585,6 +586,14 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
     );
   }
 
+  void _openCommitHistory() {
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(builder: (_) => GitCommitHistoryPage(scope: widget.scope)),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -703,6 +712,12 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
                   icon: AppIcons.fork,
                   title: 'git worktree add',
                   onTap: busy ? null : _addWorktree,
+                  chevron: false,
+                ),
+                ListPageRow(
+                  icon: AppIcons.fork,
+                  title: 'git log',
+                  onTap: busy ? null : _openCommitHistory,
                   chevron: false,
                 ),
               ],
