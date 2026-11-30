@@ -286,7 +286,7 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
     final cwd = await gitScopeCwd(client, widget.scope);
     if (!current()) return;
     final path = cwd == null ? null : gitWorktreeSiblingPath(cwd, folder);
-    if (path == null) {
+    if (cwd == null || path == null) {
       setState(() => worktreeProblem = l10n.remoteGitBranchNoFolder);
       return;
     }
