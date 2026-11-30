@@ -4,6 +4,7 @@
   "pullRequestDraft": "Bản nháp",
   "pullRequestMerged": "Đã merge",
   "pullRequestClosed": "Đã đóng",
+  "pullRequestOpen": "Đang mở",
   "pullRequestChecksShort": "CI {passed}/{total}",
   "pullRequestConflicts": "Xung đột",
   "pullRequestChangesRequested": "Yêu cầu sửa",
@@ -24,6 +25,15 @@
   "pullRequestChecksSkipped": "{count} bị bỏ qua",
   "pullRequestChecksNone": "Commit này không có check nào",
   "pullRequestChecksTruncated": "Chỉ liệt kê 100 check đầu",
+  "pullRequestChecksShowRest": "{count} check khác",
+  "@pullRequestChecksShowRest": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pullRequestChecksHideRest": "Thu gọn lại",
   "pullRequestReview": "Review",
   "pullRequestReviewNone": "Chưa có review",
   "pullRequestReviewWaiting": "Đang chờ review",

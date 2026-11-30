@@ -10725,6 +10725,34 @@ class L10nVi extends L10n {
   String get featuresPermissionResetDefault => 'Khôi phục mặc định';
 
   @override
+  String get feelSection => 'Âm thanh & cảm giác';
+
+  @override
+  String get feelHaptics => 'Rung phản hồi';
+
+  @override
+  String get feelHapticsHint => 'Rung nhẹ khi chạm, chuyển hoặc nhấn giữ';
+
+  @override
+  String get feelStreamHaptics => 'Rung khi trả lời';
+
+  @override
+  String get feelStreamHapticsHint => 'Rung nhẹ theo từng đoạn câu trả lời hiện ra';
+
+  @override
+  String get feelSounds => 'Âm thanh giao diện';
+
+  @override
+  String get feelSoundsHint =>
+      'Tiếng báo ngắn khi gửi, khi câu trả lời dài xong, khi chờ bạn xác nhận, khi lỗi và khi bật/tắt giọng nói. Im lặng khi điện thoại ở chế độ im lặng';
+
+  @override
+  String get searchKwFeelHaptics => 'rung,dao động,cảm giác,xúc giác,马达,haptic,chạm';
+
+  @override
+  String get searchKwFeelSounds => 'âm thanh,tiếng báo,hiệu ứng,chime,audio,im lặng,sound';
+
+  @override
   String get fileImageName => 'hình ảnh';
 
   @override
@@ -18362,6 +18390,9 @@ class L10nVi extends L10n {
   String get pullRequestClosed => 'Đã đóng';
 
   @override
+  String get pullRequestOpen => 'Đang mở';
+
+  @override
   String pullRequestChecksShort(int passed, int total) {
     return 'CI $passed/$total';
   }
@@ -18432,6 +18463,14 @@ class L10nVi extends L10n {
 
   @override
   String get pullRequestChecksTruncated => 'Chỉ liệt kê 100 check đầu';
+
+  @override
+  String pullRequestChecksShowRest(int count) {
+    return '$count check khác';
+  }
+
+  @override
+  String get pullRequestChecksHideRest => 'Thu gọn lại';
 
   @override
   String get pullRequestReview => 'Review';

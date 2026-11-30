@@ -14,6 +14,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../performance/performance_state.dart';
 import '../common/expand_reveal.dart';
@@ -245,13 +246,14 @@ class _ComposerState extends ConsumerState<Composer> with SingleTickerProviderSt
 
   void _send() {
     if (!widget.connected || !widget.sessionReady || widget.busy) return;
-    HapticFeedback.lightImpact();
+    Feel.tap();
+    Feel.cue(Cue.send);
     widget.onSend();
   }
 
   void _stop() {
     if (!widget.connected || !widget.sessionReady || widget.busy || widget.stopping) return;
-    HapticFeedback.mediumImpact();
+    Feel.press();
     widget.onStop();
   }
 
@@ -1037,7 +1039,7 @@ class _SendButtonState extends State<_SendButton> {
             ? null
             : () {
                 setState(() => _pressed = false);
-                HapticFeedback.mediumImpact();
+                Feel.press();
                 widget.onLongPress!();
               },
         onTapDown: enabled ? (_) => setState(() => _pressed = true) : null,

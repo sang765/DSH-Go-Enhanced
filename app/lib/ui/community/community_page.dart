@@ -6,9 +6,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/app_info.dart';
 import '../../state/community_state.dart';
@@ -153,7 +153,7 @@ class _Prompts extends ConsumerWidget {
     final l10n = context.l10n;
     final lang = AppLocale.current.languageCode;
     void start(CommunityPrompt prompt) {
-      HapticFeedback.selectionClick();
+      Feel.tick();
       ref.read(repairDraftProvider.notifier).request(prompt.promptIn(lang));
       Navigator.of(context).popUntil((route) => route.isFirst);
     }
