@@ -16,9 +16,13 @@ import '../../l10n/l10n.dart';
 import '../../state/connection_state.dart';
 import '../../state/git_branch_state.dart';
 import '../../state/git_repository_state.dart';
+import 'package:flutter/services.dart';
+
 import '../common/app_dialog.dart';
 import '../common/app_sheet.dart';
 import '../common/brief_notice.dart';
+import '../common/choice_sheet.dart';
+import '../common/fluid_bits.dart';
 import '../common/list_page_row.dart';
 import '../common/row_marks.dart';
 import '../common/search_capsule.dart';
@@ -442,6 +446,29 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
     await switchBranch(name, create: true);
   }
 
+  Future<void> _showBranchActions(String branch) async {
+    final l10n = context.l10n;
+    final action = await showChoiceSheet<String>(
+      context,
+      title: branch,
+      selected: '',
+      choices: [
+        Choice('checkout', 'git checkout', icon: AppIcons.fork),
+        Choice('copy', l10n.commonCopy, icon: AppIcons.copy),
+      ],
+    );
+    if (action == null || !mounted) return;
+    if (action == 'copy') {
+      await Clipboard.setData(ClipboardData(text: branch));
+      if (mounted) ScaffoldMessenger.maybeOf(context)?.showBriefNotice(l10n.commonDone);
+      return;
+    }
+    final current = ref.read(gitBranchProvider(widget.scope)).value?.branch;
+    if (action == 'checkout' && branch != current && busyBranch == null) {
+      await switchBranch(branch);
+    }
+  }
+
   void _openRemoteBranches() {
     unawaited(
       Navigator.of(context).push<void>(
@@ -516,12 +543,15 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
                   )
                 else
                   for (final branch in branches)
-                    ListPageRow(
-                      icon: AppIcons.fork,
-                      title: branch,
-                      subtitle: gitBranchSubtitle(info, branch),
-                      trailing: RowCheck(visible: branch == info.branch),
-                      onTap: branch == info.branch || busy ? null : () => switchBranch(branch),
+                    HoldLift(
+                      onLongPress: () => _showBranchActions(branch),
+                      child: ListPageRow(
+                        icon: AppIcons.fork,
+                        title: branch,
+                        subtitle: gitBranchSubtitle(info, branch),
+                        trailing: RowCheck(visible: branch == info.branch),
+                        onTap: branch == info.branch || busy ? null : () => switchBranch(branch),
+                      ),
                     ),
               ],
             ),

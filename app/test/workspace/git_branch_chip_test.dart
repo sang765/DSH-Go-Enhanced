@@ -407,5 +407,28 @@ void main() {
     expect(service.checkedOut, ['develop']);
   });
 
+  testWidgets('long pressing a branch opens its action sheet', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        const Scaffold(body: Center(child: GitBranchChip(scope: scope))),
+        overrides: [
+          gitBranchProvider(scope).overrideWith(
+            (ref) async => const GitBranchInfo(
+              isRepo: true,
+              branch: 'main',
+              branches: ['main', 'develop'],
+            ),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('composer-branch')));
+    await tester.pumpAndSettle();
 
+    await tester.longPress(find.text('develop'));
+    await tester.pumpAndSettle();
+    expect(find.text('git checkout'), findsOneWidget);
+    expect(find.text('复制'), findsOneWidget);
+  });
 }
