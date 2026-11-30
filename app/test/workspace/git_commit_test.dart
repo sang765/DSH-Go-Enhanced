@@ -63,8 +63,8 @@ __DSH_GITLOG__${'%'}|%H|%P|%an|%at|%s
       expect(rows.first.after, {0, 1});
       expect(rows[1].lane, 0);
       expect(rows[2].lane, 1);
-      expect(rows[1].before, {0});
-      expect(rows[1].after, {0, 1});
+      expect(rows[1].before, {0, 1});
+      expect(rows[1].after, {1});
       expect(rows[2].before, {1});
       expect(rows.last.after, isEmpty);
     });
