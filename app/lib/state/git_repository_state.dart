@@ -434,6 +434,17 @@ class GitCheckoutOutcome {
   bool get ok => exitCode == 0;
 }
 
+bool isValidGitFolderName(String name) =>
+    name.isNotEmpty && name.length <= 200 && !name.contains('/') && isValidGitRefName(name);
+
+String? gitWorktreeSiblingPath(String cwd, String name) {
+  if (!isValidGitFolderName(name)) return null;
+  final trimmed = cwd.replaceFirst(RegExp(r'/+$'), '');
+  final slash = trimmed.lastIndexOf('/');
+  if (slash <= 0) return null;
+  return '${trimmed.substring(0, slash)}/$name';
+}
+
 /// Clone, branch switching and branch state against the active Host.
 abstract interface class GitHostService {
   Future<GitCloneOutcome> clone({
@@ -473,6 +484,15 @@ abstract interface class GitHostService {
   Future<GitCommandResult> pull({
     required DshClient client,
     required String cwd,
+    required bool Function() stillCurrent,
+  });
+
+  /// Checks out [branch] into a new sibling folder on the Host.
+  Future<GitCommandResult> addWorktree({
+    required DshClient client,
+    required String cwd,
+    required String branch,
+    required String path,
     required bool Function() stillCurrent,
   });
 }
@@ -565,4 +585,24 @@ class HostGitService implements GitHostService {
         command: 'git pull',
         stillCurrent: stillCurrent,
       );
+
+  @override
+  Future<GitCommandResult> addWorktree({
+    required DshClient client,
+    required String cwd,
+    required String branch,
+    required String path,
+    required bool Function() stillCurrent,
+  }) {
+    final name = path.split('/').last;
+    if (!isValidGitRefName(branch)) throw const GitCommandException('invalidBranch');
+    if (gitWorktreeSiblingPath(cwd, name) != path) throw const GitCommandException('invalidPath');
+    return const GitHostTerminal().run(
+      client: client,
+      cwd: cwd,
+      command: "git worktree add '$path' '$branch'",
+      stillCurrent: stillCurrent,
+    );
+  }
+
 }

@@ -63,6 +63,17 @@ class _RecordingGitService implements GitHostService {
     calls.add('pull:$cwd');
     return const GitCommandResult(exitCode: 0, output: '');
   }
+  @override
+  Future<GitCommandResult> addWorktree({
+    required DshClient client,
+    required String cwd,
+    required String branch,
+    required String path,
+    required bool Function() stillCurrent,
+  }) async {
+    return const GitCommandResult(exitCode: 0, output: '');
+  }
+
 }
 
 void main() {

@@ -256,6 +256,82 @@ class GitBranchSheet extends ConsumerStatefulWidget {
 }
 
 class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchSwitching<GitBranchSheet> {
+  String? busyWorktree;
+  String? worktreeProblem;
+  Future<void> _addWorktree() async {
+    final l10n = context.l10n;
+    final branch = await showTextPrompt(
+      context,
+      title: l10n.remoteGitBranchCreate,
+      hint: l10n.remoteGitBranchCreateName,
+      initial: ref.read(gitBranchProvider(widget.scope)).value?.branch ?? '',
+      maxLength: 200,
+      validate: (text) => isValidGitRefName(text) ? null : l10n.remoteGitBranchCreateInvalid,
+    );
+    if (branch == null || !mounted) return;
+    final folder = await showTextPrompt(
+      context,
+      title: l10n.remoteWorkspaceCloneFolder,
+      hint: l10n.remoteWorkspaceCloneFolder,
+      maxLength: 200,
+      validate: (text) => isValidGitFolderName(text) ? null : l10n.remoteGitBranchCreateInvalid,
+    );
+    if (folder == null || !mounted) return;
+
+    final container = ProviderScope.containerOf(context, listen: false);
+    final connection = container.read(activeConnectionProvider).value;
+    final client = connection?.client;
+    final generation = client?.mux.generation;
+    if (client == null) return;
+    bool current() =>
+        mounted &&
+        identical(container.read(activeConnectionProvider).value, connection) &&
+        client.mux.generation == generation;
+    final cwd = await gitScopeCwd(client, widget.scope);
+    if (!current()) return;
+    final path = cwd == null ? null : gitWorktreeSiblingPath(cwd, folder);
+    if (cwd == null || path == null) {
+      setState(() => worktreeProblem = l10n.remoteGitBranchNoFolder);
+      return;
+    }
+    setState(() {
+      busyWorktree = 'git worktree add';
+      worktreeProblem = null;
+    });
+    try {
+      final result = await container.read(gitHostServiceProvider).addWorktree(
+        client: client,
+        cwd: cwd,
+        branch: branch,
+        path: path,
+        stillCurrent: current,
+      );
+      if (!current()) return;
+      container.invalidate(gitBranchProvider(widget.scope));
+      if (result.ok) {
+        if (mounted) {
+          ScaffoldMessenger.maybeOf(context)?.showBriefNotice(l10n.commonDone);
+        }
+      } else {
+        setState(() => worktreeProblem = result.output.isEmpty ? l10n.remoteGitBranchFailed : result.output);
+      }
+    } on GitCommandException catch (e) {
+      if (!current()) return;
+      String message = e.code;
+      if (e.code == 'terminalUnavailable') {
+        message = l10n.remoteWorkspaceCloneTerminalOff;
+      } else if (e.code == 'invalidBranch' || e.code == 'invalidPath') {
+        message = l10n.remoteGitBranchCreateInvalid;
+      }
+      setState(() => worktreeProblem = message);
+    } on Object catch (e) {
+      if (!current()) return;
+      setState(() => worktreeProblem = '$e');
+    } finally {
+      if (current()) setState(() => busyWorktree = null);
+    }
+  }
+
   String? busyAction;
   String? actionProblem;
   final _search = TextEditingController();
@@ -371,7 +447,7 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
       error: (_, _) => _note(context, l10n.remoteGitBranchNotRepo),
       data: (info) {
         if (!info.isRepo) return _note(context, l10n.remoteGitBranchNotRepo);
-        final busy = busyBranch != null || busyAction != null;
+        final busy = busyBranch != null || busyAction != null || busyWorktree != null;
         final query = _search.text.trim().toLowerCase();
         // A case-insensitive substring keeps nested names like `feature/x`
         // findable from any segment, without hiding the current branch.
@@ -465,6 +541,12 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
                   onTap: busy ? null : () => _runRemoteAction(true),
                   chevron: false,
                 ),
+                ListPageRow(
+                  icon: AppIcons.fork,
+                  title: 'git worktree add',
+                  onTap: busy ? null : _addWorktree,
+                  chevron: false,
+                ),
               ],
             ),
           ],
@@ -484,6 +566,7 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
               body,
               GitBranchSwitchStatus(busyBranch: busyBranch, problem: problem),
               GitBranchSwitchStatus(busyBranch: busyAction, problem: actionProblem),
+              GitBranchSwitchStatus(busyBranch: busyWorktree, problem: worktreeProblem),
               const SizedBox(height: 8),
             ],
           ),
