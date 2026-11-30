@@ -108,6 +108,32 @@ class _CheckoutService implements GitHostService {
     checkedOut.add(branch);
     return GitCheckoutOutcome(branch: branch, exitCode: 0, output: '');
   }
+
+  @override
+  Future<GitCommandResult> fetch({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  }) =>
+      throw UnimplementedError();
+
+  @override
+  Future<GitCommandResult> pull({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  }) =>
+      throw UnimplementedError();
+
+  @override
+  Future<GitCommandResult> addWorktree({
+    required DshClient client,
+    required String cwd,
+    required String branch,
+    required String path,
+    required bool Function() stillCurrent,
+  }) =>
+      throw UnimplementedError();
 }
 
 void main() {
