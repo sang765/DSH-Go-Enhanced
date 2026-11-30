@@ -392,6 +392,19 @@ class GitCheckoutOutcome {
   bool get ok => exitCode == 0;
 }
 
+/// The sibling folder `git worktree add` will create for [name]. A flat name
+/// keeps the shell argument quote-free and the new folder beside the repo.
+bool isValidGitFolderName(String name) =>
+    name.isNotEmpty && name.length <= 200 && !name.contains('/') && isValidGitRefName(name);
+
+String? gitWorktreeSiblingPath(String cwd, String name) {
+  if (!isValidGitFolderName(name)) return null;
+  final trimmed = cwd.replaceFirst(RegExp(r'/+$'), '');
+  final slash = trimmed.lastIndexOf('/');
+  if (slash <= 0) return null;
+  return '${trimmed.substring(0, slash)}/$name';
+}
+
 /// Clone, branch switching and branch state against the active Host.
 abstract interface class GitHostService {
   Future<GitCloneOutcome> clone({
@@ -417,6 +430,15 @@ abstract interface class GitHostService {
   Future<GitProbeState?> probe({
     required DshClient client,
     required String sessionId,
+    required bool Function() stillCurrent,
+  });
+
+  /// Checks out [branch] into a new sibling folder on the Host.
+  Future<GitCommandResult> addWorktree({
+    required DshClient client,
+    required String cwd,
+    required String branch,
+    required String path,
     required bool Function() stillCurrent,
   });
 }
@@ -482,5 +504,25 @@ class HostGitService implements GitHostService {
       return null;
     }
     return parseGitProbe(result.raw);
+  }
+
+  @override
+  Future<GitCommandResult> addWorktree({
+    required DshClient client,
+    required String cwd,
+    required String branch,
+    required String path,
+    required bool Function() stillCurrent,
+  }) {
+    final name = path.split('/').last;
+    if (!isValidGitRefName(branch) || gitWorktreeSiblingPath(cwd, name) != path) {
+      throw const GitCommandException('invalidRef');
+    }
+    return const GitHostTerminal().run(
+      client: client,
+      cwd: cwd,
+      command: "git worktree add '$path' '$branch'",
+      stillCurrent: stillCurrent,
+    );
   }
 }

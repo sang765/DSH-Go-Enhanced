@@ -84,4 +84,15 @@ void main() {
       expect(parseGitProbe('__DSH_GITSTATE__main|x|main||main'), isNull);
     });
   });
+
+  group('gitWorktreeSiblingPath', () {
+    test('folder names stay flat and cannot escape the shell', () {
+      expect(gitWorktreeSiblingPath('/w/repo', 'fix-login'), '/w/fix-login');
+      expect(gitWorktreeSiblingPath('/w/repo/', 'fix-login'), '/w/fix-login');
+      for (final name in ['../escape', 'a/b', '', '-D', 'a b', 'a;id']) {
+        expect(isValidGitFolderName(name), isFalse, reason: name);
+        expect(gitWorktreeSiblingPath('/w/repo', name), isNull, reason: name);
+      }
+    });
+  });
 }
