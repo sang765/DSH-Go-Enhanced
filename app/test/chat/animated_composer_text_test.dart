@@ -246,4 +246,40 @@ void main() {
     await tester.pump(const Duration(milliseconds: 250));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('the caret follows an emoji typed at the end of the draft', (tester) async {
+    final input = TextEditingController();
+    addTearDown(input.dispose);
+    await tester.pumpWidget(_host(input));
+    final state = tester.state<AnimatedComposerTextState>(find.byType(AnimatedComposerText));
+
+    input.text = '🥰';
+    input.selection = const TextSelection.collapsed(offset: 2);
+    await tester.pump();
+    final afterEmoji = state.caretTargetX;
+
+    // An emoji is a surrogate pair: offset 1 splits it and leaves the caret
+    // stranded at x=0 instead of after the glyph.
+    expect(afterEmoji, greaterThan(0));
+    input.selection = const TextSelection.collapsed(offset: 0);
+    await tester.pump();
+    expect(state.caretTargetX, lessThan(afterEmoji));
+  });
+
+  testWidgets('the caret follows emoji appended to plain text', (tester) async {
+    final input = TextEditingController(text: 'a');
+    addTearDown(input.dispose);
+    await tester.pumpWidget(_host(input));
+    final state = tester.state<AnimatedComposerTextState>(find.byType(AnimatedComposerText));
+
+    input.text = 'a🥰🥰';
+    input.selection = const TextSelection.collapsed(offset: 5);
+    await tester.pump();
+    final afterEmoji = state.caretTargetX;
+
+    expect(afterEmoji, greaterThan(0));
+    input.selection = const TextSelection.collapsed(offset: 1);
+    await tester.pump();
+    expect(state.caretTargetX, lessThan(afterEmoji));
+  });
 }

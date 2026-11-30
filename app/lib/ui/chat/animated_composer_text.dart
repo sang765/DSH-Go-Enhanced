@@ -444,6 +444,23 @@ class AnimatedComposerTextState extends State<AnimatedComposerText> with SingleT
     _updateCaretTarget();
   }
 
+  /// UTF-16 offset where the grapheme cluster ending at [offset] begins.
+  ///
+  /// [String.length] counts UTF-16 code units, so a single emoji occupies two
+  /// of them. Subtracting one from the caret offset lands inside the emoji and
+  /// leaves [TextPainter.getBoxesForSelection] with a half-cluster range it
+  /// cannot measure — the caret then falls back to (0, 0) and appears stuck.
+  int _clusterStartBefore(int offset) {
+    if (offset <= 0) return 0;
+    var start = 0;
+    for (final cluster in _text.characters) {
+      final end = start + cluster.length;
+      if (end >= offset) return start;
+      start = end;
+    }
+    return start;
+  }
+
   Rect? _caretRectAt(int offset) {
     final painter = _whole;
     if (painter == null) return null;
@@ -484,9 +501,20 @@ class AnimatedComposerTextState extends State<AnimatedComposerText> with SingleT
     }
 
     final boxes = painter.getBoxesForSelection(TextSelection.collapsed(offset: safe));
-    if (boxes.isNotEmpty) return boxes.first.toRect();
+    if (boxes.isNotEmpty) {
+      final box = boxes.first.toRect();
+      // A collapsed selection at the end of the draft can hand back the glyph
+      // box instead of a zero-width caret. Anchor to its trailing edge so a
+      // trailing emoji puts the caret after it, not back at the old position.
+      if (safe >= _text.length && box.width > 0.5) {
+        return Rect.fromLTWH(rtl ? box.left : box.right, box.top, 0, box.height);
+      }
+      return box;
+    }
     if (safe > 0) {
-      final before = painter.getBoxesForSelection(TextSelection(baseOffset: safe - 1, extentOffset: safe));
+      final before = painter.getBoxesForSelection(
+        TextSelection(baseOffset: _clusterStartBefore(safe), extentOffset: safe),
+      );
       if (before.isNotEmpty) {
         final box = before.last.toRect();
         final x = rtl ? box.left : box.right;
