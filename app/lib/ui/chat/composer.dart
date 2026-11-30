@@ -92,6 +92,7 @@ class Composer extends ConsumerStatefulWidget {
     this.hardwareEnterSends = false,
     this.sendWhenEmpty = false,
     this.emptySendLabel,
+    this.sendSound = true,
   });
 
   final TextEditingController controller;
@@ -169,6 +170,10 @@ class Composer extends ConsumerStatefulWidget {
   /// there is one, still comes first.
   final bool sendWhenEmpty;
   final String? emptySendLabel;
+
+  /// The send key plays the send sound with its haptic. Off where the page plays it itself, only
+  /// once something really goes (the work chat: not for a slash command or an @ pick).
+  final bool sendSound;
 
   /// Shown beside the keys while the field is being typed in: the capsule opens into a
   /// rounded rectangle, the text on a line of its own and the keys and this in a row
@@ -273,14 +278,13 @@ class _ComposerState extends ConsumerState<Composer> with SingleTickerProviderSt
 
   void _send() {
     if (!widget.connected || !widget.sessionReady || widget.busy) return;
-    Feel.tap();
-    Feel.cue(Cue.send);
+    Feel.moment(Haptic.send, widget.sendSound ? Cue.send : null);
     widget.onSend();
   }
 
   void _stop() {
     if (!widget.connected || !widget.sessionReady || widget.busy || widget.stopping) return;
-    Feel.press();
+    Feel.moment(Haptic.stopped, Cue.stopped);
     widget.onStop();
   }
 

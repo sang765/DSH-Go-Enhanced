@@ -85,6 +85,7 @@ const _rows = {
   'auto-safe',
   'engine-import',
   'feel-sounds',
+  'feel-launch-sound',
 };
 
 final _zh = lookupL10n(AppLocale.zhCN);

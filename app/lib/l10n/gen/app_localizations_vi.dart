@@ -10731,26 +10731,36 @@ class L10nVi extends L10n {
   String get feelHaptics => 'Rung phản hồi';
 
   @override
-  String get feelHapticsHint => 'Rung nhẹ khi chạm, chuyển hoặc nhấn giữ';
+  String get feelHapticsHint => 'Rung nhẹ khi chạm hoặc chuyển; xong, chờ bạn xác nhận, hỏi và lỗi mỗi kiểu một nhịp riêng';
 
   @override
   String get feelStreamHaptics => 'Rung khi trả lời';
 
   @override
-  String get feelStreamHapticsHint => 'Rung nhẹ theo từng đoạn câu trả lời hiện ra';
+  String get feelStreamHapticsHint =>
+      'Cảm theo từng phần câu trả lời: chữ thì nhẹ, đoạn mới đậm hơn, code giòn hơn, mỗi lần công cụ bắt đầu và kết thúc có một cái chạm';
 
   @override
   String get feelSounds => 'Âm thanh giao diện';
 
   @override
   String get feelSoundsHint =>
-      'Tiếng báo ngắn khi gửi, khi câu trả lời dài xong, khi chờ bạn xác nhận, khi lỗi và khi bật/tắt giọng nói. Im lặng khi điện thoại ở chế độ im lặng';
+      'Tiếng báo ngắn khi gửi, khi câu trả lời xong hoặc bạn dừng lại, khi chờ bạn xác nhận, khi hỏi, khi lỗi, khi bật công tắc, nhấn giữ, dùng giọng nói và khi đổi chế độ. Im lặng khi điện thoại ở chế độ im lặng';
 
   @override
-  String get searchKwFeelHaptics => 'rung,dao động,cảm giác,xúc giác,马达,haptic,chạm';
+  String get feelLaunchSound => 'Âm thanh khởi động';
+
+  @override
+  String get feelLaunchSoundHint => 'Một tiếng ngắn khi mở App cùng màn hình khởi động';
+
+  @override
+  String get searchKwFeelHaptics => 'rung,dao động,cảm giác,xúc giác,rung tay,haptic,chạm';
 
   @override
   String get searchKwFeelSounds => 'âm thanh,tiếng báo,hiệu ứng,chime,audio,im lặng,sound';
+
+  @override
+  String get searchKwFeelLaunchSound => 'nhạc khởi động,tiếng mở app,splash,màn hình khởi động,chime';
 
   @override
   String get fileImageName => 'hình ảnh';
