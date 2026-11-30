@@ -291,7 +291,7 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
       return;
     }
     setState(() {
-      busyWorktree = folder;
+      busyWorktree = 'git worktree add';
       worktreeProblem = null;
     });
     try {
@@ -313,9 +313,13 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
       }
     } on GitCommandException catch (e) {
       if (!current()) return;
-      setState(() {
-        worktreeProblem = e.code == 'terminalUnavailable' ? l10n.remoteWorkspaceCloneTerminalOff : e.code;
-      });
+      String message = e.code;
+      if (e.code == 'terminalUnavailable') {
+        message = l10n.remoteWorkspaceCloneTerminalOff;
+      } else if (e.code == 'invalidBranch' || e.code == 'invalidPath') {
+        message = l10n.remoteGitBranchCreateInvalid;
+      }
+      setState(() => worktreeProblem = message);
     } on Object catch (e) {
       if (!current()) return;
       setState(() => worktreeProblem = '$e');

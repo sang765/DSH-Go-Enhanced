@@ -515,9 +515,8 @@ class HostGitService implements GitHostService {
     required bool Function() stillCurrent,
   }) {
     final name = path.split('/').last;
-    if (!isValidGitRefName(branch) || gitWorktreeSiblingPath(cwd, name) != path) {
-      throw const GitCommandException('invalidRef');
-    }
+    if (!isValidGitRefName(branch)) throw const GitCommandException('invalidBranch');
+    if (gitWorktreeSiblingPath(cwd, name) != path) throw const GitCommandException('invalidPath');
     return const GitHostTerminal().run(
       client: client,
       cwd: cwd,
