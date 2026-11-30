@@ -77,6 +77,23 @@ void main() {
       expect(state.branches, ['feature/x']);
     });
 
+    test('reads per-branch upstream counts and last commit', () {
+      const probe = '''
+__DSH_GITSTATE__main|0|main develop|origin/main|main
+__DSH_GITBRANCH__main|origin/main|[ahead 2, behind 1]|fix: parse the probe
+__DSH_GITBRANCH__develop|||[build] bump sdk
+__DSH_GITBRANCH__%(refname:short)|%(upstream:short)|%(upstream:track)|%(contents:subject)
+''';
+      final state = parseGitProbe(probe)!;
+      expect(state.branchStatus['main']!.ahead, 2);
+      expect(state.branchStatus['main']!.behind, 1);
+      expect(state.branchStatus['main']!.subject, 'fix: parse the probe');
+      expect(state.branchStatus['develop']!.ahead, 0);
+      expect(state.branchStatus['develop']!.subject, '[build] bump sdk');
+      // The echoed command's format placeholder is not a branch name.
+      expect(state.branchStatus.containsKey('%(refname:short)'), isFalse);
+    });
+
     test('reports nothing outside a repository', () {
       expect(parseGitProbe(''), isNull);
       expect(parseGitProbe('fatal: not a git repository\n'), isNull);

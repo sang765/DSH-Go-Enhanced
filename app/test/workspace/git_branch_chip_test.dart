@@ -1,12 +1,69 @@
+import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/git_branch_state.dart';
+import 'package:dsh_app/state/git_repository_state.dart';
 import 'package:dsh_app/ui/common/list_page_row.dart';
 import 'package:dsh_app/ui/common/row_marks.dart';
 import 'package:dsh_app/ui/workspace/git_branch_sheet.dart';
 import 'package:dsh_app/ui/workspace/git_remote_branches_page.dart';
+import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../chat/support/harness.dart';
+
+/// Records the two remote commands instead of opening a terminal.
+class _RecordingGitService implements GitHostService {
+  final calls = <String>[];
+
+  @override
+  Future<GitProbeState?> probe({
+    required DshClient client,
+    required String sessionId,
+    required bool Function() stillCurrent,
+  }) async =>
+      null;
+
+  @override
+  Future<GitCloneOutcome> clone({
+    required DshClient client,
+    required GitRepoSpec spec,
+    required String parentPath,
+    required bool Function() stillCurrent,
+    void Function(String)? onProgress,
+  }) =>
+      throw UnimplementedError();
+
+  @override
+  Future<GitCheckoutOutcome> checkout({
+    required DshClient client,
+    required String cwd,
+    required String branch,
+    required bool Function() stillCurrent,
+    bool create = false,
+  }) =>
+      throw UnimplementedError();
+
+  @override
+  Future<GitCommandResult> fetch({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  }) async {
+    calls.add('fetch:$cwd');
+    return const GitCommandResult(exitCode: 0, output: '');
+  }
+
+  @override
+  Future<GitCommandResult> pull({
+    required DshClient client,
+    required String cwd,
+    required bool Function() stillCurrent,
+  }) async {
+    calls.add('pull:$cwd');
+    return const GitCommandResult(exitCode: 0, output: '');
+  }
+}
 
 void main() {
   const scope = GitScope.session('s');
@@ -135,9 +192,106 @@ void main() {
     expect(find.byType(AlertDialog), findsOneWidget);
     expect(find.text('分支名'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextField), 'bad name');
+    await tester.enterText(
+      find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)),
+      'bad name',
+    );
     await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
     expect(find.text('分支名不可用'), findsOneWidget);
+  });
+  testWidgets('the fetch and pull rows run git in the folder', (tester) async {
+    const folderScope = GitScope.workspace('w', workspacePath: '/w');
+    final service = _RecordingGitService();
+    final client = DshClient(DshConnection(Uri.parse('http://127.0.0.1:9')));
+    addTearDown(client.close);
+    await tester.pumpWidget(
+      testApp(
+        const Scaffold(body: Center(child: GitBranchChip(scope: folderScope))),
+        overrides: [
+          activeConnectionProvider.overrideWithValue(
+            AsyncData(HostConnection(client: client, isLocal: true)),
+          ),
+          gitBranchProvider(
+            folderScope,
+          ).overrideWith((ref) async => const GitBranchInfo(isRepo: true, branch: 'main', branches: ['main'])),
+          gitHostServiceProvider.overrideWithValue(service),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('composer-branch')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('git fetch'));
+    await tester.pumpAndSettle();
+    expect(service.calls, ['fetch:/w']);
+
+    await tester.tap(find.text('git pull'));
+    await tester.pumpAndSettle();
+    expect(service.calls, ['fetch:/w', 'pull:/w']);
+  });
+
+  testWidgets('branch rows show upstream counts and the last commit', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        const Scaffold(body: Center(child: GitBranchChip(scope: scope))),
+        overrides: [
+          gitBranchProvider(scope).overrideWith(
+            (ref) async => const GitBranchInfo(
+              isRepo: true,
+              branch: 'main',
+              branches: ['main'],
+              branchStatus: {
+                'main': GitBranchStatus(ahead: 2, behind: 1, subject: 'fix: parse the probe'),
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('composer-branch')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('↑2 · ↓1 · fix: parse the probe'), findsOneWidget);
+    expect(gitBranchSubtitle(const GitBranchInfo(isRepo: true), 'main'), isNull);
+  });
+
+  testWidgets('typing a query filters branches case-insensitively', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        const Scaffold(body: Center(child: GitBranchChip(scope: scope))),
+        overrides: [
+          gitBranchProvider(scope).overrideWith(
+            (ref) async => const GitBranchInfo(
+              isRepo: true,
+              branch: 'main',
+              branches: ['main', 'feature/search', 'fix/nope'],
+            ),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('composer-branch')));
+    await tester.pumpAndSettle();
+
+    final sheet = find.byType(GitBranchSheet);
+    final field = find.descendant(
+      of: find.byKey(const ValueKey('git-branch-search')),
+      matching: find.byType(TextField),
+    );
+    expect(find.descendant(of: sheet, matching: find.text('feature/search')), findsOneWidget);
+
+    await tester.enterText(field, 'SEARCH');
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: sheet, matching: find.text('feature/search')), findsOneWidget);
+    expect(find.descendant(of: sheet, matching: find.text('main')), findsNothing);
+    expect(find.descendant(of: sheet, matching: find.text('fix/nope')), findsNothing);
+
+    await tester.enterText(field, 'zzz');
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: sheet, matching: find.text('没有找到「zzz」')), findsOneWidget);
   });
 }

@@ -15,23 +15,31 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n.dart';
 import '../../state/connection_state.dart';
 import '../../state/git_branch_state.dart';
-import '../../state/git_repository_state.dart'
-    show
-        GitCommandException,
-        gitHostServiceProvider,
-        gitWorktreeSiblingPath,
-        isValidGitFolderName,
-        isValidGitRefName;
+import '../../state/git_repository_state.dart';
 import '../common/app_sheet.dart';
 import '../common/brief_notice.dart';
 import '../common/list_page_row.dart';
 import '../common/row_marks.dart';
+import '../common/search_capsule.dart';
 import '../common/sheet_title_bar.dart';
 import '../features/feature_kit.dart' show QuietSpinner;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'git_remote_branches_page.dart';
 import 'text_prompt.dart';
+
+/// Upstream counts and last commit for a row. Arrows are language-neutral, so
+/// this needs no new UI strings and stays absent when the Host has no terminal.
+String? gitBranchSubtitle(GitBranchInfo info, String branch) {
+  final status = info.branchStatus[branch];
+  if (status == null) return null;
+  final parts = <String>[
+    if (status.ahead > 0) '↑${status.ahead}',
+    if (status.behind > 0) '↓${status.behind}',
+    if (status.subject.isNotEmpty) status.subject,
+  ];
+  return parts.isEmpty ? null : parts.join(' · ');
+}
 
 Future<void> showGitBranchSheet(BuildContext context, GitScope scope) => showAppSheet<void>(
   context,
@@ -250,9 +258,103 @@ class GitBranchSheet extends ConsumerStatefulWidget {
 class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchSwitching<GitBranchSheet> {
   String? busyWorktree;
   String? worktreeProblem;
+  String? busyAction;
+  String? actionProblem;
+  final _search = TextEditingController();
 
   @override
   GitScope get gitBranchScope => widget.scope;
+
+  Future<void> _runRemoteAction(bool pull) async {
+    if (busyBranch != null || busyAction != null) return;
+    final l10n = context.l10n;
+    final container = ProviderScope.containerOf(context, listen: false);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final connection = container.read(activeConnectionProvider).value;
+    final client = connection?.client;
+    final generation = client?.mux.generation;
+    if (client == null) return;
+    bool current() =>
+        mounted &&
+        identical(container.read(activeConnectionProvider).value, connection) &&
+        client.mux.generation == generation;
+    final name = pull ? 'git pull' : 'git fetch';
+    setState(() {
+      busyAction = name;
+      actionProblem = null;
+    });
+    try {
+      final cwd = await gitScopeCwd(client, widget.scope);
+      if (!current()) return;
+      if (cwd == null || cwd.isEmpty) {
+        setState(() {
+          busyAction = null;
+          actionProblem = l10n.remoteGitBranchNoFolder;
+        });
+        return;
+      }
+      final service = container.read(gitHostServiceProvider);
+      final result = pull
+          ? await service.pull(client: client, cwd: cwd, stillCurrent: current)
+          : await service.fetch(client: client, cwd: cwd, stillCurrent: current);
+      if (!current()) return;
+      container.invalidate(gitBranchProvider(widget.scope));
+      if (result.ok) {
+        messenger?.showBriefNotice(l10n.commonDone);
+      } else {
+        setState(() {
+          actionProblem = result.output.isEmpty ? l10n.remoteGitBranchFailed : result.output;
+        });
+      }
+    } on GitCommandException catch (e) {
+      if (!current()) return;
+      setState(() {
+        actionProblem = e.code == 'terminalUnavailable' ? l10n.remoteWorkspaceCloneTerminalOff : e.code;
+      });
+    } on Object catch (e) {
+      if (!current()) return;
+      setState(() => actionProblem = '$e');
+    } finally {
+      if (current()) setState(() => busyAction = null);
+    }
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    // The composer's chip can keep this provider alive with an old snapshot.
+    // Re-read right after the sheet's first frame so what is shown is current.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(gitBranchProvider(widget.scope));
+    });
+  }
+
+  Future<void> _createBranch() async {
+    final l10n = context.l10n;
+    final name = await showTextPrompt(
+      context,
+      title: l10n.remoteGitBranchCreate,
+      hint: l10n.remoteGitBranchCreateName,
+      maxLength: 200,
+      validate: (text) => isValidGitRefName(text) ? null : l10n.remoteGitBranchCreateInvalid,
+    );
+    if (name == null || !mounted) return;
+    await switchBranch(name, create: true);
+  }
+
+  void _openRemoteBranches() {
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(builder: (_) => GitRemoteBranchesPage(scope: widget.scope)),
+      ),
+    );
+  }
 
   Future<void> _addWorktree() async {
     final l10n = context.l10n;
@@ -376,11 +478,33 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
       error: (_, _) => _note(context, l10n.remoteGitBranchNotRepo),
       data: (info) {
         if (!info.isRepo) return _note(context, l10n.remoteGitBranchNotRepo);
-        final busy = busyBranch != null || busyWorktree != null;
+        final busy = busyBranch != null || busyAction != null || busyWorktree != null;
+        final query = _search.text.trim().toLowerCase();
+        // A case-insensitive substring keeps nested names like `feature/x`
+        // findable from any segment, without hiding the current branch.
+        final branches = query.isEmpty
+            ? info.branches
+            : info.branches.where((branch) => branch.toLowerCase().contains(query)).toList();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (info.branches.isNotEmpty)
+              SheetGroup(
+                margin: margin,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: SheetTitleBar.inset, vertical: 6),
+                    child: SearchCapsule(
+                      key: const ValueKey('git-branch-search'),
+                      controller: _search,
+                      hint: l10n.remoteForumSearch,
+                      onChanged: (_) => setState(() {}),
+                      onClear: () => setState(_search.clear),
+                    ),
+                  ),
+                ],
+              ),
             if (info.worktree)
               SheetGroup(
                 margin: margin,
@@ -393,11 +517,20 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
               children: [
                 if (info.branches.isEmpty)
                   ListPageRow(icon: AppIcons.fork, title: l10n.remoteGitBranchDetached, onTap: null, chevron: false)
+                else if (branches.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      l10n.remoteForumNoSearchResults(_search.text.trim()),
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  )
                 else
-                  for (final branch in info.branches)
+                  for (final branch in branches)
                     ListPageRow(
                       icon: AppIcons.fork,
                       title: branch,
+                      subtitle: gitBranchSubtitle(info, branch),
                       trailing: RowCheck(visible: branch == info.branch),
                       onTap: branch == info.branch || busy ? null : () => switchBranch(branch),
                     ),
@@ -425,6 +558,20 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
                   title: l10n.remoteGitBranchRemote,
                   onTap: busy ? null : _openRemoteBranches,
                 ),
+                // Command names stay literal, like branch names: no translation
+                // needed, and the git CLI vocabulary is what the user runs.
+                ListPageRow(
+                  icon: AppIcons.fetchModels,
+                  title: 'git fetch',
+                  onTap: busy ? null : () => _runRemoteAction(false),
+                  chevron: false,
+                ),
+                ListPageRow(
+                  icon: AppIcons.refresh,
+                  title: 'git pull',
+                  onTap: busy ? null : () => _runRemoteAction(true),
+                  chevron: false,
+                ),
                 ListPageRow(
                   icon: AppIcons.fork,
                   title: 'git worktree add',
@@ -449,6 +596,7 @@ class _GitBranchSheetState extends ConsumerState<GitBranchSheet> with GitBranchS
               SheetTitleBar(l10n.remoteGitBranch),
               body,
               GitBranchSwitchStatus(busyBranch: busyBranch, problem: problem),
+              GitBranchSwitchStatus(busyBranch: busyAction, problem: actionProblem),
               GitBranchSwitchStatus(busyBranch: busyWorktree, problem: worktreeProblem),
               const SizedBox(height: 8),
             ],
