@@ -3,6 +3,26 @@
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
 
+## 1.4.0-sub.15 · 2026-12-01
+
+### 中文
+
+- **修复:提交历史图不再乱画。** 泳道图现在只在真正有父子关系的提交之间画线,超长历史里也不会再出现悬空的彩色竖线。
+- **更新:上游 1.5.0 之后的改进同步。** 包含更丰富的触感与音效语法、Gboard 选择修正、emoji 输入时动画光标保留,以及设置页里更新的音效提示。
+- **验证情况。** 图表修复独立 PR,CI 全绿;Kilo 审查最终确认无问题。真机仍需确认提交图和长按菜单的实际观感。
+
+### English
+
+- **Fixed: the commit graph no longer draws stray lines.** Swimlanes are drawn only between commits that are actually linked by parent ids, so long histories no longer show dangling coloured columns.
+- **Updated: synced upstream improvements.** Includes the richer feel grammar and sounds, the Gboard selection fix, keeping the animated caret with emoji input, and the updated sound hints in settings.
+- **Testing.** The graph fix landed as its own PR with green CI; the final Kilo review found no issues. On-device checks remain for the commit graph and the long-press menu.
+
+### Tiếng Việt
+
+- **Sửa: biểu đồ commit không còn vẽ lung tung.** Swimlane chỉ vẽ giữa các commit thật sự có liên kết cha-con, lịch sử dài không còn xuất hiện các cột màu treo lơ lửng.
+- **Cập nhật: đồng bộ các cải tiến upstream.** Gồm ngữ pháp cảm nhận và âm thanh phong phú hơn, sửa Gboard selection, giữ caret animation khi nhập emoji, và gợi ý âm thanh mới trong phần cài đặt.
+- **Kiểm chứng.** Bản sửa biểu đồ là PR riêng, CI xanh; Kilo review cuối không còn vấn đề. Vẫn cần check trên máy: biểu đồ commit và menu long-press.
+
 ## 1.4.0-sub.14 · 2026-11-30
 
 ### 中文
