@@ -10731,7 +10731,8 @@ class L10nVi extends L10n {
   String get feelHaptics => 'Rung phản hồi';
 
   @override
-  String get feelHapticsHint => 'Rung nhẹ khi chạm hoặc chuyển; xong, chờ bạn xác nhận, hỏi và lỗi mỗi kiểu một nhịp riêng';
+  String get feelHapticsHint =>
+      'Rung nhẹ khi chạm hoặc chuyển; xong, chờ bạn xác nhận, hỏi và lỗi mỗi kiểu một nhịp riêng';
 
   @override
   String get feelStreamHaptics => 'Rung khi trả lời';
