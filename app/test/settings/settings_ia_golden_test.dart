@@ -96,7 +96,22 @@ void main() {
     ],
   );
 
-  goldenBoth('about', () => const AboutPage(), overrides: _local);
+  goldenBoth(
+    'about',
+    () => const AboutPage(),
+    overrides: _local,
+    before: (tester) async {
+      // Asset decoding is real async work; without precaching the hero art
+      // occupies space but paints nothing in the still golden frame.
+      await tester.runAsync(
+        () => precacheImage(
+          const AssetImage('assets/brand/about_whale_girl.webp'),
+          tester.element(find.byType(MaterialApp)),
+        ),
+      );
+      await tester.pump();
+    },
+  );
 
   // The two pages that also show the host's own settings.
   for (final (name, page) in [('interface', const InterfacePage()), ('privacy', const PrivacyPage())]) {
