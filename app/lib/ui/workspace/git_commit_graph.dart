@@ -18,46 +18,35 @@ class CommitGraphRow {
   final Map<int, int> parents;
 }
 
-class _Lane {
-  _Lane(this.tip);
-  String tip;
-}
-
 /// Draws a line only between two commits that are both on the page. A parent
 /// outside the loaded window ends its lane at the child, so there are no long
-/// dangling columns crossing unrelated rows. A parent that already has a lane
-/// keeps it, so a merge rejoins an existing lane instead of starting a new one.
+/// dangling columns crossing unrelated rows. The first parent inherits the
+/// child's lane; extra merge parents open their own lanes, which are freed
+/// again once their branch has no parent left on the page.
 List<CommitGraphRow> commitGraphRows(List<GitCommit> commits) {
   final indexOf = <String, int>{};
   for (var i = 0; i < commits.length; i++) {
     indexOf.putIfAbsent(commits[i].hash, () => i);
   }
 
-  // Every lane remembers the oldest commit it still has to reach (its tip).
-  // A lane ends only when its tip has no parent on the page; a parent that is
-  // already tracked rejoins that lane instead of starting a new one.
-  final tips = <String>[];
   final laneOf = <String, int>{};
   final parentsOf = <String, Map<int, int>>{};
-  int track(String hash) {
-    for (var l = 0; l < tips.length; l++) {
-      if (tips[l] == hash) return l;
+  final segments = <({int fromLane, int toLane, int from, int to})>[];
+  final active = <int>{};
+  int freeLane() {
+    var lane = 0;
+    while (active.contains(lane)) {
+      lane++;
     }
-    // Prefer a freed slot, but only after the lane's tip has been consumed.
-    for (var l = 0; l < tips.length; l++) {
-      if (tips[l].isEmpty) {
-        tips[l] = hash;
-        return l;
-      }
-    }
-    tips.add(hash);
-    return tips.length - 1;
+    return lane;
   }
 
   for (var i = 0; i < commits.length; i++) {
     final commit = commits[i];
-    final lane = track(commit.hash);
-    laneOf[commit.hash] = lane;
+    // A parent seen earlier already reserved this commit's lane.
+    final lane = laneOf.putIfAbsent(commit.hash, freeLane);
+    active.add(lane);
+    var firstParentPlaced = false;
     final parents = <int, int>{};
     for (var p = 0; p < commit.parents.length; p++) {
       final parent = commit.parents[p];
@@ -65,34 +54,24 @@ List<CommitGraphRow> commitGraphRows(List<GitCommit> commits) {
       // Parents are older, so they should sit further down the list; ignore
       // anything outside that ordering rather than drawing a backwards edge.
       if (to == null || to <= i) continue;
-      final parentLane = track(parent);
+      int parentLane;
+      if (laneOf.containsKey(parent)) {
+        parentLane = laneOf[parent]!;
+      } else if (p == 0 && !firstParentPlaced) {
+        // The first parent continues this commit's own lane.
+        parentLane = lane;
+        laneOf[parent] = lane;
+      } else {
+        parentLane = freeLane();
+        laneOf[parent] = parentLane;
+      }
+      firstParentPlaced = firstParentPlaced || p == 0;
       parents[p] = parentLane;
+      segments.add((fromLane: lane, toLane: parentLane, from: i, to: to));
     }
     parentsOf[commit.hash] = parents;
-    // Consume this commit from its lane; the lane now points at the first
-    // parent on the page, or ends when there is no parent left to reach.
-    final nextTip = commit.parents.cast<String?>().firstWhere(
-          (parent) => indexOf[parent] != null && indexOf[parent]! > i,
-          orElse: () => null,
-        );
-    tips[lane] = nextTip ?? '';
-  }
-
-  final segments = <({int fromLane, int toLane, int from, int to})>[];
-  for (var i = 0; i < commits.length; i++) {
-    final commit = commits[i];
-    final fromLane = laneOf[commit.hash]!;
-    final parents = parentsOf[commit.hash]!;
-    for (var p = 0; p < commit.parents.length; p++) {
-      final to = indexOf[commit.parents[p]];
-      if (to == null || to <= i) continue;
-      segments.add((
-        fromLane: fromLane,
-        toLane: parents[p]!,
-        from: i,
-        to: to,
-      ));
-    }
+    // This commit's lane stays active only while a parent continues it.
+    if (!parents.containsValue(lane)) active.remove(lane);
   }
 
   final rows = <CommitGraphRow>[];
@@ -104,7 +83,7 @@ List<CommitGraphRow> commitGraphRows(List<GitCommit> commits) {
       if (segment.from <= k && segment.to > k) after.add(segment.toLane);
     }
     rows.add(CommitGraphRow(
-      // Every commit was assigned a lane in the first pass.
+      // Every commit was assigned a lane above.
       lane: laneOf[commits[k].hash]!,
       before: before,
       after: after,
