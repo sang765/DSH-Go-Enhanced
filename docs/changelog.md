@@ -2,6 +2,26 @@
 
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 1.6.1-sub.3 · 2026-12-02
+
+### 中文
+
+- **修复:越南语界面下插件详情没有翻译按钮。** 此前只有界面语言以 `en` 开头时才提供「翻译名称和描述」，越南语被漏掉；现在 `vi` 也会显示该按钮。
+- **新增:翻译后可切回原文。** 名称和简介翻译完成后，按钮变成「查看原文」，再点一次回到译文，两个详情面板各记各的状态。
+- **验证情况。** CI 全绿(含 golden 与本地化检查)；尚未在真机上验证。
+
+### English
+
+- **Fixed: no translate button in plugin details on a Vietnamese UI.** The "translate name and description" action was only offered when the interface language started with `en`, so Vietnamese was skipped; `vi` now gets it too.
+- **Added: switch back to the original after translating.** Once the name and summary are translated the action becomes "View original", and tapping again returns to the translation. Each detail sheet keeps its own state.
+- **Testing.** CI is green (goldens and localization checks included); not yet verified on a real device.
+
+### Tiếng Việt
+
+- **Sửa: trang chi tiết plugin không có nút dịch khi giao diện là tiếng Việt.** Trước đây chỉ hiện «Dịch tên và mô tả» khi ngôn ngữ giao diện bắt đầu bằng `en`, nên tiếng Việt bị bỏ sót; giờ `vi` cũng có nút này.
+- **Thêm: chuyển lại bản gốc sau khi dịch.** Khi tên và mô tả đã dịch xong, nút đổi thành «Xem bản gốc», nhấn lần nữa quay lại bản dịch. Mỗi bảng chi tiết giữ trạng thái riêng.
+- **Kiểm chứng.** CI xanh (gồm golden và kiểm tra bản dịch); chưa verify trên máy thật.
+
 ## 1.6.1-sub.2 · 2026-12-01
 
 ### 中文
