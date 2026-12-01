@@ -5,11 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('only Han text in an English UI gets the translate action', () {
+  test('only Han text in an English or Vietnamese UI gets the translate action', () {
     expect(pluginNeedsTranslation('好感度里程碑邀请', 'en'), isTrue);
-    expect(pluginNeedsTranslation('好感度里程碑邀请', 'en-US'), isTrue);
+    expect(pluginNeedsTranslation('好感度里程碑邀请', 'vi'), isTrue);
     expect(pluginNeedsTranslation('好感度里程碑邀请', 'zh'), isFalse);
+    expect(pluginNeedsTranslation('好感度里程碑邀请', 'ja'), isFalse);
     expect(pluginNeedsTranslation('Affection Milestone', 'en'), isFalse);
+    expect(pluginNeedsTranslation('Affection Milestone', 'vi'), isFalse);
   });
 
   test('translations are cached by locale; a failure keeps the original', () async {
