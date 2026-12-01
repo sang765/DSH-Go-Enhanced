@@ -817,7 +817,7 @@ Widget? _metadataTranslationAction(List<String> texts, PluginTranslationState tr
 /// One "show originals" toggle per sheet; the two detail sheets render
 /// different text pairs and must not share the flag.
 final _showPluginOriginalsProvider =
-    NotifierProvider.autoDispose.family<_ShowOriginals, bool, Object>(_ShowOriginals.new);
+    NotifierProvider.autoDispose.family<_ShowOriginals, bool, Object>((_) => _ShowOriginals());
 
 class _ShowOriginals extends Notifier<bool> {
   @override
