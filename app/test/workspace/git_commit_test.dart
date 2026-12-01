@@ -66,7 +66,7 @@ __DSH_GITLOG__${'%'}|%H|%P|%an|%at|%s
       expect(rows[1].lane, 0);
       expect(rows[2].lane, 1);
       expect(rows[1].before, {0, 1});
-      expect(rows[1].after, isEmpty);
+      expect(rows[1].after, {1});
       expect(rows[2].before, {1});
       expect(rows.last.after, isEmpty);
       // The merge parent keeps the freed lane 1 instead of opening lane 2.

@@ -87,7 +87,9 @@ List<CommitGraphRow> commitGraphRows(List<GitCommit> commits) {
       // A curving edge sits on its source lane only at the child row; on every
       // following row it is vertical on the parent lane.
       if (segment.from < k && segment.to >= k) before.add(segment.toLane);
-      if (segment.from <= k && segment.to > k && segment.fromLane == segment.toLane) {
+      if (segment.from <= k &&
+          segment.to > k &&
+          (segment.fromLane == segment.toLane || segment.from != k)) {
         after.add(segment.toLane);
       }
     }
