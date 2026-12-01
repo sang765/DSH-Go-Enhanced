@@ -2,6 +2,29 @@
 
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 1.6.1-sub.2 · 2026-12-01
+
+### 中文
+
+- **重做关于页卡片。** 版本卡片换成随主题切换的深蓝/浅蓝底，加入鲸娘立绘和大号版本号；原文案里的 concept 标记已经去掉。
+- **新增 29 条越南语台词。** 卡片每次随机显示一句，早晨、中午、傍晚和深夜各有专属台词；同一个会话里不会反复换句。
+- **视频壁纸循环更顺。** 修好 Android 与 iOS 上视频壁纸的循环衔接，以及 Android 剪辑片段的首帧与时长读取顺序；另有 companion 屏幕的一处修复。
+- **验证情况。** CI 全绿（含 golden 与本地化检查）；尚未在真机上验证。
+
+### English
+
+- **Redesigned About card.** The version card uses a theme-aware navy/pale-blue field, the whale-girl art and a large version line; the concept-only caption is gone.
+- **Added 29 more Vietnamese lines.** The card picks one at random. Morning, noon, evening and bedtime lines only appear in their own hours, and a pick stays fixed for the session.
+- **Seamless video wallpaper loop.** Smoother loops on Android and iOS, plus the first-frame/duration read order fix for Android clips and a companion screen fix.
+- **Testing.** CI is green (goldens and localization checks included); not yet verified on a real device.
+
+### Tiếng Việt
+
+- **Làm lại card Giới thiệu.** Card phiên bản dùng nền xanh đậm/nhạt theo theme, có ảnh minh họa whale-girl và phiên bản chữ lớn; bỏ hẳn dòng "concept".
+- **Thêm 29 câu ngẫu nhiên.** Card chọn một câu mỗi phiên; câu sáng/trưa/tối/đêm chỉ xuất hiện đúng khung giờ.
+- **Hình nền video lặp mượt hơn.** Sửa đoạn nối khi lặp trên Android và iOS, thứ tự đọc khung hình đầu/thời lượng clip trên Android, và một lỗi ở màn hình companion.
+- **Kiểm chứng.** CI xanh (gồm golden và kiểm tra bản dịch); chưa verify trên máy thật.
+
 ## 1.6.1-sub.1 · 2026-12-01
 
 ### 中文
