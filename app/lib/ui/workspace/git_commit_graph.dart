@@ -32,20 +32,26 @@ List<CommitGraphRow> commitGraphRows(List<GitCommit> commits) {
   final laneOf = <String, int>{};
   final parentsOf = <String, Map<int, int>>{};
   final segments = <({int fromLane, int toLane, int from, int to})>[];
-  final active = <int>{};
-  int freeLane() {
+  // A lane stays reserved until its last commit on the page is reached,
+  // including lanes pre-assigned to future merge parents.
+  final laneLast = <int, int>{};
+  int freeLane(int row) {
     var lane = 0;
-    while (active.contains(lane)) {
+    while ((laneLast[lane] ?? -1) >= row) {
       lane++;
     }
     return lane;
   }
 
+  void reserve(int lane, int row) {
+    if ((laneLast[lane] ?? -1) < row) laneLast[lane] = row;
+  }
+
   for (var i = 0; i < commits.length; i++) {
     final commit = commits[i];
     // A parent seen earlier already reserved this commit's lane.
-    final lane = laneOf.putIfAbsent(commit.hash, freeLane);
-    active.add(lane);
+    final lane = laneOf.putIfAbsent(commit.hash, () => freeLane(i));
+    reserve(lane, i);
     var firstParentPlaced = false;
     final parents = <int, int>{};
     for (var p = 0; p < commit.parents.length; p++) {
@@ -62,16 +68,15 @@ List<CommitGraphRow> commitGraphRows(List<GitCommit> commits) {
         parentLane = lane;
         laneOf[parent] = lane;
       } else {
-        parentLane = freeLane();
+        parentLane = freeLane(i);
         laneOf[parent] = parentLane;
       }
       firstParentPlaced = firstParentPlaced || p == 0;
       parents[p] = parentLane;
       segments.add((fromLane: lane, toLane: parentLane, from: i, to: to));
+      reserve(parentLane, to);
     }
     parentsOf[commit.hash] = parents;
-    // This commit's lane stays active only while a parent continues it.
-    if (!parents.containsValue(lane)) active.remove(lane);
   }
 
   final rows = <CommitGraphRow>[];
@@ -79,8 +84,12 @@ List<CommitGraphRow> commitGraphRows(List<GitCommit> commits) {
     final before = <int>{};
     final after = <int>{};
     for (final segment in segments) {
-      if (segment.from < k && segment.to >= k) before.add(segment.fromLane);
-      if (segment.from <= k && segment.to > k) after.add(segment.toLane);
+      // A curving edge sits on its source lane only at the child row; on every
+      // following row it is vertical on the parent lane.
+      if (segment.from < k && segment.to >= k) before.add(segment.toLane);
+      if (segment.from <= k && segment.to > k && segment.fromLane == segment.toLane) {
+        after.add(segment.toLane);
+      }
     }
     rows.add(CommitGraphRow(
       // Every commit was assigned a lane above.
