@@ -121,8 +121,13 @@ class MarketPluginSheet extends ConsumerWidget {
     final title = entry.title(locale);
     final description = entry.summary(locale);
     final translation = ref.watch(pluginTranslationProvider);
-    final shownTitle = translation.of(title, to: locale) ?? title;
-    final shownDescription = description == null ? null : translation.of(description, to: locale) ?? description;
+    final showOriginal = ref.watch(_showPluginOriginalsProvider('market'));
+    final shownTitle = !showOriginal ? (translation.of(title, to: locale) ?? title) : title;
+    final shownDescription = description == null
+        ? null
+        : !showOriginal
+            ? (translation.of(description, to: locale) ?? description)
+            : description;
     final translatable = [title, ?description].where((text) => pluginNeedsTranslation(text, locale)).toList();
     final readme = ref.watch(pluginReadmeProvider(plugin.name));
 
@@ -174,7 +179,7 @@ class MarketPluginSheet extends ConsumerWidget {
                   if (entry.featured) PluginBadge(l10n.hubPluginFeatured, tone: PluginBadgeTone.featured),
                   if (entry.webOnly) PluginBadge(l10n.hubPluginWebOnly),
                 ],
-                action: translatable.isEmpty ? null : _TranslateButton(texts: translatable, locale: locale),
+                action: _metadataTranslationAction(translatable, translation, locale, 'market'),
               ),
               const SizedBox(height: 20),
               PluginStats([
@@ -477,8 +482,13 @@ class BundleSheet extends ConsumerWidget {
     // sheet follows the app's language when the plugin translated its name.
     final displayTitle = display == bundle.title() ? bundle.title(locale) : display;
     final translation = ref.watch(pluginTranslationProvider);
-    final shownDisplay = translation.of(displayTitle, to: locale) ?? displayTitle;
-    final shownSummary = summary == null ? null : translation.of(summary, to: locale) ?? summary;
+    final showOriginal = ref.watch(_showPluginOriginalsProvider('bundle'));
+    final shownDisplay = !showOriginal ? (translation.of(displayTitle, to: locale) ?? displayTitle) : displayTitle;
+    final shownSummary = summary == null
+        ? null
+        : !showOriginal
+            ? (translation.of(summary, to: locale) ?? summary)
+            : summary;
     final translatable = [displayTitle, ?summary].where((text) => pluginNeedsTranslation(text, locale)).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -507,7 +517,7 @@ class BundleSheet extends ConsumerWidget {
                   if (bundle.official) PluginBadge(l10n.hubPluginOfficial, tone: PluginBadgeTone.official),
                   if (update != null) PluginBadge(l10n.marketUpdateAvailable, tone: PluginBadgeTone.official),
                 ],
-                action: translatable.isEmpty ? null : _TranslateButton(texts: translatable, locale: locale),
+                action: _metadataTranslationAction(translatable, translation, locale, 'bundle'),
               ),
               if (blocked) ...[
                 const SizedBox(height: 16),
@@ -794,31 +804,67 @@ class _ReadmeSection extends StatelessWidget {
   }
 }
 
-/// Translates a sheet's name and description in place; the originals stay
-/// underneath the cache and come back the moment the sheet is reopened.
+/// Translation action for a sheet's name and description. Shows translate
+/// until every field has a cached copy, then lets the reader switch back and
+/// forth between the translation and the originals. Each sheet's toggle
+/// resets when it closes.
+Widget? _metadataTranslationAction(List<String> texts, PluginTranslationState translation, String locale, Object key) {
+  if (texts.isEmpty) return null;
+  final translated = texts.every((text) => translation.of(text, to: locale) != null);
+  return _TranslateButton(texts: texts, locale: locale, translated: translated, sheetKey: key);
+}
+
+/// One "show originals" toggle per sheet; the two detail sheets render
+/// different text pairs and must not share the flag.
+final _showPluginOriginalsProvider =
+    NotifierProvider.autoDispose.family<_ShowOriginals, bool, Object>(_ShowOriginals.new);
+
+class _ShowOriginals extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void toggle() => state = !state;
+}
+
 class _TranslateButton extends ConsumerWidget {
-  const _TranslateButton({required this.texts, required this.locale});
+  const _TranslateButton({required this.texts, required this.locale, required this.translated, required this.sheetKey});
 
   final List<String> texts;
+
+  /// Stable key so the two sheets keep separate "show originals" flags.
+  final Object sheetKey;
 
   /// The sheet's UI locale. The translate write and the sheet's reads use the
   /// same value, so a cached copy is only shown in the language it was made for.
   final String locale;
+
+  /// All fields already have a translated copy — offer the original instead.
+  final bool translated;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final translation = ref.watch(pluginTranslationProvider);
     final pending = texts.any((text) => translation.isPending(text, to: locale));
-    final translated = texts.isNotEmpty && texts.every((text) => translation.of(text, to: locale) != null);
+    final showOriginal = translated && ref.watch(_showPluginOriginalsProvider(sheetKey));
     return IconButton(
       icon: pending
           ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-          : Icon(AppIcons.translate, size: 20),
-      tooltip: pending ? l10n.pluginsTranslating : translated ? l10n.pluginsTranslated : l10n.pluginsTranslate,
+          : Icon(showOriginal ? AppIcons.translate : AppIcons.preview, size: 20),
+      tooltip: pending
+          ? l10n.pluginsTranslating
+          : showOriginal
+              ? l10n.chatViewTranslation
+              : translated
+                  ? l10n.chatViewOriginal
+                  : l10n.pluginsTranslate,
       onPressed: pending
           ? null
           : () async {
+              if (translated) {
+                ref.read(_showPluginOriginalsProvider(sheetKey).notifier).toggle();
+                return;
+              }
               final notifier = ref.read(pluginTranslationProvider.notifier);
               for (final text in texts) {
                 await notifier.translate(text, from: 'zh-CN', to: locale);

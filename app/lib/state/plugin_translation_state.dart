@@ -50,11 +50,18 @@ final myMemoryTranslatorProvider = Provider<PluginTextTranslator>((ref) {
 
 /// Han characters: the only text this feature offers to translate. Latin,
 /// kana and Hangul are left alone — the app has no way to tell Japanese from
-/// Chinese here, and the endpoint is a Chinese-to-English one.
+/// Chinese here.
 final _han = RegExp(r'[\u3400-\u9fff]');
 
+/// Interface languages the metadata translator offers a copy for. MyMemory
+/// accepts `vi` as well as `en`, so Vietnamese readers get the action too.
+bool pluginTranslationTarget(String locale) {
+  final code = locale.toLowerCase();
+  return code == 'en' || code == 'vi' || code.startsWith('en-') || code.startsWith('vi-');
+}
+
 bool pluginNeedsTranslation(String text, String locale) =>
-    locale.toLowerCase().startsWith('en') && _han.hasMatch(text);
+    pluginTranslationTarget(locale) && _han.hasMatch(text);
 
 /// Cache, pending and failed keys. The target language is part of the key:
 /// translating a field to `en` and to `zh` are independent entries, and an
