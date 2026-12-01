@@ -6656,6 +6656,13 @@
   "hubTableTintNoneHint": "只剩网格线，最轻",
   "hubAbout": "关于 DSH Go Enhanced",
   "hubAboutVersion": "版本：{version}",
+  "@hubAboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "hubAboutQuoteHello": "你好呀，要我帮你什么？嘿嘿，听着是不是很耳熟？",
   "hubAboutQuoteRiceFirst": "先吃饭，再干活。嘿嘿",
   "hubAboutQuoteNotFatFish": "呜~ 都说了不是胖鱼了啦……",
