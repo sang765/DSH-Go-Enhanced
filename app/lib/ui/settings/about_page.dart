@@ -31,20 +31,54 @@ String installedVersionLabel(WidgetRef ref) {
 /// must not reshuffle the line. Goldens pin this to a fixed value.
 final aboutQuoteSeedProvider = Provider<double>((ref) => math.Random().nextDouble());
 
-/// The card's quotes. The last two only show in the evening / late at night.
+/// The card's quotes. Greetings and bedtime lines join the pool only in their
+/// own hours; everything else is always available.
 List<String> aboutQuotes(L10n l10n, DateTime now) {
   final quotes = <String>[
     l10n.hubAboutQuoteHello,
+    l10n.hubAboutQuoteBackAgain,
+    l10n.hubAboutQuoteWhatNow,
+    l10n.hubAboutQuoteWrongButton,
     l10n.hubAboutQuoteRiceFirst,
+    l10n.hubAboutQuoteRiceRule,
+    l10n.hubAboutQuoteHungryCode,
     l10n.hubAboutQuoteNotFatFish,
+    l10n.hubAboutQuoteSportFish,
+    l10n.hubAboutQuoteTailNotFat,
+    l10n.hubAboutQuoteNoEarPull,
+    l10n.hubAboutQuoteXPhoto,
     l10n.hubAboutQuoteScore,
+    l10n.hubAboutQuoteScoreToday,
+    l10n.hubAboutQuoteKnowAll,
     l10n.hubAboutQuoteUpdate,
+    l10n.hubAboutQuoteUpdateCheck,
+    l10n.hubAboutQuoteNewVersion,
+    l10n.hubAboutQuoteWaving,
+    l10n.hubAboutQuoteUseMemo,
+    l10n.hubAboutQuoteLine42,
+    l10n.hubAboutQuoteChangedMind,
+    l10n.hubAboutQuoteCommit,
+    l10n.hubAboutQuoteSlowRun,
+    l10n.hubAboutQuoteWink,
+    l10n.hubAboutQuoteSadWave,
+    l10n.hubAboutQuoteNotAssistant,
+    l10n.hubAboutQuoteThreeAm,
+    l10n.hubAboutQuoteAskMe,
+    l10n.hubAboutQuotePowerSave,
   ];
   final hour = now.hour;
-  if (hour >= 18 && hour < 22) {
+  if (hour >= 5 && hour < 11) {
+    quotes.add(l10n.hubAboutQuoteMorning);
+  } else if (hour >= 11 && hour < 14) {
+    quotes.add(l10n.hubAboutQuoteNoon);
+  } else if (hour >= 18 && hour < 22) {
     quotes.add(l10n.hubAboutQuoteEvening);
   } else if (hour >= 22 || hour < 5) {
-    quotes.add(l10n.hubAboutQuoteLateNight);
+    quotes.addAll([
+      l10n.hubAboutQuoteLateNight,
+      l10n.hubAboutQuoteOneAm,
+      l10n.hubAboutQuoteSleepNow,
+    ]);
   }
   return quotes;
 }

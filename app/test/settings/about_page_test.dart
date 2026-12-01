@@ -184,16 +184,31 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  test('the evening and late-night quotes only join their own hours', () {
+  test('time-specific quotes only join their own hours', () {
     final l10n = lookupL10n(AppLocale.vi);
-    final day = aboutQuotes(l10n, DateTime(2026, 1, 1, 12));
-    expect(day, hasLength(5));
-    expect(day, contains(l10n.hubAboutQuoteHello));
-    expect(day, isNot(contains(l10n.hubAboutQuoteEvening)));
-    expect(day, isNot(contains(l10n.hubAboutQuoteLateNight)));
+    final afternoon = aboutQuotes(l10n, DateTime(2026, 1, 1, 15));
+    expect(afternoon, contains(l10n.hubAboutQuoteHello));
+    expect(afternoon, contains(l10n.hubAboutQuoteUseMemo));
+    for (final timed in [
+      l10n.hubAboutQuoteMorning,
+      l10n.hubAboutQuoteNoon,
+      l10n.hubAboutQuoteEvening,
+      l10n.hubAboutQuoteLateNight,
+      l10n.hubAboutQuoteOneAm,
+      l10n.hubAboutQuoteSleepNow,
+    ]) {
+      expect(afternoon, isNot(contains(timed)));
+    }
+
+    expect(aboutQuotes(l10n, DateTime(2026, 1, 1, 8)), contains(l10n.hubAboutQuoteMorning));
+    expect(aboutQuotes(l10n, DateTime(2026, 1, 1, 12)), contains(l10n.hubAboutQuoteNoon));
     expect(aboutQuotes(l10n, DateTime(2026, 1, 1, 20)), contains(l10n.hubAboutQuoteEvening));
-    expect(aboutQuotes(l10n, DateTime(2026, 1, 1, 23)), contains(l10n.hubAboutQuoteLateNight));
-    expect(aboutQuotes(l10n, DateTime(2026, 1, 1, 3)), contains(l10n.hubAboutQuoteLateNight));
+    for (final hour in [23, 3]) {
+      final night = aboutQuotes(l10n, DateTime(2026, 1, 1, hour));
+      expect(night, contains(l10n.hubAboutQuoteLateNight));
+      expect(night, contains(l10n.hubAboutQuoteOneAm));
+      expect(night, contains(l10n.hubAboutQuoteSleepNow));
+    }
   });
 
   testWidgets('profiles are announced as actionable links', (tester) async {
