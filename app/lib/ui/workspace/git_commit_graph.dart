@@ -7,16 +7,22 @@ import 'package:flutter/material.dart';
 import '../../state/git_repository_state.dart' show GitCommit;
 
 class CommitGraphRow {
-  const CommitGraphRow({required this.lane, required this.before, required this.after});
+  const CommitGraphRow({required this.lane, required this.before, required this.after, this.parents = const {}});
 
   final int lane;
   final Set<int> before;
   final Set<int> after;
+
+  /// Lane each parent of this commit lives on, when that parent is also on the
+  /// page. Used to draw the curved edge from this commit's dot to its parent.
+  final Map<int, int> parents;
 }
 
 /// Draws a line only between two commits that are both on the page. A parent
 /// outside the loaded window ends its lane at the child, so there are no long
-/// dangling columns crossing unrelated rows.
+/// dangling columns crossing unrelated rows. The first parent inherits the
+/// child's lane; extra merge parents open their own lanes, which are freed
+/// again once their branch has no parent left on the page.
 List<CommitGraphRow> commitGraphRows(List<GitCommit> commits) {
   final indexOf = <String, int>{};
   for (var i = 0; i < commits.length; i++) {
@@ -24,34 +30,53 @@ List<CommitGraphRow> commitGraphRows(List<GitCommit> commits) {
   }
 
   final laneOf = <String, int>{};
-  var nextLane = 0;
+  final parentsOf = <String, Map<int, int>>{};
+  final segments = <({int fromLane, int toLane, int from, int to})>[];
+  // A lane stays reserved until its last commit on the page is reached,
+  // including lanes pre-assigned to future merge parents.
+  final laneLast = <int, int>{};
+  int freeLane(int row) {
+    var lane = 0;
+    while ((laneLast[lane] ?? -1) >= row) {
+      lane++;
+    }
+    return lane;
+  }
+
+  void reserve(int lane, int row) {
+    if ((laneLast[lane] ?? -1) < row) laneLast[lane] = row;
+  }
+
   for (var i = 0; i < commits.length; i++) {
     final commit = commits[i];
-    final lane = laneOf.putIfAbsent(commit.hash, () => nextLane++);
+    // A parent seen earlier already reserved this commit's lane.
+    final lane = laneOf.putIfAbsent(commit.hash, () => freeLane(i));
+    reserve(lane, i);
+    var firstParentPlaced = false;
+    final parents = <int, int>{};
     for (var p = 0; p < commit.parents.length; p++) {
       final parent = commit.parents[p];
       final to = indexOf[parent];
-    // Parents are older, so they should sit further down the list; ignore
-    // anything outside that ordering rather than drawing a backwards edge.
+      // Parents are older, so they should sit further down the list; ignore
+      // anything outside that ordering rather than drawing a backwards edge.
       if (to == null || to <= i) continue;
-      // The first parent keeps the child's lane; merge parents open new ones.
-      laneOf.putIfAbsent(parent, () => p == 0 ? lane : nextLane++);
+      int parentLane;
+      if (laneOf.containsKey(parent)) {
+        parentLane = laneOf[parent]!;
+      } else if (p == 0 && !firstParentPlaced) {
+        // The first parent continues this commit's own lane.
+        parentLane = lane;
+        laneOf[parent] = lane;
+      } else {
+        parentLane = freeLane(i);
+        laneOf[parent] = parentLane;
+      }
+      firstParentPlaced = firstParentPlaced || p == 0;
+      parents[p] = parentLane;
+      segments.add((fromLane: lane, toLane: parentLane, from: i, to: to));
+      reserve(parentLane, to);
     }
-  }
-
-  final segments = <({int lane, int from, int to})>[];
-  for (var i = 0; i < commits.length; i++) {
-    final commit = commits[i];
-    for (var p = 0; p < commit.parents.length; p++) {
-      final to = indexOf[commit.parents[p]];
-      if (to == null || to <= i) continue;
-      // laneOf[hash] was assigned in the first pass above.
-      segments.add((
-        lane: p == 0 ? laneOf[commit.hash]! : laneOf[commit.parents[p]]!,
-        from: i,
-        to: to,
-      ));
-    }
+    parentsOf[commit.hash] = parents;
   }
 
   final rows = <CommitGraphRow>[];
@@ -59,14 +84,21 @@ List<CommitGraphRow> commitGraphRows(List<GitCommit> commits) {
     final before = <int>{};
     final after = <int>{};
     for (final segment in segments) {
-      if (segment.from < k && segment.to >= k) before.add(segment.lane);
-      if (segment.from <= k && segment.to > k) after.add(segment.lane);
+      // A curving edge sits on its source lane only at the child row; on every
+      // following row it is vertical on the parent lane.
+      if (segment.from < k && segment.to >= k) before.add(segment.toLane);
+      if (segment.from <= k &&
+          segment.to > k &&
+          (segment.fromLane == segment.toLane || segment.from != k)) {
+        after.add(segment.toLane);
+      }
     }
     rows.add(CommitGraphRow(
-      // Every commit was assigned a lane in the first pass.
+      // Every commit was assigned a lane above.
       lane: laneOf[commits[k].hash]!,
       before: before,
       after: after,
+      parents: parentsOf[commits[k].hash]!,
     ));
   }
   return rows;
@@ -136,6 +168,21 @@ class _CommitGraphPainter extends CustomPainter {
         Paint()
           ..color = graphLaneColor(lane)
           ..strokeWidth = 2,
+      );
+    }
+    // Edges to parents that open a different lane curve away from the commit.
+    for (final entry in row.parents.entries) {
+      final parentLane = entry.value;
+      if (parentLane == row.lane) continue;
+      final path = Path()
+        ..moveTo(x(row.lane), centerY)
+        ..cubicTo(x(row.lane), centerY + 8, x(parentLane), centerY + 8, x(parentLane), height);
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = graphLaneColor(parentLane)
+          ..strokeWidth = 2
+          ..style = PaintingStyle.stroke,
       );
     }
     canvas.drawCircle(

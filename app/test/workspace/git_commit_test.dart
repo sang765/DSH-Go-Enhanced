@@ -60,13 +60,32 @@ __DSH_GITLOG__${'%'}|%H|%P|%an|%at|%s
         const GitCommit(hash: b, parents: [], author: 'Umi', time: 3, subject: 'b'),
       ]);
       expect(rows.first.lane, 0);
-      expect(rows.first.after, {0, 1});
+      // The merge's second edge curves out on the painter; only the inherited
+      // first-parent lane continues as a straight line below the dot.
+      expect(rows.first.after, {0});
       expect(rows[1].lane, 0);
       expect(rows[2].lane, 1);
       expect(rows[1].before, {0, 1});
       expect(rows[1].after, {1});
       expect(rows[2].before, {1});
       expect(rows.last.after, isEmpty);
+      // The merge parent keeps the freed lane 1 instead of opening lane 2.
+      expect(rows[2].lane, 1);
+    });
+
+    test('a parent that already has a lane rejoins it', () {
+      final rows = commitGraphRows([
+        const GitCommit(hash: d, parents: [a, b], author: 'Umi', time: 1, subject: 'merge'),
+        const GitCommit(hash: a, parents: [c], author: 'Umi', time: 2, subject: 'a'),
+        const GitCommit(hash: b, parents: [c], author: 'Umi', time: 3, subject: 'b'),
+        const GitCommit(hash: c, parents: [], author: 'Umi', time: 4, subject: 'c'),
+      ]);
+      // Both parents share the same ancestor, so the graph must not open a
+      // second lane for c.
+      expect(rows[3].lane, 0);
+      expect(rows[1].before, {0, 1});
+      expect(rows[2].before, {0, 1});
+      expect(rows[3].before, {0});
     });
 
     test('a parent outside the loaded window does not leave a dangling line', () {
