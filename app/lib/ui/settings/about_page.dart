@@ -325,7 +325,10 @@ class _AboutHero extends StatelessWidget {
                     Text(
                       quote,
                       style: theme.textTheme.bodyMedium?.copyWith(
-                        color: scheme.primary,
+                        // Accent drives the version and divider; the line
+                        // itself stays on onSurface so any wallpaper colour
+                        // keeps it readable on the tinted field.
+                        color: scheme.onSurface,
                         height: 1.45,
                         fontWeight: FontWeight.w500,
                       ),
@@ -356,8 +359,9 @@ class _AboutHero extends StatelessWidget {
   }
 }
 
-/// A deep navy / pale blue field tinted by the active theme, with soft corner
-/// glows and the faint ring behind the character from the original art direction.
+/// A field tinted by the active theme's containers, so the wallpaper accent
+/// (or custom theme pack) shows in the background itself, with soft corner
+/// glows and the faint ring behind the character.
 class _AboutHeroWash extends CustomPainter {
   const _AboutHeroWash({required this.scheme, required this.dark});
 
@@ -367,8 +371,7 @@ class _AboutHeroWash extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
-    final brand = dark ? const Color(0xFF0E1D33) : const Color(0xFFE8F3FF);
-    final base = Color.lerp(scheme.surface, brand, dark ? 0.72 : 0.78) ?? brand;
+    final base = Color.lerp(scheme.surface, scheme.primaryContainer, dark ? 0.42 : 0.55) ?? scheme.surface;
     canvas.drawRect(rect, Paint()..color = base);
 
     final ring = Offset(size.width * 0.78, size.height * 0.45);
