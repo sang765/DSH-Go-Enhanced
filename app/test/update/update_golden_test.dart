@@ -139,6 +139,7 @@ List<Override> _overrides(FakeUpdate update) => [
   localRuntimeProvider.overrideWith(() => FakeRuntime(const LocalRuntimeState(loaded: true, status: runningStatus))),
   settingsProvider.overrideWith(() => FakeSettings(const AppSettings(loaded: true))),
   appUpdateProvider.overrideWith(() => update),
+  aboutQuoteSeedProvider.overrideWithValue(0),
 ];
 
 /// The 关于 group as 设置 lays it out.

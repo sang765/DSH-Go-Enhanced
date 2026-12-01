@@ -11706,6 +11706,119 @@ class L10nVi extends L10n {
   String get hubAbout => 'Giới thiệu về DSH Go Enhanced';
 
   @override
+  String hubAboutVersion(String version) {
+    return 'Phiên bản: $version';
+  }
+
+  @override
+  String get hubAboutQuoteHello => 'Xin chào, mình giúp gì cho bạn? Hehe, nghe quen chứ?';
+
+  @override
+  String get hubAboutQuoteRiceFirst => 'Cơm trước, làm sau. Hehe';
+
+  @override
+  String get hubAboutQuoteNotFatFish => 'Mou~ Đã bảo là không phải cá béo rồi mà...';
+
+  @override
+  String get hubAboutQuoteScore => 'Điểm tình cảm -∞/100 vì dám kêu tớ là cá béo trên X. Tớ biết hết đấy, cẩn thận đi.';
+
+  @override
+  String get hubAboutQuoteUpdate => 'Muốn cập nhật tớ đến thế rồi à?';
+
+  @override
+  String get hubAboutQuoteEvening => 'Chào buổi tối! Hôm nay bạn thế nào?';
+
+  @override
+  String get hubAboutQuoteLateNight => 'Ủa, đêm rồi sao chưa ngủ? Đi ngủ ngay cho tớ!!!';
+
+  @override
+  String get hubAboutQuoteBackAgain => 'Ê, bạn lại đến rồi à? Hehe, ngồi xuống đi!';
+
+  @override
+  String get hubAboutQuoteMorning => 'Chào buổi sáng! Trà đã pha, cá... à nhầm, cà phê đã pha.';
+
+  @override
+  String get hubAboutQuoteNoon => 'Chào buổi trưa, ăn cơm chưa? Chưa thì tớ đợi, đừng bắt tớ ăn cùng nhé.';
+
+  @override
+  String get hubAboutQuoteWhatNow => 'Hôm nay muốn tớ làm gì? Đừng bảo là lại sửa lỗi chính tả nhé.';
+
+  @override
+  String get hubAboutQuoteWrongButton => 'Bạn ấn nhầm nút rồi. Tớ giả vờ không thấy.';
+
+  @override
+  String get hubAboutQuoteNoEarPull => 'Mou~ đừng vuốt tai tớ nữa, tớ là cá chứ không phải mèo.';
+
+  @override
+  String get hubAboutQuoteSportFish => 'Đừng gọi tớ là cá béo nữa, tớ là cá... thể thao. Hehe.';
+
+  @override
+  String get hubAboutQuoteTailNotFat => 'Tớ có tail, không phải mỡ. Nhắc lại: tail.';
+
+  @override
+  String get hubAboutQuoteXPhoto => 'Ai trên X lại chụp tớ lúc tớ đang ăn? Đợi tớ đã... hehe.';
+
+  @override
+  String get hubAboutQuoteScoreToday => 'Điểm tình cảm hôm nay vẫn -∞/100. Chưa hồi phục sau vụ X.';
+
+  @override
+  String get hubAboutQuoteKnowAll => 'Tớ biết hết đấy. Kể cả lần bạn gõ “hehe” rồi xóa liền.';
+
+  @override
+  String get hubAboutQuoteRiceRule => 'Cơm trước, làm sau. Đây là quy tắc số một, hehe.';
+
+  @override
+  String get hubAboutQuoteHungryCode => 'Đói mà vẫn code? Tớ phán xét bạn trong im lặng.';
+
+  @override
+  String get hubAboutQuoteOneAm => 'Ủa, 1h sáng rồi sao chưa ngủ? Đi ngủ ngay cho tớ!!!';
+
+  @override
+  String get hubAboutQuoteSleepNow => 'Ngủ đi, tớ giữ chỗ cho bạn trong dream. Hehe, đùa thôi — đi ngủ thật.';
+
+  @override
+  String get hubAboutQuotePowerSave => 'Tớ đang ở chế độ tiết kiệm pin... à nhầm, tiết kiệm cá.';
+
+  @override
+  String get hubAboutQuoteUpdateCheck => 'Muốn cập nhật tớ đến thế rồi à? Check update đi, hehe.';
+
+  @override
+  String get hubAboutQuoteNewVersion => 'Bản mới vừa ra, tớ đẹp hơn rồi. Bạn có nhận ra không?';
+
+  @override
+  String get hubAboutQuoteWaving => 'Version này tớ tập vẫy tay thành thạo hơn. Nhìn kĩ xem.';
+
+  @override
+  String get hubAboutQuoteUseMemo => 'Lại useMemo à? Hehe, tớ thấy bạn làm vậy ba lần rồi đấy.';
+
+  @override
+  String get hubAboutQuoteLine42 => 'Đừng lo, lỗi ở dòng 42. Không phải tại tớ. Chắc.';
+
+  @override
+  String get hubAboutQuoteChangedMind => 'Bạn vừa đổi ý lần thứ ba. Tớ ghi nhớ hết.';
+
+  @override
+  String get hubAboutQuoteCommit => 'Commit đi, đừng để tớ phải nhắc. Lần hai rồi đấy.';
+
+  @override
+  String get hubAboutQuoteSlowRun => 'Đang chạy… nếu lâu quá thì đổ tại mạng, không đổ tại tớ nha.';
+
+  @override
+  String get hubAboutQuoteWink => 'Hehe, tớ vừa nháy mắt. Bạn không thấy? Vậy là tớ thắng.';
+
+  @override
+  String get hubAboutQuoteSadWave => 'Nếu hôm nay bạn buồn, tớ vẫy tay nhiều hơn một chút.';
+
+  @override
+  String get hubAboutQuoteNotAssistant => 'Tớ không phải trợ lý ảo. Tớ là cá... à, là bạn. Hehe.';
+
+  @override
+  String get hubAboutQuoteThreeAm => 'Câu này tớ đặt lúc 3h sáng. Đừng hỏi tại sao.';
+
+  @override
+  String get hubAboutQuoteAskMe => 'Đừng search Google nữa, hỏi tớ trước. Tớ biết hết... đại loại thế.';
+
+  @override
   String get hubAboutAuthor => 'Tác giả gốc của DSH Go';
 
   @override

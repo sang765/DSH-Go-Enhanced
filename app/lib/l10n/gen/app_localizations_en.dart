@@ -11728,6 +11728,122 @@ class L10nEn extends L10n {
   String get hubAbout => 'About DSH Go Enhanced';
 
   @override
+  String hubAboutVersion(String version) {
+    return 'Version: $version';
+  }
+
+  @override
+  String get hubAboutQuoteHello => 'Hi there, how can I help? Hehe, sounds familiar, right?';
+
+  @override
+  String get hubAboutQuoteRiceFirst => 'Rice first, work later. Hehe';
+
+  @override
+  String get hubAboutQuoteNotFatFish => 'Mou~ I told you I\'m not the fat fish...';
+
+  @override
+  String get hubAboutQuoteScore =>
+      'Affection score -∞/100 for calling me a fat fish on X. I know everything, so watch out.';
+
+  @override
+  String get hubAboutQuoteUpdate => 'Want to update me that badly?';
+
+  @override
+  String get hubAboutQuoteEvening => 'Good evening! How was your day?';
+
+  @override
+  String get hubAboutQuoteLateNight => 'Huh, it\'s late — why aren\'t you asleep? Go to bed right now!!!';
+
+  @override
+  String get hubAboutQuoteBackAgain => 'Hey, you\'re back again? Hehe, have a seat!';
+
+  @override
+  String get hubAboutQuoteMorning => 'Good morning! The tea\'s brewed, fish... I mean, the coffee\'s brewed.';
+
+  @override
+  String get hubAboutQuoteNoon =>
+      'Good afternoon, have you eaten yet? If not, I\'ll wait — don\'t make me eat with you.';
+
+  @override
+  String get hubAboutQuoteWhatNow => 'What do you want me to do today? Don\'t say it\'s proofreading again.';
+
+  @override
+  String get hubAboutQuoteWrongButton => 'You pressed the wrong button. I\'ll pretend I didn\'t see.';
+
+  @override
+  String get hubAboutQuoteNoEarPull => 'Mou~ stop petting my ears, I\'m a fish, not a cat.';
+
+  @override
+  String get hubAboutQuoteSportFish => 'Stop calling me a fat fish, I\'m an athletic fish. Hehe.';
+
+  @override
+  String get hubAboutQuoteTailNotFat => 'I have a tail, not extra fat. Again: tail.';
+
+  @override
+  String get hubAboutQuoteXPhoto => 'Who on X took a photo of me while I was eating? Wait until I\'m done... hehe.';
+
+  @override
+  String get hubAboutQuoteScoreToday => 'Affection score today is still -∞/100. Still recovering from the X incident.';
+
+  @override
+  String get hubAboutQuoteKnowAll => 'I know everything. Even the time you typed “hehe” and deleted it right away.';
+
+  @override
+  String get hubAboutQuoteRiceRule => 'Rice first, work later. That\'s rule number one, hehe.';
+
+  @override
+  String get hubAboutQuoteHungryCode => 'Coding while hungry? I\'m judging you silently.';
+
+  @override
+  String get hubAboutQuoteOneAm => 'Huh, it\'s 1 a.m. and you\'re still awake? Go to bed right now!!!';
+
+  @override
+  String get hubAboutQuoteSleepNow =>
+      'Go to sleep, I\'ll save you a spot in my dream. Hehe, kidding — actually go to sleep.';
+
+  @override
+  String get hubAboutQuotePowerSave => 'I\'m in power-saving mode... wait, fish-saving mode.';
+
+  @override
+  String get hubAboutQuoteUpdateCheck => 'Want to update me that badly? Go check for updates, hehe.';
+
+  @override
+  String get hubAboutQuoteNewVersion => 'New version is out and I\'m prettier now. Did you notice?';
+
+  @override
+  String get hubAboutQuoteWaving => 'In this version I practised waving. Take a closer look.';
+
+  @override
+  String get hubAboutQuoteUseMemo => 'useMemo again? Hehe, that\'s the third time I\'ve seen you do that.';
+
+  @override
+  String get hubAboutQuoteLine42 => 'Don\'t worry, the bug is on line 42. Not my fault. Probably.';
+
+  @override
+  String get hubAboutQuoteChangedMind => 'You just changed your mind for the third time. I remember everything.';
+
+  @override
+  String get hubAboutQuoteCommit => 'Just commit already, don\'t make me remind you. Second time now.';
+
+  @override
+  String get hubAboutQuoteSlowRun => 'Running... if it takes too long, blame the network, not me.';
+
+  @override
+  String get hubAboutQuoteWink => 'Hehe, I just winked. You didn\'t see it? Then I win.';
+
+  @override
+  String get hubAboutQuoteSadWave => 'If you\'re sad today, I\'ll wave a little more.';
+
+  @override
+  String get hubAboutQuoteNotAssistant => 'I\'m not a virtual assistant. I\'m a fish... wait, I\'m your friend. Hehe.';
+
+  @override
+  String get hubAboutQuoteThreeAm => 'I wrote this line at 3 a.m. Don\'t ask why.';
+
+  @override
+  String get hubAboutQuoteAskMe => 'Stop Googling, ask me first. I know everything... more or less.';
+
+  @override
   String get hubAboutAuthor => 'Original author of DSH Go';
 
   @override
