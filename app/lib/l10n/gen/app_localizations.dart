@@ -20515,6 +20515,228 @@ abstract class L10n {
   /// **'关于 DSH Go Enhanced'**
   String get hubAbout;
 
+  /// No description provided for @hubAboutVersion.
+  ///
+  /// In zh, this message translates to:
+  /// **'版本：{version}'**
+  String hubAboutVersion(String version);
+
+  /// No description provided for @hubAboutQuoteHello.
+  ///
+  /// In zh, this message translates to:
+  /// **'你好呀，要我帮你什么？嘿嘿，听着是不是很耳熟？'**
+  String get hubAboutQuoteHello;
+
+  /// No description provided for @hubAboutQuoteRiceFirst.
+  ///
+  /// In zh, this message translates to:
+  /// **'先吃饭，再干活。嘿嘿'**
+  String get hubAboutQuoteRiceFirst;
+
+  /// No description provided for @hubAboutQuoteNotFatFish.
+  ///
+  /// In zh, this message translates to:
+  /// **'呜~ 都说了不是胖鱼了啦……'**
+  String get hubAboutQuoteNotFatFish;
+
+  /// No description provided for @hubAboutQuoteScore.
+  ///
+  /// In zh, this message translates to:
+  /// **'好感度 -∞/100，就因为在 X 上叫我胖鱼。我可都知道哦，小心点。'**
+  String get hubAboutQuoteScore;
+
+  /// No description provided for @hubAboutQuoteUpdate.
+  ///
+  /// In zh, this message translates to:
+  /// **'这么想更新我呀？'**
+  String get hubAboutQuoteUpdate;
+
+  /// No description provided for @hubAboutQuoteEvening.
+  ///
+  /// In zh, this message translates to:
+  /// **'晚上好！今天过得怎么样？'**
+  String get hubAboutQuoteEvening;
+
+  /// No description provided for @hubAboutQuoteLateNight.
+  ///
+  /// In zh, this message translates to:
+  /// **'咦，都这么晚了还不睡？快去睡觉！！！'**
+  String get hubAboutQuoteLateNight;
+
+  /// No description provided for @hubAboutQuoteBackAgain.
+  ///
+  /// In zh, this message translates to:
+  /// **'诶，你又来了？嘿嘿，坐吧！'**
+  String get hubAboutQuoteBackAgain;
+
+  /// No description provided for @hubAboutQuoteMorning.
+  ///
+  /// In zh, this message translates to:
+  /// **'早上好！茶泡好了，鱼……啊不对，咖啡泡好了。'**
+  String get hubAboutQuoteMorning;
+
+  /// No description provided for @hubAboutQuoteNoon.
+  ///
+  /// In zh, this message translates to:
+  /// **'中午好，吃饭了吗？没吃我就等着，别叫我一起吃哦。'**
+  String get hubAboutQuoteNoon;
+
+  /// No description provided for @hubAboutQuoteWhatNow.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天想让我做什么？可别说又是改错别字。'**
+  String get hubAboutQuoteWhatNow;
+
+  /// No description provided for @hubAboutQuoteWrongButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'你按错按钮了。我假装没看见。'**
+  String get hubAboutQuoteWrongButton;
+
+  /// No description provided for @hubAboutQuoteNoEarPull.
+  ///
+  /// In zh, this message translates to:
+  /// **'呜~ 别再摸我的耳朵了，我是鱼，不是猫。'**
+  String get hubAboutQuoteNoEarPull;
+
+  /// No description provided for @hubAboutQuoteSportFish.
+  ///
+  /// In zh, this message translates to:
+  /// **'别再叫我胖鱼了，我是运动型鱼。嘿嘿。'**
+  String get hubAboutQuoteSportFish;
+
+  /// No description provided for @hubAboutQuoteTailNotFat.
+  ///
+  /// In zh, this message translates to:
+  /// **'我有尾巴，不是肥肉。再说一遍：尾巴。'**
+  String get hubAboutQuoteTailNotFat;
+
+  /// No description provided for @hubAboutQuoteXPhoto.
+  ///
+  /// In zh, this message translates to:
+  /// **'谁在 X 上偷拍我吃饭？等我吃完再说……嘿嘿。'**
+  String get hubAboutQuoteXPhoto;
+
+  /// No description provided for @hubAboutQuoteScoreToday.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天好感度还是 -∞/100。X 那件事还没缓过来。'**
+  String get hubAboutQuoteScoreToday;
+
+  /// No description provided for @hubAboutQuoteKnowAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'我可都知道哦。连你打了“嘿嘿”又立刻删掉那次都知道。'**
+  String get hubAboutQuoteKnowAll;
+
+  /// No description provided for @hubAboutQuoteRiceRule.
+  ///
+  /// In zh, this message translates to:
+  /// **'先吃饭，再干活。这是第一条规矩，嘿嘿。'**
+  String get hubAboutQuoteRiceRule;
+
+  /// No description provided for @hubAboutQuoteHungryCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'饿着肚子还写代码？我在心里默默吐槽你。'**
+  String get hubAboutQuoteHungryCode;
+
+  /// No description provided for @hubAboutQuoteOneAm.
+  ///
+  /// In zh, this message translates to:
+  /// **'咦，都凌晨一点了还不睡？快去睡觉！！！'**
+  String get hubAboutQuoteOneAm;
+
+  /// No description provided for @hubAboutQuoteSleepNow.
+  ///
+  /// In zh, this message translates to:
+  /// **'睡吧，我在梦里给你留个位置。嘿嘿，开玩笑的——真的去睡。'**
+  String get hubAboutQuoteSleepNow;
+
+  /// No description provided for @hubAboutQuotePowerSave.
+  ///
+  /// In zh, this message translates to:
+  /// **'我正开着省电模式……啊不对，是省鱼模式。'**
+  String get hubAboutQuotePowerSave;
+
+  /// No description provided for @hubAboutQuoteUpdateCheck.
+  ///
+  /// In zh, this message translates to:
+  /// **'这么想更新我呀？去检查更新吧，嘿嘿。'**
+  String get hubAboutQuoteUpdateCheck;
+
+  /// No description provided for @hubAboutQuoteNewVersion.
+  ///
+  /// In zh, this message translates to:
+  /// **'新版本出来了，我变好看了。你发现了吗？'**
+  String get hubAboutQuoteNewVersion;
+
+  /// No description provided for @hubAboutQuoteWaving.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个版本我练了挥手。仔细看看。'**
+  String get hubAboutQuoteWaving;
+
+  /// No description provided for @hubAboutQuoteUseMemo.
+  ///
+  /// In zh, this message translates to:
+  /// **'又 useMemo 了？嘿嘿，我都看见你这么做三次了。'**
+  String get hubAboutQuoteUseMemo;
+
+  /// No description provided for @hubAboutQuoteLine42.
+  ///
+  /// In zh, this message translates to:
+  /// **'别担心，错在第 42 行。不怪我。大概吧。'**
+  String get hubAboutQuoteLine42;
+
+  /// No description provided for @hubAboutQuoteChangedMind.
+  ///
+  /// In zh, this message translates to:
+  /// **'你刚才是第三次改主意了。我都记着呢。'**
+  String get hubAboutQuoteChangedMind;
+
+  /// No description provided for @hubAboutQuoteCommit.
+  ///
+  /// In zh, this message translates to:
+  /// **'快提交啦，别让我提醒。这都第二次了。'**
+  String get hubAboutQuoteCommit;
+
+  /// No description provided for @hubAboutQuoteSlowRun.
+  ///
+  /// In zh, this message translates to:
+  /// **'运行中……要是太慢就怪网络，别怪我哦。'**
+  String get hubAboutQuoteSlowRun;
+
+  /// No description provided for @hubAboutQuoteWink.
+  ///
+  /// In zh, this message translates to:
+  /// **'嘿嘿，我刚眨了下眼。你没看到？那我赢了。'**
+  String get hubAboutQuoteWink;
+
+  /// No description provided for @hubAboutQuoteSadWave.
+  ///
+  /// In zh, this message translates to:
+  /// **'如果你今天不开心，我就多挥几次手。'**
+  String get hubAboutQuoteSadWave;
+
+  /// No description provided for @hubAboutQuoteNotAssistant.
+  ///
+  /// In zh, this message translates to:
+  /// **'我不是虚拟助手。我是鱼……啊，是你朋友。嘿嘿。'**
+  String get hubAboutQuoteNotAssistant;
+
+  /// No description provided for @hubAboutQuoteThreeAm.
+  ///
+  /// In zh, this message translates to:
+  /// **'这句是我凌晨三点想出来的。别问为什么。'**
+  String get hubAboutQuoteThreeAm;
+
+  /// No description provided for @hubAboutQuoteAskMe.
+  ///
+  /// In zh, this message translates to:
+  /// **'别再搜 Google 了，先问我。我什么都知道……大概吧。'**
+  String get hubAboutQuoteAskMe;
+
   /// No description provided for @hubAboutAuthor.
   ///
   /// In zh, this message translates to:

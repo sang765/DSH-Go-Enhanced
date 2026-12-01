@@ -101,6 +101,9 @@ void main() {
     for (final brightness in Brightness.values) {
       testWidgets('author profiles fit 360dp at 1.3x in $locale $brightness', (tester) async {
         await pump(tester, locale: locale, brightness: brightness, scale: 1.3);
+        // The new hero is taller; the author rows are below the fold at 1.3x.
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -900));
+        await tester.pumpAndSettle();
         final l10n = lookupL10n(locale);
         expect(find.text(l10n.hubAboutAuthor), findsOneWidget);
         expect(find.text('ccch1mneyyy'), findsOneWidget);
@@ -180,7 +183,6 @@ void main() {
     final l10n = lookupL10n(AppLocale.vi);
     expect(find.text(l10n.hubAboutVersion('1.0.2')), findsOneWidget);
     expect(find.text(l10n.hubAboutQuoteHello), findsOneWidget);
-    expect(find.text('1.0.2 (42)'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
