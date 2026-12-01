@@ -29,5 +29,12 @@
   "wallpaperSampleAnswer": "Ừ. Chiều Thứ Bảy nắng, gió nhẹ, sóng dưới nửa mét — đẹp nhất tuần này.",
   "wallpaperSampleNote": "Buổi tối lạnh khá nhanh, nhớ mang theo áo khoác mỏng nha.",
   "wallpaperSampleTool": "Đã kiểm tra 3 nguồn thời tiết",
-  "searchKwWallpaper": "background,hình nền,ảnh nền,nền trò chuyện,nền tùy chỉnh,backdrop,blur,photo,ảnh động,gif,live wallpaper"
+  "searchKwWallpaper": "background,hình nền,ảnh nền,nền trò chuyện,nền tùy chỉnh,backdrop,blur,photo,ảnh động,gif,live wallpaper",
+  "wallpaperPlayVideo": "Phát video",
+  "wallpaperPlayVideoHint": "Khi bật giảm hiệu ứng hoặc chế độ Nhẹ, chỉ hiện khung hình đầu",
+  "wallpaperVolume": "Âm thanh video",
+  "wallpaperReplaceMedia": "Đổi ảnh hoặc video",
+  "wallpaperFooterMedia": "Dùng cho trang chủ, trong cuộc trò chuyện và ngăn kéo. Hiệu ứng Làm sáng áp dụng ở chế độ sáng, Làm tối áp dụng ở chế độ tối. Ảnh (PNG, JPEG, WebP, GIF) tối đa 15 MB, video MP4 tối đa 30 MB; video sẽ lặp lại, mặc định không bật tiếng",
+  "wallpaperOverLimit": "Tệp lớn hơn 30 MB",
+  "wallpaperUnsupportedMedia": "Hỗ trợ PNG, JPEG, WebP, GIF và MP4"
 }

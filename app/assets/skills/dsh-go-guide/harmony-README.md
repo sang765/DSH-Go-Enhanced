@@ -1,6 +1,6 @@
 # dsh-go 使用说明（鸿蒙版） · User guide (HarmonyOS)
 
-> dsh-go 1.4.0-sub.15
+> dsh-go 1.6.1-sub.15
 
 ## 中文
 

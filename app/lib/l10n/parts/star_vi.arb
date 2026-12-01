@@ -21,5 +21,8 @@
   "starPromptStar": "Gửi Star trên GitHub",
   "starPromptDone": "Đã gửi Star rồi",
   "starPromptLater": "Để sau đã",
-  "starSettingsTitle": "Gửi Star cho DSH Go trên GitHub"
+  "starSettingsTitle": "Gửi Star cho DSH Go trên GitHub",
+  "starMonthTitle": "DSH Go được một tháng rồi nè~",
+  "starMonthBody": "Một tháng thử nghiệm, DSH Go đã phát hành hơn 20 phiên bản với bao tính năng mới, và vẫn miễn phí, mã nguồn mở. Star càng nhiều thì càng nhiều người biết đến ứng dụng hơn — trong ngày sinh nhật một tháng này, bạn gửi cho em một Star nha?",
+  "starMonthPlea": "Đã có hơn 35.000 bạn bấm Star rồi, chỉ thiếu mỗi Star của bạn thôi nè~ Cùng nhau giúp AI đến với mọi người nhé!"
 }
