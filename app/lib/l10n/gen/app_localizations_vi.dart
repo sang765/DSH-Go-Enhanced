@@ -12217,6 +12217,12 @@ class L10nVi extends L10n {
   String get launchBackdropBlack => 'Đen';
 
   @override
+  String get launchSound => 'Phát âm thanh';
+
+  @override
+  String get launchSoundHint => 'Dùng âm thanh có sẵn trong video; sẽ im lặng khi máy bạn để chế độ im lặng hoặc rung';
+
+  @override
   String get launchReplace => 'Thay ảnh hoặc video';
 
   @override
@@ -22877,6 +22883,17 @@ class L10nVi extends L10n {
   String get starSettingsTitle => 'Gửi Star cho DSH Go trên GitHub';
 
   @override
+  String get starMonthTitle => 'DSH Go được một tháng rồi nè~';
+
+  @override
+  String get starMonthBody =>
+      'Một tháng thử nghiệm, DSH Go đã phát hành hơn 20 phiên bản với bao tính năng mới, và vẫn miễn phí, mã nguồn mở. Star càng nhiều thì càng nhiều người biết đến ứng dụng hơn — trong ngày sinh nhật một tháng này, bạn gửi cho em một Star nha?';
+
+  @override
+  String get starMonthPlea =>
+      'Đã có hơn 35.000 bạn bấm Star rồi, chỉ thiếu mỗi Star của bạn thôi nè~ Cùng nhau giúp AI đến với mọi người nhé!';
+
+  @override
   String get hubStartPage => 'Trang bắt đầu';
 
   @override
@@ -30639,6 +30656,18 @@ class L10nVi extends L10n {
   String get wallpaperPlayHint => 'Hiện khung hình đầu tiên khi bật giảm chuyển động';
 
   @override
+  String get wallpaperPlayVideo => 'Phát video';
+
+  @override
+  String get wallpaperPlayVideoHint => 'Khi bật giảm hiệu ứng hoặc chế độ Nhẹ, chỉ hiện khung hình đầu';
+
+  @override
+  String get wallpaperVolume => 'Âm thanh video';
+
+  @override
+  String get wallpaperReplaceMedia => 'Đổi ảnh hoặc video';
+
+  @override
   String get wallpaperReplace => 'Thay ảnh';
 
   @override
@@ -30649,13 +30678,23 @@ class L10nVi extends L10n {
       'Hiện trên màn hình chính, trong trò chuyện và ngăn kéo. Làm sáng áp dụng ở chế độ sáng, Làm tối ở chế độ tối. PNG, JPEG, WebP hoặc GIF, tối đa 15 MB.';
 
   @override
+  String get wallpaperFooterMedia =>
+      'Dùng cho trang chủ, trong cuộc trò chuyện và ngăn kéo. Hiệu ứng Làm sáng áp dụng ở chế độ sáng, Làm tối áp dụng ở chế độ tối. Ảnh (PNG, JPEG, WebP, GIF) tối đa 15 MB, video MP4 tối đa 30 MB; video sẽ lặp lại, mặc định không bật tiếng';
+
+  @override
   String get wallpaperChanged => 'Đã đổi hình nền';
 
   @override
   String get wallpaperTooLarge => 'Ảnh vượt quá 15 MB';
 
   @override
+  String get wallpaperOverLimit => 'Tệp lớn hơn 30 MB';
+
+  @override
   String get wallpaperUnsupported => 'Dùng PNG, JPEG hoặc WebP';
+
+  @override
+  String get wallpaperUnsupportedMedia => 'Hỗ trợ PNG, JPEG, WebP, GIF và MP4';
 
   @override
   String get wallpaperUnreadable => 'Không đọc được ảnh này';
