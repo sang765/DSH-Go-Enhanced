@@ -2,6 +2,26 @@
 
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 1.6.1-sub.1 · 2026-12-01
+
+### 中文
+
+- **更新:同步上游 1.6.0 与 1.6.1。** 并入小鲸鱼启动动画、视频壁纸与声音、声音与触感、满月纪念卡片、本地插件导入、侧栏 PR 行修复，以及启动动画播完自动进入 App。
+- **新增:12 条越南语字符串。** 启动声音、满月纪念、视频壁纸相关文案已补齐。
+- **验证情况。** CI 全绿(含 golden 与本地化检查),OHOS 编译通过;尚未在真机上验证。
+
+### English
+
+- **Updated: synced upstream 1.6.0 and 1.6.1.** Includes the whale launch animation, video wallpapers with sound, sound and haptics, the one-month card, local plugin import, side-panel PR fixes, and the launch animation that now opens the app by itself.
+- **Added: 12 Vietnamese strings.** Launch sound, one-month anniversary and video wallpaper text translated.
+- **Testing.** CI is green (goldens and localization checks included) and OHOS compiles; not yet verified on a real device.
+
+### Tiếng Việt
+
+- **Cập nhật: đồng bộ upstream 1.6.0 và 1.6.1.** Gồm hoạt ảnh khởi động cá voi, hình nền video có âm thanh, âm thanh và rung, card kỷ niệm một tháng, cài plugin本地, sửa dòng PR ở thanh bên, và hoạt ảnh khởi động tự vào App khi kết thúc.
+- **Thêm: 12 chuỗi tiếng Việt.** Đã dịch các nội dung về âm thanh khởi động, kỷ niệm một tháng và hình nền video.
+- **Kiểm chứng.** CI xanh (gồm golden và kiểm tra bản dịch), OHOS biên dịch OK; chưa verify trên máy thật.
+
 ## 1.4.0-sub.15 · 2026-12-01
 
 ## 1.6.1 · 2026-12-01
