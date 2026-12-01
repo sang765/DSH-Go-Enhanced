@@ -2,6 +2,7 @@
 // and personal profiles, the fork's repository, then the slogan and disclaimer.
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -26,6 +27,28 @@ String installedVersionLabel(WidgetRef ref) {
   return installed.build == null ? installed.name : '${installed.name} (${installed.build})';
 }
 
+/// One pick per app session: rebuilding the page for a theme or locale change
+/// must not reshuffle the line. Goldens pin this to a fixed value.
+final aboutQuoteSeedProvider = Provider<double>((ref) => math.Random().nextDouble());
+
+/// The card's quotes. The last two only show in the evening / late at night.
+List<String> aboutQuotes(L10n l10n, DateTime now) {
+  final quotes = <String>[
+    l10n.hubAboutQuoteHello,
+    l10n.hubAboutQuoteRiceFirst,
+    l10n.hubAboutQuoteNotFatFish,
+    l10n.hubAboutQuoteScore,
+    l10n.hubAboutQuoteUpdate,
+  ];
+  final hour = now.hour;
+  if (hour >= 18 && hour < 22) {
+    quotes.add(l10n.hubAboutQuoteEvening);
+  } else if (hour >= 22 || hour < 5) {
+    quotes.add(l10n.hubAboutQuoteLateNight);
+  }
+  return quotes;
+}
+
 class AboutPage extends ConsumerWidget {
   const AboutPage({super.key});
 
@@ -35,10 +58,12 @@ class AboutPage extends ConsumerWidget {
     final theme = Theme.of(context);
     final colors = DshColors.of(context);
     final version = installedVersionLabel(ref);
+    final quotes = aboutQuotes(l10n, DateTime.now());
+    final quote = quotes[(ref.watch(aboutQuoteSeedProvider) * quotes.length).floor()];
     return AppPage.list(
       title: l10n.hubAbout,
       children: [
-        _AboutHero(version: version),
+        _AboutHero(version: version, quote: quote),
         const SizedBox(height: 8),
         SettingsSection(
           children: [
@@ -199,17 +224,21 @@ class AboutPage extends ConsumerWidget {
   }
 }
 
-/// The page's one splash of colour: the launcher tile on a soft brand wash,
-/// with the version and fork as quiet chips. No image asset — it follows the
-/// active wallpaper accent like the rest of the app.
+/// The app name, a big version and one of the whale girl's lines on a card
+/// whose colour field follows light/dark. The art is decorative; the text is
+/// never layered on top of it, so every locale stays readable.
 class _AboutHero extends StatelessWidget {
-  const _AboutHero({required this.version});
+  const _AboutHero({required this.version, required this.quote});
 
   final String version;
+  final String quote;
+
+  static const _art = 'assets/brand/about_whale_girl.webp';
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final short = version.split(' ').first;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
@@ -222,30 +251,69 @@ class _AboutHero extends StatelessWidget {
           // without a Stack needing bounded height inside the sliver list.
           child: CustomPaint(
             painter: _AboutHeroWash(
-              scheme: theme.colorScheme,
+              scheme: scheme,
               dark: theme.brightness == Brightness.dark,
             ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 20),
-              child: Column(
-                children: [
-                  const BrandMark(size: 64, tile: true),
-                  const SizedBox(height: 12),
-                  Text(
-                    AppInfo.name,
-                    style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final wide = constraints.maxWidth >= 520;
+                final text = Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const BrandMark(size: 38, tile: true),
+                        SizedBox(width: wide ? 14 : 10),
+                        Flexible(
+                          child: Text(
+                            AppInfo.name,
+                            style: (wide ? theme.textTheme.titleLarge : theme.textTheme.titleMedium)?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: wide ? 22 : 16),
+                    Text(
+                      context.l10n.hubAboutVersion(short),
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                        fontSize: wide ? 34 : 22,
+                        fontWeight: FontWeight.w800,
+                        color: scheme.primary,
+                        height: 1.15,
+                        letterSpacing: -0.5,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    Container(width: 96, height: 1, color: scheme.primary.withValues(alpha: 0.45)),
+                    const SizedBox(height: 14),
+                    Text(
+                      quote,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: scheme.primary,
+                        height: 1.45,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                );
+                return Padding(
+                  padding: EdgeInsets.fromLTRB(wide ? 24 : 20, wide ? 20 : 18, 0, 16),
+                  child: Row(
+                    crossAxisAlignment: wide ? CrossAxisAlignment.center : CrossAxisAlignment.end,
                     children: [
-                      _HeroChip(icon: AppIcons.info, label: short),
-                      const SizedBox(width: 8),
-                      _HeroChip(icon: AppIcons.code, label: '@${AppInfo.forkAuthor}'),
+                      Expanded(flex: wide ? 6 : 7, child: text),
+                      Expanded(
+                        flex: wide ? 4 : 5,
+                        child: ExcludeSemantics(
+                          child: Image.asset(_art, fit: BoxFit.contain, alignment: Alignment.bottomRight),
+                        ),
+                      ),
                     ],
                   ),
-                ],
-              ),
+                );
+              },
             ),
           ),
         ),
@@ -254,8 +322,8 @@ class _AboutHero extends StatelessWidget {
   }
 }
 
-/// Two quiet corner glows over one accent-tinted base. The wash reads as a
-/// deliberate colour field instead of the muddy neutral the glass alone gave.
+/// A deep navy / pale blue field tinted by the active theme, with soft corner
+/// glows and the faint ring behind the character from the original art direction.
 class _AboutHeroWash extends CustomPainter {
   const _AboutHeroWash({required this.scheme, required this.dark});
 
@@ -265,8 +333,20 @@ class _AboutHeroWash extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
-    final base = Color.lerp(scheme.surface, scheme.primaryContainer, dark ? 0.34 : 0.24) ?? scheme.surface;
+    final brand = dark ? const Color(0xFF0E1D33) : const Color(0xFFE8F3FF);
+    final base = Color.lerp(scheme.surface, brand, dark ? 0.72 : 0.78) ?? brand;
     canvas.drawRect(rect, Paint()..color = base);
+
+    final ring = Offset(size.width * 0.78, size.height * 0.45);
+    canvas.drawCircle(
+      ring,
+      size.height * 0.55,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = scheme.primary.withValues(alpha: dark ? 0.16 : 0.12),
+    );
+
     void glow(Offset center, double radius, Color color) {
       final box = Rect.fromCircle(center: center, radius: radius);
       canvas.drawRect(
@@ -289,37 +369,6 @@ class _AboutHeroWash extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _AboutHeroWash old) => old.scheme != scheme || old.dark != dark;
-}
-
-/// A small centred chip in the hero. Painted directly rather than through the
-/// shared glass pill: that one stretches to its parent and left-aligns here.
-class _HeroChip extends StatelessWidget {
-  const _HeroChip({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = DshColors.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.onSurface.withValues(alpha: theme.brightness == Brightness.dark ? 0.08 : 0.05),
-        borderRadius: BorderRadius.circular(99),
-        border: Border.all(color: theme.colorScheme.outlineVariant.withValues(alpha: 0.6), width: 0.5),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 13, color: colors.textTertiary),
-          const SizedBox(width: 6),
-          Text(label, style: theme.textTheme.labelMedium),
-        ],
-      ),
-    );
-  }
 }
 
 /// A group title in the hub's own voice, with no extra ornament.

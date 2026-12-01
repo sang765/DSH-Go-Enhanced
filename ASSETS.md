@@ -10,6 +10,7 @@ DSH Go 的源码以 AGPL-3.0 发布（见 [LICENSE](LICENSE)），但下面这�
 | Deepy 小鲸鱼（像素鲸鱼桌宠） | 源文件 `app/tool/pet_src/deepy-whale/`；宠物包 `app/assets/pets/deepy-whale/` | DSH-TUI 的吉祥物。源文件按 [Clawd on Desk](https://github.com/rullerzhou-afk/clawd-on-desk) 的主题包格式制作，只沿用了它的格式 |
 | 小粉鱼（半身桌宠） | 原图与构建脚本 `app/tool/pet_src/pink-fish/`；宠物包 `app/assets/pets/pink-fish/` | ccch1mneyyy 用 AI 生成的原创形象；动画帧由 GPT 生图在原图上逐帧绘制 |
 | 鲸娘（像素鲸鱼娘表情） | 源文件 `app/tool/pet_src/whale-girl/`（`index.html` 是 https://dshtui.com/pets/whale-girl-emoji/ 原页面，里面有事件对应关系和逐帧时长）；宠物包 `app/assets/pets/whale-girl/`；求 Star 弹窗的贴纸 `app/assets/star/star_whale.webp`、满月纪念贴纸 `app/assets/star/star_month1.webp` | DSH-TUI 的吉祥物，最初发布在 dshtui.com |
+| 鲸娘（关于页立绘） | `app/assets/brand/about_whale_girl.webp`（由 1664×2496 原图缩至 640×960 WebP） | 维护者提供的同一吉祥物立绘，与上面的鲸娘素材适用相同条件 |
 
 鲸鱼尾巴图形（`app/assets/whale/`，源文件 `app/tool/whale_src/`）：其中一个是 DeepSeek 的官方图标，版权和商标归 DeepSeek 所有，仅用于表明本应用连接的是 DeepSeek 服务；其余几张是基于它的二创。它们同样不在 AGPL-3.0 授权范围内。如果权利人提出要求，我们会替换。
 

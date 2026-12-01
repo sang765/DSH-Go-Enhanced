@@ -159,6 +159,8 @@ flutter:
           weight: 700
 
   assets:
+    # About-page whale-girl art; attribution in ASSETS.md.
+    - assets/brand/about_whale_girl.webp
     - assets/licenses/streaming-asr-model-APACHE-2.0.txt
     # Full upstream WebRTC Android release notices, shown by LicenseRegistry.
     - assets/licenses/webrtc-150.7871.04.md

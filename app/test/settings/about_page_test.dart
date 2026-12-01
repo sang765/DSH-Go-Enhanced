@@ -56,6 +56,7 @@ void main() {
     Locale locale = AppLocale.zhCN,
     Brightness brightness = Brightness.light,
     double scale = 1,
+    double quoteSeed = 0,
   }) async {
     AppLocale.use(locale);
     tester.view.devicePixelRatio = 1;
@@ -68,6 +69,7 @@ void main() {
           starLinkOpenerProvider.overrideWithValue((uri) => opener(uri)),
           starPromptStoreProvider.overrideWithValue(store),
           starPromptGateProvider.overrideWithValue(false),
+          aboutQuoteSeedProvider.overrideWithValue(quoteSeed),
         ],
         child: MaterialApp(
           theme: withTestFonts(buildLightTheme()),
@@ -171,6 +173,27 @@ void main() {
     expect(find.text(lookupL10n(AppLocale.en).stateBrowserOpenFailed), findsOneWidget);
     expect(find.text(lookupL10n(AppLocale.en).shellBrowserUrlCopied), findsNothing);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the hero shows the short version and the pinned quote', (tester) async {
+    await pump(tester, locale: AppLocale.vi, quoteSeed: 0);
+    final l10n = lookupL10n(AppLocale.vi);
+    expect(find.text(l10n.hubAboutVersion('1.0.2')), findsOneWidget);
+    expect(find.text(l10n.hubAboutQuoteHello), findsOneWidget);
+    expect(find.text('1.0.2 (42)'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('the evening and late-night quotes only join their own hours', () {
+    final l10n = lookupL10n(AppLocale.vi);
+    final day = aboutQuotes(l10n, DateTime(2026, 1, 1, 12));
+    expect(day, hasLength(5));
+    expect(day, contains(l10n.hubAboutQuoteHello));
+    expect(day, isNot(contains(l10n.hubAboutQuoteEvening)));
+    expect(day, isNot(contains(l10n.hubAboutQuoteLateNight)));
+    expect(aboutQuotes(l10n, DateTime(2026, 1, 1, 20)), contains(l10n.hubAboutQuoteEvening));
+    expect(aboutQuotes(l10n, DateTime(2026, 1, 1, 23)), contains(l10n.hubAboutQuoteLateNight));
+    expect(aboutQuotes(l10n, DateTime(2026, 1, 1, 3)), contains(l10n.hubAboutQuoteLateNight));
   });
 
   testWidgets('profiles are announced as actionable links', (tester) async {

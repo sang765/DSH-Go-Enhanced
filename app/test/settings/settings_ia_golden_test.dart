@@ -39,6 +39,7 @@ class _FixedVersion extends AppUpdateController {
 }
 
 List<Override> _local({bool autoApprove = false}) => [
+  aboutQuoteSeedProvider.overrideWithValue(0),
   appUpdateProvider.overrideWith(_FixedVersion.new),
   activeHostProvider.overrideWith(() => FixedActiveHost(HostRef.local)),
   hostsProvider.overrideWith(FixedHosts.new),
