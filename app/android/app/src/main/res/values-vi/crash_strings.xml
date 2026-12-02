@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="crash_title">Xin lỗi... mình gặp lỗi rồi</string>
+        <string name="crash_id">Crash ID</string>
+<string name="crash_title">Xin lỗi... mình gặp lỗi rồi</string>
     <string name="crash_description">Ứng dụng đã dừng đột ngột. Bạn có thể gửi exception log bên dưới cho developer để kiểm tra nguyên nhân.</string>
     <string name="crash_log_title">EXCEPTION LOG · DEBUG SAMPLE</string>
     <string name="crash_copy">Copy log</string>

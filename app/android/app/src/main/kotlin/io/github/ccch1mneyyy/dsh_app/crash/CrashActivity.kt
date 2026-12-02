@@ -78,14 +78,14 @@ class CrashActivity : android.app.Activity() {
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
         ))
         // The chibi sits at the bottom-right, behind the text, like the app's own mascot.
-        root.addView(ImageView(ui).apply {
-            setImageResource(R.drawable.crash_chibi)
-            scaleType = ImageView.ScaleType.FIT_END
-            alpha = 0.85f
-        }, FrameLayout.LayoutParams(dp(170), dp(292), Gravity.BOTTOM or Gravity.END).apply {
-            rightMargin = -dp(12)
-            bottomMargin = -dp(12)
-        }))
+        val chibi = ImageView(ui)
+        chibi.setImageResource(R.drawable.crash_chibi)
+        chibi.scaleType = ImageView.ScaleType.FIT_END
+        chibi.alpha = 0.85f
+        val chibiParams = FrameLayout.LayoutParams(dp(170), dp(292), Gravity.BOTTOM or Gravity.END)
+        chibiParams.rightMargin = -dp(12)
+        chibiParams.bottomMargin = -dp(12)
+        root.addView(chibi, chibiParams)
         return root
     }
 

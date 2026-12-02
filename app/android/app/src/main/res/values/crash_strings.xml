@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Crash screen activity (crash/). English here; zh / vi in their values dirs. -->
 <resources>
-    <string name="crash_title">Sorry... I crashed</string>
+        <string name="crash_id">Crash ID</string>
+<string name="crash_title">Sorry... I crashed</string>
     <string name="crash_description">The app stopped unexpectedly. You can send the exception log below to the developer to help find the cause.</string>
     <string name="crash_log_title">EXCEPTION LOG · DEBUG SAMPLE</string>
     <string name="crash_copy">Copy log</string>
