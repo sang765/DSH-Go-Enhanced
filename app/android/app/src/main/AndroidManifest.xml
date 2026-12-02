@@ -64,12 +64,24 @@
     <application
         android:allowBackup="false"
         android:label="${appLabel}"
-        android:name="${applicationName}"
+        android:name=".CrashApplication"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:extractNativeLibs="true"
         android:requestLegacyExternalStorage="true"
         android:networkSecurityConfig="@xml/network_security_config">
+
+        <!-- Crash screen (crash/): its own process and task, so it survives the
+             crashing app process being killed. Not exported; only this app starts it. -->
+        <activity
+            android:name=".crash.CrashActivity"
+            android:exported="false"
+            android:process=":crash"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:theme="@style/CrashTheme" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
