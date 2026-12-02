@@ -19,6 +19,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import io.github.ccch1mneyyy.dsh_app.R
 import io.github.ccch1mneyyy.dsh_app.i18n.AppStrings
 import kotlin.math.roundToInt
 
@@ -162,12 +163,13 @@ class CrashActivity : android.app.Activity() {
             setTextColor(TEXT)
             typeface = Typeface.DEFAULT_BOLD
         })
-        head.addView(Button(context, null, android.R.attr.buttonBarSmallButtonStyle).apply {
+        head.addView(Button(context).apply {
             text = labels.copy
             textSize = 12f
             setTextColor(BLUE)
             isAllCaps = false
-            setPadding(dp(8), 0, dp(8), 0)
+            background = rounded(0x00000000)
+            setPadding(dp(8), dp(2), dp(8), dp(2))
             setOnClickListener { copyLog() }
         })
         addView(head)
