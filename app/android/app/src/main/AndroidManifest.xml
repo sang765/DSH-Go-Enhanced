@@ -80,7 +80,7 @@
             android:launchMode="singleTask"
             android:taskAffinity=""
             android:excludeFromRecents="true"
-            android:theme="@style/CrashTheme" />
+            android:theme="@style/CrashThemeDark" />
 
         <activity
             android:name=".MainActivity"

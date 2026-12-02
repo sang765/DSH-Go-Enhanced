@@ -37,11 +37,15 @@ class CrashActivity : android.app.Activity() {
         )
     }
     private val labels by lazy { Labels.forContext(this) }
+    private val palette by lazy { CrashPalette.from(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // The app's own lighting wins over the system's; set the window theme before the
+        // first draw so the bars and background match from frame one.
+        setTheme(if (CrashPalette.isDark(this)) R.style.CrashThemeDark else R.style.CrashThemeLight)
         super.onCreate(savedInstanceState)
-        window.statusBarColor = BG
-        window.navigationBarColor = BG
+        window.statusBarColor = palette.bg
+        window.navigationBarColor = palette.bg
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             window.isNavigationBarContrastEnforced = false
             window.isStatusBarContrastEnforced = false
@@ -69,7 +73,7 @@ class CrashActivity : android.app.Activity() {
         content.addView(buttons().withTop(dp(20)))
 
         val scroll = ScrollView(ui).apply {
-            setBackgroundColor(BG)
+            setBackgroundColor(palette.bg)
             isFillViewport = true
             addView(content, ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
@@ -112,7 +116,7 @@ class CrashActivity : android.app.Activity() {
         addView(TextView(ctx).apply {
             text = AppStrings.APP_NAME
             textSize = 17f
-            setTextColor(TEXT)
+            setTextColor(palette.text)
             typeface = Typeface.DEFAULT_BOLD
         })
     }
@@ -120,38 +124,38 @@ class CrashActivity : android.app.Activity() {
     private fun title(): View = TextView(ctx).apply {
         text = labels.title
         textSize = 30f
-        setTextColor(TEXT)
+        setTextColor(palette.text)
         typeface = Typeface.DEFAULT_BOLD
     }
 
     private fun subtitle(): View = TextView(ctx).apply {
         text = labels.description
         textSize = 15f
-        setTextColor(MUTED)
+        setTextColor(palette.muted)
     }
 
     private fun summaryCard(): View = LinearLayout(ctx).apply {
         orientation = LinearLayout.VERTICAL
-        background = card(ACCENT_BORDER, CARD)
+        background = card(palette.border, palette.card)
         val pad = dp(16)
         setPadding(pad, dp(14), pad, dp(14))
         val r = report
         addView(TextView(ctx).apply {
             text = "${r.type}: ${r.message.ifEmpty { labels.noMessage }}"
             textSize = 15f
-            setTextColor(RED)
+            setTextColor(palette.danger)
             typeface = Typeface.DEFAULT_BOLD
         })
         addView(TextView(ctx).apply {
             text = "${labels.crashId}: ${r.id}"
             textSize = 13f
-            setTextColor(MUTED)
+            setTextColor(palette.muted)
         }.withTop(dp(8)))
     }
 
     private fun logCard(): View = LinearLayout(ctx).apply {
         orientation = LinearLayout.VERTICAL
-        background = card(NORMAL_BORDER, LOG_BG)
+        background = card(palette.logBorder, palette.logBg)
         val pad = dp(14)
         setPadding(pad, dp(12), pad, dp(12))
         val head = LinearLayout(ctx).apply {
@@ -162,13 +166,13 @@ class CrashActivity : android.app.Activity() {
             text = labels.logTitle
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             textSize = 13f
-            setTextColor(TEXT)
+            setTextColor(palette.text)
             typeface = Typeface.DEFAULT_BOLD
         })
         head.addView(Button(ctx).apply {
             text = labels.copy
             textSize = 12f
-            setTextColor(BLUE)
+            setTextColor(palette.accent)
             isAllCaps = false
             background = rounded(0x00000000)
             setPadding(dp(8), dp(2), dp(8), dp(2))
@@ -178,7 +182,7 @@ class CrashActivity : android.app.Activity() {
         addView(TextView(ctx).apply {
             text = report.stack.ifEmpty { labels.noStack }
             textSize = 12f
-            setTextColor(STACK)
+            setTextColor(palette.stack)
             typeface = Typeface.MONOSPACE
             movementMethod = ScrollingMovementMethod()
             isVerticalScrollBarEnabled = true
@@ -192,16 +196,16 @@ class CrashActivity : android.app.Activity() {
         addView(Button(ctx).apply {
             text = labels.restart
             textSize = 15f
-            setTextColor(WHITE)
-            background = rounded(BLUE)
+            setTextColor(palette.onAccent)
+            background = rounded(palette.accent)
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             setOnClickListener { restart() }
         })
         addView(Button(ctx).apply {
             text = labels.close
             textSize = 15f
-            setTextColor(TEXT)
-            background = rounded(BUTTON_BG)
+            setTextColor(palette.text)
+            background = rounded(palette.buttonBg)
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { leftMargin = gap }
             setOnClickListener { close() }
         })
@@ -248,20 +252,7 @@ class CrashActivity : android.app.Activity() {
         cornerRadius = dp(24).toFloat()
     }
 
-    private companion object {
-        const val BG = 0xFF0D1424.toInt()
-        const val CARD = 0xFF141B2E.toInt()
-        const val LOG_BG = 0xFF0B1120.toInt()
-        const val TEXT = 0xFFF1F5FD.toInt()
-        const val MUTED = 0xFF9DAAC4.toInt()
-        const val STACK = 0xFFAFC7F5.toInt()
-        const val BLUE = 0xFF7EC4FF.toInt()
-        const val RED = 0xFFFF8095.toInt()
-        const val WHITE = 0xFFFFFFFF.toInt()
-        const val ACCENT_BORDER = 0xFF553040.toInt()
-        const val NORMAL_BORDER = 0xFF26304A.toInt()
-        const val BUTTON_BG = 0xFF1B2437.toInt()
-    }
+
 }
 
 /** Strings come from the app-language resources, never from Flutter (its process is gone). */
