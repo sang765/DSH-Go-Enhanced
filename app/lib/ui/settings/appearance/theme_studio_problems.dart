@@ -118,7 +118,7 @@ String? _fieldName(String path) {
         ? '$base (${studioText(zh, en)})'
         : AppLocale.isEnglish
         ? '$base ($en)'
-        : '$base($zh)';
+        : '$base（$zh）';
   }
   return null;
 }

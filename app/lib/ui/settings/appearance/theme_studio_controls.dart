@@ -971,7 +971,7 @@ class StudioMissingNote extends StatelessWidget {
         studioVietnamese
             ? 'Thiếu tệp $fileName, chọn lại tệp đó trước khi lưu.'
             : studioText(
-                '还缺文件 $fileName,重新选一个才能保存。',
+                '还缺文件 $fileName，重新选一个才能保存。',
                 'The file $fileName is missing. Pick one again before saving.',
               ),
         style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),

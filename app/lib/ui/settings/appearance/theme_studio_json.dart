@@ -146,7 +146,7 @@ class _ThemeStudioJsonSheetState extends State<ThemeStudioJsonSheet> with FieldP
                   ? 'Giao diện này giữ ID "${c.pack.id}"; ID ghi ở đây không có hiệu lực.'
                   : english
                   ? 'This theme keeps its ID "${c.pack.id}"; the ID here is ignored.'
-                  : '正在编辑已有主题,ID 仍然是「${c.pack.id}」,这里写的 ID 不会生效。')
+                  : '正在编辑已有主题，ID 仍然是「${c.pack.id}」，这里写的 ID 不会生效。')
             : (vietnamese
                   ? 'Định dạng ổn.'
                   : english
