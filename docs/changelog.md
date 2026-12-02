@@ -2,6 +2,35 @@
 
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 1.6.1-sub.4 · 2026-12-02
+
+### 中文
+
+- **新增:原生崩溃提示页。** App 崩溃时不再直接消失,而是打开一个独立进程的原生页面:显示异常信息与日志,可以复制、重启或关闭 App,配一只小鲸鱼插画。页面跟随当前主题的明暗与强调色,标题精简为「EXCEPTION LOG」。
+- **大更新:手机操控升级为本地计划与脚本回放。** 引入带类型的本地运行计划、流式规划循环,按现有操作闸门执行并保留部分进度;成功的操控记录可编译成参数化脚本并回放,脚本随每个受管技能保存。新增快速通道、读屏计时自检、任务耗时追踪、把识别出的文字区域变成可点元素,以及字面选择器解析和带稳定 id 的屏幕更新。
+- **更新:陪伴角色的记忆更完整。** 她会提起你分享过、一起看过的东西,她说过的关于屏幕的话会留在屏幕上并成为共同回忆;绑定的房间在引擎重启后仍保留手机记忆,重新开始也不再串房间状态。
+- **修复:一批稳定性问题。** 已保存的草稿会在写入前恢复、重新打开时补上已翻译的推理、跨夏令时的日期标签不再错乱;文件、备份与酒馆读取失败会正确报错,SSH 密钥与已存主机在读取失败后保留,已取消的模型下载在连接前停止;另有分享、媒体保存、壁纸、启动与本地插件导入等修复。
+- **新增:7 条越南语字符串。** 补齐陪伴角色屏幕记忆、手机操控模型与读屏计时自检的文案。
+- **验证情况。** CI 全绿(含 golden 与本地化检查);尚未在真机上验证。
+
+### English
+
+- **Added: native crash screen.** When the app crashes it no longer just disappears; it opens a native page in its own process with the exception log, copy / restart / close actions and the whale-girl art. The page follows the current theme's light/dark mode and accent, and its title is shortened to "EXCEPTION LOG".
+- **Major: phone control becomes local plans and scripted replay.** Typed local runtime plans, a streaming planning loop, execution through the existing action gates with partial progress kept; successful runs compile into parameterized scripts that replay and are kept with each managed skill. Adds a fast lane, a read-timing self-check, task timing traces, tappable recognized-text regions, literal selector resolution and screen updates with stable ids.
+- **Updated: the companion remembers more.** She brings up what you shared and watched together, and what she says about the screen stays on screen and becomes a shared memory; a bound room keeps its phone memory across an engine restart, and starting over no longer mixes room state.
+- **Fixed: a batch of robustness issues.** Saved drafts are recovered before writing, translated reasoning catches up when reopened, date labels stay correct across daylight saving; file, backup and tavern read failures report properly, SSH secrets and saved hosts survive read failures, cancelled model downloads stop before connecting; plus fixes in sharing, media save, wallpaper, launch and local plugin import.
+- **Added: 7 Vietnamese strings.** Companion screen memory, the phone operator model and the read-timing self-check are translated.
+- **Testing.** CI is green (goldens and localization checks included); not yet verified on a real device.
+
+### Tiếng Việt
+
+- **Thêm: màn hình crash native.** Khi App crash, thay vì biến mất, App mở một trang native chạy process riêng: hiện exception kèm log, có nút Copy / Khởi động lại / Đóng, kèm ảnh cá voi. Trang theo đúng theme sáng/tối và màu nhấn hiện tại; tiêu đề rút gọn còn «EXCEPTION LOG».
+- **Lớn: điều khiển điện thoại thành kế hoạch chạy cục bộ và phát lại script.** Có kế hoạch chạy có kiểu, vòng lặp lập kế hoạch dạng streaming, thực thi qua các cổng hành động sẵn có và giữ tiến độ một phần; lần điều khiển thành công được biên dịch thành script tham số hóa để phát lại, lưu kèm mỗi skill được quản lý. Thêm đường xử lý nhanh, tự kiểm tra thời gian đọc màn hình, trace thời gian tác vụ, biến vùng chữ nhận dạng thành phần tử bấm được, phân giải selector theo nghĩa đen và cập nhật màn hình với id ổn định.
+- **Cập nhật: companion nhớ nhiều hơn.** Cô ấy nhắc lại những gì bạn chia sẻ và cùng xem, còn lời cô ấy nói về màn hình sẽ ở lại trên màn hình và thành ký ức chung; phòng đã gắn giữ bộ nhớ điện thoại qua cả khi khởi động lại engine, và bắt đầu lại không còn làm lẫn trạng thái giữa các phòng.
+- **Sửa: loạt lỗi ổn định.** Draft đã lưu được khôi phục trước khi ghi, reasoning đã dịch được bổ sung khi mở lại, nhãn ngày không lệch khi đổi giờ mùa hè; lỗi đọc tệp, sao lưu và tavern báo đúng, khóa SSH và host đã lưu không mất sau lỗi đọc, lượt tải model đã hủy dừng trước khi kết nối; cùng nhiều sửa ở chia sẻ, lưu media, hình nền, khởi động và cài plugin cục bộ.
+- **Thêm: 7 chuỗi tiếng Việt.** Đã dịch nội dung companion nhớ màn hình, model điều khiển điện thoại và tự kiểm tra thời gian đọc màn hình.
+- **Kiểm chứng.** CI xanh (gồm golden và kiểm tra bản dịch); chưa verify trên máy thật.
+
 ## 1.6.1-sub.3 · 2026-12-02
 
 ### 中文
