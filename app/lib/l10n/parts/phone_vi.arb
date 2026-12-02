@@ -1,5 +1,4 @@
 {
-  "@@locale": "vi",
   "phoneDiagnosticsCollecting": "Đang thu thập…",
   "phoneDiagnosticsPacking": "Đang đóng gói…",
   "phoneDiagnosticsSharing": "Đang mở bảng chia sẻ…",
@@ -23,7 +22,6 @@
   "phoneEngineLocal": "Engine của điện thoại này",
   "phoneEngineLogs": "Nhật ký",
   "phoneEngineAutoStart": "Khởi động khi mở DSH Go Enhanced",
-
   "phoneEngineKeepAlive": "Chạy ngầm",
   "phoneEngineKeepAliveHint": "Ngăn Android dừng engine",
   "phoneEngineDiagnostics": "Chẩn đoán",
@@ -148,7 +146,6 @@
   "phoneDndDisabled": "Chế độ không gián đoạn đang tắt",
   "phoneDndEnabled": "Chế độ không gián đoạn đang bật",
   "phoneDndShizukuPermissionFailed": "Chưa được cấp quyền. Cho phép DSH Go Enhanced trong “Quản lý ứng dụng” của Shizuku.",
-
   "phoneDndPairedConnect": "Đã ghép đôi. Chạm “Kết nối”.",
   "phoneDndTitle": "Chế độ không gián đoạn",
   "phoneDndSubtitle": "Hoạt động trên màn hình ẩn trong khi bạn dùng điện thoại",
@@ -183,22 +180,17 @@
   "phoneDndSuiPermissionFailed": "Không thể xin quyền từ Sui. Kiểm tra module Sui đã được bật rồi thử lại.",
   "phoneDndRootWaiting": "Đang chờ root. Hãy trả lời lời nhắc của trình quản lý root.",
   "phoneDndRootConnected": "Đã kết nối root. Nếu mất kết nối, chọn lại tại đây; DSH Go Enhanced chỉ tự xin root khi bật “Giữ kênh root” trong Cài đặt thêm.",
-
   "phoneDndRootConnectedKept": "Đã kết nối root. Nếu mất kết nối, DSH Go Enhanced sẽ tự xin lại với trình quản lý root.",
-
   "phoneDndRootRetry": "Xin root lại",
   "phoneDndInstallShizuku": "Cài Shizuku trước (miễn phí và mã nguồn mở).",
   "phoneDndOpenShizukuSite": "Mở trang web Shizuku",
   "phoneDndStartShizuku": "Mở Shizuku và làm theo “Khởi động qua Gỡ lỗi không dây” (cần Wi-Fi). Trang này sẽ làm mới khi bạn quay lại.",
   "phoneDndGrantShizukuHint": "Shizuku đang chạy. Tiếp theo, cho phép DSH Go Enhanced sử dụng.",
-
   "phoneDndGrantShizuku": "Cho phép DSH Go Enhanced",
-
   "phoneDndShizukuAllSet": "Shizuku đang chạy và đã được cấp quyền. Tiếp theo, kết nối màn hình nền.",
   "phoneDndShizukuInstalled": "Đã cài Shizuku",
   "phoneDndShizukuRunning": "Shizuku đang chạy",
   "phoneDndShizukuGranted": "Đã cho phép DSH Go Enhanced",
-
   "phoneDndShizukuCompatibility": "Phiên bản Android này có vấn đề tương thích với bản Shizuku chính thức.",
   "phoneDndWirelessDebuggingOn": "Đã bật gỡ lỗi không dây",
   "phoneDndPaired": "Đã ghép đôi",
@@ -235,7 +227,6 @@
   "phoneDisabled": "Tắt",
   "phoneOpenAccessibilityFailed": "Không mở được Cài đặt. Tìm DSH trong Cài đặt → Trợ năng.",
   "phoneOpenAppInfoFailed": "Không mở được thông tin ứng dụng. Tìm DSH Go Enhanced trong Cài đặt → Ứng dụng.",
-
   "phoneStopFailed": "Không thể dừng. Chạm “Dừng” trên thanh nổi hoặc thông báo.",
   "phoneControlTitle": "Điều khiển điện thoại",
   "phoneControlSubtitle": "Đọc màn hình và chạm thay bạn. Dừng bất cứ lúc nào.",
@@ -319,11 +310,8 @@
   "phoneRestrictedBackAccessibility": "Quay lại “Trợ năng” và bật DSH.",
   "phoneRestrictedMenuStep": "Chạm ba dấu chấm ở góc trên bên phải, chọn “Cho phép cài đặt bị hạn chế”, rồi xác nhận mật khẩu màn hình khóa.",
   "phoneRestrictedTryOverlay": "Trước tiên thử bật DSH Go Enhanced trong cài đặt cửa sổ nổi. Khi hiện “Cài đặt bị hạn chế”, chạm “OK”. Tùy chọn bên dưới chỉ xuất hiện sau bước này.",
-
   "phoneRestrictedBackOverlay": "Quay lại cài đặt cửa sổ nổi và bật DSH Go Enhanced.",
-
   "phoneRestrictedHuaweiOverlay": "HarmonyOS 4 và cũ hơn thường bỏ qua bước này. Bật DSH Go Enhanced trực tiếp trong cài đặt cửa sổ nổi.",
-
   "phoneRestrictedHuaweiAccessibility": "HarmonyOS 4 và cũ hơn thường bỏ qua bước này. Bật DSH trực tiếp trong “Trợ năng”.",
   "phoneRestrictedVivoNote": "Vị trí thay đổi theo phiên bản OriginOS. Nếu không có ba dấu chấm, cuộn xuống cuối Thông tin ứng dụng.",
   "phoneRestrictedAdvancedStep": "Trong “Cài đặt nâng cao”, tìm “Cho phép cài đặt bị hạn chế” và bật lên.",
@@ -462,7 +450,6 @@
   "phoneControlDisabledRestarting": "Tắt · Đang khởi động lại engine",
   "phoneControlEnabledPending": "Bật · Có hiệu lực khi engine khởi động",
   "phoneReturnAfterDone": "Quay lại DSH Go Enhanced khi xong",
-
   "phoneReturnAfterDoneHint": "Đóng thanh nổi, mở trò chuyện",
   "phoneFloatingBar": "Thanh nổi",
   "phoneIdleOpacity": "Độ mờ khi rảnh",
@@ -543,10 +530,14 @@
   "phoneCleanupRetry": "Thử dọn lại",
   "phoneCleanupRetryFailed": "Màn hình nền trước vẫn chưa được xác nhận. Quyền truy cập màn hình của nó vẫn bị giữ.",
   "phoneSelfCheckTitle": "Kiểm tra điều khiển điện thoại",
+  "phoneOperatorModelTitle": "Model dùng để điều khiển điện thoại",
+  "phoneOperatorModelHint": "Model này quyết định từng bước trên điện thoại, và luôn để suy nghĩ ở mức thấp nhất. Chọn model nhanh thì tác vụ điều khiển cũng nhanh hơn.",
   "phoneSelfCheckTechnicalDetails": "Chi tiết kỹ thuật",
   "phoneLocalOcrSummary": "Nhận diện ngay trên thiết bị; kết quả có thể gửi tới mô hình của bạn. SDK thu thập số liệu sử dụng.",
   "phoneLocalOcrPrivacyDetails": "Chi tiết quyền riêng tư",
   "phoneSelfCheckPartial": "Kiểm tra một phần — chỉ các mục quan sát được có kết quả",
+  "phoneTraceSelfCheckScope": "Đọc màn hình hiện tại tại máy ba lần, rồi lưu và đọc lại bản ghi thời gian của từng lần gọi. Không gọi model. Bước kiểm tra này độc lập với báo cáo tự kiểm tra chạy nền ở trên.",
+  "phoneTraceSelfCheckTiming": "T tính từ lúc bắt đầu loạt đọc này đến lúc công việc thực tế kết thúc, không tính việc lưu và đọc lại sau đó. Σ là tổng của ba khoảng thời gian gọi đọc, và R = T − Σ. Phép cộng chỉ đúng khi các khoảng đầy đủ, có thứ tự và R không âm. Giá trị đo được 0 ms giữ nguyên là 0; điều kiện khác 0 được kiểm tra riêng.",
   "phoneSelfCheckScope": "Dùng kênh đã chọn đang kết nối và một màn hình hiển thị tạm. Không kiểm tra mở ứng dụng, nhập văn bản, chụp màn hình, OCR hay nhiễu trên MAIN. Việc dọn dẹp tự thân không chứng minh đã tạo màn hình.",
   "phoneSelfCheckStart": "Bắt đầu kiểm tra",
   "phoneSelfCheckCancel": "Yêu cầu hủy",
@@ -725,5 +716,6 @@
   "phoneIosServiceHint": "Khởi động theo yêu cầu sau khi được phê duyệt và dừng khi tác vụ kết thúc, tắt chỉ báo “Automation Running” của hệ thống.",
   "phoneIosSetupHint": "Giữ LocalDevVPN kết nối. Lần đầu dùng, cho phép điều khiển trong 30 phút.",
   "phoneIosReturnHint": "Quay lại cuộc trò chuyện này khi tác vụ xong, rồi dừng dịch vụ điều khiển điện thoại.",
-  "phoneIosNeedsSetup": "Trình chạy chưa sẵn sàng. Kiểm tra engine cục bộ và cài đặt nhà phát triển."
+  "phoneIosNeedsSetup": "Trình chạy chưa sẵn sàng. Kiểm tra engine cục bộ và cài đặt nhà phát triển.",
+  "@@locale": "vi"
 }

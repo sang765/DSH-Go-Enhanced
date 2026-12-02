@@ -7745,6 +7745,17 @@ class L10nVi extends L10n {
   String get companionScreenVisionModel => 'Mô hình cho hình ảnh màn hình';
 
   @override
+  @override
+  String get companionScreenMemory => 'Cũng nhớ luôn những lúc xem màn hình cùng nhau';
+
+  @override
+  String get companionScreenMemoryHint =>
+      'Những gì hai đứa cùng thấy, lời cô ấy nói và câu trả lời của bạn sẽ thành ký ức chung và nhật ký của cô ấy';
+
+  @override
+  String get companionScreenMemoryNotSaved =>
+      'Không lưu được lựa chọn này, sau khi khởi động lại có thể trở về như cũ';
+
   String get companionScreenVisionChoose => 'Chọn mô hình nhận được hình ảnh';
 
   @override
@@ -15612,6 +15623,13 @@ class L10nVi extends L10n {
   String get phoneSelfCheckTitle => 'Kiểm tra điều khiển điện thoại';
 
   @override
+  @override
+  String get phoneOperatorModelTitle => 'Model dùng để điều khiển điện thoại';
+
+  @override
+  String get phoneOperatorModelHint =>
+      'Model này quyết định từng bước trên điện thoại, và luôn để suy nghĩ ở mức thấp nhất. Chọn model nhanh thì tác vụ điều khiển cũng nhanh hơn.';
+
   String get phoneSelfCheckTechnicalDetails => 'Chi tiết kỹ thuật';
 
   @override
@@ -15625,6 +15643,14 @@ class L10nVi extends L10n {
   String get phoneSelfCheckPartial => 'Kiểm tra một phần — chỉ các mục quan sát được có kết quả';
 
   @override
+  @override
+  String get phoneTraceSelfCheckScope =>
+      'Đọc màn hình hiện tại tại máy ba lần, rồi lưu và đọc lại bản ghi thời gian của từng lần gọi. Không gọi model. Bước kiểm tra này độc lập với báo cáo tự kiểm tra chạy nền ở trên.';
+
+  @override
+  String get phoneTraceSelfCheckTiming =>
+      'T tính từ lúc bắt đầu loạt đọc này đến lúc công việc thực tế kết thúc, không tính việc lưu và đọc lại sau đó. Σ là tổng của ba khoảng thời gian gọi đọc, và R = T − Σ. Phép cộng chỉ đúng khi các khoảng đầy đủ, có thứ tự và R không âm. Giá trị đo được 0 ms giữ nguyên là 0; điều kiện khác 0 được kiểm tra riêng.';
+
   String get phoneSelfCheckScope =>
       'Dùng kênh đã chọn đang kết nối và một màn hình hiển thị tạm. Không kiểm tra mở ứng dụng, nhập văn bản, chụp màn hình, OCR hay nhiễu trên MAIN. Việc dọn dẹp tự thân không chứng minh đã tạo màn hình.';
 

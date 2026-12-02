@@ -1,5 +1,4 @@
 {
-  "@@locale": "vi",
   "companionPhoneConnectionReplaced": "Một kết nối điện thoại mới hơn đã chiếm quyền phiên này. Hãy quay lại phiên bạn đồng hành hiện tại và thử lại.",
   "@companionPhoneConnectionReplaced": {
     "description": "A newer callback owner replaced this pending phone connection."
@@ -75,6 +74,22 @@
   "companionLogYou": "Bạn",
   "companionLogOpenChat": "Mở trong trò chuyện",
   "companionLogOlder": "Tải tin nhắn trước đó",
+  "companionLogSteps": "{count} bước",
+  "@companionLogSteps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companionLogFilterAll": "Tất cả",
+  "companionLogFilterMedia": "Ảnh và tệp",
+  "companionLogFilterScreen": "Lời cô ấy nói nhìn màn hình",
+  "companionLogSearch": "Tìm trong nhật ký trò chuyện",
+  "companionLogNoMatch": "Không tìm thấy record nào liên quan.",
+  "companionLogScreenTag": "Xem màn hình",
+  "companionLogExpand": "Mở nhật ký trò chuyện",
+  "companionLogCollapse": "Về phòng bạn đồng hành",
   "companionMenuHistory": "Xem lịch sử trò chuyện",
   "companionMenuRestart": "Bắt đầu lại",
   "companionMenuRestartHint": "Bắt đầu một cuộc trò chuyện mới",
@@ -1095,6 +1110,9 @@
   "companionScreenVisionHint": "Hình ảnh được kiểm tra riêng tư bằng nhận dạng văn bản trên thiết bị (OCR) trước, nên tính năng đó phải bật. Tối đa 512 px ở cạnh dài nhất, không bao giờ được lưu",
   "companionScreenVisionTextOnly": "Cách chụp này chỉ đọc văn bản; hình ảnh cần chụp qua trợ năng với nhận dạng văn bản trên thiết bị được bật",
   "companionScreenVisionModel": "Mô hình cho hình ảnh màn hình",
+  "companionScreenMemory": "Cũng nhớ luôn những lúc xem màn hình cùng nhau",
+  "companionScreenMemoryHint": "Những gì hai đứa cùng thấy, lời cô ấy nói và câu trả lời của bạn sẽ thành ký ức chung và nhật ký của cô ấy",
+  "companionScreenMemoryNotSaved": "Không lưu được lựa chọn này, sau khi khởi động lại có thể trở về như cũ",
   "companionScreenVisionChoose": "Chọn mô hình nhận được hình ảnh",
   "companionScreenVisionAvailable": "Mô hình đã chọn nhìn được hình ảnh; hình chỉ được gửi khi nhận dạng văn bản trên thiết bị đang bật và không bao giờ được lưu",
   "companionScreenVisionChecking": "Đang kiểm tra mô hình đã chọn; hiện chỉ dùng văn bản",
@@ -1264,20 +1282,5 @@
       }
     }
   },
-  "companionLogSteps": "{count} bước",
-  "@companionLogSteps": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "companionLogFilterAll": "Tất cả",
-  "companionLogFilterMedia": "Ảnh và tệp",
-  "companionLogFilterScreen": "Lời cô ấy nói nhìn màn hình",
-  "companionLogSearch": "Tìm trong nhật ký trò chuyện",
-  "companionLogNoMatch": "Không tìm thấy record nào liên quan.",
-  "companionLogScreenTag": "Xem màn hình",
-  "companionLogExpand": "Mở nhật ký trò chuyện",
-  "companionLogCollapse": "Về phòng bạn đồng hành"
+  "@@locale": "vi"
 }
