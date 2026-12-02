@@ -15629,6 +15629,12 @@ class L10nVi extends L10n {
       'Model này quyết định từng bước trên điện thoại, và luôn để suy nghĩ ở mức thấp nhất. Chọn model nhanh thì tác vụ điều khiển cũng nhanh hơn.';
 
   @override
+  String get phoneOperatorModelOff => 'Tắt';
+
+  @override
+  String get phoneOperatorModelOffDetail => 'Model trò chuyện tự thao tác điện thoại';
+
+  @override
   String get phoneSelfCheckTechnicalDetails => 'Chi tiết kỹ thuật';
 
   @override
@@ -15838,6 +15844,13 @@ class L10nVi extends L10n {
       'Không lưu hoặc đọc được bản ghi hoàn tất tác vụ. Thử lại; điều này không có nghĩa tài nguyên nền đã được giải phóng.';
 
   @override
+  String get phoneInterruptionCorrupt =>
+      'Hành động trước có thể đã có hiệu lực. Tạo lại chỉ thay bản ghi hỏng này, không phát lại thao tác nào.';
+
+  @override
+  String get phoneInterruptionRebuild => 'Tạo lại bản ghi';
+
+  @override
   String phoneInterruptionHint(int count) {
     return '$count tác vụ bị ngắt hoặc không lưu được trạng thái hoàn tất. Hành động có thể đã có hiệu lực. Hãy kiểm tra trước. Xác nhận chỉ có nghĩa là bạn đã thấy thông báo này; nó không tiếp tục hành động cũng như không chứng minh tài nguyên nền đã được giải phóng.';
   }
@@ -15853,6 +15866,13 @@ class L10nVi extends L10n {
 
   @override
   String get phoneLocalOcrTitle => 'Nhận diện văn bản';
+
+  @override
+  String get phoneAutoDismissTitle => 'Tự đóng pop-up';
+
+  @override
+  String get phoneAutoDismissSummary =>
+      'Trong lúc chờ trang, gặp nút như Bỏ qua, Để sau hay Đã hiểu thì bấm luôn, không cần hỏi model.';
 
   @override
   String get phoneLocalOcrUnknown => 'Không đọc được cài đặt này. Làm mới rồi thử lại.';
@@ -16304,6 +16324,242 @@ class L10nVi extends L10n {
   @override
   String get searchKwPhoneSkills =>
       'skill,skills,học,thói quen,cách làm,cách thức,skill đã lưu,saved skills,learn,how-to';
+
+  @override
+  String get phoneSkillScriptTitle => 'Kịch bản phát lại';
+
+  @override
+  String phoneSkillScriptStepCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count bước', one: '1 bước');
+    return '$_temp0';
+  }
+
+  @override
+  String get phoneSkillScriptParameters => 'Tham số';
+
+  @override
+  String get phoneSkillScriptStepsTitle => 'Các bước';
+
+  @override
+  String phoneSkillScriptParamFrom(String label) {
+    return 'Từ ô “$label”';
+  }
+
+  @override
+  String get phoneSkillScriptNote =>
+      'Kịch bản này học từ một việc bạn đã làm thành công. Khi phát lại, điện thoại chạy các bước theo thứ tự; tới bước không khớp thì dừng lại và để model làm tiếp.';
+
+  @override
+  String get phoneSkillScriptRelearn =>
+      'Ứng dụng đã cập nhật từ đó. Lần phát lại tới mà lệch, kịch bản sẽ được học lại.';
+
+  @override
+  String phoneSkillStepOpen(String app) {
+    return 'Mở $app';
+  }
+
+  @override
+  String phoneSkillStepTap(String target) {
+    return 'Bấm $target';
+  }
+
+  @override
+  String phoneSkillStepLongPress(String target) {
+    return 'Nhấn giữ $target';
+  }
+
+  @override
+  String phoneSkillStepType(String target, String text) {
+    return 'Nhập $text vào $target';
+  }
+
+  @override
+  String phoneSkillStepTypeFocused(String text) {
+    return 'Nhập $text';
+  }
+
+  @override
+  String get phoneSkillStepSubmit => ' rồi gửi';
+
+  @override
+  String phoneSkillStepScroll(String dir) {
+    return 'Cuộn $dir';
+  }
+
+  @override
+  String phoneSkillStepKey(String key) {
+    return 'Bấm nút $key';
+  }
+
+  @override
+  String phoneSkillStepWait(String condition) {
+    return 'Chờ đến khi $condition';
+  }
+
+  @override
+  String phoneSkillStepCollect(String target) {
+    return 'Thu thập các mục trong $target';
+  }
+
+  @override
+  String phoneSkillStepCollectUntil(String target, String until) {
+    return 'Thu thập các mục trong $target đến khi $until xuất hiện';
+  }
+
+  @override
+  String get phoneSkillStepRead => 'Đọc màn hình';
+
+  @override
+  String get phoneSkillStepOptional => ' (nếu có)';
+
+  @override
+  String phoneSkillStepExpect(String condition) {
+    return 'Sau đó: $condition';
+  }
+
+  @override
+  String phoneSkillConditionExists(String target) {
+    return '$target xuất hiện';
+  }
+
+  @override
+  String phoneSkillConditionGone(String target) {
+    return '$target biến mất';
+  }
+
+  @override
+  String phoneSkillConditionApp(String app) {
+    return 'Đang mở $app';
+  }
+
+  @override
+  String get phoneSkillConditionChanged => 'màn hình thay đổi';
+
+  @override
+  String phoneSkillConditionTextEquals(String target, String text) {
+    return '$target hiển thị $text';
+  }
+
+  @override
+  String get phoneSkillConditionOr => ' hoặc ';
+
+  @override
+  String get phoneSkillConditionAnd => ' và ';
+
+  @override
+  String phoneSkillQuoted(String text) {
+    return '“$text”';
+  }
+
+  @override
+  String get phoneSkillTargetAny => 'một phần tử';
+
+  @override
+  String get phoneSkillTargetFocused => 'ô đang chọn';
+
+  @override
+  String phoneSkillTargetWithin(String target, String container) {
+    return '$target trong $container';
+  }
+
+  @override
+  String phoneSkillTargetIndex(String target, int n) {
+    return '$target thứ $n';
+  }
+
+  @override
+  String get phoneSkillRoleButton => 'nút';
+
+  @override
+  String get phoneSkillRoleInput => 'ô nhập';
+
+  @override
+  String get phoneSkillRoleList => 'danh sách';
+
+  @override
+  String get phoneSkillRoleTab => 'tab';
+
+  @override
+  String get phoneSkillRoleSwitch => 'công tắc';
+
+  @override
+  String get phoneSkillRoleCheckbox => 'hộp kiểm';
+
+  @override
+  String get phoneSkillRoleImage => 'hình ảnh';
+
+  @override
+  String get phoneSkillRoleLink => 'liên kết';
+
+  @override
+  String get phoneSkillDirUp => 'lên';
+
+  @override
+  String get phoneSkillDirDown => 'xuống';
+
+  @override
+  String get phoneSkillDirLeft => 'trái';
+
+  @override
+  String get phoneSkillDirRight => 'phải';
+
+  @override
+  String get phoneSkillKeyBack => 'Quay lại';
+
+  @override
+  String get phoneSkillKeyHome => 'Trang chính';
+
+  @override
+  String get phoneSkillKeyEnter => 'Enter';
+
+  @override
+  String phoneSkillConditionGroup(String text) {
+    return '($text)';
+  }
+
+  @override
+  String phoneSkillStepPageCap(int pages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: ', tối đa $pages trang',
+      one: ', tối đa 1 trang',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String phoneSkillStepScrollIn(String target, String dir) {
+    return 'Cuộn $dir trong $target';
+  }
+
+  @override
+  String get phoneSkillScriptRemove => 'Ngừng phát lại';
+
+  @override
+  String get phoneSkillScriptRemoveTitle => 'Ngừng phát lại skill này?';
+
+  @override
+  String get phoneSkillScriptRemoveBody =>
+      'Kịch bản sẽ bị xóa, skill vẫn giữ; model sẽ làm từng bước. Muốn lấy lại thì dùng Khôi phục phiên bản trước ở trang skill.';
+
+  @override
+  String get phoneSkillScriptRemoveConfirm => 'Ngừng phát lại';
+
+  @override
+  String get phoneSkillScriptRemoved => 'Model sẽ làm từng bước từ giờ';
+
+  @override
+  String get phoneSkillScriptRenameTitle => 'Tên tham số';
+
+  @override
+  String get phoneSkillScriptRenameHint => 'Model dùng tên này để truyền giá trị khi phát lại';
+
+  @override
+  String get phoneSkillScriptRenamed => 'Đã đổi tên';
+
+  @override
+  String get phoneSkillScriptGone => 'Skill này không còn kịch bản phát lại.';
 
   @override
   String get phoneModeTitle => 'Cách DSH xác nhận';
@@ -30457,6 +30713,51 @@ class L10nVi extends L10n {
 
   @override
   String get viewUiDialectNote => 'Hiển thị trong DSH Web';
+
+  @override
+  String get viewShowSource => 'Xem nguồn';
+
+  @override
+  String get viewShowRendered => 'Xem kết quả';
+
+  @override
+  String get viewPageClosed => 'Trang đã đóng';
+
+  @override
+  String get viewPreviewBackdrop => 'Đổi nền';
+
+  @override
+  String get viewAudioUnsupported => 'Thiết bị này không phát được đoạn âm thanh này trong ứng dụng';
+
+  @override
+  String viewZipSummary(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count tệp', one: '1 tệp');
+    return '$_temp0 · giải nén $size';
+  }
+
+  @override
+  String get viewZipFilter => 'Lọc tệp';
+
+  @override
+  String get viewZipNoMatch => 'Không có tệp khớp';
+
+  @override
+  String get viewZipEmpty => 'Tệp nén này trống';
+
+  @override
+  String get viewZipUnreadable => 'Không đọc được nội dung tệp nén này';
+
+  @override
+  String get viewZipEncrypted => 'Đã mã hóa';
+
+  @override
+  String get viewAudioBack => 'Lùi 15 giây';
+
+  @override
+  String get viewAudioForward => 'Tiến 15 giây';
+
+  @override
+  String get viewPlaybackSpeed => 'Tốc độ phát';
 
   @override
   String get voiceSettingsTitle => 'Giọng nói';

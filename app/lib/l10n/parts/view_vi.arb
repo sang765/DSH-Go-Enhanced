@@ -396,5 +396,19 @@
   "viewUiDialectKindMap": "Bản đồ",
   "viewUiDialectKindOther": "Phần này",
   "viewUiDialectInvalid": "Khối này chỉ hiển thị trong DSH Web",
-  "viewUiDialectNote": "Hiển thị trong DSH Web"
+  "viewUiDialectNote": "Hiển thị trong DSH Web",
+  "viewShowSource": "Xem nguồn",
+  "viewShowRendered": "Xem kết quả",
+  "viewPageClosed": "Trang đã đóng",
+  "viewPreviewBackdrop": "Đổi nền",
+  "viewAudioUnsupported": "Thiết bị này không phát được đoạn âm thanh này trong ứng dụng",
+  "viewZipSummary": "{count, plural, =1{1 tệp} other{{count} tệp}} · giải nén {size}",
+  "viewZipFilter": "Lọc tệp",
+  "viewZipNoMatch": "Không có tệp khớp",
+  "viewZipEmpty": "Tệp nén này trống",
+  "viewZipUnreadable": "Không đọc được nội dung tệp nén này",
+  "viewZipEncrypted": "Đã mã hóa",
+  "viewAudioBack": "Lùi 15 giây",
+  "viewAudioForward": "Tiến 15 giây",
+  "viewPlaybackSpeed": "Tốc độ phát"
 }

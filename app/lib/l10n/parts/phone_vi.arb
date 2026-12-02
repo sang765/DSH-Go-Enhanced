@@ -717,5 +717,11 @@
   "phoneIosSetupHint": "Giữ LocalDevVPN kết nối. Lần đầu dùng, cho phép điều khiển trong 30 phút.",
   "phoneIosReturnHint": "Quay lại cuộc trò chuyện này khi tác vụ xong, rồi dừng dịch vụ điều khiển điện thoại.",
   "phoneIosNeedsSetup": "Trình chạy chưa sẵn sàng. Kiểm tra engine cục bộ và cài đặt nhà phát triển.",
-  "@@locale": "vi"
+  "@@locale": "vi",
+  "phoneOperatorModelOff": "Tắt",
+  "phoneOperatorModelOffDetail": "Model trò chuyện tự thao tác điện thoại",
+  "phoneInterruptionCorrupt": "Hành động trước có thể đã có hiệu lực. Tạo lại chỉ thay bản ghi hỏng này, không phát lại thao tác nào.",
+  "phoneInterruptionRebuild": "Tạo lại bản ghi",
+  "phoneAutoDismissTitle": "Tự đóng pop-up",
+  "phoneAutoDismissSummary": "Trong lúc chờ trang, gặp nút như Bỏ qua, Để sau hay Đã hiểu thì bấm luôn, không cần hỏi model."
 }
