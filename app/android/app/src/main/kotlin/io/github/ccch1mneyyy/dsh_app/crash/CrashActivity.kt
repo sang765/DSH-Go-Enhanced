@@ -99,15 +99,15 @@ class CrashActivity : android.app.Activity() {
         return this
     }
 
-    private fun header(): View = LinearLayout(context).apply {
+    private fun header(): View = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        addView(TextView(context).apply {
+        addView(TextView(this).apply {
             text = "🐳"
             textSize = 28f
             setPadding(0, 0, dp(10), 0)
         })
-        addView(TextView(context).apply {
+        addView(TextView(this).apply {
             text = AppStrings.APP_NAME
             textSize = 17f
             setTextColor(TEXT)
@@ -115,55 +115,55 @@ class CrashActivity : android.app.Activity() {
         })
     }
 
-    private fun title(): View = TextView(context).apply {
+    private fun title(): View = TextView(this).apply {
         text = labels.title
         textSize = 30f
         setTextColor(TEXT)
         typeface = Typeface.DEFAULT_BOLD
     }
 
-    private fun subtitle(): View = TextView(context).apply {
+    private fun subtitle(): View = TextView(this).apply {
         text = labels.description
         textSize = 15f
         setTextColor(MUTED)
     }
 
-    private fun summaryCard(): View = LinearLayout(context).apply {
+    private fun summaryCard(): View = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         background = card(ACCENT_BORDER, CARD)
         val pad = dp(16)
         setPadding(pad, dp(14), pad, dp(14))
         val r = report
-        addView(TextView(context).apply {
+        addView(TextView(this).apply {
             text = "${r.type}: ${r.message.ifEmpty { labels.noMessage }}"
             textSize = 15f
             setTextColor(RED)
             typeface = Typeface.DEFAULT_BOLD
         })
-        addView(TextView(context).apply {
+        addView(TextView(this).apply {
             text = "${labels.crashId}: ${r.id}"
             textSize = 13f
             setTextColor(MUTED)
         }.withTop(dp(8)))
     }
 
-    private fun logCard(): View = LinearLayout(context).apply {
+    private fun logCard(): View = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         background = card(NORMAL_BORDER, LOG_BG)
         val pad = dp(14)
         setPadding(pad, dp(12), pad, dp(12))
-        val head = LinearLayout(context).apply {
+        val head = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        head.addView(TextView(context).apply {
+        head.addView(TextView(this).apply {
             text = labels.logTitle
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             textSize = 13f
             setTextColor(TEXT)
             typeface = Typeface.DEFAULT_BOLD
         })
-        head.addView(Button(context).apply {
+        head.addView(Button(this).apply {
             text = labels.copy
             textSize = 12f
             setTextColor(BLUE)
@@ -173,7 +173,7 @@ class CrashActivity : android.app.Activity() {
             setOnClickListener { copyLog() }
         })
         addView(head)
-        addView(TextView(context).apply {
+        addView(TextView(this).apply {
             text = report.stack.ifEmpty { labels.noStack }
             textSize = 12f
             setTextColor(STACK)
@@ -184,10 +184,10 @@ class CrashActivity : android.app.Activity() {
         }.withTop(dp(6)))
     }
 
-    private fun buttons(): View = LinearLayout(context).apply {
+    private fun buttons(): View = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         val gap = dp(10)
-        addView(Button(context).apply {
+        addView(Button(this).apply {
             text = labels.restart
             textSize = 15f
             setTextColor(WHITE)
@@ -195,7 +195,7 @@ class CrashActivity : android.app.Activity() {
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             setOnClickListener { restart() }
         })
-        addView(Button(context).apply {
+        addView(Button(this).apply {
             text = labels.close
             textSize = 15f
             setTextColor(TEXT)
