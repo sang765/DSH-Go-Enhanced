@@ -29,6 +29,8 @@ import kotlin.math.roundToInt
  * depend on them. Runs in its own process (`:crash`) and owns a fresh task.
  */
 class CrashActivity : android.app.Activity() {
+    /** The Activity itself is a Context; kept as a name so nested `apply` lambdas don't shadow it. */
+    private val ctx: Context get() = this
     private val report by lazy {
         CrashStore.take(this) ?: CrashReportData(
             id = "DSH-UNKNOWN", type = "UnknownError", message = labels.noMessage, stack = labels.noStack
@@ -99,15 +101,15 @@ class CrashActivity : android.app.Activity() {
         return this
     }
 
-    private fun header(): View = LinearLayout(this).apply {
+    private fun header(): View = LinearLayout(ctx).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        addView(TextView(this).apply {
+        addView(TextView(ctx).apply {
             text = "🐳"
             textSize = 28f
             setPadding(0, 0, dp(10), 0)
         })
-        addView(TextView(this).apply {
+        addView(TextView(ctx).apply {
             text = AppStrings.APP_NAME
             textSize = 17f
             setTextColor(TEXT)
@@ -115,55 +117,55 @@ class CrashActivity : android.app.Activity() {
         })
     }
 
-    private fun title(): View = TextView(this).apply {
+    private fun title(): View = TextView(ctx).apply {
         text = labels.title
         textSize = 30f
         setTextColor(TEXT)
         typeface = Typeface.DEFAULT_BOLD
     }
 
-    private fun subtitle(): View = TextView(this).apply {
+    private fun subtitle(): View = TextView(ctx).apply {
         text = labels.description
         textSize = 15f
         setTextColor(MUTED)
     }
 
-    private fun summaryCard(): View = LinearLayout(this).apply {
+    private fun summaryCard(): View = LinearLayout(ctx).apply {
         orientation = LinearLayout.VERTICAL
         background = card(ACCENT_BORDER, CARD)
         val pad = dp(16)
         setPadding(pad, dp(14), pad, dp(14))
         val r = report
-        addView(TextView(this).apply {
+        addView(TextView(ctx).apply {
             text = "${r.type}: ${r.message.ifEmpty { labels.noMessage }}"
             textSize = 15f
             setTextColor(RED)
             typeface = Typeface.DEFAULT_BOLD
         })
-        addView(TextView(this).apply {
+        addView(TextView(ctx).apply {
             text = "${labels.crashId}: ${r.id}"
             textSize = 13f
             setTextColor(MUTED)
         }.withTop(dp(8)))
     }
 
-    private fun logCard(): View = LinearLayout(this).apply {
+    private fun logCard(): View = LinearLayout(ctx).apply {
         orientation = LinearLayout.VERTICAL
         background = card(NORMAL_BORDER, LOG_BG)
         val pad = dp(14)
         setPadding(pad, dp(12), pad, dp(12))
-        val head = LinearLayout(this).apply {
+        val head = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        head.addView(TextView(this).apply {
+        head.addView(TextView(ctx).apply {
             text = labels.logTitle
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             textSize = 13f
             setTextColor(TEXT)
             typeface = Typeface.DEFAULT_BOLD
         })
-        head.addView(Button(this).apply {
+        head.addView(Button(ctx).apply {
             text = labels.copy
             textSize = 12f
             setTextColor(BLUE)
@@ -173,7 +175,7 @@ class CrashActivity : android.app.Activity() {
             setOnClickListener { copyLog() }
         })
         addView(head)
-        addView(TextView(this).apply {
+        addView(TextView(ctx).apply {
             text = report.stack.ifEmpty { labels.noStack }
             textSize = 12f
             setTextColor(STACK)
@@ -184,10 +186,10 @@ class CrashActivity : android.app.Activity() {
         }.withTop(dp(6)))
     }
 
-    private fun buttons(): View = LinearLayout(this).apply {
+    private fun buttons(): View = LinearLayout(ctx).apply {
         orientation = LinearLayout.HORIZONTAL
         val gap = dp(10)
-        addView(Button(this).apply {
+        addView(Button(ctx).apply {
             text = labels.restart
             textSize = 15f
             setTextColor(WHITE)
@@ -195,7 +197,7 @@ class CrashActivity : android.app.Activity() {
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             setOnClickListener { restart() }
         })
-        addView(Button(this).apply {
+        addView(Button(ctx).apply {
             text = labels.close
             textSize = 15f
             setTextColor(TEXT)
