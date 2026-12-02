@@ -47,6 +47,20 @@ Theme load(String id) {
 }
 ```''';
 
+const _replyVi = '''## Xong rồi
+
+Một câu trả lời có `code trong dòng` và một [liên kết](https://example.com).
+
+- Bo góc và khoảng cách
+- Màu sắc và chất liệu
+
+```dart
+// Áp dụng giao diện
+Theme load(String id) {
+  return Theme('\$id.json', size: 16);
+}
+```''';
+
 /// One page of the app under [theme], scaled to fit: a stretch of conversation, or the new-chat page.
 class ThemeStudioPreview extends StatefulWidget {
   const ThemeStudioPreview({super.key, required this.theme, required this.page, this.height = fullHeight});
@@ -69,7 +83,13 @@ class ThemeStudioPreview extends StatefulWidget {
 
 class _ThemeStudioPreviewState extends State<ThemeStudioPreview> {
   final _idle = TextEditingController();
-  late final _draft = TextEditingController(text: AppLocale.isEnglish ? 'Tidy up this folder' : '帮我整理一下这个文件夹');
+  late final _draft = TextEditingController(
+    text: AppLocale.current.languageCode == 'vi'
+        ? 'Dọn lại thư mục này giúp tôi'
+        : AppLocale.isEnglish
+        ? 'Tidy up this folder'
+        : '帮我整理一下这个文件夹',
+  );
 
   /// Built once per theme and page: the studio around it rebuilds on every slider tick.
   Widget? _built;
@@ -112,7 +132,14 @@ class _ThemeStudioPreviewState extends State<ThemeStudioPreview> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _Header(title: chat ? studioPreviewTitle : (AppLocale.isEnglish ? 'New chat' : '新对话')),
+                _Header(
+                  title: chat
+                      ? studioPreviewTitle
+                      : AppLocale.current.languageCode == 'vi'
+                      ? 'Trò chuyện mới'
+                      : AppLocale.isEnglish
+                      ? 'New chat'
+                      : '新对话'),
                 Expanded(
                   // Large type or wide gaps: the middle shrinks rather than run under the composer.
                   child: FittedBox(
@@ -161,7 +188,11 @@ class _ThemeStudioPreviewState extends State<ThemeStudioPreview> {
           aspectRatio: ThemeStudioPreview.canvas.aspectRatio,
           child: Semantics(
             image: true,
-            label: AppLocale.isEnglish ? 'Theme preview' : '主题预览',
+            label: AppLocale.current.languageCode == 'vi'
+                ? 'Xem trước giao diện'
+                : AppLocale.isEnglish
+                ? 'Theme preview'
+                : '主题预览',
             child: DecoratedBox(
               position: DecorationPosition.foreground,
               decoration: BoxDecoration(
@@ -191,7 +222,11 @@ class _ThemeStudioPreviewState extends State<ThemeStudioPreview> {
   }
 }
 
-String get studioPreviewTitle => AppLocale.isEnglish ? 'Live preview' : '实时预览';
+String get studioPreviewTitle => AppLocale.current.languageCode == 'vi'
+    ? 'Xem trước trực tiếp'
+    : AppLocale.isEnglish
+    ? 'Live preview'
+    : '实时预览';
 
 /// The end of one turn and the start of the next, with the pack's mark between them.
 class _Conversation extends StatelessWidget {
@@ -200,6 +235,7 @@ class _Conversation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final english = AppLocale.isEnglish;
+    final vietnamese = AppLocale.current.languageCode == 'vi';
     final style = DshThemeStyle.of(context);
     final shapes = style.shapes;
     final gutter = shapes.gutter;
@@ -210,7 +246,15 @@ class _Conversation extends StatelessWidget {
         Padding(
           padding: EdgeInsets.fromLTRB(gutter, 8, gutter, 0),
           child: AssistantMessage(
-            item: AssistantChatItem(id: 'a1', text: english ? _replyEn : _replyZh, reasoning: ''),
+            item: AssistantChatItem(
+              id: 'a1',
+              text: vietnamese
+                  ? _replyVi
+                  : english
+                  ? _replyEn
+                  : _replyZh,
+              reasoning: '',
+            ),
           ),
         ),
         CustomPaint(
@@ -222,7 +266,12 @@ class _Conversation extends StatelessWidget {
           ),
           child: Padding(
             padding: EdgeInsets.fromLTRB(gutter, shapes.turnGap, gutter, 8),
-            child: UserBubble(text: english ? 'Now try it in dark mode' : '再换成深色看看'),
+            child: UserBubble(
+              text: vietnamese
+                  ? 'Thử xem ở chế độ tối'
+                  : english
+                  ? 'Now try it in dark mode'
+                  : '再换成深色看看'),
           ),
         ),
       ],

@@ -41,17 +41,31 @@ final themePackPickerProvider = Provider<Future<File?> Function()>(
   },
 );
 
-String themeImportProblemText(ThemeImportException error, {required bool english}) => switch (error.problem) {
-  ThemeImportProblem.notAZip => english ? 'Selected file is not a valid ZIP archive.' : '所选文件不是有效的 ZIP 压缩包。',
-  ThemeImportProblem.noPack => english ? 'No theme.json found in the archive.' : '压缩包中未找到 theme.json 清单。',
-  ThemeImportProblem.badPack =>
-    english ? 'Invalid theme.json (${error.detail ?? 'schema'}).' : '主题配置格式有误（${error.detail ?? 'schema'}）。',
-  ThemeImportProblem.missingAsset =>
-    english ? 'Missing referenced asset: ${error.detail ?? ''}.' : '缺少主题引用的素材文件：${error.detail ?? ''}。',
-  ThemeImportProblem.badAsset =>
-    english ? 'Invalid image or font asset: ${error.detail ?? ''}.' : '主题图片或字体素材无效：${error.detail ?? ''}。',
-  ThemeImportProblem.tooLarge => english ? 'Theme pack or asset exceeds size limits.' : '主题包或素材体积超出上限。',
-  ThemeImportProblem.storage => english ? 'Could not write theme pack to local storage.' : '无法写入本地存储。',
+String themeImportProblemText(ThemeImportException error, {required bool english}) {
+  if (AppLocale.current.languageCode == 'vi') return _importProblemVi(error);
+  return switch (error.problem) {
+    ThemeImportProblem.notAZip => english ? 'Selected file is not a valid ZIP archive.' : '所选文件不是有效的 ZIP 压缩包。',
+    ThemeImportProblem.noPack => english ? 'No theme.json found in the archive.' : '压缩包中未找到 theme.json 清单。',
+    ThemeImportProblem.badPack =>
+      english ? 'Invalid theme.json (${error.detail ?? 'schema'}).' : '主题配置格式有误（${error.detail ?? 'schema'}）。',
+    ThemeImportProblem.missingAsset =>
+      english ? 'Missing referenced asset: ${error.detail ?? ''}.' : '缺少主题引用的素材文件：${error.detail ?? ''}。',
+    ThemeImportProblem.badAsset =>
+      english ? 'Invalid image or font asset: ${error.detail ?? ''}.' : '主题图片或字体素材无效：${error.detail ?? ''}。',
+    ThemeImportProblem.tooLarge => english ? 'Theme pack or asset exceeds size limits.' : '主题包或素材体积超出上限。',
+    ThemeImportProblem.storage => english ? 'Could not write theme pack to local storage.' : '无法写入本地存储。',
+  };
+}
+
+/// The same import problems, in Vietnamese.
+String _importProblemVi(ThemeImportException error) => switch (error.problem) {
+  ThemeImportProblem.notAZip => 'Tệp đã chọn không phải một tệp ZIP hợp lệ.',
+  ThemeImportProblem.noPack => 'Không thấy theme.json trong tệp nén.',
+  ThemeImportProblem.badPack => 'theme.json không hợp lệ (${error.detail ?? 'schema'}).',
+  ThemeImportProblem.missingAsset => 'Thiếu tệp giao diện dùng tới: ${error.detail ?? ''}.',
+  ThemeImportProblem.badAsset => 'Ảnh hoặc phông chữ của giao diện không hợp lệ: ${error.detail ?? ''}.',
+  ThemeImportProblem.tooLarge => 'Gói giao diện hoặc tệp vượt quá giới hạn dung lượng.',
+  ThemeImportProblem.storage => 'Không ghi được gói giao diện vào bộ nhớ máy.',
 };
 
 class ThemePacksSection extends ConsumerStatefulWidget {
@@ -71,6 +85,7 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
   Future<void> _importZip() async {
     if (_busy) return;
     final english = AppLocale.isEnglish;
+    final vietnamese = AppLocale.current.languageCode == 'vi';
     File? zip;
     setState(() => _busy = true);
     try {
@@ -86,8 +101,16 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
       showBriefNotice(
         context,
         replaced
-            ? (english ? 'Theme pack updated and applied.' : '主题包已更新并启用。')
-            : (english ? 'Theme pack imported and applied.' : '主题包已导入并启用。'),
+            ? (vietnamese
+                  ? 'Đã cập nhật và áp dụng gói giao diện.'
+                  : english
+                  ? 'Theme pack updated and applied.'
+                  : '主题包已更新并启用。')
+            : (vietnamese
+                  ? 'Đã nhập và áp dụng gói giao diện.'
+                  : english
+                  ? 'Theme pack imported and applied.'
+                  : '主题包已导入并启用。'),
       );
     } on ThemeImportException catch (error) {
       if (mounted) {
@@ -95,7 +118,14 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
       }
     } on Object {
       if (mounted) {
-        showBriefNotice(context, english ? 'Failed to import theme pack.' : '导入主题包失败。');
+        showBriefNotice(
+          context,
+          vietnamese
+              ? 'Nhập gói giao diện thất bại.'
+              : english
+              ? 'Failed to import theme pack.'
+              : '导入主题包失败。',
+        );
       }
     } finally {
       if (zip != null) {
@@ -108,6 +138,7 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
   Future<void> _exportZip(ThemePack pack) async {
     if (_busy) return;
     final english = AppLocale.isEnglish;
+    final vietnamese = AppLocale.current.languageCode == 'vi';
     setState(() => _busy = true);
     Directory? tempDir;
     try {
@@ -120,14 +151,28 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
           .read(filesChannelProvider)
           .saveToDownloads(dest.path, name: fileName, mime: 'application/zip');
       if (!mounted) return;
-      showBriefNotice(context, english ? 'Exported $fileName ($where)' : '已导出 $fileName（$where）');
+      showBriefNotice(
+        context,
+        vietnamese
+            ? 'Đã xuất $fileName ($where)'
+            : english
+            ? 'Exported $fileName ($where)'
+            : '已导出 $fileName（$where）',
+      );
     } on ThemeImportException catch (error) {
       if (mounted) {
         showBriefNotice(context, themeImportProblemText(error, english: english));
       }
     } on Object {
       if (mounted) {
-        showBriefNotice(context, english ? 'Failed to export theme pack.' : '导出主题包失败。');
+        showBriefNotice(
+          context,
+          vietnamese
+              ? 'Xuất gói giao diện thất bại.'
+              : english
+              ? 'Failed to export theme pack.'
+              : '导出主题包失败。',
+        );
       }
     } finally {
       if (tempDir != null) {
@@ -139,6 +184,7 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
 
   Future<void> _removePack(ThemePack pack) async {
     final english = AppLocale.isEnglish;
+    final vietnamese = AppLocale.current.languageCode == 'vi';
     final activeId = ref.read(appearanceProvider).themePackId;
     await ref.read(themeLibraryProvider).remove(pack.id);
     ref.invalidate(userThemesProvider);
@@ -148,10 +194,18 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
       await ref.read(appearanceProvider.notifier).selectThemePack(null);
     }
     if (!mounted) return;
-    showBriefNotice(context, english ? 'Removed "${pack.displayName('en')}".' : '已移除「${pack.displayName('zh')}」。');
+    showBriefNotice(
+      context,
+      vietnamese
+          ? 'Đã xóa "${pack.displayName('vi')}".'
+          : english
+          ? 'Removed "${pack.displayName('en')}".'
+          : '已移除「${pack.displayName('zh')}」。',
+    );
   }
 
   Future<void> _openStudio([ThemePack? initial, bool editing = false]) async {
+    final vietnamese = AppLocale.current.languageCode == 'vi';
     final existing = ref.read(userThemesProvider).value ?? const <ThemePack>[];
     final existingIds = {for (final t in existing) t.publicId};
     final saved = await showAppSheet<ThemePack>(
@@ -167,7 +221,11 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
     if (!mounted) return;
     showBriefNotice(
       context,
-      AppLocale.isEnglish ? 'Saved and applied "${saved.displayName('en')}".' : '已保存并启用「${saved.displayName('zh')}」。',
+      vietnamese
+          ? 'Đã lưu và áp dụng "${saved.displayName('vi')}".'
+          : AppLocale.isEnglish
+          ? 'Saved and applied "${saved.displayName('en')}".'
+          : '已保存并启用「${saved.displayName('zh')}」。',
     );
   }
 
@@ -231,8 +289,14 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
         ListPageRow(
           key: const ValueKey('theme-pack-studio'),
           icon: AppIcons.color,
-          title: english ? 'Create Custom Theme Pack' : '自定义并创建主题包',
-          subtitle: english
+          title: vietnamese
+              ? 'Tự tạo gói giao diện'
+              : english
+              ? 'Create Custom Theme Pack'
+              : '自定义并创建主题包',
+          subtitle: vietnamese
+              ? 'Xem trước trực tiếp · màu, chất liệu, phông chữ và ảnh vẽ tùy ý'
+              : english
               ? 'Live preview · any color, surface, local font & artwork'
               : '实时预览 · 任意色号、材质、本地字体与背景/插画自由组合',
           chevron: true,
@@ -242,8 +306,14 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
         ListPageRow(
           key: const ValueKey('theme-pack-import'),
           icon: AppIcons.download,
-          title: english ? 'Import Theme Pack (.zip)' : '导入主题包 (.zip)',
-          subtitle: english
+          title: vietnamese
+              ? 'Nhập gói giao diện (.zip)'
+              : english
+              ? 'Import Theme Pack (.zip)'
+              : '导入主题包 (.zip)',
+          subtitle: vietnamese
+              ? 'Nhập tệp theme.json kèm phông chữ hoặc hình vẽ'
+              : english
               ? 'Load a declarative theme.json archive with fonts or artwork'
               : '导入含 theme.json、自定义字体或插画的主题压缩包',
           onTap: _busy ? null : () => unawaited(_importZip()),
@@ -253,8 +323,16 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
           ListPageRow(
             key: const ValueKey('theme-pack-workshop'),
             icon: AppIcons.workshop,
-            title: english ? 'Theme Workshop' : '主题创意工坊',
-            subtitle: english ? 'Discover community themes or publish your own' : '浏览安装社区创作者的主题，或将你的作品投稿上架',
+            title: vietnamese
+                ? 'Xưởng giao diện'
+                : english
+                ? 'Theme Workshop'
+                : '主题创意工坊',
+            subtitle: vietnamese
+                ? 'Xem và cài giao diện của cộng đồng, hoặc gửi tác phẩm của bạn'
+                : english
+                ? 'Discover community themes or publish your own'
+                : '浏览安装社区创作者的主题，或将你的作品投稿上架',
             chevron: true,
             onTap: () {
               ref.read(workshopCatalogProvider.notifier).setKind(WorkshopKindFilter.theme);
@@ -333,6 +411,7 @@ class _ThemePackRow extends StatelessWidget {
             ...pack.tagsIn(languageCode),
           ].join(' · ');
     final english = languageCode != 'zh';
+    final vietnamese = languageCode == 'vi';
 
     return ListPageRow(
       leading: SizedBox(
@@ -403,19 +482,48 @@ class _ThemePackRow extends StatelessWidget {
             ),
           PopupMenuButton<_PackMenuAction>(
             icon: Icon(AppIcons.more, size: 18, color: scheme.onSurfaceVariant),
-            tooltip: english ? 'More actions' : '更多操作',
+            tooltip: vietnamese
+                ? 'Thêm thao tác'
+                : english
+                ? 'More actions'
+                : '更多操作',
             onSelected: (action) => switch (action) {
               _PackMenuAction.customize => onCustomize(),
               _PackMenuAction.exportZip => onExport(),
               _PackMenuAction.delete => onDelete?.call(),
             },
             itemBuilder: (_) => [
-              PopupMenuItem(value: _PackMenuAction.customize, child: Text(english ? 'Edit / Remix' : '以此为模板编辑')),
-              PopupMenuItem(value: _PackMenuAction.exportZip, child: Text(english ? 'Export ZIP' : '导出主题包 (.zip)')),
+              PopupMenuItem(
+                value: _PackMenuAction.customize,
+                child: Text(
+                  vietnamese
+                      ? 'Sửa / phối lại'
+                      : english
+                      ? 'Edit / Remix'
+                      : '以此为模板编辑',
+                ),
+              ),
+              PopupMenuItem(
+                value: _PackMenuAction.exportZip,
+                child: Text(
+                  vietnamese
+                      ? 'Xuất ZIP'
+                      : english
+                      ? 'Export ZIP'
+                      : '导出主题包 (.zip)',
+                ),
+              ),
               if (onDelete != null)
                 PopupMenuItem(
                   value: _PackMenuAction.delete,
-                  child: Text(english ? 'Remove' : '移除主题包', style: TextStyle(color: scheme.error)),
+                  child: Text(
+                    vietnamese
+                        ? 'Xóa gói giao diện'
+                        : english
+                        ? 'Remove'
+                        : '移除主题包',
+                    style: TextStyle(color: scheme.error),
+                  ),
                 ),
             ],
           ),

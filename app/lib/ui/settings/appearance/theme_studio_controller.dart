@@ -17,6 +17,7 @@ import '../../../themes/theme_pack.dart';
 import '../../../themes/theme_pack_validator.dart';
 import '../../theme/accent.dart';
 import 'theme_packs_section.dart' show themeImportProblemText;
+import 'theme_studio_controls.dart' show studioText, studioVietnamese;
 
 enum ThemeFontRole { ui, reading, heading, code }
 
@@ -34,7 +35,8 @@ enum ThemeImageSlot {
 
 const _fontExtensions = ['.ttf', '.otf'];
 
-String _t(String zh, String en) => AppLocale.isEnglish ? en : zh;
+/// The studio's words, from the dictionary the controls keep.
+String _t(String zh, String en) => studioText(zh, en);
 
 Future<({String name, Uint8List bytes})?> _pickBounded(List<String> extensions, int maxBytes) async {
   final picked = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: extensions);
@@ -158,7 +160,11 @@ class ThemeStudioController extends ChangeNotifier {
     // A new theme is the user's own: the template's titles, tags and attribution stay behind.
     return ThemePack(
       id: id,
-      name: AppLocale.isEnglish ? '${base.displayName('en')} · Custom' : '${base.name} · 自定义',
+      name: studioVietnamese
+          ? '${base.id == blankTemplate.id ? _t('纯净空白', 'Blank Canvas') : base.displayName('vi')} · Tùy chỉnh'
+          : AppLocale.isEnglish
+          ? '${base.displayName('en')} · Custom'
+          : '${base.name} · 自定义',
       description: base.description,
       palette: base.palette,
       surfaces: base.surfaces,
@@ -553,7 +559,11 @@ class ThemeStudioController extends ChangeNotifier {
         {name: bytes},
       );
     } on ThemeValidationException catch (e) {
-      return fail(_t('这张图片没通过检查（${e.code}）。', 'This image did not pass the check (${e.code}).'));
+      return fail(
+        studioVietnamese
+            ? 'Ảnh này không vượt qua bước kiểm tra (${e.code}).'
+            : _t('这张图片没通过检查（${e.code}）。', 'This image did not pass the check (${e.code}).'),
+      );
     }
     _pushUndo();
     assets[name] = bytes;
@@ -664,10 +674,12 @@ class ThemeStudioController extends ChangeNotifier {
       );
     }
     if (!savesOverInitial && existingIds.contains(pack.id)) {
-      return _t(
-        '主题 ID「${pack.id}」已经有了，换一个以免盖掉原来的主题。',
-        'A theme with ID "${pack.id}" already exists. Pick another ID so it is not replaced.',
-      );
+      return studioVietnamese
+          ? 'ID giao diện "${pack.id}" đã có rồi, chọn ID khác để không ghi đè giao diện cũ.'
+          : _t(
+              '主题 ID「${pack.id}」已经有了，换一个以免盖掉原来的主题。',
+              'A theme with ID "${pack.id}" already exists. Pick another ID so it is not replaced.',
+            );
     }
     final empty = pack.emptyState;
     final drawsGlyph = empty.heroStyle == ThemeHeroStyle.glyph || empty.heroStyle == ThemeHeroStyle.seal;
@@ -679,10 +691,12 @@ class ThemeStudioController extends ChangeNotifier {
     }
     final missing = missingAssets;
     if (missing.isNotEmpty) {
-      return _t(
-        '还缺素材文件：${missing.join('、')}。请在用到它的地方重新选一个。',
-        'Missing files: ${missing.join(', ')}. Pick them again where they are used.',
-      );
+      return studioVietnamese
+          ? 'Còn thiếu tệp: ${missing.join(', ')}. Chọn lại tệp ở chỗ dùng tới.'
+          : _t(
+              '还缺素材文件：${missing.join('、')}。请在用到它的地方重新选一个。',
+              'Missing files: ${missing.join(', ')}. Pick them again where they are used.',
+            );
     }
     return null;
   }

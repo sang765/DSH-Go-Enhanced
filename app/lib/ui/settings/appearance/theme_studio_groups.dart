@@ -247,7 +247,11 @@ class StudioColorGroup extends _Group {
               key: const ValueKey('theme-studio-all-colors'),
               icon: const Icon(AppIcons.color, size: 16),
               label: Text(
-                changed == 0 ? _t('全部颜色', 'All colors') : _t('全部颜色 · 已改 $changed 项', 'All colors · $changed changed'),
+                changed == 0
+                    ? _t('全部颜色', 'All colors')
+                    : studioVietnamese
+                    ? 'Tất cả màu · đã đổi $changed mục'
+                    : _t('全部颜色 · 已改 $changed 项', 'All colors · $changed changed'),
               ),
               onPressed: () => unawaited(
                 showAppSheet<void>(

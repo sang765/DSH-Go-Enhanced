@@ -140,7 +140,11 @@ class AppearancePage extends ConsumerWidget {
         ),
         if (includeThemePacks)
           SettingsSection(
-            title: AppLocale.isEnglish ? 'Theme Packs & Workshop' : '主题包与创意工坊',
+            title: AppLocale.current.languageCode == 'vi'
+                ? 'Gói giao diện & Xưởng'
+                : AppLocale.isEnglish
+                ? 'Theme Packs & Workshop'
+                : '主题包与创意工坊',
             children: const [ThemePacksSection()],
           ),
       ],
