@@ -27,4 +27,25 @@
         <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
         <item name="android:windowBackground">@color/launch_background_top</item>
     </style>
+
+    <!-- Crash screen: no action bar. CrashActivity picks light or dark from the
+         app's theme_mode (see crash/CrashPalette.kt) before the first draw. -->
+    <style name="CrashThemeLight" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/crash_background_light</item>
+        <item name="android:statusBarColor">@color/crash_background_light</item>
+        <item name="android:navigationBarColor">@color/crash_background_light</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="28">shortEdges</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="29">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+    </style>
+    <style name="CrashThemeDark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/crash_background_dark</item>
+        <item name="android:statusBarColor">@color/crash_background_dark</item>
+        <item name="android:navigationBarColor">@color/crash_background_dark</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="28">shortEdges</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="29">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+    </style>
 </resources>

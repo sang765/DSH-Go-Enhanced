@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="crash_id">崩溃 ID</string>
+<string name="crash_title">抱歉……我崩了</string>
+    <string name="crash_description">应用意外停止。你可以把下面的异常日志发给开发者，帮忙查找原因。</string>
+    <string name="crash_log_title">EXCEPTION LOG · DEBUG SAMPLE</string>
+    <string name="crash_copy">复制日志</string>
+    <string name="crash_copied">日志已复制到剪贴板</string>
+    <string name="crash_restart">重新启动</string>
+    <string name="crash_close">关闭应用</string>
+    <string name="crash_no_message">无消息</string>
+    <string name="crash_no_stack">本次崩溃没有记录到堆栈信息。</string>
+</resources>

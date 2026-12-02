@@ -10,4 +10,8 @@
          frame uses. It isn't drawn behind an adaptive icon, and one step off the page wouldn't
          show if a system drew it anyway. -->
     <color name="launch_icon_ground">#FFEBF1FF</color>
+
+    <!-- Crash screen background (crash/CrashActivity.kt). -->
+    <color name="crash_background_dark">#FF0D1424</color>
+    <color name="crash_background_light">#FFF7F9FE</color>
 </resources>
