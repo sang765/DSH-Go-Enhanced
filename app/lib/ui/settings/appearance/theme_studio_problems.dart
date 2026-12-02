@@ -3,6 +3,7 @@
 
 import '../../../l10n/l10n.dart';
 import 'theme_studio_colors.dart' show studioColorName;
+import 'theme_studio_controls.dart' show studioText;
 
 /// A field's path in theme.json → the name on its control, Chinese then English.
 const _fieldNames = <String, (String, String)>{
