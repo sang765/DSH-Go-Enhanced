@@ -31113,6 +31113,15 @@ class L10nVi extends L10n {
   String get wallpaperPreview => 'Xem trước';
 
   @override
+  String get wallpaperPreviewPaused => 'Xem trước · Tạm dừng chuyển động';
+
+  @override
+  String get wallpaperPreviewReducedMotion => 'Xem trước · Khung hình đầu (giảm chuyển động)';
+
+  @override
+  String get wallpaperPreviewLightweight => 'Xem trước · Khung hình đầu (chế độ Nhẹ)';
+
+  @override
   String get wallpaperFooter =>
       'Hiện trên màn hình chính, trong trò chuyện và ngăn kéo. Làm sáng áp dụng ở chế độ sáng, Làm tối ở chế độ tối. PNG, JPEG, WebP hoặc GIF, tối đa 15 MB.';
 
