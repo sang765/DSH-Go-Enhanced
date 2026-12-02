@@ -600,7 +600,7 @@
       "0.2.2-rc.1": {
         "node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js": {
           "after": "a5979e74fb682a31d1c063d9f4002a8cc24fabf2804b378e1c8293773a21a0dd",
-          "before": "b7e849023dcc8a6c278e5de11fcc18cdfc570d4d1f0585eb3aa4c25c27772fd9"
+          "before": "96de648ce17f9f63ebb3aecf6bf5708115fa2d4601511b7725fce7a13a37d34c"
         }
       }
     },
@@ -951,7 +951,7 @@
           "before": "bde4071075ef70e78c00a61474b4fee467dd13decac87844d95518930d2f11d3"
         },
         "node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js": {
-          "after": "b7e849023dcc8a6c278e5de11fcc18cdfc570d4d1f0585eb3aa4c25c27772fd9",
+          "after": "96de648ce17f9f63ebb3aecf6bf5708115fa2d4601511b7725fce7a13a37d34c",
           "before": "7a6b358940a8a29d8f9a64c0ef35d219e4d9dbd1afe1a7d14099d6f38a76c786"
         },
         "node_modules/@deepseek-ai/dsh-llm/lib/types/types.d.ts": {
