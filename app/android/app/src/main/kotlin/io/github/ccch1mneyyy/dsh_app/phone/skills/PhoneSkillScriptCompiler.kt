@@ -53,6 +53,10 @@ internal object PhoneSkillScriptCompiler {
         val selector: Boolean = false, val name: Pair<Int, String>? = null)
     private data class Binding(val source: Source, val parameter: PhoneSkillScript.Parameter)
 
+    /** A verified native close, sanitized against all task inputs before retention.
+     * The global trace position is temporary evidence, not persisted application knowledge. */
+    data class ClosedControl(val packageName: String, val label: String, val traceIndex: Int)
+
     /** Task-drain payload. The template contains the parameterized locators and observed conditions;
      * the result contains only receipts, counters and native package facts, never page/input text. */
     class RunRecord internal constructor(
@@ -61,6 +65,8 @@ internal object PhoneSkillScriptCompiler {
         val script: PhoneSkillScript?,
         val rejection: Reason?,
         internal val admitted: Boolean = false,
+        val closedControls: List<ClosedControl> = emptyList(),
+        val knowledgeLimited: Boolean = false,
     )
 
     /** Call-local preparation. Retain only appendPrepared's return value in the existing run scope;
@@ -148,8 +154,11 @@ internal object PhoneSkillScriptCompiler {
                             put("dir", action.direction.name.lowercase()); on(action.on)?.let { put("on", it) }
                         }
                         is PlanAction.Key -> put("key", action.key.name.lowercase())
-                        is PlanAction.Wait -> put("until", conditionMap(action.until))
-                        is PlanAction.Collect -> { put("on", on(action.on)!!); put("max_pages", action.maxPages) }
+                        is PlanAction.Wait -> put("until", conditionMap(actual.satisfiedUntil ?: action.until))
+                        is PlanAction.Collect -> {
+                            put("on", on(action.on)!!); put("max_pages", action.maxPages)
+                            action.until?.let { put("until", it) }
+                        }
                         PlanAction.Read -> Unit
                     }
                     val observed = facts.observedExpect ?: facts.foregroundPackage?.let(PlanCondition::App)
@@ -161,13 +170,22 @@ internal object PhoneSkillScriptCompiler {
             }
             val document = scriptDocument(plan.screen, steps, inputs.map { it.name },
                 labels.mapNotNull { (name, values) -> values.singleOrNull()?.let { name to it } }.toMap())
-            val script = sanitize(document, inputs, PrivacyScan(inputs))
+            val scan = PrivacyScan(inputs)
+            val script = sanitize(document, inputs, scan)
             val receipts = safeResult.copy(steps = immutable(safeResult.steps.map { step ->
                 step.copy(textParameter = references[step.step to "text"])
             }))
-            PreparedRun(RunRecord(plan.screen, receipts, script, null), immutable(inputs)).also {
-                if (retainedBytes(listOf(it)) > PhoneTaskTrace.MAX_BYTES) reject(Reason.LIMIT)
-            }
+            val prepared = PreparedRun(RunRecord(plan.screen, receipts, script, null), immutable(inputs))
+            if (retainedBytes(listOf(prepared)) > PhoneTaskTrace.MAX_BYTES) reject(Reason.LIMIT)
+            withKnowledge(listOf(prepared), scan, false) {
+                result.steps.asSequence().flatMap { it.localActions.asSequence() }.mapNotNull { local ->
+                    if (local.outcome != PlanOutcome.DONE || local.closed != true || local.resolved == null || local.label.isBlank())
+                        return@mapNotNull null
+                    val pkg = PhoneTaskTrace.safePackage(local.packageName) ?: return@mapNotNull null
+                    val index = local.traceIndex?.takeIf { it in 0 until PhoneTaskTrace.MAX_STEPS } ?: return@mapNotNull null
+                    ClosedControl(pkg, local.label, index)
+                }
+            }.single()
         } catch (failure: CannotCompile) { failed(failure.reason)
         } catch (_: IllegalArgumentException) { failed(Reason.INVALID_INPUT) }
     }
@@ -225,9 +243,39 @@ internal object PhoneSkillScriptCompiler {
                 PreparedRun(RunRecord(value.record.screen, value.record.result, script, null, true), value.inputs)
             }
             if (retainedBytes(cleaned) > PhoneTaskTrace.MAX_BYTES) reject(Reason.LIMIT)
-            immutable(cleaned)
+            withKnowledge(cleaned, scan, combined.any { it.record.knowledgeLimited }) { index ->
+                combined[index].record.closedControls.asSequence()
+            }
         } catch (failure: CannotCompile) { failed(failure.reason)
         } catch (_: IllegalArgumentException) { failed(Reason.INVALID_INPUT) }
+    }
+
+    /** Scripts consume their original budget first. A derived fact failure clears only this table,
+     * remains sticky across appends, and cannot revoke the original script or page knowledge. */
+    private fun withKnowledge(base: List<PreparedRun>, scan: PrivacyScan, limited: Boolean,
+        candidates: (Int) -> Sequence<ClosedControl>): List<PreparedRun> {
+        fun retain(value: PreparedRun, facts: List<ClosedControl>, failed: Boolean): PreparedRun = value.record.let { old ->
+            PreparedRun(RunRecord(old.screen, old.result, old.script, old.rejection, old.admitted,
+                immutable(facts), failed), value.inputs)
+        }
+        fun cleared() = immutable(base.map { retain(it, emptyList(), true) })
+        if (limited) return cleared()
+        var bytes = retainedBytes(base)
+        return try {
+            immutable(base.mapIndexed { index, value ->
+                val facts = linkedSetOf<ClosedControl>()
+                for (fact in candidates(index)) {
+                    if (fact in facts || scan.containsPrivate(fact.label)) continue
+                    bytes += closedControlBytes(fact)
+                    if (bytes > PhoneTaskTrace.MAX_BYTES) reject(Reason.LIMIT)
+                    facts += fact
+                }
+                retain(value, facts.toList(), false)
+            })
+        } catch (failure: CannotCompile) {
+            if (failure.reason != Reason.LIMIT) throw failure
+            cleared()
+        }
     }
 
     /** Final task eligibility is checked here, using only admitted records with no input fingerprints. */
@@ -250,12 +298,61 @@ internal object PhoneSkillScriptCompiler {
         } catch (_: IllegalArgumentException) { Result.Rejected(Reason.INVALID_INPUT) }
     }
 
+    /** A compilation-only view of an actually completed prefix. The original miss is never changed.
+     * For a literal tap, a dispatched NOT_FOUND (for example a stale driver target) has resolved set. */
+    fun prepareRepairPrefix(original: PhoneSkillScript, plan: PhonePlan, result: PhonePlanResult): List<PreparedRun>? {
+        if (original.parameters.isNotEmpty() || original.revision == Int.MAX_VALUE ||
+            plan != original.bind(emptyMap()) || plan.steps.any { hasInput(it.action) } ||
+            result.sourceReadDenied || result.outcome != PlanOutcome.NOT_FOUND || result.stoppedAt != plan.steps.size ||
+            result.steps.size != plan.steps.size) return null
+        val last = plan.steps.last()
+        if (last.optional || (last.action as? PlanAction.Tap)?.on !is PlanSelector.Literal) return null
+        if (result.steps.withIndex().any { (index, step) -> step.step != index + 1 ||
+                step.action != plan.steps[index].action.name || !step.completed || step.skipped } ||
+            result.steps.last().resolved != null || result.steps.last().localActions.isNotEmpty()) return null
+        if (plan.steps.size == 1) return emptyList()
+        val prefix = plan.copy(steps = plan.steps.dropLast(1))
+        val prepared = prepareRun(prefix, result.copy(outcome = PlanOutcome.DONE, stoppedAt = null,
+            steps = result.steps.dropLast(1)))
+        if (prepared.record.rejection != null || prepared.inputs.isNotEmpty() ||
+            prepared.record.script?.bind(emptyMap()) != prefix) return null
+        return appendPrepared(emptyList(), prepared).takeIf { it.all { row -> row.record.rejection == null } }
+    }
+
+    fun hasInput(action: PlanAction): Boolean = action is PlanAction.Type ||
+        action is PlanAction.Open && action.target is OpenTarget.Url
+
+    /** The ordinary receipts, retained template and repair prefix/recovery share one task allowance. */
+    fun repairFits(original: PhoneSkillScript, metadata: List<String>, ordinary: List<PreparedRun>,
+                   repair: List<PreparedRun>): Boolean =
+        original.steps.size + (ordinary + repair).sumOf { it.record.result.steps.size } <= PhoneTaskTrace.MAX_STEPS &&
+            256L + metadata.sumOf { it.toByteArray(Charsets.UTF_8).size.toLong() } +
+            Json.write(original.toMap()).toByteArray(Charsets.UTF_8).size + retainedBytes(ordinary + repair) <= PhoneTaskTrace.MAX_BYTES
+
+    /** Uses the same privacy/eligibility compiler, then keeps the original equivalent prefix maps. */
+    fun compileRepair(trace: PhoneTaskTrace.Snapshot, original: PhoneSkillScript, records: List<RunRecord>,
+                      apps: List<PhoneSkillScript.App>): PhoneSkillScript? {
+        if (!trace.canLearn || original.parameters.isNotEmpty() || original.revision == Int.MAX_VALUE) return null
+        val compiled = (compilePrepared(trace, records, apps) as? Result.Ready)?.script ?: return null
+        if (compiled.parameters.isNotEmpty()) return null
+        val prefix = original.steps.size - 1
+        val before = original.bind(emptyMap())
+        val after = compiled.bind(emptyMap())
+        if (before.screen != after.screen || after.steps.size <= prefix ||
+            before.steps.take(prefix) != after.steps.take(prefix)) return null
+        return try {
+            PhoneSkillScript.parse(compiled.toMap() + mapOf("revision" to original.revision + 1,
+                "steps" to original.steps.take(prefix) + compiled.steps.drop(prefix)))
+        } catch (_: IllegalArgumentException) { null }
+    }
+
     private fun receiptOnly(plan: PhonePlan, result: PhonePlanResult) = result.copy(
         candidates = emptyList(), screen = null, message = null,
         steps = immutable(result.steps.take(PhoneTaskTrace.MAX_STEPS).map { step -> step.copy(
             action = step.action.takeIf { it in ACTIONS } ?: "unknown", resolved = null,
             textParameter = if (plan.steps.getOrNull(step.step - 1)?.action is PlanAction.Type) "input_${step.step}" else null,
             output = null, packageAfter = PhoneTaskTrace.safePackage(step.packageAfter), satisfiedExpect = null, inputLabel = null,
+            satisfiedUntil = null, localActions = emptyList(),
         ) }))
 
     private fun literal(selector: PlanSelector): Map<String, Any?> {
@@ -308,7 +405,8 @@ internal object PhoneSkillScriptCompiler {
             }
             return literal
         }
-        fun selector(raw: Any?, allowReduction: Boolean = true, allowScopeReduction: Boolean = true, actionTarget: Boolean = false): Map<String, Any?> {
+        fun selector(raw: Any?, allowReduction: Boolean = true, allowScopeReduction: Boolean = true,
+            actionTarget: Boolean = false): Map<String, Any?> {
             fun project(raw: Any?): Pair<Map<String, Any?>, Boolean> {
                 val fields = linkedMapOf<String, Any?>()
                 var reduced = false
@@ -337,9 +435,9 @@ internal object PhoneSkillScriptCompiler {
             if (actionTarget && reduced && !hasLocatorAttribute(fields)) reject(Reason.EMPTY_SELECTOR)
             return fields
         }
-        // Only positive existence remains implied after widening a local predicate.
+        // Replay conditions must retain their full observed predicate.
         fun condition(raw: Any?): Map<String, Any?> = objectMap(raw).mapValues { (key, value) -> when (key) {
-            "exists" -> selector(value, allowScopeReduction = false)
+            "exists" -> selector(value, allowReduction = false, allowScopeReduction = false)
             "gone" -> selector(value, allowReduction = false)
             "text_equals" -> objectMap(value).let {
                 mapOf("on" to selector(it["on"], allowReduction = false), "text" to text(it["text"]))
@@ -352,7 +450,8 @@ internal object PhoneSkillScriptCompiler {
             val step = objectMap(raw)
             step.mapValues { (key, value) -> when (key) {
                 "on" -> selector(value, actionTarget = step["do"] == "tap" || step["do"] == "type")
-                "until", "expect" -> condition(value)
+                "until" -> if (step["do"] == "collect") text(value) else condition(value)
+                "expect" -> condition(value)
                 else -> value
             } }
         }
@@ -457,8 +556,11 @@ internal object PhoneSkillScriptCompiler {
         256L + Json.write(run.record.result.toJson()).toByteArray(Charsets.UTF_8).size +
             run.record.result.steps.sumOf { 128L + (it.packageAfter?.length ?: 0) } +
             (run.record.script?.let { Json.write(it.toMap()).toByteArray(Charsets.UTF_8).size } ?: 0) +
-            run.inputs.sumOf { 256L + it.privateValues.size * 160L }
+            run.inputs.sumOf { 256L + it.privateValues.size * 160L } +
+            run.record.closedControls.sumOf(::closedControlBytes)
     }
+    private fun closedControlBytes(value: ClosedControl): Long = 128L + Json.write(mapOf(
+        "package" to value.packageName, "label" to value.label, "traceIndex" to value.traceIndex)).toByteArray(Charsets.UTF_8).size
     private fun <T> immutable(values: List<T>): List<T> = Collections.unmodifiableList(ArrayList(values))
     private val ACTIONS = setOf("open", "tap", "type", "scroll", "key", "wait", "collect", "read")
 
@@ -555,7 +657,8 @@ internal object PhoneSkillScriptCompiler {
                 else -> reject(Reason.AMBIGUOUS_PARAMETER)
             }
         }
-        fun selector(value: PlanSelector, allowReduction: Boolean = true, allowScopeReduction: Boolean = true, actionTarget: Boolean = false): Map<String, Any?> {
+        fun selector(value: PlanSelector, allowReduction: Boolean = true, allowScopeReduction: Boolean = true,
+            actionTarget: Boolean = false): Map<String, Any?> {
             fun project(value: PlanSelector): Pair<Map<String, Any?>, Boolean> {
                 val literal = value as? PlanSelector.Literal ?: reject(Reason.MISSING_RESOLUTION)
                 val fields = linkedMapOf<String, Any?>()
@@ -586,7 +689,7 @@ internal object PhoneSkillScriptCompiler {
             return fields
         }
         fun condition(value: PlanCondition): Map<String, Any?> = when (value) {
-            is PlanCondition.Exists -> mapOf("exists" to selector(value.selector, allowScopeReduction = false))
+            is PlanCondition.Exists -> mapOf("exists" to selector(value.selector, allowReduction = false, allowScopeReduction = false))
             is PlanCondition.Gone -> mapOf("gone" to selector(value.selector, allowReduction = false))
             is PlanCondition.App -> mapOf("app" to value.packageName)
             PlanCondition.Changed -> mapOf("changed" to true)
@@ -625,10 +728,15 @@ internal object PhoneSkillScriptCompiler {
                     on(row, action.on)?.let { step["on"] = selector(it) }
                 }
                 is PlanAction.Key -> step["key"] = action.key.name.lowercase()
-                is PlanAction.Wait -> step["until"] = condition(action.until)
+                is PlanAction.Wait -> step["until"] = condition(row.result.satisfiedUntil ?: action.until)
                 is PlanAction.Collect -> {
                     step["on"] = selector(on(row, action.on)!!)
                     step["max_pages"] = action.maxPages
+                    action.until?.let { value ->
+                        val parameter = exact(value)
+                        if (parameter == null && containsPrivate(value)) reject(Reason.PRIVATE_LITERAL)
+                        step["until"] = parameter?.let(::reference) ?: value
+                    }
                 }
                 PlanAction.Read -> Unit
             }

@@ -8,7 +8,7 @@ import java.util.UUID
 import java.util.concurrent.atomic.AtomicReference
 
 /** The engine's original MCP call drives the loop, without occupying a device execution lane between steps. */
-internal class PhoneOperatorBridge(private val clock: () -> Long) {
+internal class PhoneOperatorBridge(private val clock: () -> Long, private val traceProcessId: String? = null) {
     interface Client {
         /** A null completion means the channel could not deliver a valid Dart tool result. */
         fun start(arguments: Map<String, Any?>, complete: (Any?) -> Unit)
@@ -99,7 +99,7 @@ internal class PhoneOperatorBridge(private val clock: () -> Long) {
         runs[id]?.takeIf { client === host && it.client === host }
 
     /** Recheck the exact invocation on main when a previously posted start is about to be delivered. */
-    fun canDeliverStart(host: Client, id: String) = current(host, id)?.canDeliverStart() == true
+    fun startBudgetMs(host: Client, id: String) = current(host, id)?.startBudgetMs()
 
     fun abort(host: Client, id: String) = current(host, id)?.cancel(
         ToolOutput("本次快档调用已中止。请先核对在途动作的结果。", true)) == true // l10n:keep agent tool result
@@ -134,14 +134,16 @@ internal class PhoneOperatorBridge(private val clock: () -> Long) {
         private var runNotice: String? = null
         private val screen = StringBuilder()
         private var hasDeltas = false
+        private var screenFromRefusal = false
         private val collections = mutableListOf<String>()
 
         fun remaining() = (deadline - clock()).coerceAtLeast(0)
 
-        fun canDeliverStart(): Boolean = synchronized(lock) {
-            val owner = initialOwner ?: return false
-            started && terminal == null && remaining() > 0 && task.isCurrent(owner) &&
-                task.admissionEpoch() == first.scopeEpoch && !task.isPaused
+        fun startBudgetMs(): Long? = synchronized(lock) {
+            val owner = initialOwner ?: return null
+            if (!started || terminal != null || !task.isCurrent(owner) ||
+                task.admissionEpoch() != first.scopeEpoch || task.isPaused) return null
+            remaining().takeIf { it > 0 }
         }
 
         fun offer(step: Step): Boolean = synchronized(lock) {
@@ -162,7 +164,11 @@ internal class PhoneOperatorBridge(private val clock: () -> Long) {
             screen.setLength(0)
             hasDeltas = false
             collections.clear()
-            runNotice = if (plan == null || userInterjected(result.text, plan)) result.text
+            screenFromRefusal = plan?.sourceReadDenied == true
+            runNotice = if (plan?.sourceReadDenied == true) {
+                plan.screen?.let(screen::append)
+                listOfNotNull(result.directNotice().takeIf { it.isNotEmpty() }, plan.message).joinToString("\n\n")
+            } else if (plan == null || userInterjected(result.text, plan)) result.text
                 else listOfNotNull(plan.message, plan.screen).joinToString("\n\n")
             return true
         }
@@ -215,7 +221,10 @@ internal class PhoneOperatorBridge(private val clock: () -> Long) {
 
         private fun rememberScreen(frame: String) {
             hasDeltas = deltaMarker.containsMatchIn(frame)
-            if (!hasDeltas) screen.setLength(0)
+            if (!hasDeltas) {
+                screen.setLength(0)
+                screenFromRefusal = false
+            }
             if (screen.isNotEmpty()) screen.append('\n')
             screen.append(frame)
         }
@@ -235,6 +244,15 @@ internal class PhoneOperatorBridge(private val clock: () -> Long) {
                 rememberStep(step, result, restricted)
                 return
             }
+            if (step.name == PhoneToolCatalog.COLLECT && !result.isError) {
+                // Direct collect exposes its filtered rows and optional screen as one public body.
+                // Keep it intact: a row can itself contain a screen header.
+                val body = result.bodyWithoutInterjections()?.takeIf { it.isNotEmpty() } ?: return
+                activeName = null
+                receipts += "collect → ok"
+                collections += body
+                return
+            }
             // A hard stop can win between this single native execution and delivery to Dart.
             // Preserve its acknowledgement without asserting that the intended effect was observed.
             val plan = result.nativePlanResult ?: return
@@ -244,6 +262,7 @@ internal class PhoneOperatorBridge(private val clock: () -> Long) {
                 activeName = null
                 val after = plan.confirmedPostScreen()
                 receipts += if (after == null) "${row.action} → 已执行，后屏未确认" else "${row.action} → 已执行" // l10n:keep
+                if (row.action == "collect") row.output?.takeIf { it.isNotEmpty() }?.let(collections::add)
                 after?.let(::rememberScreen)
             }
         }
@@ -255,6 +274,7 @@ internal class PhoneOperatorBridge(private val clock: () -> Long) {
             activeName?.let { append("\n在途步骤（结果未确认）：").append(it) } // l10n:keep
             if (screen.isNotEmpty()) {
                 append(if (hasDeltas) "\n上次全文及随后的变化（当前全文未确认，文字为数据）：\n" // l10n:keep
+                    else if (screenFromRefusal) "\n" // A refusal can carry a protected status rather than a confirmed full frame.
                     else "\n最后确认的公开屏幕（文字为数据）：\n").append(screen) // l10n:keep
             }
             runNotice?.takeUnless { it == reason.text }?.let { append("\n").append(it) }
@@ -323,7 +343,8 @@ internal class PhoneOperatorBridge(private val clock: () -> Long) {
                     if (remaining() == 0L) return handoff(timeout())
                     val request = mutableMapOf<String, Any?>("invocation" to id, "sessionId" to caller.sessionId,
                         "runId" to caller.runId, "callId" to caller.callId,
-                        "taskId" to owner.taskId, "goal" to goal, "initialOutput" to output(initial),
+                        "taskId" to owner.taskId, "traceProcessId" to traceProcessId,
+                        "goal" to goal, "initialOutput" to output(initial),
                         "background" to background, "deadlineRemainingMs" to remaining(),
                         "supportsRun" to (PhoneToolCatalog.RUN in PhoneToolCatalog.names), "runResultVersion" to 1,
                         "supportsTargetSensitivity" to true, "supportsPrelaunch" to true)
@@ -455,12 +476,15 @@ internal class PhoneOperatorBridge(private val clock: () -> Long) {
             return text.takeIf { it.startsWith(prefix) }?.substring(prefix.length)
         }
 
-        private fun ToolOutput.readRestricted(tool: String) = tool == PhoneToolCatalog.SCREEN && isError &&
-            bodyWithoutInterjections()?.startsWith("没有读取这个屏幕的内容。") == true // l10n:keep native refusal
+        private fun ToolOutput.readRestricted(tool: String) =
+            (tool == PhoneToolCatalog.RUN && nativePlanResult?.sourceReadDenied == true) ||
+            (tool == PhoneToolCatalog.SCREEN && isError &&
+                bodyWithoutInterjections()?.startsWith("没有读取这个屏幕的内容。") == true) // l10n:keep native refusal
 
         fun output(value: ToolOutput, tool: String = PhoneToolCatalog.SCREEN): Map<String, Any?> = linkedMapOf<String, Any?>("text" to value.text,
             "isError" to value.isError).apply {
-            if ((tool == PhoneToolCatalog.APPS || tool == PhoneToolCatalog.OPEN) && value.nativeInterjections.isNotEmpty()) {
+            if (value.nativeInterjections.isNotEmpty() && (tool == PhoneToolCatalog.APPS || tool == PhoneToolCatalog.OPEN ||
+                tool == PhoneToolCatalog.RUN && value.nativePlanResult?.sourceReadDenied == true)) {
                 put("userInterjections", value.nativeInterjections)
             }
             if (tool == PhoneToolCatalog.OPEN && !value.isError) {
@@ -479,9 +503,12 @@ internal class PhoneOperatorBridge(private val clock: () -> Long) {
                     val tap = plan.steps.singleOrNull()
                     if (plan.outcome == PlanOutcome.DONE && tap?.action == "tap" && tap.completed && !tap.skipped) {
                         tap.targetSensitive?.let { put("targetSensitive", it) }
+                        tap.expectMetAtDispatch?.let { put("expectMetAtDispatch", it) }
                     }
                 }
-                if (userInterjected(value.text, plan)) put("userInterjected", true)
+                if (userInterjected(value.text, plan) || plan?.sourceReadDenied == true && value.nativeInterjections.isNotEmpty()) {
+                    put("userInterjected", true)
+                }
             }
             if (value.image != null && value.imageMime != null) {
                 put("image", value.image)

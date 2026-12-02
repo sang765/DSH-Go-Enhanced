@@ -22,6 +22,7 @@ class PhoneOperatorToolOutput {
     this.readRestricted = false,
     this.screenBodyOffset,
     this.targetSensitive,
+    this.expectMetAtDispatch,
   });
   final String text;
   final bool isError;
@@ -29,7 +30,7 @@ class PhoneOperatorToolOutput {
   final String? imageMime, openedPackage;
   final Map<Object?, Object?>? planResult;
   final bool userInterjected, postScreenConfirmed, readRestricted;
-  final bool? targetSensitive;
+  final bool? targetSensitive, expectMetAtDispatch;
   final List<String> userInterjections;
   String get directNotice => userInterjections.map((text) => '用户插话：「$text」').join('\n\n'); // l10n:keep native receipt
   final int? screenBodyOffset;
@@ -79,19 +80,20 @@ class PhoneOperatorLegacy {
       );
     }
     final notice = output.userInterjected || output.text.startsWith('用户插话：「');
-    // A queued multiline user message (or driver error) can itself contain a complete-looking screen.
-    final frame = notice || output.isError ? null : _Frame.parse(output.text, fromRead: true);
+    final body = output.text.substring(output.screenBodyOffset ?? 0);
+    // A quoted refusal can appear inside a real interjection on an ordinary failed read.
+    final restricted = output.readRestricted || !output.isError && _protectedScreen(body);
+    // Only the native offset separates a queued message from this public read.
+    final frame = output.isError || notice && (output.screenBodyOffset == null || restricted)
+        ? null
+        : _Frame.parse(notice ? body : output.text, fromRead: true);
     final sameRoute = frame != null && frame.id.startsWith('b') == background;
     final observed = sameRoute ? frame : PhoneOperatorScreen('');
-    // A quoted refusal can appear inside a real interjection on an ordinary failed read.
-    final restricted =
-        output.readRestricted ||
-        !output.isError && _protectedScreen(output.text.substring(output.screenBodyOffset ?? 0));
     if (notice || output.isError || restricted) {
       return (
         observation: PhoneOperatorStepResult(
           PhoneOperatorOutcome.stopped,
-          !restricted && frame == null ? current : observed,
+          !restricted && !sameRoute ? current : observed,
           detail: output.text,
           withholdCollected: restricted,
         ),
@@ -330,7 +332,7 @@ class PhoneOperatorLegacy {
           if (step.action != 'open') 'screen': before.id,
           if (target != null) (step.action == 'collect' ? 'list' : 'id'): target.id,
           if (step.action == 'open' && background && json.containsKey('app')) 'background': true,
-          for (final key in const ['app', 'url', 'text', 'submit', 'long', 'key', 'max_pages'])
+          for (final key in const ['app', 'url', 'text', 'submit', 'long', 'key', 'max_pages', 'until'])
             if (json.containsKey(key)) key: json[key],
           if (json.containsKey('dir')) 'direction': json['dir'],
         };

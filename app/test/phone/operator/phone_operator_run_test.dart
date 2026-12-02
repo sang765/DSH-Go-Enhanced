@@ -21,6 +21,7 @@ PhoneOperatorToolOutput result(
   String? data,
   bool interjected = false,
   bool postScreenConfirmed = true,
+  bool? expectMetAtDispatch,
   String raw = 'opaque public wrapper',
   List<Map<String, Object?>>? rows,
   List<Map<String, Object?>> candidates = const [],
@@ -29,6 +30,7 @@ PhoneOperatorToolOutput result(
   isError: outcome != 'done',
   userInterjected: interjected,
   postScreenConfirmed: postScreenConfirmed,
+  expectMetAtDispatch: expectMetAtDispatch,
   planResult: {
     'outcome': outcome,
     'stopped_at': outcome == 'done' ? null : 1,
@@ -44,6 +46,149 @@ PhoneOperatorToolOutput result(
 PhoneOperatorStep step(Map<String, Object?> json) =>
     PhoneOperatorCommand.parse(json, background: null) as PhoneOperatorStep;
 void main() {
+  test('an expectation already met at dispatch cannot confirm the effect of a risky tap', () async {
+    for (final fact in [true, false, null]) {
+      for (final markerAppears in [true, false]) {
+        final calls = <String>[];
+        final adapter = PhoneOperatorLegacy(
+          supportsRun: true,
+          call: (name, args) async {
+            final command = (args['steps'] as List).single as Map;
+            calls.add(command['do'] as String);
+            return result(command['do'] as String, markerAppears ? end : start, expectMetAtDispatch: fact);
+          },
+        );
+        final r = await runPhoneOperator(
+          goal: 'Send once',
+          maxSteps: 3,
+          timeBudget: const Duration(seconds: 5),
+          initialScreen: PhoneOperatorScreen(start),
+          cancellation: PhoneOperatorCancellation(),
+          request: (_, _, _) => Stream.value(
+            '{"do":"tap","on":{"text":"Send"},"expect":{"exists":{"text":"Completed"}}}\n'
+            '{"do":"read"}\n{"done":true,"evidence":["[1] 文本 Completed"]}\n',
+          ),
+          execute: adapter.execute,
+        );
+        final done = fact != true && markerAppears;
+        expect(r.completed, done);
+        expect(calls, done ? ['tap', 'read'] : ['tap']);
+        if (fact == true) {
+          expect(r.confirmedActions, ['tap']);
+          expect(r.steps.single, contains('acknowledged'));
+          expect(r.message, contains('勿重试'));
+        }
+      }
+    }
+  });
+  test('a source-restricted native receipt replaces prior observations before replanning or stopping', () async {
+    for (final mode in ['retry', 'cancel', 'notice', 'budget', 'ordinary-denial']) {
+      final stopped = mode == 'cancel' || mode == 'notice';
+      final parent = PhoneOperatorCancellation();
+      final calls = <String>[];
+      final inputs = <String>[];
+      final old = page('s2', '列表 [1] Sample A · 可下滑', 1);
+      final adapter = PhoneOperatorLegacy(
+        supportsRun: true,
+        call: (name, _) async {
+          calls.add(name);
+          if (calls.length == 1) return result('collect', old, data: 'sample row');
+          if (mode == 'cancel') parent.cancel();
+          final ordinary = mode == 'ordinary-denial';
+          final typed = result(
+            'collect',
+            stopped ? null : end,
+            outcome: stopped
+                ? 'stopped'
+                : ordinary
+                ? 'denied'
+                : 'expect_failed',
+          );
+          return PhoneOperatorToolOutput(
+            typed.text,
+            isError: true,
+            readRestricted: !ordinary,
+            planResult: typed.planResult,
+            userInterjected: mode == 'notice',
+            userInterjections: mode == 'notice' ? ['换一个目标'] : [],
+          );
+        },
+      );
+      final r = await runPhoneOperator(
+        goal: 'read the list',
+        cancellation: parent,
+        initialScreen: PhoneOperatorScreen(old.replaceFirst('s2', 's1')),
+        maxSteps: mode == 'budget' ? 2 : 4,
+        timeBudget: const Duration(seconds: 2),
+        execute: adapter.execute,
+        request: (_, input, _) {
+          inputs.add(input);
+          return Stream.value(
+            inputs.length == 1
+                ? '{"do":"collect","on":{"text":"Sample A"}}\n{"do":"collect","on":{"text":"Sample A"},"expect":{"exists":{"text":"Later"}}}\n{"do":"key","key":"home"}\n'
+                : mode == 'budget'
+                ? '{"do":"key","key":"home"}\n'
+                : '{"handoff":"finished inspection"}\n',
+          );
+        },
+      );
+      expect(calls, ['run', 'run']);
+      expect(r.completed, false);
+      expect(r.confirmedActions, ['collect']);
+      expect(r.collected, isEmpty);
+      expect(r.screen.text, stopped ? '' : end);
+      expect(r.steps, hasLength(2));
+      if (mode == 'ordinary-denial') {
+        expect(r.steps.first, contains('Sample A'));
+        expect(inputs, hasLength(1));
+        continue;
+      }
+      expect(r.steps.first, 'collect → done');
+      expect(r.message, isNot(contains('Sample A')));
+      if (mode == 'budget') expect(r.reason, contains('步数预算已用完'));
+      if (mode == 'notice') expect(r.reason, contains('换一个目标'));
+      expect(r.message, isNot(contains('sample row')));
+      expect(inputs, hasLength(stopped ? 1 : 2));
+      if (!stopped) {
+        final sent = jsonDecode(inputs.last);
+        expect(sent['screens'], [end]);
+        expect(inputs.last, isNot(contains('Sample A')));
+        expect(sent.containsKey('collected_data'), false);
+      }
+    }
+  });
+
+  test('passes the literal collection stop text and page cap to either native tool', () async {
+    const on = {'role': 'list'};
+    const receipt = '收集到 1 条（翻了 1 页，停下原因：untilMatched）：\n1. Page 3 item 4';
+    for (final typed in [false, true]) {
+      for (final until in [null, '', ' Page 3 item 4 ']) {
+        final command = {'do': 'collect', 'on': on, 'max_pages': 5, 'until': ?until};
+        final calls = <(String, Map<String, Object?>)>[];
+        final adapter = PhoneOperatorLegacy(
+          supportsRun: typed,
+          call: (name, args) async {
+            calls.add((name, args));
+            return typed ? result('collect', detail, data: receipt) : PhoneOperatorToolOutput('$receipt\n\n$detail');
+          },
+        );
+        final reply = await adapter.execute(step(command), PhoneOperatorScreen(start), PhoneOperatorCancellation());
+        expect(reply.outcome, PhoneOperatorOutcome.done);
+        expect(reply.data, receipt);
+        expect(calls.map((c) => c.$1), [typed ? 'run' : 'collect']);
+        expect(
+          calls.single.$2,
+          typed
+              ? {
+                  'screen': 'main',
+                  'steps': [command],
+                }
+              : {'screen': 's1', 'list': 3, 'max_pages': 5, 'until': ?until},
+        );
+      }
+    }
+  });
+
   test('stopped writes retain the last observation when native cannot attest a post-screen', () async {
     for (final interjected in [false, true]) {
       for (final (confirmed, retained) in [(false, null), (false, detail), (true, detail)]) {
@@ -346,11 +491,17 @@ void main() {
       },
     );
     stream.add('{"do":"tap","on":{"screen":"s1","id":1},"expect":{"exists":{"text":"Detail"}}}\n');
-    await first.future;
+    await Future.any<void>([
+      first.future,
+      future.then<void>((r) => fail('Operator exited before first tap: ${r.reason}')),
+    ]);
     expect(requests, 1);
     expect(stream.isClosed, false);
     stream.add('{"do":"tap","on":{"view_id":"some:id/next"},"expect":{"exists":{"text":"Completed"}}}\n');
-    await second.future;
+    await Future.any<void>([
+      second.future,
+      future.then<void>((r) => fail('Operator exited before second tap: ${r.reason}')),
+    ]);
     stream.add('{"done":true,"evidence":["[1] 文本 Completed"]}\n');
     await stream.close();
     final r = await future;
@@ -639,6 +790,37 @@ void main() {
       expect(calls, ['run', 'screen']);
     },
   );
+
+  test('a confirmed tap remains in history when its passive post-read fails', () async {
+    final calls = <String>[];
+    final adapter = PhoneOperatorLegacy(
+      supportsRun: true,
+      call: (name, _) async {
+        calls.add(name);
+        if (name == 'run') return result('tap', start, postScreenConfirmed: false, resolved: {'text': 'Next'});
+        throw StateError('read unavailable');
+      },
+    );
+    late PhoneOperatorStepResult observed;
+    final r = await runPhoneOperator(
+      goal: 'open details',
+      initialScreen: PhoneOperatorScreen(start),
+      cancellation: PhoneOperatorCancellation(),
+      timeBudget: const Duration(seconds: 1),
+      maxSteps: 4,
+      request: (_, _, _) => Stream.value('{"do":"tap","on":{"text":"Next"}}\n{"do":"key","key":"back"}\n'),
+      execute: (step, current, cancellation) async {
+        observed = await adapter.execute(step, current, cancellation);
+        return observed;
+      },
+    );
+    expect(calls, ['run', 'screen']);
+    expect(r.completed, isFalse);
+    expect(observed.outcome, PhoneOperatorOutcome.unknown);
+    expect(observed.detail, contains('勿重试'));
+    expect(observed.actionConfirmed, isTrue);
+    expect(r.confirmedActions, ['tap']);
+  });
 
   test('failed passive read returns its input snapshot and the actual digest as handoff data only', () async {
     final delta = "屏幕 s2 · 商店 · 竖屏 · 键盘收起 · 共 3 项\n  [1] 按钮 Changed\n（只列变化：其余 2 项与 s1 相同，编号不变）";

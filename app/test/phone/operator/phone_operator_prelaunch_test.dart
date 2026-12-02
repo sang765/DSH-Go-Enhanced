@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:dsh_app/phone/operator/phone_operator_context.dart';
 import 'package:dsh_app/phone/operator/phone_operator_legacy.dart';
 import 'package:dsh_app/phone/operator/phone_operator_loop.dart';
+import 'package:dsh_app/phone/operator/phone_operator_plan.dart';
 import 'package:dsh_app/phone/operator/phone_operator_prelaunch.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -88,6 +89,46 @@ class Fixture {
 }
 
 void main() {
+  for (final afterFirst in [false, true]) {
+    test(
+      'prelaunch cancellation closes a silent stream ${afterFirst ? 'between commands' : 'before its first command'}',
+      () async {
+        var sourceCancellations = 0;
+        final source = StreamController<PhoneOperatorCommand>(
+          onCancel: () {
+            sourceCancellations++;
+          },
+        );
+        final round = PhoneOperatorCancellation();
+        final recorded = Completer<void>();
+        final launch = PhoneOperatorPrelaunch((
+          label: 'Maps',
+          package: 'org.dsh.maps',
+        ), () async => PhoneOperatorStepResult(PhoneOperatorOutcome.done, PhoneOperatorScreen(after)));
+        final guarded = StreamIterator(launch.guard(source.stream, round, (_) => recorded.complete()));
+        launch.modelSent();
+        try {
+          var pending = guarded.moveNext();
+          await recorded.future;
+          if (afterFirst) {
+            source.add(PhoneOperatorCommand.parse({'do': 'key', 'key': 'back'}));
+            expect(await pending, isTrue);
+            expect(guarded.current, isA<PhoneOperatorStep>());
+            pending = guarded.moveNext();
+          }
+          await Future<void>.delayed(Duration.zero);
+          round.cancel();
+          await Future<void>.delayed(Duration.zero);
+          expect(sourceCancellations, 1);
+          expect(await pending, isFalse);
+        } finally {
+          await source.close();
+          await guarded.cancel();
+        }
+      },
+    );
+  }
+
   test('a failed pre-open stream cannot replace an attested canvas observation', () async {
     const canvas = '屏幕 s2 · 画布 · 竖屏 · 键盘收起 · 共 0 项\n（没有可读的元素）';
     final f = Fixture();
@@ -206,6 +247,7 @@ void main() {
     expect(phoneLaunchApp('Search for "微信" in "Maps"', listing)?.package, 'org.dsh.maps');
     const overlap = '共 2 个应用（名称 · 包名）：\nMaps · org.short\nMaps and search for cafes · org.long';
     expect(phoneLaunchApp('Open "Maps and search for cafes"', overlap)?.package, 'org.long');
+    expect(phoneLaunchApp('Open "Next Week"', '共 1 个应用（名称 · 包名）：\nNext Week · org.calendar')?.package, 'org.calendar');
   });
 
   test('complete installation list plus literal unique positive target', () {
@@ -237,6 +279,10 @@ void main() {
     for (final goal in [
       'Open Maps to search for cafés later',
       'Open Maps to search for cafés tomorrow',
+      'Open Maps to search for cafés next week',
+      'Open Maps to search for cafés _next week_',
+      'Open Maps to search for cafés __NEXT WEEK__',
+      '打开微信搜索咖啡 下周执行',
       '打开微信搜索咖啡（稍后）',
       '打开微信搜索咖啡（晚点）',
       'Open Maps to search for cafés (wait for my go-ahead to open Maps)',
@@ -246,6 +292,11 @@ void main() {
     }
     for (final goal in [
       'Open Maps to search for "later"',
+      'Open Maps to search for "next week"',
+      'Open Maps to search for "_next week_"',
+      'Open Maps to search for authors of _next weekend_',
+      'Open Maps to search for tag foo_next week_bar',
+      '打开微信搜索“下周”',
       '打开微信搜索“稍后”',
       'Open Maps to search for "cafés (wait for my go-ahead to open Maps)"',
       '打开 Maps 搜索“咖啡（收到我的许可才开始操作）”',
@@ -266,7 +317,10 @@ void main() {
       await Future<void>.delayed(Duration.zero);
       expect(f.calls, ['open']);
       f.release.complete(const PhoneOperatorToolOutput(after, openedPackage: 'com.tencent.mm'));
-      await f.tapped.future;
+      await Future.any<void>([
+        f.tapped.future,
+        future.then<void>((r) => fail('Operator exited before tap: ${r.reason}')),
+      ]);
       expect(f.calls, ['open', 'run']);
       expect(f.server.isClosed, isFalse);
       f.server.add('{"done":true,"evidence":["[1] 文本 已到达"]}\n');

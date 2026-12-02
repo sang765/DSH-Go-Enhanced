@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:dsh_app/phone/operator/phone_operator_context.dart';
 import 'package:dsh_app/phone/operator/phone_operator_legacy.dart';
@@ -8,6 +9,8 @@ import 'package:dsh_app/phone/operator/phone_operator_plan.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 String page(String id, String rows, int count) => '屏幕 $id · 商店 · 竖屏 · 键盘收起 · 共 $count 项\n中部\n$rows';
+String markedPage(String id, String rows, int count) =>
+    '屏幕 $id·Example·竖屏·键盘收起·共 $count 项（歧义原文加引号）\n顶部\n$rows';
 final cart = page('s1', '  [1] 输入框 搜索 "耳机" 已聚焦\n  +[2] 标签 综合 · 已选   [3] 标签 销量\n列表 [4] 可上下滑\n  ⚠[5] 按钮 发送', 5);
 final updated = page('s2', '  [1] 文本 搜索结果', 1);
 
@@ -38,6 +41,341 @@ class Harness {
 }
 
 void main() {
+  test('marked literal state and role prefixes select their own native ids', () async {
+    for (final (left, leftName, right, rightName) in [
+      ('[1] 按钮 "Draft · 已选"', 'Draft · 已选', '[2] 按钮 Draft · 已选', 'Draft'),
+      ('[1] "按钮 Draft"', '按钮 Draft', '[2] 按钮 Draft', 'Draft'),
+    ]) {
+      final both = markedPage('s1', '$left\n$right', 2);
+      for (final (name, id) in [(leftName, 1), (rightName, 2)]) {
+        final h = Harness([PhoneOperatorToolOutput(updated)]);
+        final result = await h.run(jsonEncode({'do': 'tap', 'on': {'text': name}}), both);
+        expect(result.outcome, PhoneOperatorOutcome.done);
+        expect(h.calls.single.$1, 'tap');
+        expect(h.calls.single.$2, {'screen': 's1', 'id': id});
+      }
+      for (final (row, otherName) in [(left, rightName), (right.replaceFirst('[2]', '[1]'), leftName)]) {
+        final h = Harness();
+        final result = await h.run(jsonEncode({'do': 'tap', 'on': {'text': otherName}}), markedPage('s1', row, 1));
+        expect(result.outcome, PhoneOperatorOutcome.notFound);
+        expect(h.calls, isEmpty);
+      }
+    }
+  });
+
+  test('marked input names do not turn literal quotes or focus words into values', () async {
+    const literal = r'[1] 输入框 "Search \"alpha\" 已聚焦"';
+    const value = '[2] 输入框 Search = "alpha" · 已聚焦';
+    final both = markedPage('s1', '$literal\n$value', 2);
+    for (final (name, id) in [('Search "alpha" 已聚焦', 1), ('Search', 2)]) {
+      final h = Harness([PhoneOperatorToolOutput(updated)]);
+      expect((await h.run(jsonEncode({'do': 'tap', 'on': {'text': name}}), both)).outcome, PhoneOperatorOutcome.done);
+      expect(h.calls.single.$2, {'screen': 's1', 'id': id});
+    }
+    for (final (row, otherName) in [
+      (literal, 'Search'),
+      (value.replaceFirst('[2]', '[1]'), 'Search "alpha" 已聚焦'),
+    ]) {
+      final h = Harness();
+      expect(
+        (await h.run(jsonEncode({'do': 'tap', 'on': {'text': otherName}}), markedPage('s1', row, 1))).outcome,
+        PhoneOperatorOutcome.notFound,
+      );
+      expect(h.calls, isEmpty);
+    }
+    for (final row in [literal, '[1] 输入框 Search = "literal 已聚焦"']) {
+      final h = Harness();
+      expect((await h.run('{"do":"type","text":"next"}', markedPage('s1', row, 1))).outcome, PhoneOperatorOutcome.unknown);
+      expect(h.calls, isEmpty);
+    }
+  });
+
+  test('marked focused input preserves escaped text and checks the actual decoded value', () async {
+    const text = 'said "yes"\npath\\end\u2028tail';
+    final before = markedPage('s1', '[1] 输入框 First = "old"\n[2] 输入框 Search = "old" · 已聚焦', 2);
+    final after = markedPage('s2', r'[1] 输入框 Search = "said \"yes\"\npath\\end\u2028tail" · 已聚焦', 1);
+    final h = Harness([PhoneOperatorToolOutput(after)]);
+    final result = await h.run(jsonEncode({
+      'do': 'type',
+      'text': text,
+      'expect': {'text_equals': {'on': {'text': 'Search'}, 'text': text}},
+    }), before);
+    expect(result.outcome, PhoneOperatorOutcome.done);
+    expect(h.calls.single.$1, 'type');
+    expect(h.calls.single.$2, {'screen': 's1', 'id': 2, 'text': text});
+  });
+
+  test('an empty marked input name stays distinct from a name that contains quotes', () async {
+    final unnamed = markedPage('s1', '[1] 输入框 "" = "alpha"', 1);
+    final named = markedPage('s1', r'[1] 输入框 "\"alpha\""', 1);
+    final byId = Harness([PhoneOperatorToolOutput(updated)]);
+    expect((await byId.run('{"do":"tap","on":{"screen":"s1","id":1}}', unnamed)).outcome, PhoneOperatorOutcome.done);
+    expect(byId.calls.single.$2, {'screen': 's1', 'id': 1});
+    final byName = Harness([PhoneOperatorToolOutput(updated)]);
+    expect((await byName.run(jsonEncode({'do': 'tap', 'on': {'text': '"alpha"'}}), named)).outcome, PhoneOperatorOutcome.done);
+    expect(byName.calls.single.$2['id'], 1);
+    final wrong = Harness();
+    expect((await wrong.run(jsonEncode({'do': 'tap', 'on': {'text': '"alpha"'}}), unnamed)).outcome, PhoneOperatorOutcome.notFound);
+    expect(wrong.calls, isEmpty);
+    for (final (frame, outcome) in [(unnamed, PhoneOperatorOutcome.done), (named, PhoneOperatorOutcome.unknown)]) {
+      final h = Harness([PhoneOperatorToolOutput(frame)]);
+      expect(
+        (await h.run('{"do":"read","expect":{"text_equals":{"on":{"role":"input"},"text":"alpha"}}}', frame)).outcome,
+        outcome,
+      );
+      expect(h.calls.map((call) => call.$1), ['screen']);
+    }
+  });
+
+  test('marked joined rows decode escaped spaces once without inventing a numbered target', () async {
+    final frame = markedPage('s1', r'[1] 按钮 "A \u0020 [2] B"   [2] 按钮 "\\u0020"', 2);
+    for (final (name, id) in [('A   [2] B', 1), (r'\u0020', 2)]) {
+      final h = Harness([PhoneOperatorToolOutput(updated)]);
+      expect((await h.run(jsonEncode({'do': 'tap', 'on': {'text': name}}), frame)).outcome, PhoneOperatorOutcome.done);
+      expect(h.calls.single.$2, {'screen': 's1', 'id': id});
+    }
+    final wrong = Harness();
+    expect((await wrong.run('{"do":"tap","on":{"text":"A  [2] B"}}', frame)).outcome, PhoneOperatorOutcome.notFound);
+    expect(wrong.calls, isEmpty);
+  });
+
+  test('marked detail coordinates do not consume a coordinate-shaped state description', () async {
+    for (final row in [
+      '[1] 按钮 A',
+      '[1] 按钮 A @150,125',
+      '[1] 按钮 A · @1,2',
+      '[1] 按钮 A · @1,2 @150,125',
+      '[1] 按钮 "A" · @1,2',
+      '[1] 按钮 "A" · @1,2 @150,125',
+    ]) {
+      final h = Harness([PhoneOperatorToolOutput(updated)]);
+      expect((await h.run('{"do":"tap","on":{"text":"A"}}', markedPage('s1', row, 1))).outcome, PhoneOperatorOutcome.done, reason: row);
+      expect(h.calls.single.$2, {'screen': 's1', 'id': 1});
+    }
+  });
+
+  test('malformed marked JSON or suffixes never dispatch a numbered action', () async {
+    for (final row in [
+      r'[1] 按钮 "unterminated',
+      r'[1] 按钮 "bad\q"',
+      r'[1] 按钮 "bad\u12"',
+      r'[1] 输入框 Name = "unterminated',
+      '[1] 输入框 Name = null',
+      '[1] 按钮 A = "value"',
+      '[1] 按钮 "A" junk',
+      '[1] 按钮 "A" @1,2 @3,4',
+      '[1] 按钮 "A" · ',
+      '[1] 按钮 "A" · 已选 · ',
+    ]) {
+      final h = Harness();
+      final result = await h.run('{"do":"tap","on":{"screen":"s1","id":1}}', markedPage('s1', row, 1));
+      expect(result.outcome, PhoneOperatorOutcome.unknown, reason: row);
+      expect(h.calls, isEmpty, reason: row);
+    }
+  });
+
+  test('only the terminal header marker enables label decoding', () async {
+    for (final frame in [
+      page('s1', '[1] 按钮 "Draft"', 1),
+      '屏幕 s1·（歧义原文加引号）·竖屏·键盘收起·共 1 项\n顶部\n[1] 按钮 "Draft"',
+      '${page('s1', '[1] 按钮 "Draft"', 1)}\n（歧义原文加引号）',
+    ]) {
+      final literal = Harness([PhoneOperatorToolOutput(updated)]);
+      expect((await literal.run(jsonEncode({'do': 'tap', 'on': {'text': '"Draft"'}}), frame)).outcome, PhoneOperatorOutcome.done);
+      expect(literal.calls.single.$2['id'], 1);
+      final decoded = Harness();
+      expect((await decoded.run('{"do":"tap","on":{"text":"Draft"}}', frame)).outcome, PhoneOperatorOutcome.notFound);
+      expect(decoded.calls, isEmpty);
+    }
+    final invalid = Harness();
+    final frame = markedPage('s1', '[1] 按钮 "Draft"', 1).replaceFirst('项（歧义原文加引号）', '项（歧义原文加引号） trailing');
+    expect((await invalid.run('{"do":"tap","on":{"screen":"s1","id":1}}', frame)).outcome, PhoneOperatorOutcome.unknown);
+    expect(invalid.calls, isEmpty);
+  });
+
+  test('marked role separators preserve a BOM in a native input name', () async {
+    const name = '\uFEFFA';
+    final marked = markedPage('s1', '[1] 输入框 $name', 1);
+    final h = Harness([PhoneOperatorToolOutput(updated)]);
+    expect((await h.run(jsonEncode({'do': 'tap', 'on': {'text': name}}), marked)).outcome, PhoneOperatorOutcome.done);
+    expect(h.calls.single.$2, {'screen': 's1', 'id': 1});
+    final missing = Harness();
+    expect((await missing.run('{"do":"tap","on":{"text":"A"}}', marked)).outcome, PhoneOperatorOutcome.notFound);
+    expect(missing.calls, isEmpty);
+    for (final frame in [page('s1', '[1] 输入框 $name', 1), markedPage('s1', '[1] 输入框 A', 1)]) {
+      final unchanged = Harness([PhoneOperatorToolOutput(updated)]);
+      expect((await unchanged.run('{"do":"tap","on":{"text":"A"}}', frame)).outcome, PhoneOperatorOutcome.done);
+      expect(unchanged.calls.single.$2['id'], 1);
+    }
+  });
+
+  test('a quoted input-looking label remains an ordinary roleless target', () async {
+    const name = '输入框(" · ) Draft';
+    final frame = markedPage('s1', r'[1] "输入框(\" · ) Draft"', 1);
+    final tap = Harness([PhoneOperatorToolOutput(updated)]);
+    expect((await tap.run(jsonEncode({'do': 'tap', 'on': {'text': name}}), frame)).outcome, PhoneOperatorOutcome.done);
+    expect(tap.calls.single.$2['id'], 1);
+    final type = Harness();
+    expect((await type.run('{"do":"type","text":"next"}', frame)).outcome, PhoneOperatorOutcome.unknown);
+    expect(type.calls, isEmpty);
+  });
+
+  test('marked frames retain the spaced background header and one node per line', () async {
+    const frame = '屏幕 b1 · 后台屏 · Demo · 竖屏 · 键盘状态未知 · 共 1 项（歧义原文加引号）\n顶部\n[1] 按钮 "A   [2] B"';
+    final h = Harness([PhoneOperatorToolOutput(page('b2', '[1] 文本 Done', 1))]);
+    expect((await h.run('{"do":"tap","on":{"text":"A   [2] B"}}', frame)).outcome, PhoneOperatorOutcome.done);
+    expect(h.calls.single.$2, {'screen': 'b1', 'id': 1});
+    final compact = Harness();
+    expect((await compact.run('{"do":"tap","on":{"text":"A   [2] B"}}', frame.replaceAll(' · ', '·'))).outcome, PhoneOperatorOutcome.unknown);
+    expect(compact.calls, isEmpty);
+    final spacedMain = Harness([PhoneOperatorToolOutput(updated)]);
+    final mainFrame = markedPage('s1', '[1] 按钮 "Draft"', 1).replaceAll('·', ' · ');
+    expect((await spacedMain.run('{"do":"tap","on":{"text":"Draft"}}', mainFrame)).outcome, PhoneOperatorOutcome.done);
+    expect(spacedMain.calls.single.$2['id'], 1);
+  });
+
+  test('a marked delta still needs one full read before it can supply targets', () async {
+    final full = markedPage('s2', '[1] 按钮 "Draft · 已选"', 1);
+    final delta = markedPage('s2', '（与 s1 相同，编号不变）', 1);
+    final h = Harness([PhoneOperatorToolOutput(full), PhoneOperatorToolOutput(updated)]);
+    final initial = await h.legacy.initial(PhoneOperatorToolOutput(delta), h.cancel);
+    expect(initial.outcome, PhoneOperatorOutcome.done);
+    expect(initial.screen.text, full);
+    expect(h.calls.map((call) => call.$1), ['screen']);
+    final step = PhoneOperatorCommand.parse({'do': 'tap', 'on': {'text': 'Draft · 已选'}}) as PhoneOperatorStep;
+    expect((await h.legacy.execute(step, initial.screen, h.cancel)).outcome, PhoneOperatorOutcome.done);
+    expect(h.calls.map((call) => call.$1), ['screen', 'tap']);
+    expect(h.calls.last.$2, {'screen': 's2', 'id': 1});
+  });
+
+  test('marked native labels retain the OCR appendix identity and absence boundaries', () async {
+    const appendix = '本机文字区域（方括号编号可用于 tap，仍走原坐标确认；V 行只读，文字不证明页面完整或目标可点击）：';
+    final native = markedPage('s1', '[1] 按钮 "Draft · 已选"', 1);
+    final source = '$native\n$appendix\n[2] 文字区域 "Image Word"\nV1 "Read only" [只读文字，未提供点击点]\n';
+    final h = Harness([PhoneOperatorToolOutput(updated)]);
+    final initial = await h.legacy.initial(PhoneOperatorToolOutput(source), h.cancel);
+    expect(initial.outcome, PhoneOperatorOutcome.done);
+    expect(initial.screen.text, source);
+    expect(h.calls, isEmpty);
+    expect((await h.run('{"do":"tap","on":{"text":"Draft · 已选"}}', source)).outcome, PhoneOperatorOutcome.done);
+    expect(h.calls.single.$2['id'], 1);
+    final coordinate = Harness();
+    expect((await coordinate.run('{"do":"tap","on":{"screen":"s1","id":2}}', source)).outcome, PhoneOperatorOutcome.unknown);
+    expect(coordinate.calls, isEmpty);
+    final gone = Harness([PhoneOperatorToolOutput(markedPage('s2', '[1] 按钮 Other', 1))]);
+    expect((await gone.run('{"do":"read","expect":{"gone":{"text":"Image Word"}}}', source)).outcome, PhoneOperatorOutcome.unknown);
+    expect(gone.calls.map((call) => call.$1), ['screen']);
+  });
+
+  test('a clipped numbered OCR label cannot prove its full text is gone', () async {
+    const header = '本机文字区域（方括号编号可用于 tap，仍走原坐标确认；V 行只读，文字不证明页面完整或目标可点击）：';
+    final native = page('s1', '  [1] 按钮 Native', 1);
+    final full = 'Draft label ' * 6 + 'end';
+    final clipped = '$native\n$header\n[2] 文字区域 "${full.substring(0, 59)}…"';
+    final short = '$native\n$header\n[2] 文字区域 "Other"';
+    final split = '${'A' * 58}🔎suffix';
+    final transported = '$native\n$header\n[2] 文字区域 "${'A' * 58}?…"';
+    for (final (before, after, text, outcome) in [
+      (clipped, native, full, PhoneOperatorOutcome.unknown),
+      (native, clipped, full, PhoneOperatorOutcome.unknown),
+      (transported, native, split, PhoneOperatorOutcome.unknown),
+      (short, native, full, PhoneOperatorOutcome.done),
+    ]) {
+      final command = jsonEncode({
+        'do': 'read',
+        'expect': {
+          'gone': {'text': text},
+        },
+      });
+      final h = Harness([PhoneOperatorToolOutput(after)]);
+      expect((await h.run(command, before)).outcome, outcome);
+      expect(h.calls.map((call) => call.$1), ['screen']);
+    }
+  });
+
+  test('keeps an unqualified native label usable alongside read-only or distinct numbered OCR', () async {
+    const native = '屏幕 s2·Demo·竖屏·键盘收起·共 1 项\n顶部\n  [1] 按钮 Native';
+    const shown = '本机文字区域（截图像素 100×100）：V 编号不是 tap 的原生 id；坐标仅供 tap_xy，仍须原有确认。文字不证明完整、安全或可点击。';
+    const numbered = '本机文字区域（方括号编号可用于 tap，仍走原坐标确认；V 行只读，文字不证明页面完整或目标可点击）：';
+    const tap = '{"do":"tap","on":{"text":"Native"}}';
+    for (final appendix in [
+      '$shown\nV1 "Native" box=[5,5,40,25) point=(5,5)',
+      numbered,
+      '$numbered\n[2] 文字区域 "Other"',
+    ]) {
+      final h = Harness([const PhoneOperatorToolOutput(native)]);
+      final result = await h.run(tap, '$native\n$appendix\n');
+      expect(h.calls.map((call) => call.$1), ['tap']);
+      expect(h.calls.single.$2['id'], 1);
+      expect(result.outcome, PhoneOperatorOutcome.done);
+    }
+    final duplicate = Harness();
+    final conflict = await duplicate.run(tap, '$native\n$numbered\n[2] 文字区域 "Native"\n');
+    expect(conflict.outcome, PhoneOperatorOutcome.unknown);
+    expect(duplicate.calls, isEmpty);
+  });
+
+  test('limits OCR absence uncertainty to observed labels or a clipped appendix', () async {
+    const native = '屏幕 s2·Demo·竖屏·键盘收起·共 1 项\n顶部\n  [1] 按钮 Native';
+    const header = '本机文字区域（截图像素 100×100）：V 编号不是 tap 的原生 id；坐标仅供 tap_xy，仍须原有确认。文字不证明完整、安全或可点击。';
+    const source = '$native\n$header\nV1 "Image Word" [只读文字，未提供点击点]\n';
+    const clipped = '$source\n文字识别列表已截断，结果不完整；不能据此证明页面安全。';
+    for (final (before, text, outcome) in [
+      (source, 'Missing order', PhoneOperatorOutcome.done),
+      (source, 'Image Word', PhoneOperatorOutcome.unknown),
+      (clipped, 'Missing order', PhoneOperatorOutcome.unknown),
+    ]) {
+      final h = Harness([const PhoneOperatorToolOutput(native)]);
+      final result = await h.run('{"do":"read","expect":{"gone":{"text":"$text"}}}', before);
+      expect(result.outcome, outcome);
+      expect(h.calls.map((call) => call.$1), ['screen']);
+    }
+  });
+
+  test('reads the separate OCR appendix without acquiring native identities or proving absence', () async {
+    const marker = '本机文字区域（方括号编号可用于 tap，仍走原坐标确认；V 行只读，文字不证明页面完整或目标可点击）：';
+    const native = '屏幕 s2·Demo·竖屏·键盘收起·共 1 项\n顶部\n  [1] 按钮 Native';
+    const row = '[2] 文字区域 "OCR   [7] text" ⚠';
+    const source = '$native\n$marker\n$row\nV2 "Only text" [只读文字，未提供点击点]\n';
+    final h = Harness();
+    final initial = await h.legacy.initial(const PhoneOperatorToolOutput(source), h.cancel);
+    expect(initial.outcome, PhoneOperatorOutcome.done);
+    expect(initial.screen.text, source);
+    for (final on in [
+      {'id': 2, 'screen': 's2'},
+      {'text': 'OCR   [7] text'},
+    ]) {
+      final step = PhoneOperatorCommand.parse({'do': 'tap', 'on': on, 'optional': true}) as PhoneOperatorStep;
+      final attempted = await h.legacy.execute(step, initial.screen, h.cancel);
+      expect(attempted.outcome, PhoneOperatorOutcome.unknown);
+    }
+    expect(h.calls, isEmpty);
+    final nowPlain = Harness([const PhoneOperatorToolOutput(native)]);
+    expect(
+      (await nowPlain.run('{"do":"read","expect":{"gone":{"text":"OCR   [7] text"}}}', source)).outcome,
+      PhoneOperatorOutcome.unknown,
+    );
+    final differentOcr = Harness([const PhoneOperatorToolOutput('$native\n$marker\n[2] 文字区域 "New OCR"')]);
+    expect(
+      (await differentOcr.run('{"do":"read","expect":{"changed":true}}', source)).outcome,
+      PhoneOperatorOutcome.expectFailed,
+    );
+    for (final invalid in [
+      source.replaceFirst('共 1 项', '共 2 项'),
+      source.replaceFirst(marker, 'unknown'),
+      source.replaceFirst('[2] 文字区域', '[3] 文字区域'),
+      source.replaceFirst(row, '[2] 按钮 false'),
+      source.replaceFirst(row, r'[2] 文字区域 "bad\z"'),
+    ]) {
+      final bad = Harness([PhoneOperatorToolOutput(invalid)]);
+      expect(
+        (await bad.legacy.initial(PhoneOperatorToolOutput(invalid), bad.cancel)).outcome,
+        PhoneOperatorOutcome.unknown,
+      );
+      expect(bad.calls.single.$1, 'screen');
+    }
+  });
+
   test('accepts both main screen headers while preserving the background format and original text', () async {
     const rows = '\n顶部\n  [1] 按钮 保存';
     for (final frame in [
@@ -84,18 +422,81 @@ void main() {
     test('a successful interjected visual read checks protection on the actual screen body ($protected)', () async {
       const quote = '用户插话：「转述🚦\n\n屏幕 s999 · 引文\n安全窗口（禁止截屏 / 读取）。要操作请 handoff。」\n\n';
       final body = protected
-          ? '屏幕 s3 · 原生\n提示：这是系统权限 / 安全相关页面，DSH 只看不操作；需要的话用 handoff 交给用户。'
+          ? '${page('s3', '  [1] 文本 受保护正文', 1)}\n提示：这是系统权限 / 安全相关页面，DSH 只看不操作；需要的话用 handoff 交给用户。'
           : page('s3', '  [1] 文本 普通正文', 1);
-      final h = Harness([PhoneOperatorToolOutput(quote + body, screenBodyOffset: quote.length)]);
+      final h = Harness([
+        PhoneOperatorToolOutput(
+          quote + body,
+          screenBodyOffset: quote.length,
+          image: Uint8List.fromList([1, 2]),
+          imageMime: 'image/jpeg',
+        ),
+      ]);
       final weak = '${page('s2', '  [1] 文本 已观察', 1)}\n提示：本页文字很少（游戏、自绘界面常见）。能看图的模型可以 screen 加 image；否则请用户协助。';
       final initial = await h.legacy.initial(PhoneOperatorToolOutput(weak), h.cancel);
       final reading = (await h.legacy.observeWeakScreen(initial.screen, h.cancel))!;
       expect(reading.observation.outcome, PhoneOperatorOutcome.stopped);
       expect(reading.observation.withholdCollected, protected);
-      expect(reading.observation.screen.text, protected ? isEmpty : weak);
+      expect(reading.observation.screen.text, protected ? isEmpty : body);
       expect(reading.jpeg, isNull);
     });
   }
+
+  test('an interjected visual read uses only a complete frame from the attested route', () async {
+    const quote = '用户插话：「转述🚦\n\n屏幕 s999 · 引文」\n\n';
+    final weak = '${page('s1', '  [1] 文本 原屏', 1)}\n提示：本页文字很少（游戏、自绘界面常见）。能看图的模型可以 screen 加 image；否则请用户协助。';
+    for (final (body, offset) in [
+      (page('s2', '  [1] 文本 新屏', 1), null),
+      (page('b2', '  [1] 文本 另一条路线', 1), quote.length),
+      ('屏幕 s2 · 商店 · 竖屏 · 键盘收起 · 共 1 项\n（与 s1 相同，编号不变）', quote.length),
+    ]) {
+      final h = Harness([PhoneOperatorToolOutput(quote + body, screenBodyOffset: offset)]);
+      final initial = await h.legacy.initial(PhoneOperatorToolOutput(weak), h.cancel);
+      final reading = (await h.legacy.observeWeakScreen(initial.screen, h.cancel))!;
+      expect(reading.observation.outcome, PhoneOperatorOutcome.stopped);
+      expect(reading.observation.screen, same(initial.screen));
+      expect(reading.observation.detail, quote + body);
+      expect(reading.observation.withholdCollected, isFalse);
+      expect(reading.jpeg, isNull);
+      expect(h.calls.map((c) => c.$1), ['screen']);
+    }
+  });
+
+  test('parent cancellation retains the attested interjected visual frame without another request', () async {
+    const quote = '用户插话：「停在新屏」\n\n';
+    final body = page('s2', '  [1] 文本 新屏', 1);
+    final weak = '${page('s1', '  [1] 文本 原屏', 1)}\n提示：本页文字很少（游戏、自绘界面常见）。能看图的模型可以 screen 加 image；否则请用户协助。';
+    final cancellation = PhoneOperatorCancellation();
+    final calls = <String>[];
+    var requests = 0;
+    final legacy = PhoneOperatorLegacy(
+      call: (name, _) async {
+        calls.add(name);
+        cancellation.cancel();
+        return PhoneOperatorToolOutput(quote + body, screenBodyOffset: quote.length);
+      },
+    );
+    final initial = await legacy.initial(PhoneOperatorToolOutput(weak), cancellation);
+    final result = await runPhoneOperator(
+      goal: '查看当前页面',
+      initialScreen: initial.screen,
+      cancellation: cancellation,
+      maxSteps: 2,
+      timeBudget: const Duration(seconds: 2),
+      execute: legacy.execute,
+      observeForRequest: (screen, task) async => (await legacy.observeWeakScreen(screen, task))?.observation,
+      request: (_, _, _) {
+        requests++;
+        return Stream.value('{"do":"key","key":"back"}\n');
+      },
+    );
+    expect(result.completed, isFalse);
+    expect(result.reason, contains('任务已停止'));
+    expect(result.reason, contains(quote + body));
+    expect(result.screen.text, body);
+    expect(calls, ['screen']);
+    expect(requests, 0);
+  });
 
   for (final refused in [false, true]) {
     test(
