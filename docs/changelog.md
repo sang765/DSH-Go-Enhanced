@@ -2,6 +2,38 @@
 
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 1.6.1-sub.5 · 2026-12-03
+
+### 中文
+
+- **合并上游 38 个提交。** 手机操控：屏幕摘要现在会带上界面树的层级变化与警告文案变化，空区域不再计入增量；父任务的截止时间落到每一个不可逆动作与 intent 派发上；暂停状态下拒绝系统启动与提交；受保护页面交接前已执行的动作、效果校验失败时已确认的动作都保留下来；读屏被拒或后续读屏失败时清掉旧详情、保住已经执行的步骤；快速通道启动失败时保留此前动作；完成引用绑定到当前行号；直接用索引判断原生控件缺失，配合 OCR 使用。另有读屏计时自检、按现有操作闸门执行的部分进度、任务耗时追踪与空区域裁剪等优化。
+- **更新：对话流里直接预览读图结果。** 折叠的工具组与回合摘要右侧现在有微缩图条，点开即可看原图，不用再展开整段工具输出。
+- **修复：陪伴角色的语音。** 语音密钥会重试，绑定变化与 Host 迟到时她的语音仍然就绪；第一次绑定时保留她的角色与系统音色；手机端「完整」停止会真正停掉她的声音，提醒则保留你选定的时间；屏幕台词改用经过时间而不是墙上时钟计时，改系统时间不会再让台词卡住。
+- **更新：界面文案精简，活动胶囊新增 Tips 轮播。** 上游重写了核心界面的中英文案，活动胶囊会轮流显示实用提示（长按查看追踪、插话、排队、斜杠命令等）。
+- **界面：高频动效消缝，按压手感统一。** 补上柔和羽化与主题穿透，高频动画不再出现接缝。
+- **重写 645 条越南语字符串。** 跟随上游精简后的新文案重译，另补 37 条活动胶囊提示与 3 条壁纸预览文案；越南语界面不再出现未翻译的中文。
+- **验证情况。** CI 全绿（含 golden 与本地化检查）；尚未在真机上验证。
+
+### English
+
+- **Merged 38 upstream commits.** Phone control: screen digests now carry hierarchy changes and warning-copy changes, and empty zones stay out of the delta; the parent task deadline now applies to every irreversible action and to intent dispatch; paused runs refuse system launches and commits; actions that ran before a protected screen handoff and actions confirmed before a failed effect check are kept; a refused or failed screen read clears stale details but keeps executed steps; a failed fast-lane start keeps prior actions; completion quotes bind to current row numbers; native absence is recognized by index beside OCR. Plus read-timing self-check, partial progress through the existing action gates, task timing traces and empty-zone trimming.
+- **Updated: image reads preview inline in the conversation.** Folded tool groups and turn summaries now show a thumbnail strip on the right, and tapping opens the original instead of expanding the whole tool output.
+- **Fixed: the companion's voice.** The voice key retries, and her voice stays ready across binding changes and a late Host; her role and system voice survive the first binding; a Full phone stop now really stops her voice while a reminder keeps the time you picked; screen lines are paced on elapsed time rather than the wall clock, so changing the system clock no longer stalls them.
+- **Updated: tighter interface copy and a Tips carousel on the activity capsule.** Upstream rewrote the core Chinese and English strings, and the activity capsule now rotates practical tips (long-press for the trace, steering, queuing, slash commands).
+- **UI: high-frequency animations lose their seams, presses feel the same everywhere.** Adds soft feathering and theme pass-through.
+- **Rewrote 645 Vietnamese strings.** Retranslated to follow upstream's shorter copy, plus 37 activity-capsule tips and 3 wallpaper preview labels; the Vietnamese UI no longer shows untranslated Chinese.
+- **Testing.** CI is green (goldens and localization checks included); not yet verified on a real device.
+
+### Tiếng Việt
+
+- **Gộp 38 commit từ upstream.** Điều khiển điện thoại: bản tóm tắt màn hình giờ ghi cả thay đổi cây giao diện và thay đổi câu cảnh báo, vùng trống không còn tính vào phần chênh lệch; hạn chót của tác vụ cha áp xuống từng hành động không thể hoàn tác và cả việc gửi intent; khi đang tạm dừng thì từ chối khởi chạy hệ thống và từ chối commit; các hành động đã chạy trước khi chuyển sang màn hình được bảo vệ, và các hành động đã xác nhận khi bước kiểm tra hiệu ứng thất bại, đều được giữ lại; khi đọc màn hình bị từ chối hoặc lần đọc sau thất bại thì xóa chi tiết cũ nhưng giữ các bước đã chạy; khởi động đường xử lý nhanh thất bại vẫn giữ các hành động trước đó; câu trích dẫn hoàn thành gắn với số hàng hiện tại; nhận biết thiếu control native bằng chỉ số, dùng kèm OCR. Kèm theo là tự kiểm tra thời gian đọc màn hình, tiến độ một phần qua các cổng hành động sẵn có, trace thời gian tác vụ và cắt bớt vùng trống.
+- **Cập nhật: xem trước kết quả đọc ảnh ngay trong khung chat.** Nhóm công cụ đã thu gọn và phần tóm tắt lượt giờ có dải ảnh thu nhỏ bên phải, chạm vào là mở ảnh gốc thay vì phải bung toàn bộ kết quả công cụ.
+- **Sửa: giọng của companion.** Khóa giọng sẽ thử lại, và giọng cô ấy vẫn sẵn sàng khi binding đổi hay Host tới muộn; lần gắn đầu tiên giữ được vai trò và giọng hệ thống của cô ấy; nút dừng «Đầy đủ» trên điện thoại giờ thực sự tắt tiếng cô ấy, còn lời nhắc vẫn giữ đúng giờ bạn đã chọn; lời thoại nhìn màn hình tính theo thời gian đã trôi qua chứ không theo đồng hồ hệ thống, nên đổi giờ máy không còn làm nó đứng.
+- **Cập nhật: chữ trong giao diện gọn hơn, thanh hoạt động có thêm vòng Tips.** Upstream viết lại câu chữ tiếng Trung và tiếng Anh của các màn hình chính; thanh hoạt động giờ luân phiên hiện mẹo dùng thật (nhấn giữ xem truy vết, xen ngang, xếp hàng, lệnh gạch chéo).
+- **Giao diện: hết đường nối ở hiệu ứng tần số cao, cảm giác nhấn đồng đều.** Bổ sung viền mờ mềm và xuyên thấu theo theme.
+- **Viết lại 645 chuỗi tiếng Việt.** Dịch lại theo bản rút gọn mới của upstream, thêm 37 mẹo cho thanh hoạt động và 3 nhãn xem trước hình nền; giao diện tiếng Việt không còn chỗ nào sót tiếng Trung.
+- **Kiểm chứng.** CI xanh (gồm golden và kiểm tra bản dịch); chưa verify trên máy thật.
+
 ## 1.6.1-sub.4 · 2026-12-02
 
 ### 中文
