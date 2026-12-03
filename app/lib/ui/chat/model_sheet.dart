@@ -1137,10 +1137,8 @@ class _ModelCard extends StatelessWidget {
                 ),
                 if (description != null && description.isNotEmpty) ...[
                   const SizedBox(height: 2),
-                  Text(
-                    description,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  _MarqueeText(
+                    text: description,
                     style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary),
                   ),
                 ],
@@ -1193,6 +1191,121 @@ class _CheckMark extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// A one-line description that scrolls sideways only when it does not fit.
+/// Short descriptions stay put; long ones slide from the first words to the last
+/// and back, pausing at each end, instead of being cut with an ellipsis.
+/// Reduced motion (or an off [TickerMode]) leaves it at the start; the card's
+/// own semantics still read the full description.
+class _MarqueeText extends StatefulWidget {
+  const _MarqueeText({required this.text, this.style});
+
+  final String text;
+  final TextStyle? style;
+
+  @override
+  State<_MarqueeText> createState() => _MarqueeTextState();
+}
+
+class _MarqueeTextState extends State<_MarqueeText> with SingleTickerProviderStateMixin {
+  /// Dp per second. Slow enough to read a line of description.
+  static const _speed = 24.0;
+
+  /// Pause at each end, in seconds, so the start stays readable before it goes.
+  static const _hold = 1.2;
+
+  final _offset = ValueNotifier(0.0);
+  Ticker? _ticker;
+  Duration _last = Duration.zero;
+  double _maxScroll = 0;
+  bool _forward = true;
+  double _holdLeft = _hold;
+
+  @override
+  void dispose() {
+    _ticker?.dispose();
+    _offset.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(_MarqueeText old) {
+    super.didUpdateWidget(old);
+    if (old.text != widget.text) {
+      _offset.value = 0;
+      _maxScroll = 0;
+      _forward = true;
+      _holdLeft = _hold;
+    }
+  }
+
+  void _tick(Duration elapsed) {
+    final seconds = (elapsed - _last).inMicroseconds / Duration.microsecondsPerSecond;
+    _last = elapsed;
+    if (_holdLeft > 0) {
+      _holdLeft -= seconds;
+      return;
+    }
+    var next = _offset.value + (_forward ? 1 : -1) * _speed * seconds;
+    if (next >= _maxScroll) {
+      next = _maxScroll;
+      _forward = false;
+      _holdLeft = _hold;
+    } else if (next <= 0) {
+      next = 0;
+      _forward = true;
+      _holdLeft = _hold;
+    }
+    _offset.value = next;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final style = widget.style ?? Theme.of(context).textTheme.bodySmall;
+    final painter = TextPainter(
+      text: TextSpan(text: widget.text, style: style),
+      maxLines: 1,
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout();
+    final textWidth = painter.width;
+    final textHeight = painter.height;
+    painter.dispose();
+    final text = Text(widget.text, maxLines: 1, softWrap: false, style: style);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        _maxScroll = math.max(0.0, textWidth - constraints.maxWidth);
+        final animate = _maxScroll > 0 && TickerMode.of(context) && !AppMotion.reduced(context);
+        if (animate) {
+          if (_ticker == null) {
+            _last = Duration.zero;
+            _ticker = createTicker(_tick)..start();
+          } else if (!_ticker!.isActive) {
+            _last = Duration.zero;
+            _ticker!.start();
+          }
+        } else {
+          _ticker?.stop();
+        }
+        if (_maxScroll == 0) return text;
+        return SizedBox(
+          width: constraints.maxWidth,
+          height: textHeight,
+          child: ClipRect(
+            child: ValueListenableBuilder<double>(
+              valueListenable: _offset,
+              builder: (context, value, child) => Transform.translate(
+                offset: Offset(Directionality.of(context) == TextDirection.rtl ? value : -value, 0),
+                child: child,
+              ),
+              child: text,
+            ),
+          ),
+        );
+      },
     );
   }
 }
