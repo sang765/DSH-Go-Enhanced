@@ -1699,6 +1699,117 @@ class L10nVi extends L10n {
   String get activityToolListSeparator => ', ';
 
   @override
+  String get activityTipTapTrace => 'Chạm thanh trạng thái xem toàn bộ truy vết';
+
+  @override
+  String get activityTipHoldSpeed => 'Nhấn giữ thanh trạng thái xem tốc độ ra chữ';
+
+  @override
+  String get activityTipSteer => 'AI đang chạy cứ nhắn là điều hướng được';
+
+  @override
+  String get activityTipSendModes => 'Nhấn giữ Gửi để xếp hàng hoặc ngắt';
+
+  @override
+  String get activityTipSlash => 'Gõ / để mở mọi lệnh gạch chéo';
+
+  @override
+  String get activityTipMention => 'Gõ @ để tham chiếu tệp hoặc trò chuyện';
+
+  @override
+  String get activityTipCompact => 'Gửi /compact để nén ngữ cảnh';
+
+  @override
+  String get activityTipPlan => 'Gửi /plan để bật chế độ lập kế hoạch';
+
+  @override
+  String get activityTipGoal => 'Gửi /goal để đặt mục tiêu dài hạn';
+
+  @override
+  String get activityTipExport => 'Gửi /export để lưu trò chuyện thành ZIP';
+
+  @override
+  String get activityTipSwipePanel => 'Vuốt trái để mở thông tin và lối tắt';
+
+  @override
+  String get activityTipHoldSettings => 'Nhấn giữ bánh răng Cài đặt để tìm kiếm';
+
+  @override
+  String get activityTipFork => 'Nhấn giữ phản hồi để phân nhánh hoặc tạo lại';
+
+  @override
+  String get activityTipEditResend => 'Nhấn giữ tin đã gửi để sửa và gửi lại';
+
+  @override
+  String get activityTipVoiceCall => 'Chạm + để gọi thoại và xen ngang';
+
+  @override
+  String get activityTipReadAloud => 'Chạm Đọc thành tiếng dưới mọi phản hồi';
+
+  @override
+  String get activityTipShareReplay => 'Liên kết chia sẻ phát lại và tiếp tục được';
+
+  @override
+  String get activityTipArchiveRestore => 'Trò chuyện đã lưu trữ vẫn tìm lại được';
+
+  @override
+  String get activityTipWebMode => 'Chuyển sang DSH Web đầy đủ bất cứ lúc nào';
+
+  @override
+  String get activityTipRemoteHosts => 'Kết nối máy tính qua Remote hoặc SSH';
+
+  @override
+  String get activityTipAllFeatures => 'Nút tròn cuối danh sách mở mọi tính năng';
+
+  @override
+  String get activityTipPetDrag => 'Kéo thú cưng qua lại, nhấn giữ để đổi';
+
+  @override
+  String get activityTipCompanionPat => 'Vuốt đầu bạn đồng hành, không tốn token';
+
+  @override
+  String get activityTipTavern => 'Nhập thẻ nhân vật trong Quán rượu';
+
+  @override
+  String get activityTipWorkshop => 'Đổi giao diện và thú cưng trong Xưởng';
+
+  @override
+  String get activityTipSchedules => 'Dùng Tự động hóa cho việc chạy lặp lại';
+
+  @override
+  String get activityTipAndroidFloatPet => 'Bật thú cưng nổi để nhắc khi rời ứng dụng';
+
+  @override
+  String get activityTipAndroidSnapAsk => 'Nhấn giữ thú cưng nổi để chụp và hỏi';
+
+  @override
+  String get activityTipAndroidPetJump => 'Chạm hai lần vào thú cưng nổi để trả lời';
+
+  @override
+  String get activityTipAndroidPhoneControl => 'Bật Điều khiển điện thoại, AI chạm giúp bạn';
+
+  @override
+  String get activityTipIosLiveActivity => 'Theo dõi lượt chạy trên Dynamic Island';
+
+  @override
+  String get activityTipIosPetPip => 'Dùng PiP thú cưng khi chuyển ứng dụng';
+
+  @override
+  String get activityTipIosLinux => 'Cài Alpine Linux trong engine cục bộ';
+
+  @override
+  String get activityTipIosPhoneControl => 'Điều khiển điện thoại qua kết nối dev cục bộ';
+
+  @override
+  String get activityTipOhosSystemActions => 'Thao tác hệ thống mở ứng dụng, đặt lịch giúp bạn';
+
+  @override
+  String get activityTipOhosLinux => 'Bật Linux trong Cài đặt để chạy dòng lệnh';
+
+  @override
+  String get activityTipOhosWidget => 'Ghim thẻ Bạn đồng hành ra màn hình chính';
+
+  @override
   String get androidShellTitle => 'Android Shell';
 
   @override

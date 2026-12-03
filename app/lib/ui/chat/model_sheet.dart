@@ -17,6 +17,7 @@ import '../../state/models_state.dart';
 import '../../state/settings_state.dart';
 import '../common/app_sheet.dart';
 import '../common/empty_view.dart';
+import '../common/fluid_bits.dart';
 import '../common/pressable.dart';
 import '../common/search_capsule.dart';
 import '../common/segmented_pill.dart';
@@ -93,6 +94,7 @@ class ComposerModelPill extends ConsumerWidget {
     final providerName = modelProviderName(effective, catalog);
     final base = theme.textTheme.labelMedium?.copyWith(fontSize: 12.5, color: colors.onSurface);
     final semantic = DshColors.of(context);
+    final label = providerName == null ? shown : '$providerName $shown';
     void open() {
       Composer.prepareFooterAction(context);
       showModelSheet(context, current: effective, onSelected: onSelected);
@@ -105,34 +107,45 @@ class ComposerModelPill extends ConsumerWidget {
       ].join(l10n.viewListSeparator),
       excludeSemantics: true,
       onTap: open,
-      child: InkResponse(
-        key: const ValueKey('composer-model'),
-        onTap: open,
-        highlightShape: BoxShape.rectangle,
-        borderRadius: BorderRadius.circular(20),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 36),
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          decoration: ShapeDecoration(color: colors.onSurface.withValues(alpha: 0.06), shape: const StadiumBorder()),
-          // As wide as its words: the row's free space stays between it and the keys.
-          child: Center(
-            widthFactor: 1,
-            heightFactor: 1,
-            child: Text.rich(
-              TextSpan(
-                children: [
+      child: Pressable(
+        behavior: HitTestBehavior.translucent,
+        child: InkResponse(
+          key: const ValueKey('composer-model'),
+          onTap: open,
+          highlightShape: BoxShape.rectangle,
+          borderRadius: AppShape.radiusLg,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 36),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: ShapeDecoration(color: colors.onSurface.withValues(alpha: 0.06), shape: const StadiumBorder()),
+            // As wide as its words: the row's free space stays between it and the keys.
+            child: Center(
+              widthFactor: 1,
+              heightFactor: 1,
+              child: SmoothSize(
+                duration: AppMotion.of(context, AppMotion.quick),
+                curve: AppMotion.std,
+                alignment: AlignmentDirectional.centerStart,
+                child: FluidTextSwap(
+                  value: label,
                   // Provider first and bold, the model after it dimmed:
                   // 「NVIDIA Z Ai/glm 5.3 Flash」.
-                  if (providerName case final provider?)
-                    TextSpan(text: provider, style: base?.copyWith(fontWeight: FontWeight.w600)),
-                  TextSpan(
-                    text: providerName == null ? shown : ' $shown',
-                    style: base?.copyWith(color: semantic.textTertiary),
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        if (providerName case final provider?)
+                          TextSpan(text: provider, style: base?.copyWith(fontWeight: FontWeight.w600)),
+                        TextSpan(
+                          text: providerName == null ? shown : ' $shown',
+                          style: base?.copyWith(color: semantic.textTertiary),
+                        ),
+                      ],
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                ],
+                ),
               ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
             ),
           ),
         ),
