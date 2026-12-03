@@ -5997,6 +5997,25 @@ class L10nVi extends L10n {
   String get companionModeFullHint => 'DSH trên máy chủ, có công cụ và điều khiển điện thoại';
 
   @override
+  String get companionModelTitle => 'Model của cô ấy';
+
+  @override
+  String get companionModelFullHint =>
+      'Model cho cuộc trò chuyện của cô ấy; lời cô ấy nói về màn hình và việc ghi nhớ cũng dùng chung';
+
+  @override
+  String get companionModelFlash => 'DeepSeek Flash';
+
+  @override
+  String get companionModelFlashHint => 'Nhanh và tiết kiệm';
+
+  @override
+  String get companionModelPro => 'DeepSeek V4 Pro';
+
+  @override
+  String get companionModelProHint => 'Thông minh hơn, nhưng chậm và tốn hơn';
+
+  @override
   String get companionLightNoKey =>
       'Chế độ nhẹ cần khóa API DeepSeek. Thêm một khóa trong Cài đặt là mình có thể nói chuyện được.';
 
@@ -7820,11 +7839,42 @@ class L10nVi extends L10n {
       'Xem màn hình cùng bạn và góp lời khi thấy vui — ảnh chụp và chữ đều không được lưu.';
 
   @override
+  String get companionScreenSwitch => 'Cho cô ấy xem cùng bạn';
+
+  @override
   String get companionScreenNeedsAccess =>
       'Hãy bật dịch vụ trợ năng của điều khiển điện thoại trước, hoặc cho cô ấy ghi màn hình';
 
   @override
   String get companionScreenAllowProjection => 'Cho phép ghi màn hình';
+
+  @override
+  String get companionScreenOpenAccessibility => 'Bật trợ năng (khuyên dùng)';
+
+  @override
+  String get companionScreenOpenAccessibilityHint => 'Đọc màn hình chuẩn hơn, xem được cả hình ảnh';
+
+  @override
+  String companionScreenMuted(String time) {
+    return 'Cô ấy im lặng đến $time';
+  }
+
+  @override
+  String get companionScreenUnmute => 'Bật lại ngay';
+
+  @override
+  String get companionScreenStatusOff => 'Đang tắt';
+
+  @override
+  String companionScreenStatusWatching(String frequency) {
+    return 'Đang xem · $frequency';
+  }
+
+  @override
+  String get companionScreenStatusBlind => 'Không thấy màn hình — chạm để cấp quyền';
+
+  @override
+  String get companionScreenStatusAway => 'Bật “Ở lại với mình” trước đã';
 
   @override
   String get companionScreenVision => 'Cho phép hình ảnh màn hình';
@@ -7898,11 +7948,24 @@ class L10nVi extends L10n {
   String get companionScreenPerHourNone => 'Không giới hạn';
 
   @override
+  String companionScreenPerHourCount(int count) {
+    return '$count câu';
+  }
+
+  @override
   String get companionScreenUsageAccess => 'Cho cô ấy biết bạn đang dùng ứng dụng nào';
+
+  @override
+  String get companionScreenUsageAccessHint => 'Chế độ quay màn hình cần quyền này để biết bạn đang dùng app nào';
 
   @override
   String companionScreenCost(String amount) {
     return 'Khoảng ¥$amount hôm nay';
+  }
+
+  @override
+  String companionScreenCostAtLeast(String amount) {
+    return 'Hôm nay ít nhất ¥$amount';
   }
 
   @override
@@ -8077,6 +8140,18 @@ class L10nVi extends L10n {
   String companionRosterRemoveConfirm(String name) {
     return 'Xóa “$name” khỏi điện thoại này? Tệp của cô ấy sẽ bị xóa; ký ức và lời nhắc vẫn còn.';
   }
+
+  @override
+  String get companionFloatSetup => 'Vào phòng cô ấy để hoàn tất cài đặt';
+
+  @override
+  String get companionFloatNotReady => 'Cô ấy chưa sẵn sàng, vào phòng xem đã';
+
+  @override
+  String get companionFloatCheckTurn => 'Chưa kết nối được, vào phòng xem lượt này đã';
+
+  @override
+  String get companionFloatFailed => 'Lượt này chưa xong, vào phòng xem đang dừng ở đâu';
 
   @override
   String get automaticDiagnosticsRecover => 'Khôi phục bản ghi cục bộ';
@@ -10850,6 +10925,10 @@ class L10nVi extends L10n {
   @override
   String get feelSoundsHint =>
       'Tiếng báo ngắn khi gửi, khi câu trả lời xong hoặc bạn dừng lại, khi chờ bạn xác nhận, khi hỏi, khi lỗi, khi bật công tắc, nhấn giữ, dùng giọng nói và khi đổi chế độ. Im lặng khi điện thoại ở chế độ im lặng';
+
+  @override
+  String get feelSoundsHintIos =>
+      'Tiếng báo ngắn khi gửi, khi câu trả lời xong hoặc bạn dừng lại, khi chờ bạn xác nhận, khi hỏi, khi lỗi, khi bật công tắc, nhấn giữ, dùng giọng nói và khi đổi chế độ. Theo âm lượng chuông, im lặng khi điện thoại ở chế độ im lặng';
 
   @override
   String get feelLaunchSound => 'Âm thanh khởi động';

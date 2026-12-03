@@ -225,10 +225,17 @@ class CompanionAgentResident {
 
   /// The floating chat reads the same role/cutoff-filtered transcript, her
   /// screen lines included. It keeps no second message list or cold replay queue.
+  /// Her latest eight screen lines, as in her replies: a busy watch doesn't push
+  /// the conversation out of the box.
   List<MemoryRow> get recentMessages {
     final owner = memory;
     if (owner == null) return const [];
-    return owner.store.modelMessages(sessionId: owner.store.lightSessionId, characterId: characterId, limit: 40);
+    return owner.store.modelMessages(
+      sessionId: owner.store.lightSessionId,
+      characterId: characterId,
+      limit: 40,
+      screenLimit: 8,
+    );
   }
 
   Future<CompanionMemoryOwner> openMemory() =>
@@ -1146,7 +1153,7 @@ class _CompanionAgentVisit {
     String? app,
     String? scene,
   }) {
-    final said = companionWithoutMarks(line);
+    final said = _screenLineWords(line);
     final owner = memory;
     if (owner != null && said.isNotEmpty) {
       final now = clock();

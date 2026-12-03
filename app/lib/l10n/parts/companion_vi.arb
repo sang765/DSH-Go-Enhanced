@@ -1282,5 +1282,27 @@
       }
     }
   },
+  "companionModelTitle": "Model của cô ấy",
+  "companionModelFullHint": "Model cho cuộc trò chuyện của cô ấy; lời cô ấy nói về màn hình và việc ghi nhớ cũng dùng chung",
+  "companionModelFlash": "DeepSeek Flash",
+  "companionModelFlashHint": "Nhanh và tiết kiệm",
+  "companionModelPro": "DeepSeek V4 Pro",
+  "companionModelProHint": "Thông minh hơn, nhưng chậm và tốn hơn",
+  "companionScreenSwitch": "Cho cô ấy xem cùng bạn",
+  "companionScreenOpenAccessibility": "Bật trợ năng (khuyên dùng)",
+  "companionScreenOpenAccessibilityHint": "Đọc màn hình chuẩn hơn, xem được cả hình ảnh",
+  "companionScreenMuted": "Cô ấy im lặng đến {time}",
+  "companionScreenUnmute": "Bật lại ngay",
+  "companionScreenStatusOff": "Đang tắt",
+  "companionScreenStatusWatching": "Đang xem · {frequency}",
+  "companionScreenStatusBlind": "Không thấy màn hình — chạm để cấp quyền",
+  "companionScreenStatusAway": "Bật “Ở lại với mình” trước đã",
+  "companionScreenPerHourCount": "{count} câu",
+  "companionScreenUsageAccessHint": "Chế độ quay màn hình cần quyền này để biết bạn đang dùng app nào",
+  "companionScreenCostAtLeast": "Hôm nay ít nhất ¥{amount}",
+  "companionFloatSetup": "Vào phòng cô ấy để hoàn tất cài đặt",
+  "companionFloatNotReady": "Cô ấy chưa sẵn sàng, vào phòng xem đã",
+  "companionFloatCheckTurn": "Chưa kết nối được, vào phòng xem lượt này đã",
+  "companionFloatFailed": "Lượt này chưa xong, vào phòng xem đang dừng ở đâu",
   "@@locale": "vi"
 }

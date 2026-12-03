@@ -18,6 +18,7 @@ import io.github.ccch1mneyyy.dsh_app.phone.TargetInfo
 import io.github.ccch1mneyyy.dsh_app.phone.VisualScope
 import io.github.ccch1mneyyy.dsh_app.phone.VisualBounds
 import io.github.ccch1mneyyy.dsh_app.phone.a11y.ImageGeometry
+import io.github.ccch1mneyyy.dsh_app.phone.a11y.ImageObservation
 import io.github.ccch1mneyyy.dsh_app.phone.a11y.LocalOcrBoundary
 import io.github.ccch1mneyyy.dsh_app.phone.a11y.LocalOcrResult
 import io.github.ccch1mneyyy.dsh_app.phone.a11y.LocalOcrVisual
@@ -275,12 +276,12 @@ class BackgroundDisplay internal constructor(
         if (!epochCurrent && local != null) local = LocalOcrVisual.Output(
             LocalOcrBoundary.message(LocalOcrResult.Unavailable(
                 if (localOcr?.enabled == false) LocalOcrResult.Reason.DISABLED else LocalOcrResult.Reason.CANCELLED)),
-            local.sensitiveText, false)
+            local.sensitiveText, false, redactedBounds = local.redactedBounds, secretBounds = local.secretBounds)
         // Public images retain their original eligibility. The OCR-only token is committed
         // together with its exact observation, never after the resource publication gate.
-        val onlyOcr = ocrEpoch.takeIf { !image && epochCurrent && local?.hasPoints == true && local?.sensitiveText != true }
-        return snapshot(response, target, markNew = markNew, publishImage = image && local?.sensitiveText != true,
-            localText = local, coordinatesAllowed = local?.sensitiveText != true && (image || (epochCurrent && local?.hasPoints == true)),
+        val onlyOcr = ocrEpoch.takeIf { !image && epochCurrent && local?.hasPoints == true }
+        return snapshot(response, target, markNew = markNew, publishImage = image,
+            localText = local, coordinatesAllowed = image || (epochCurrent && local?.hasPoints == true),
             ocrOnlyEpoch = onlyOcr, runtimeAfter = runtimeAfter)
     }
 
@@ -311,19 +312,21 @@ class BackgroundDisplay internal constructor(
             return diagnostic(LocalOcrResult.Reason.PRIVACY_UNVERIFIED)
         val deadline = minOf(started + 4_800L, SystemClock.uptimeMillis() + 2_500L)
         val cancelled = { !localReadAllowed(target) || host.enabledEpoch() != expectedEpoch }
-        val result = try { BackgroundLocalOcr.read(jpeg, receipt, host, deadline, cancelled) }
+        val read = try { BackgroundLocalOcr.read(jpeg, receipt, host, deadline, cancelled) }
         catch (_: InterruptedException) {
             Thread.currentThread().interrupt()
             return diagnostic(LocalOcrResult.Reason.CANCELLED)
-        } catch (_: Exception) { LocalOcrResult.Failed(LocalOcrResult.Failure.ENGINE) }
+        } catch (_: Exception) { BackgroundLocalOcr.Read(LocalOcrResult.Failed(LocalOcrResult.Failure.ENGINE), jpeg) }
+        response.putByteArray("imageBytes", read.jpeg)
+        if (read.jpeg == null) response.remove("imageMime")
         // An already returned result can contain a same-frame privacy fact. Preserve that
         // fact even if OFF/deadline now suppresses its text and points; no further SDK work.
-        val output = LocalOcrVisual.format(result, receipt.width, receipt.height,
+        val output = LocalOcrVisual.format(read.text, receipt.width, receipt.height,
             VisualBounds(0, 0, receipt.width, receipt.height), ImageGeometry(0, 0, 1f, 1f, receipt.width, receipt.height))
         if (cancelled()) return diagnostic(if (!host.enabled) LocalOcrResult.Reason.DISABLED else LocalOcrResult.Reason.CANCELLED)
-            .copy(sensitiveText = output.sensitiveText)
+            .copy(sensitiveText = output.sensitiveText, redactedBounds = output.redactedBounds, secretBounds = output.secretBounds)
         if (SystemClock.uptimeMillis() >= deadline) return diagnostic(LocalOcrResult.Reason.DEADLINE)
-            .copy(sensitiveText = output.sensitiveText)
+            .copy(sensitiveText = output.sensitiveText, redactedBounds = output.redactedBounds, secretBounds = output.secretBounds)
         return output
     }
 
@@ -340,8 +343,11 @@ class BackgroundDisplay internal constructor(
     override fun visualScope(screenId: String): VisualScope? = coordinateImage.scope(screenId)
     override fun coordinateTarget(action: PhoneAction.TapXY): VisualTarget? {
         if (!coordinateEpochCurrent() || action.gesture != PhoneAction.CoordinateGesture.TAP) return null
-        val index = coordinateImage.targetAt(action.screenId, action.x, action.y) ?: return null
         val scope = coordinateImage.scope(action.screenId) ?: return null
+        coordinateImage.sensitiveTargetAt(action.screenId, action.x, action.y)?.let {
+            return VisualTarget(scope, it.target(action.screenId, scope.packageName))
+        }
+        val index = coordinateImage.targetAt(action.screenId, action.x, action.y) ?: return null
         val target = target(action.screenId, index) ?: return null
         return VisualTarget(scope, target)
     }
@@ -667,6 +673,11 @@ class BackgroundDisplay internal constructor(
         if (!coordinateSupported) return ActionResult(false, "当前后台通道不支持截图坐标，请更新并重新连接；未执行，也不会转到主屏。")
         if (!allowed()) return ActionResult(false, PhoneTasks.STOPPED_MESSAGE)
         if (!coordinateEpochCurrent()) return ActionResult(false, Reasons.of("staleSnapshot"), staleSnapshot = true)
+        val swipe = action.gesture == PhoneAction.CoordinateGesture.SWIPE
+        val secretPath = coordinateImage.secretAlong(action.screenId, action.x, action.y,
+            if (swipe) action.x2 ?: action.x else action.x, if (swipe) action.y2 ?: action.y else action.y)
+        if (secretPath && !PhoneRegistry.unlocks().secretFields)
+            return ActionResult(false, "截图手势经过已遮罩的密码 / 验证码区域，不代操作。请交给用户。") // l10n:keep agent safety result
         val image = coordinateImage.take(action.screenId)
             // l10n:keep agent coordinate protocol
             ?: return ActionResult(false, "没有本任务最近一次已返回图片的后台坐标凭据。请显式 screen(image:true, background:true) 后核对；仍无凭据请用元素操作或交给用户，不要盲点。")
@@ -692,7 +703,9 @@ class BackgroundDisplay internal constructor(
             }
         }
         val response = try {
-            dispatch({ allowed() && coordinateEpochCurrent() }) { OwnerScopeProtocol.execute(channel(), ownerToken, request, it) }
+            dispatch({ allowed() && coordinateEpochCurrent() && (!secretPath || PhoneRegistry.unlocks().secretFields) }) {
+                OwnerScopeProtocol.execute(channel(), ownerToken, request, it)
+            }
         } catch (_: Exception) {
             clearSnapshot()
             // The original lane never replays a request after a missing/throwing reply.
@@ -891,8 +904,8 @@ class BackgroundDisplay internal constructor(
         if (response.getBoolean(Proto.SECURE)) {
             lastScreenId = id; lastElements = emptyList(); previousLabels = emptySet()
             // l10n:keep agent screen protocol
-            val text = "屏幕 $id · 后台屏 · 受保护页面（支付或密码），已交还用户" + switched
-            return@commitObservation ScreenSnapshot(id, text, appLabel, pkg, secure = true, readPackages = setOf(pkg))
+            val text = "屏幕 $id · 后台屏 · 应用隐藏了无障碍内容，已交还用户" + switched
+            return@commitObservation ScreenSnapshot(id, text, appLabel, pkg, hidden = true, readPackages = setOf(pkg))
                 .also { rememberRuntime(it, response, emptyList()) }
         }
         if (response.getBoolean(Proto.FRAME_NOT_READY)) {
@@ -923,6 +936,10 @@ class BackgroundDisplay internal constructor(
             // l10n:keep agent screen protocol
             text += "\n（本页含敏感输入或控件树未完整读取，已省略截图；可继续使用已脱敏的文字信息）"
         }
+        if (response.getBoolean(Proto.IMAGE_UNAVAILABLE)) {
+            // l10n:keep agent screen protocol
+            text += "\n提示：本次未取得可用截图，只有文字；不能使用 tap_xy 或 OCR。"
+        }
         previousLabels = elements.map { it.label }.filter { it.isNotEmpty() }.toSet()
         val image = if (response.getBoolean(Proto.IMAGE_OMITTED)) null else response.getByteArray("imageBytes")
         val coordinate = if (coordinatesAllowed && image != null && coordinateSupported) BackgroundCoordinateImage.Receipt.parse(
@@ -931,11 +948,17 @@ class BackgroundDisplay internal constructor(
         val eligible = if (coordinate == null) emptyMap() else BackgroundCoordinateImage.targets(
             response.get(Proto.COORDINATE_TARGETS_VERSION), response.get(Proto.COORDINATE_TARGET_INDICES),
             response.get(Proto.COORDINATE_TARGET_BOUNDS), elements.size, coordinate.width, coordinate.height)
-        coordinateImage.candidate(id, coordinate, eligible)
+        val sensitive = if (coordinate == null) emptyList() else BackgroundCoordinateTarget.parse(
+            response.get(Proto.COORDINATE_SENSITIVE_INDICES), response.get(Proto.COORDINATE_SENSITIVE_BOUNDS),
+            response.get(Proto.COORDINATE_SENSITIVE_WORDS), coordinate.width, coordinate.height)
+        coordinateImage.candidate(id, coordinate, eligible, sensitiveTargets = sensitive,
+            secretBounds = localText?.secretBounds.orEmpty().map {
+                VisualBounds(it.left, it.top, it.right, it.bottom)
+            })
         coordinateOcrEpoch = ocrOnlyEpoch
         if (coordinate != null) {
             // l10n:keep agent coordinate protocol
-            text += "\n截图坐标范围：${coordinate.width}×${coordinate.height}像素；30秒内可单次使用；只有明确普通目标可使用独立的本任务视觉许可，未知目标及长按/滑动仍逐次确认。未证明画布没有敏感内容或目标像素未变。"
+            text += "\n截图坐标范围：${coordinate.width}×${coordinate.height}像素；${ImageObservation.TTL_MS / 1_000}秒内可单次使用；点击按目标及当前授权判断是否确认，敏感目标、长按和滑动仍按现有规则确认。"
         } else if (image != null && coordinateSupported) {
             // l10n:keep agent coordinate protocol
             text += "\n本次截图没有可用坐标凭据（窗口、隐私、几何或帧条件未满足）。请用元素操作或交给用户。"
@@ -1027,7 +1050,7 @@ class BackgroundDisplay internal constructor(
         val elements = if (reply.getBoolean(Proto.SECURE) || reply.getBoolean(Proto.FRAME_NOT_READY)) emptyList()
             else buildElements(reply, false)
         val snapshot = ScreenSnapshot("b0", "", reply.getString(Proto.APP_LABEL), target?.packageName,
-            secure = reply.getBoolean(Proto.SECURE), poorTree = reply.getBoolean(Proto.POOR),
+            hidden = reply.getBoolean(Proto.SECURE), poorTree = reply.getBoolean(Proto.POOR),
             readPackages = setOfNotNull(target?.packageName))
         return runtimeMetadata(snapshot, reply, elements)
     }
@@ -1089,11 +1112,14 @@ class BackgroundDisplay internal constructor(
 
     private fun runtimeMetadata(snapshot: ScreenSnapshot, response: Bundle, elements: List<Element>): RuntimeFrame {
         val flags = response.getIntArray(Proto.A_FLAGS)
+        val sourceTarget = response.get(Proto.DISPATCH_CLIPPED_SOURCE_TARGET) as? Int
+        val clippedSources = BackgroundDispatchObservation.clippedSources(response.get(Proto.DISPATCH_CLIPPED_SOURCES))
         val facts = elements.mapIndexed { index, element ->
             val f = flags?.getOrNull(index) ?: 0
             BackgroundRuntime.Fact(element, f and Proto.FLAG_CLICKABLE != 0,
                 f and Proto.FLAG_LONGCLICK != 0, f and Proto.FLAG_FOCUSED != 0,
-                dismissDescriptionSafe = f and Proto.FLAG_DISMISS_DESCRIPTION_SAFE != 0)
+                dismissDescriptionSafe = f and Proto.FLAG_DISMISS_DESCRIPTION_SAFE != 0,
+                clippedSources = if (element.id == sourceTarget) clippedSources else emptyList())
         }
         val count = response.getInt(Proto.COUNT, 0)
         val overflow = (response.get(Proto.ELEMENT_OVERFLOW) as? Int)?.takeIf { it >= 0 }
