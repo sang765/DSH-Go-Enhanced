@@ -1263,6 +1263,10 @@ class _MarqueeTextState extends State<_MarqueeText> with SingleTickerProviderSta
     _offset.value = next;
   }
 
+  /// The marquee lives under an [IntrinsicHeight] card row, so its build must
+  /// not use a [LayoutBuilder] (forbidden in an intrinsic-measure pass). The
+  /// scroll distance is measured from the text's own width, and the viewport
+  /// below reports the card's width after the real layout pass.
   @override
   Widget build(BuildContext context) {
     final style = widget.style ?? Theme.of(context).textTheme.bodySmall;
@@ -1275,10 +1279,13 @@ class _MarqueeTextState extends State<_MarqueeText> with SingleTickerProviderSta
     final textWidth = painter.width;
     final textHeight = painter.height;
     painter.dispose();
+
     final text = Text(widget.text, maxLines: 1, softWrap: false, style: style);
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        _maxScroll = math.max(0.0, textWidth - constraints.maxWidth);
+    return _MarqueeViewport(
+      textWidth: textWidth,
+      textHeight: textHeight,
+      onWidth: (width) {
+        _maxScroll = math.max(0.0, textWidth - width);
         final animate = _maxScroll > 0 && TickerMode.valuesOf(context).enabled && !AppMotion.reduced(context);
         if (animate) {
           if (_ticker == null) {
@@ -1291,24 +1298,113 @@ class _MarqueeTextState extends State<_MarqueeText> with SingleTickerProviderSta
         } else {
           _ticker?.stop();
         }
-        if (_maxScroll == 0) return text;
-        return SizedBox(
-          width: constraints.maxWidth,
-          height: textHeight,
-          child: ClipRect(
-            child: ValueListenableBuilder<double>(
-              valueListenable: _offset,
-              builder: (context, value, child) => Transform.translate(
-                offset: Offset(Directionality.of(context) == TextDirection.rtl ? value : -value, 0),
-                child: child,
-              ),
-              child: text,
-            ),
-          ),
-        );
       },
+      offset: _offset,
+      text: text,
     );
   }
+}
+
+/// A viewport that measures its own width in a layout pass (not an intrinsic
+/// one) and reports it to the marquee. Avoids the LayoutBuilder/IntrinsicHeight
+/// conflict: a custom render box supplies its own intrinsic dimensions.
+class _MarqueeViewport extends SingleChildRenderObjectWidget {
+  const _MarqueeViewport({
+    required this.textWidth,
+    required this.textHeight,
+    required this.onWidth,
+    required this.offset,
+    required super.child,
+  });
+
+  final double textWidth;
+  final double textHeight;
+  final ValueChanged<double> onWidth;
+  final ValueNotifier<double> offset;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderMarqueeViewport(textWidth, textHeight, onWidth, offset);
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderMarqueeViewport renderObject) {
+    renderObject
+      ..textWidth = textWidth
+      ..textHeight = textHeight
+      ..onWidth = onWidth
+      ..offset = offset;
+  }
+}
+
+class _RenderMarqueeViewport extends RenderProxyBox {
+  _RenderMarqueeViewport(this._textWidth, this._textHeight, this._onWidth, this._offset);
+
+  double _textWidth;
+  set textWidth(double value) {
+    if (value == _textWidth) return;
+    _textWidth = value;
+    markNeedsLayout();
+  }
+  double _textHeight;
+  set textHeight(double value) {
+    if (value == _textHeight) return;
+    _textHeight = value;
+    markNeedsLayout();
+  }
+  ValueChanged<double> _onWidth;
+  set onWidth(ValueChanged<double> value) => _onWidth = value;
+  ValueNotifier<double> _offset;
+  set offset(ValueNotifier<double> value) {
+    if (identical(value, _offset)) return;
+    _offset.removeListener(markNeedsPaint);
+    _offset = value;
+    _offset.addListener(markNeedsPaint);
+  }
+
+  @override
+  void attach(covariant RenderObject owner) {
+    super.attach(owner);
+    _offset.addListener(markNeedsPaint);
+  }
+  @override
+  void detach() {
+    _offset.removeListener(markNeedsPaint);
+    super.detach();
+  }
+
+  @override
+  bool get sizedByParent => true;
+
+  @override
+  void performResize() {
+    size = constraints.constrain(Size(constraints.maxWidth, _textHeight));
+  }
+  @override
+  double computeMaxIntrinsicWidth(double height) => _textWidth;
+  @override
+  double computeMinIntrinsicWidth(double height) => _textWidth;
+  @override
+  double computeMaxIntrinsicHeight(double width) => _textHeight;
+  @override
+  double computeMinIntrinsicHeight(double width) => _textHeight;
+
+  @override
+  void performLayout() {
+    super.performLayout();
+    _onWidth(size.width);
+  }
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    final shift = _offset.value;
+    final rtl = textDirection == TextDirection.rtl;
+    context.pushClipRect(needsCompositing, offset, offset & size, (context, offset) {
+      if (child != null) {
+        context.paintChild(child!, offset + Offset(rtl ? shift : -shift, 0));
+      }
+    });
+  }
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
+      child?.hitTest(result, position: position + Offset(0, 0)) ?? false;
 }
 
 /// Room around an empty / failed catalog inside the sheet.
