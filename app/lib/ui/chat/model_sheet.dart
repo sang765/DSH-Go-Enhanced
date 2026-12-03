@@ -10,6 +10,7 @@ import 'dart:math' as math;
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
@@ -1278,7 +1279,7 @@ class _MarqueeTextState extends State<_MarqueeText> with SingleTickerProviderSta
     return LayoutBuilder(
       builder: (context, constraints) {
         _maxScroll = math.max(0.0, textWidth - constraints.maxWidth);
-        final animate = _maxScroll > 0 && TickerMode.of(context) && !AppMotion.reduced(context);
+        final animate = _maxScroll > 0 && TickerMode.valuesOf(context).enabled && !AppMotion.reduced(context);
         if (animate) {
           if (_ticker == null) {
             _last = Duration.zero;
