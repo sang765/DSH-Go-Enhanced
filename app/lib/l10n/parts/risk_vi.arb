@@ -9,7 +9,7 @@
   "riskAllowForChatBody": "Lệnh và thay đổi trong cuộc trò chuyện này sẽ chạy mà không hỏi lại. Có thể tắt bất cứ lúc nào ở phía trên ô nhắn tin.",
   "riskAllowForChatAction": "Cho phép tất cả",
   "riskPetOverlayTitle": "Hiện lên trên các ứng dụng khác?",
-  "riskPetOverlayBody": "Bật “Hiện trên ứng dụng khác” cho DSH Go Enhanced trong Cài đặt hệ thống để thú cưng của bạn có thể xuất hiện ngoài ứng dụng.",
+  "riskPetOverlayBody": "Cho DSH Go Enhanced quyền “Hiện trên ứng dụng khác” trong cài đặt hệ thống để thú cưng hiện được trên các ứng dụng khác.",
 
   "riskPetOverlayAction": "Mở Cài đặt",
   "askAiTooltip": "Hỏi AI",

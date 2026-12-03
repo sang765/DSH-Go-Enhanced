@@ -1,8 +1,8 @@
 {
   "@@locale": "vi",
-  "phoneRuntimeUpgradeBase": "Không thể xác nhận engine mới tương thích với môi trường Linux của bạn, nên bản cập nhật đã dừng lại. Môi trường và các công cụ đã cài đặt không bị xóa. Hãy sao lưu đầy đủ và liên hệ người bảo trì để di chuyển; không đặt lại hay gỡ cài đặt ứng dụng.",
-  "phoneRuntimeUpgradeManifest": "Không thể xác định an toàn tệp kê khai cập nhật runtime. Bản cập nhật đã dừng và môi trường của bạn vẫn được giữ nguyên. Hãy kiểm tra APK và liên hệ người bảo trì; không đặt lại môi trường.",
-  "phoneRuntimeUpgradeInterrupted": "Việc nâng cấp runtime chưa hoàn tất. Dữ liệu và trạng thái khôi phục của bạn vẫn được giữ lại. Hãy thử cài đặt lại. Nếu vẫn thất bại, hãy xuất nhật ký chẩn đoán và liên hệ người bảo trì; không đặt lại hay xóa các thư mục khôi phục.",
-  "phoneRuntimeUpgradeSymlink": "Một đường dẫn hệ thống đã bị thay bằng liên kết tùy chỉnh, nên không thể cập nhật môi trường một cách an toàn. Môi trường của bạn vẫn được giữ lại. Hãy sao lưu và liên hệ người bảo trì.",
-  "phoneRuntimeUpgradeRunning": "Chưa xác nhận engine hay tiến trình còn sót đã dừng hẳn. Bản cập nhật chưa bắt đầu. Hãy dừng engine cục bộ và đợi dọn dẹp xong rồi thử lại; không đặt lại môi trường."
+  "phoneRuntimeUpgradeBase": "Cập nhật đã tạm dừng: engine mới có thể không khớp với môi trường Linux của bạn. Mọi thứ đã cài vẫn nguyên vẹn.\n\nHãy sao lưu đầy đủ và liên hệ người bảo trì để di chuyển — đừng đặt lại hay gỡ ứng dụng.",
+  "phoneRuntimeUpgradeManifest": "Không xác minh được manifest cập nhật runtime. Cập nhật đã dừng, môi trường vẫn nguyên vẹn. Kiểm tra APK và liên hệ người bảo trì — đừng đặt lại.",
+  "phoneRuntimeUpgradeInterrupted": "Nâng cấp runtime bị ngắt giữa chừng; dữ liệu và tệp khôi phục vẫn an toàn. Thử cài lại — nếu vẫn lỗi, xuất chẩn đoán gửi người bảo trì, đừng đặt lại hay xóa thư mục khôi phục.",
+  "phoneRuntimeUpgradeSymlink": "Cập nhật đã dừng vì một đường dẫn hệ thống dùng symlink tùy chỉnh. Môi trường vẫn nguyên vẹn — hãy sao lưu và liên hệ người bảo trì.",
+  "phoneRuntimeUpgradeRunning": "Engine hoặc tiến trình còn sót vẫn đang dừng, nên cập nhật chưa bắt đầu. Dừng engine cục bộ, đợi dọn xong rồi thử lại — không cần đặt lại."
 }

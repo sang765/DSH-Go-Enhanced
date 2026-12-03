@@ -20,13 +20,13 @@
     }
   },
   "workshopEmptyTitle": "Chưa có gì ở đây cả",
-  "workshopEmptyMessage": "Chưa ai đăng gì cả. Nếu bạn làm thú cưng hoặc bạn đồng hành, bạn có thể là người đầu tiên.",
+  "workshopEmptyMessage": "Chưa có ai đăng—bạn là người đầu tiên chia sẻ tác phẩm của mình nhé.",
   "workshopNoMatchTitle": "Không tìm thấy",
   "workshopNoMatchMessage": "Thử tên hoặc tác giả khác nhé.",
   "workshopUnavailableTitle": "Hiện không thể mở Xưởng",
   "workshopNotOpenTitle": "Xưởng chưa mở cửa",
   "workshopNotOpenMessage": "Phiên bản này chưa kết nối với dịch vụ Xưởng.",
-  "workshopShowingOlder": "Không làm mới được. Đang hiện nội dung đã tải lúc {when}.",
+  "workshopShowingOlder": "Không làm mới được—đang hiện danh sách lưu từ {when}.",
   "@workshopShowingOlder": {
     "placeholders": {
       "when": {
@@ -34,7 +34,7 @@
       }
     }
   },
-  "workshopLocalUnknown": "Không đọc được những gì đã cài trên máy, nên mấy dấu 'Đã cài' có thể không đúng.",
+  "workshopLocalUnknown": "Không đọc được mục đã cài trên máy—nhãn “Đã cài” có thể sai.",
   "workshopStatVersion": "Phiên bản",
   "workshopStatSize": "Kích thước",
   "workshopStatLicense": "Giấy phép",
@@ -83,13 +83,13 @@
     }
   },
   "workshopInstallDone": "Đã cài",
-  "workshopInstallDonePet": "Đã cài. Chọn nó trong trang Thú cưng.",
-  "workshopInstallDoneCompanion": "Đã cài. Bạn ấy đang ở phòng Bạn đồng hành.",
+  "workshopInstallDonePet": "Đã cài! Vào trang Thú cưng để đổi sang nó.",
+  "workshopInstallDoneCompanion": "Đã cài! Vào Phòng bạn đồng hành là gặp cô ấy.",
   "workshopInstallDoneRefreshIssue": "Đã cài, nhưng không làm mới được danh sách. Mở lại trang này để xem.",
   "workshopInstallCancelled": "Đã hủy. Không có gì trên máy bị thay đổi.",
   "workshopInstallBusy": "Một lượt cài hoặc gỡ khác vẫn đang chạy. Thử lại khi nó xong.",
   "workshopReplaceTitle": "Thay thế cái đang có trên máy?",
-  "workshopReplaceMessage": "Trên máy đã có thứ cùng tên không đến từ mục Xưởng này. Tiếp tục sẽ thay nó bằng \"{title}\", và cái cũ không thể khôi phục lại.",
+  "workshopReplaceMessage": "Trên máy đã có mục cùng tên không đến từ bài đăng Xưởng này.\n\nTiếp tục sẽ thay nó bằng “{title}”, không hoàn tác được.",
   "@workshopReplaceMessage": {
     "placeholders": {
       "title": {
@@ -100,29 +100,29 @@
   "workshopReplaceConfirm": "Thay thế",
   "workshopReport": "Báo cáo",
   "workshopErrorNetwork": "Không có kết nối. Thử lại sau.",
-  "workshopErrorTimeout": "Không phản hồi kịp thời. Thử lại sau.",
-  "workshopErrorServer": "Dịch vụ Xưởng đang gặp vấn đề. Thử lại sau.",
+  "workshopErrorTimeout": "Yêu cầu quá thời gian chờ. Thử lại sau.",
+  "workshopErrorServer": "Dịch vụ Xưởng đang lỗi. Thử lại sau.",
   "workshopErrorRateLimited": "Quá nhiều yêu cầu. Thử lại sau một lát.",
-  "workshopErrorBadData": "Xưởng gửi dữ liệu lạ, nên bỏ qua. Thử lại sau.",
+  "workshopErrorBadData": "Xưởng trả dữ liệu lạ (đã bỏ qua). Thử lại sau.",
   "workshopErrorCatalogChanged": "Mục này vừa thay đổi. Làm mới rồi xem lại.",
   "workshopErrorNotFound": "Không tìm thấy mục này. Có thể đã bị gỡ.",
   "workshopErrorWithdrawn": "Phiên bản này đã bị thu hồi và không thể cài.",
-  "workshopErrorMinApp": "Ứng dụng này quá cũ. Hãy cập nhật để cài.",
-  "workshopErrorUnsupported": "Phiên bản ứng dụng này không hỗ trợ loại mục này.",
+  "workshopErrorMinApp": "Cập nhật ứng dụng trước rồi cài.",
+  "workshopErrorUnsupported": "Bản ứng dụng này chưa hỗ trợ loại mục này.",
   "workshopErrorCompanionOff": "Mục bạn đồng hành hiện đang tắt.",
   "workshopErrorUploadOff": "Xưởng hiện không nhận đăng.",
   "workshopErrorNoSpace": "Không đủ dung lượng trên máy. Dọn chỗ rồi thử lại.",
   "workshopErrorStorage": "Không đọc hoặc ghi được tệp trên máy.",
-  "workshopErrorIntegrity": "Bản tải về không khớp với dữ liệu đã đăng ký, nên bỏ qua. Thử lại.",
-  "workshopErrorDowngrade": "Phiên bản trên máy mới hơn và sẽ không bị thay bằng bản cũ hơn.",
-  "workshopErrorRuntimeMissing": "Hãy mời một nhân vật trong phòng Bạn đồng hành trước. Sau đó mới cài được bạn đồng hành khác.",
-  "workshopErrorReadersBusy": "Bạn ấy đang được dùng. Rời phòng Bạn đồng hành hoặc đóng cửa sổ nổi, rồi thử lại.",
-  "workshopErrorInstallRecord": "Bản ghi cài đặt trên máy không khớp, nên không có gì bị thay đổi.",
+  "workshopErrorIntegrity": "Tệp tải về không qua kiểm tra nên đã bỏ. Thử lại.",
+  "workshopErrorDowngrade": "Máy đã có bản mới hơn—không hạ cấp.",
+  "workshopErrorRuntimeMissing": "Mời một nhân vật trong Phòng bạn đồng hành trước đã, rồi mới cài bạn đồng hành khác.",
+  "workshopErrorReadersBusy": "Cô ấy đang được dùng. Thoát Phòng bạn đồng hành hoặc đóng cửa sổ nổi rồi thử lại.",
+  "workshopErrorInstallRecord": "Bản ghi cài đặt trên máy không khớp—không có gì bị đổi.",
   "workshopErrorOtherOrigin": "Mục này được cài từ một Xưởng khác.",
   "workshopErrorSignIn": "Đăng nhập bằng GitHub trước.",
-  "workshopErrorConsent": "Hãy đồng ý để Xưởng kiểm tra đăng nhập của bạn trước.",
-  "workshopErrorAccountMismatch": "Tài khoản bạn đăng nhập không đúng loại mà Xưởng này dùng. Đăng nhập lại.",
-  "workshopErrorAccountDown": "Hiện không xác nhận được danh tính qua GitHub. Thử lại sau.",
+  "workshopErrorConsent": "Cho phép Xưởng xác minh đăng nhập của bạn trước.",
+  "workshopErrorAccountMismatch": "Loại tài khoản đang đăng nhập không khớp Xưởng này. Đăng nhập lại nhé.",
+  "workshopErrorAccountDown": "Chưa xác minh được danh tính qua GitHub. Thử lại sau.",
   "workshopErrorPreferences": "Không lưu được bản ghi trên máy, nên bước này không tiếp tục.",
   "workshopErrorBusy": "Bước trước vẫn đang chạy. Một chút nha.",
   "workshopErrorCancelled": "Đã hủy.",
@@ -136,7 +136,7 @@
       }
     }
   },
-  "workshopErrorPackage": "Một tệp trong gói này không đạt yêu cầu, nên không thể đăng ({code}).",
+  "workshopErrorPackage": "Gói có tệp không đúng quy định nên không đăng được ({code}).",
   "@workshopErrorPackage": {
     "placeholders": {
       "code": {
@@ -145,17 +145,17 @@
     }
   },
   "workshopDisclosureTitle": "Để Xưởng xác nhận danh tính GitHub của bạn",
-  "workshopDisclosureLead": "Để đăng, quản lý bản đăng hoặc báo cáo gì đó, Xưởng cần biết bạn là ai. Để làm vậy, thông tin đăng nhập GitHub của bạn sẽ được gửi tới dịch vụ Xưởng bên dưới, nơi hỏi GitHub xem thông tin đó thuộc tài khoản nào.",
+  "workshopDisclosureLead": "Đăng bài, quản lý bài hoặc báo cáo cần xác minh danh tính. Thông tin đăng nhập GitHub của bạn sẽ được gửi tới dịch vụ Xưởng bên dưới để dịch vụ hỏi GitHub.",
   "workshopDisclosureWorker": "Xưởng nhận thông tin đăng nhập",
   "workshopDisclosureAccount": "Dịch vụ tài khoản xác nhận danh tính bạn",
-  "workshopDisclosureUse": "Thông tin này được gửi khi bạn đăng, xem hoặc rút bản đăng, hoặc báo cáo. Xưởng chỉ dùng nó để xác nhận danh tính với GitHub và không lưu lại.",
-  "workshopDisclosureKept": "Thông tin đăng nhập ở lại trên máy, máy cũng nhớ là bạn đã đồng ý với hai địa chỉ này. Nếu một trong hai thay đổi, bạn sẽ được hỏi lại.",
+  "workshopDisclosureUse": "Chỉ gửi khi đăng, quản lý bài hoặc báo cáo. Xưởng chỉ dùng để xác minh danh tính với GitHub—không lưu lại.",
+  "workshopDisclosureKept": "Thông tin đăng nhập chỉ nằm trên máy này, kèm ghi nhận bạn đã đồng ý hai địa chỉ trên. Địa chỉ nào đổi sẽ hỏi lại.",
   "workshopDisclosureStale": "Địa chỉ vừa thay đổi. Hãy xác nhận những địa chỉ đang hiện.",
   "workshopDisclosureAccept": "Đồng ý và tiếp tục",
   "workshopDisclosureDecline": "Để sau",
   "workshopDisclosureUnsaved": "Lần này đồng ý của bạn vẫn có hiệu lực, nhưng không lưu được trên máy. Có thể bạn sẽ được hỏi lại.",
   "workshopSignInTitle": "Đăng nhập bằng GitHub",
-  "workshopSignInLead": "Xưởng nhận diện tác giả qua tài khoản GitHub. Lần đăng nhập này chỉ đọc được hồ sơ công khai của bạn (tên người dùng và số tài khoản), không đọc được kho mã nguồn.",
+  "workshopSignInLead": "Xưởng dùng GitHub để nhận diện tác giả. Lần này chỉ đọc hồ sơ công khai (tên và ID tài khoản), không đụng tới repo của bạn.",
   "workshopSignInPreparing": "Đang lấy mã từ GitHub…",
   "workshopSignInSteps": "Nhập mã này trên trang xác minh của GitHub và cấp quyền, rồi quay lại đây.",
   "workshopSignInOpen": "Sao chép và mở GitHub",
@@ -168,7 +168,7 @@
   "workshopSignInAgain": "Lấy mã mới",
   "workshopAccountLine": "Tài khoản GitHub {login}",
   "workshopAccountSignOut": "Đăng xuất",
-  "workshopAccountSignedOut": "Đã đăng xuất. Để thu hồi hoàn toàn quyền, hãy hủy trong mục Applications trong cài đặt GitHub.",
+  "workshopAccountSignedOut": "Đã đăng xuất. Muốn gỡ hẳn quyền thì xóa trong Applications ở cài đặt GitHub.",
   "workshopAccountSignOutFailed": "Không đăng xuất được. Thử lại sau.",
   "@workshopAccountLine": {
     "placeholders": {

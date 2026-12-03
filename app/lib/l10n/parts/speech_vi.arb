@@ -7,18 +7,18 @@
   "speechVoiceTitle": "Giọng đọc",
   "speechVoiceHello": "Xin chào, đây là giọng đọc nè.",
   "speechVoiceDeepseek": "DeepSeek",
-  "speechVoiceDeepseekHint": "Thanh toán bằng tài khoản DeepSeek đã đăng nhập; dùng khóa API trong Cài đặt khi chưa đăng nhập hoặc tài khoản không thanh toán được phần thoại. Chẳng cần cài gì cả",
-  "speechVoiceDeepseekFooter": "Tính tiền theo số ký tự được đọc; xem bảng giá trên nền tảng DeepSeek. Không đọc khối mã, bảng và địa chỉ liên kết.",
+  "speechVoiceDeepseekHint": "Trừ tiền từ tài khoản DeepSeek trước, không dùng được sẽ chuyển sang API Key trong Cài đặt. Không cần thiết lập.",
+  "speechVoiceDeepseekFooter": "Tính tiền theo số ký tự được đọc (xem bảng giá trên nền tảng DeepSeek). Khối mã, bảng và liên kết sẽ được bỏ qua.",
   "speechVoiceStella": "Stella (nữ)",
   "speechVoiceTide": "Tide (nam)",
   "speechVoiceStellaShort": "Stella",
   "speechVoiceTideShort": "Tide",
   "speechVoiceFollow": "Giống như đọc thành tiếng",
-  "speechVoiceFollowHint": "Giọng đọc trong Cài đặt › Giọng nói",
-  "speechNotSetUp": "Chưa thiết lập giọng đọc. Vào Cài đặt › Giọng nói",
+  "speechVoiceFollowHint": "Dùng giọng đọc trong Cài đặt › Giọng nói",
+  "speechNotSetUp": "Chưa chọn giọng đọc, xem Cài đặt › Giọng nói",
   "speechNoCredential": "Đăng nhập DeepSeek hoặc thêm khóa API trong Cài đặt trước đã",
-  "speechAccountUnusable": "Tài khoản đã đăng nhập không thanh toán được phần thoại DeepSeek ở đây: DSH bạn đang kết nối cũ hơn (cập nhật là hết), hoặc bạn đang đi qua DSH Remote. Thêm khóa API DeepSeek trong Cài đặt để dùng",
-  "speechSignIn": "Tài khoản DeepSeek không thanh toán được phần thoại (đăng nhập hết hạn, hoặc phần thoại chỉ nhận khóa API). Đăng nhập lại, hoặc thêm khóa API trong Cài đặt",
+  "speechAccountUnusable": "Tài khoản DeepSeek của bạn không dùng được thoại trực tiếp.\nThêm API Key trong Cài đặt.",
+  "speechSignIn": "Tài khoản DeepSeek không dùng được thoại (đăng nhập hết hạn hoặc cần API Key). Đăng nhập lại hoặc thêm API Key.",
   "speechUnauthorized": "Khóa API DeepSeek bị từ chối. Kiểm tra lại trong Cài đặt",
   "speechBalance": "Số dư DeepSeek không đủ",
   "speechRateLimited": "Gửi quá nhiều yêu cầu. Thử lại sau một lát",
@@ -29,7 +29,7 @@
   "speechNetwork": "Không kết nối được dịch vụ thoại. Kiểm tra mạng",
   "speechReadFailed": "Không đọc được",
   "speechListenFailed": "Không nhận dạng được",
-  "speechCloudNotice": "Giọng của bạn được gửi tới DeepSeek để nhận dạng. Muốn nhận dạng ngay trên điện thoại thì chuyển sang mô hình giọng nói.",
+  "speechCloudNotice": "Âm thanh được gửi tới DeepSeek. Chuyển sang mô hình giọng nói để nhận dạng ngay trên máy.",
   "speechCloudNotSetUp": "Chưa thiết lập dịch vụ nhận dạng đám mây",
   "speechCallTile": "Gọi thoại",
   "speechCallSection": "Cuộc gọi thoại",
@@ -66,8 +66,8 @@
       }
     }
   },
-  "speechLiveSystemFooter": "Phụ đề và phát hiện ngắt lời chạy trên điện thoại qua bộ nhận dạng HarmonyOS; chữ gửi cho AI vẫn lấy từ phương thức nhận dạng chọn ở trên, còn nếu chọn đám mây thì đoạn ghi âm sẽ được tải lên.",
-  "speechLiveAbsentNote": "Tải về để cuộc gọi hiện lời bạn nói ngay khi bạn nói, và dừng sớm hơn khi bạn ngắt lời. Khoảng {mb}; chạy trên điện thoại",
+  "speechLiveSystemFooter": "Phụ đề trực tiếp và phát hiện ngắt lời chạy cục bộ trên HarmonyOS.\n\nChữ gửi cho AI vẫn dùng cách nhận dạng ở trên (chọn đám mây sẽ tải âm thanh lên).",
+  "speechLiveAbsentNote": "Hiện chữ ngay khi bạn nói và phản hồi nhanh hơn khi bạn ngắt lời. Khoảng {mb}, chạy ngay trên máy",
   "@speechLiveAbsentNote": {
     "placeholders": {
       "mb": {
@@ -84,8 +84,8 @@
     }
   },
   "speechLiveBlocked": "Tắt",
-  "speechLiveBlockedNote": "Nó bị lỗi trên điện thoại này nên phụ đề trực tiếp bị tắt; cuộc gọi vẫn như cũ. Xóa rồi tải lại để thử thêm một lần.",
-  "speechLiveFooter": "Phụ đề và ngắt lời chạy trên điện thoại; chữ gửi cho AI vẫn lấy từ phương thức nhận dạng chọn ở trên, còn nhận dạng đám mây sẽ tải đoạn ghi âm lên.",
+  "speechLiveBlockedNote": "Phụ đề trực tiếp bị lỗi trên máy này nên đã tắt (cuộc gọi vẫn hoạt động). Xóa rồi tải lại để thử lại.",
+  "speechLiveFooter": "Phụ đề trực tiếp và phát hiện ngắt lời chạy ngay trên máy.\n\nChữ gửi cho AI vẫn dùng cách nhận dạng ở trên (chọn đám mây sẽ tải âm thanh lên).",
   "speechLiveDeleteTitle": "Xóa bộ nhận dạng theo luồng?",
   "speechLiveDeleteBody": "Cuộc gọi sẽ không còn hiện phụ đề trực tiếp. Bạn có thể tải lại bất cứ lúc nào.",
   "speechCallStarting": "Đang kết nối",
@@ -97,8 +97,8 @@
   "speechCallEnded": "Cuộc gọi kết thúc",
   "speechCallEndPermission": "Chưa có quyền dùng microphone",
   "speechCallEndMicrophone": "Microphone đang bận hoặc không mở được",
-  "speechCallEndNoRecognizerSignedIn": "Cuộc gọi cần cách nhận dạng giọng nói. Tài khoản đã đăng nhập không thanh toán được phần thoại DeepSeek ở đây (DSH bạn đang kết nối cũ hơn, hoặc bạn đang đi qua DSH Remote): thêm khóa API DeepSeek trong Cài đặt, hoặc tải mô hình giọng nói trong Cài đặt › Giọng nói",
-  "speechCallEndNoRecognizer": "Cuộc gọi cần bộ nhận dạng nhận được đoạn ghi âm: đăng nhập DeepSeek, thêm khóa API, hoặc tải mô hình giọng nói",
+  "speechCallEndNoRecognizerSignedIn": "Không nhận dạng được âm thanh cuộc gọi: tài khoản đã đăng nhập không thanh toán được thoại DeepSeek trên kết nối này (DSH cũ hơn hoặc đang qua DSH Remote).\n\nThêm API Key DeepSeek trong Cài đặt, hoặc tải mô hình giọng nói trong Cài đặt › Giọng nói.",
+  "speechCallEndNoRecognizer": "Cuộc gọi cần nhận dạng giọng nói: đăng nhập DeepSeek, thêm API Key hoặc tải mô hình giọng nói.",
   "speechCallEndBackground": "Cuộc gọi kết thúc khi ứng dụng xuống nền",
   "speechCallEndFailed": "Ghi âm thất bại; cuộc gọi đã kết thúc",
   "speechCallSendFailed": "Không gửi được. Nói lại nha",
@@ -135,5 +135,5 @@
   "speechCallVisualRing": "Vòng",
   "speechCallVisualMono": "Đường",
   "speechCallVisualGlass": "Quả cầu",
-  "speechInsecure": "Địa chỉ của dịch vụ đó không phải https; không gửi được khóa theo cách đó"
+  "speechInsecure": "Địa chỉ dịch vụ không phải HTTPS, sẽ không gửi khóa của bạn."
 }

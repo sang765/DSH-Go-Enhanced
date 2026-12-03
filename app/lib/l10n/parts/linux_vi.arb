@@ -4,8 +4,8 @@
   "linuxSubtitle": "Chạy gh, Python, git và các công cụ dòng lệnh khác trên điện thoại này",
   "linuxSwitch": "Bật Linux",
   "linuxStatus": "Trạng thái",
-  "linuxFirstHint": "Lần đầu sẽ tải và cài đặt hệ thống cơ sở 3.5 MB, mất một hai phút. Sau đó chỉ khởi động trong vài giây.",
-  "linuxMemoryNote": "Khi Linux đang bật, ứng dụng dùng thêm khoảng 100 MB bộ nhớ. Tắt sẽ trả lại; bật lại thì cần mở lại ứng dụng.",
+  "linuxFirstHint": "Lần đầu mở sẽ tải hệ thống cơ sở ~3.5 MB (1–2 phút). Sau đó chỉ mất vài giây để khởi động.",
+  "linuxMemoryNote": "Khi bật, tốn thêm ~100 MB+ bộ nhớ. Tắt là giải phóng, nhưng phải mở lại ứng dụng mới bật lại được.",
   "linuxStateOn": "Bật",
   "linuxStateOff": "Tắt",
   "linuxStateInstalling": "Đang chuẩn bị",
@@ -31,10 +31,10 @@
   },
   "linuxReinstall": "Cài đặt lại Linux",
   "linuxReinstallHint": "Xóa mọi thứ bên trong Linux; bật lại sẽ cài đặt mới hoàn toàn",
-  "linuxReinstallAfterRestart": "Linux đã khởi động trong lần chạy ứng dụng này. Hãy thoát và mở lại ứng dụng để cài đặt lại",
+  "linuxReinstallAfterRestart": "Linux đã chạy trong phiên này. Thoát hẳn và mở lại ứng dụng để cài đặt lại",
   "linuxReinstallTitle": "Cài đặt lại Linux?",
-  "linuxReinstallBody": "Thao tác này xóa mọi thứ bên trong Linux: phần mềm và gói Python đã cài, tệp chỉ tồn tại trong Linux, cùng các tài khoản đã đăng nhập ở đó (như gh). Tệp trong workspace trò chuyện của bạn không bị đụng vào.\n\nCông tắc vẫn giữ trạng thái tắt; bật lại sau đó sẽ tải và cài đặt Linux lại.",
-  "linuxRetainedRefused": "Dữ liệu Linux hiện có không dùng được nữa (thường sau khi cập nhật ứng dụng) và ứng dụng sẽ không tự ghi đè. Hãy nhấn Cài đặt lại Linux để xóa, rồi bật Linux để cài đặt mới. ({code})",
+  "linuxReinstallBody": "Xóa sạch mọi thứ bên trong Linux: phần mềm đã cài, gói Python, tệp chỉ có trong Linux và tài khoản đã đăng nhập (như gh). Tệp trong workspace trò chuyện vẫn an toàn.\n\nCông tắc vẫn ở trạng thái tắt; bật lại sẽ tải một bản Linux mới.",
+  "linuxRetainedRefused": "Dữ liệu Linux hiện có không còn tương thích (thường sau khi cập nhật ứng dụng) và sẽ không tự ghi đè. Bấm “Cài đặt lại Linux” để xóa, rồi bật Linux lại. ({code})",
   "@linuxRetainedRefused": {
     "placeholders": {
       "code": {
@@ -42,7 +42,7 @@
       }
     }
   },
-  "linuxReinstallRestart": "Linux đã khởi động trong lần chạy ứng dụng này nên dữ liệu có thể vẫn đang được dùng. Hãy thoát và mở lại ứng dụng, rồi nhấn Cài đặt lại Linux.",
+  "linuxReinstallRestart": "Linux đã chạy trong phiên này nên tệp có thể vẫn đang được dùng. Thoát hẳn và mở lại ứng dụng, rồi bấm “Cài đặt lại Linux”.",
   "linuxReinstallFailed": "Không thể cài đặt lại: {code}",
   "@linuxReinstallFailed": {
     "placeholders": {
