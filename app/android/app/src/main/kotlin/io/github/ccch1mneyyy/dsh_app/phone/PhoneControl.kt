@@ -140,6 +140,7 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
             "phone_confirm_long_tap" -> R.string.phone_confirm_long_tap
             "phone_confirm_type" -> R.string.phone_confirm_type
             "phone_confirm_submit" -> R.string.phone_confirm_submit
+            "phone_confirm_existing_submit" -> R.string.phone_confirm_existing_submit
             "phone_confirm_tap_xy" -> R.string.phone_confirm_tap_xy
             "phone_confirm_background_coordinate" -> R.string.phone_confirm_background_coordinate
             "phone_confirm_visual_main" -> R.string.phone_confirm_visual_main
@@ -198,6 +199,7 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
         commit = { prefs.edit().putString("skillReplayOutcomesV1", it).commit() },
         process = java.util.UUID.randomUUID().toString().replace("-", ""))
     private val skillRuns = PhoneSkillRuns(skillTrace)
+    override fun skillRepairTarget(owner: PhoneTasks.Owner) = skillRuns.repairTarget(owner)
     override fun recordPlanRun(owner: PhoneTasks.Owner, plan: PhonePlan, result: PhonePlanResult,
                                traceStart: Int?, traceEnd: Int?) {
         skillRuns.recordPlan(owner, plan, result, traceStart, traceEnd)

@@ -7881,7 +7881,7 @@ class L10nVi extends L10n {
 
   @override
   String get companionScreenVisionHint =>
-      'Cần bật OCR trên máy để kiểm tra riêng tư trước khi gửi ảnh. Tối đa 512 px, không bao giờ được lưu.';
+      'Không chỉ đọc chữ mà còn gửi cả hình cho mô hình xem được ảnh, kèm vài câu trò chuyện gần đây để cô ấy theo kịp mạch. Trước khi gửi vẫn kiểm tra riêng tư ngay trên máy, ảnh không được lưu.';
 
   @override
   String get companionScreenVisionTextOnly =>
@@ -8140,6 +8140,22 @@ class L10nVi extends L10n {
   String companionRosterRemoveConfirm(String name) {
     return 'Xóa “$name” khỏi điện thoại này? Tệp của cô ấy sẽ bị xóa; ký ức và lời nhắc vẫn còn.';
   }
+
+  @override
+  String get companionMemoryPaused => 'Hiện cô ấy chưa tự ghi nhớ chuyện mới được';
+
+  @override
+  String get companionMemoryPausedKey => 'Chế độ nhẹ cần điền khóa mô hình trên điện thoại trước';
+
+  @override
+  String get companionMemoryPausedModel => 'Cuộc trò chuyện của cô ấy chưa chọn mô hình';
+
+  @override
+  String get companionMemoryPausedTools => 'Mô hình này không dùng được công cụ ghi nhớ, đổi mô hình khác thử nhé';
+
+  @override
+  String get companionMemoryPausedHost =>
+      'Chưa kết nối được máy chủ; khi có kết nối, lần trò chuyện sau cô ấy sẽ ghi tiếp';
 
   @override
   String get companionFloatSetup => 'Vào phòng cô ấy để hoàn tất cài đặt';

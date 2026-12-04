@@ -7904,7 +7904,7 @@ class L10nEn extends L10n {
 
   @override
   String get companionScreenVisionHint =>
-      'Sends the picture, not just the text, to a model that can see images. Checked for private content on the phone first; never saved.';
+      'Sends the picture, not just the text, to a model that can see images, with your last few messages so she can follow along. Checked for private content on the phone first; never saved.';
 
   @override
   String get companionScreenVisionTextOnly =>
@@ -8163,6 +8163,22 @@ class L10nEn extends L10n {
   String companionRosterRemoveConfirm(String name) {
     return 'Remove “$name” from this phone? Her files are deleted; memories and reminders stay.';
   }
+
+  @override
+  String get companionMemoryPaused => 'She can’t save new memories on her own right now';
+
+  @override
+  String get companionMemoryPausedKey => 'Light mode needs a model key on this phone first';
+
+  @override
+  String get companionMemoryPausedModel => 'Her conversation has no model yet';
+
+  @override
+  String get companionMemoryPausedTools => 'This model can’t use memory tools—try another';
+
+  @override
+  String get companionMemoryPausedHost =>
+      'Can’t reach the host; once it’s back, she’ll catch up the next time you talk';
 
   @override
   String get companionFloatSetup => 'Open her room to finish setting her up.';

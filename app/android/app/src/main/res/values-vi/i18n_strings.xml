@@ -205,6 +205,7 @@
     <string name="phone_confirm_long_tap">Nhấn giữ “%2$s” trong “%1$s”</string>
     <string name="phone_confirm_type">Nhập “%3$s” vào “%2$s” trong “%1$s”</string>
     <string name="phone_confirm_submit">, rồi gửi / xác nhận</string>
+    <string name="phone_confirm_existing_submit">“%3$s” đã có sẵn trong “%2$s” của “%1$s”. Chỉ gửi / xác nhận đúng phần chữ đó</string>
     <string name="phone_confirm_tap_xy">Chạm (%2$s, %3$s) trên ảnh chụp màn hình trong “%1$s”</string>
     <string name="phone_confirm_scroll">Cuộn trong “%1$s”</string>
     <string name="phone_confirm_key">Nhấn một phím hệ thống</string>

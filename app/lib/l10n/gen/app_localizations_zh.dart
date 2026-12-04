@@ -7459,7 +7459,7 @@ class L10nZh extends L10n {
   String get companionScreenVision => '也看画面';
 
   @override
-  String get companionScreenVisionHint => '不只读文字，也把画面发给能看图的模型。发出前先在本机做隐私检查，图片不保存。';
+  String get companionScreenVisionHint => '不只读文字，也把画面连同最近几句聊天发给能看图的模型，好让她接得上话。发出前先在本机做隐私检查，图片不保存。';
 
   @override
   String get companionScreenVisionTextOnly => '当前方式只能读文字；要看图得开无障碍截图和本机 OCR。';
@@ -7704,6 +7704,21 @@ class L10nZh extends L10n {
   String companionRosterRemoveConfirm(String name) {
     return '把「$name」从这台手机上移除？她的文件会删掉，记忆和提醒还在。';
   }
+
+  @override
+  String get companionMemoryPaused => '她现在没法自己记下新的事';
+
+  @override
+  String get companionMemoryPausedKey => '轻量模式要先在手机上填好模型的 key';
+
+  @override
+  String get companionMemoryPausedModel => '她的会话还没选好模型';
+
+  @override
+  String get companionMemoryPausedTools => '这个模型用不了记忆工具，换一个试试';
+
+  @override
+  String get companionMemoryPausedHost => '连不上主机；连上以后，下次聊天时她会接着记';
 
   @override
   String get companionFloatSetup => '去小屋把她安顿好';
