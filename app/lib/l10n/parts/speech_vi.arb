@@ -36,6 +36,8 @@
   "speechCallFooter": "Trong cuộc gọi, bạn nói xong thì dừng một nhịp là câu đó được gửi đi; câu trả lời được đọc ra ngay khi đang viết.",
   "speechCallBargeIn": "Ngắt lời bằng cách nói",
   "speechCallBargeInHint": "Khi bạn nói chồng lên AI, nó sẽ im lại; một tiếng “à” cho nó nói tiếp, còn gì khác thì dừng hẳn",
+  "speechCallBackground": "Giữ cuộc gọi khi chạy nền",
+  "speechCallBackgroundHint": "Vẫn nói chuyện khi chuyển sang ứng dụng khác hoặc khóa màn hình; tắt đi hoặc bị hệ thống thu hồi quyền nền thì cuộc gọi kết thúc",
   "speechCallSpoken": "Câu trả lời nói ra",
   "speechCallSpokenHint": "Tin nhắn đầu của cuộc gọi yêu cầu trả lời ngắn gọn, tự nhiên như trò chuyện",
   "speechCallSpeaker": "Mặc định dùng loa ngoài",

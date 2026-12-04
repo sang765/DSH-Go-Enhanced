@@ -89,7 +89,7 @@ class PhoneCore(
 
     /** The screen of the last screen-based call, for `handoff`. */
     @Volatile private var lastScreen: PhoneScreen = PhoneScreen.MAIN
-    private class SeenFrame(val owner: PhoneTasks.Owner, val frame: RuntimeFrame) {
+    private class SeenFrame(val owner: PhoneTasks.Owner, val driver: PhoneDriver, val frame: RuntimeFrame) {
         fun belongsTo(value: PhoneTasks.Owner) = owner.taskId == value.taskId && owner.lifecycle == value.lifecycle
     }
     private val runtimeFrames = mutableMapOf<PhoneScreen, SeenFrame>()
@@ -883,6 +883,17 @@ class PhoneCore(
         fun finalFrame(snapshot: ScreenSnapshot?, policy: PhonePolicies): RuntimeFrame? {
             val source = snapshot ?: latestShown ?: return null
             val shown = safety.filterScreen(source, policy)
+            if (shown !== source) {
+                val previous = synchronized(runtimeFrames) {
+                    runtimeFrames[plan.screen]?.takeIf { it.belongsTo(owner) && it.frame.snapshot.id == source.id }
+                }
+                // Revoke through the original owner-bound driver; never acquire or reconnect one here.
+                previous?.driver?.rejectVisualObservation(source.id)
+                synchronized(runtimeFrames) {
+                    if (previous != null && runtimeFrames[plan.screen] === previous)
+                        runtimeFrames[plan.screen] = SeenFrame(owner, previous.driver, previous.frame.withoutOcrTargets(shown))
+                }
+            }
             latestShown = shown
             if (source.hidden || safety.checkReadSources(policy, source.readPackages + listOfNotNull(source.packageName)) != null) {
                 synchronized(runtimeFrames) { runtimeFrames.remove(plan.screen) }
@@ -909,7 +920,8 @@ class PhoneCore(
             override fun reference(screenId: String): RuntimeFrame? = references[screenId]
             override fun observe(): RuntimeDispatch {
                 val driver = env.driver(plan.screen, owner)
-                fun read() = screen(Args(mapOf("background" to (plan.screen == PhoneScreen.BACKGROUND), "image" to false)), owner)
+                fun read() = screen(Args(mapOf("background" to (plan.screen == PhoneScreen.BACKGROUND),
+                    "detail" to (plan.screen == PhoneScreen.BACKGROUND), "image" to false)), owner)
                 val observation = if (driver == null) RuntimeDriverResult(read())
                     else driver.withRuntimeWait(RuntimeWait(::remaining), ::read)
                 val out = observation.value
@@ -1956,11 +1968,13 @@ class PhoneCore(
         val shown = safety.filterScreen(snapshot, policy)
         if (!current(owner)) throw InterruptedException()
         if (shown === snapshot) driver.acceptVisualObservation(shown.id)
+        else driver.rejectVisualObservation(snapshot.id)
         val readable = !snapshot.hidden && safety.checkReadSources(policy,
             snapshot.readPackages + listOfNotNull(snapshot.packageName)) == null
         synchronized(runtimeFrames) {
             if (!readable || frame == null) runtimeFrames.remove(driver.screen)
-            else runtimeFrames[driver.screen] = SeenFrame(owner, frame.copy(snapshot = shown))
+            else runtimeFrames[driver.screen] = SeenFrame(owner, driver,
+                if (shown === snapshot) frame.copy(snapshot = shown) else frame.withoutOcrTargets(shown))
         }
         observedScreen = owner to driver.screen
         return shown
@@ -2272,6 +2286,11 @@ class PhoneCore(
             PhoneAction.TapXY(sid, coordinate.first, coordinate.second,
                 if (requestedAction.long) PhoneAction.CoordinateGesture.LONG else PhoneAction.CoordinateGesture.TAP)
         else requestedAction
+        // Keep the original public image sources across confirmation and driver consumption.
+        val originalImageSources = if (which == PhoneScreen.MAIN && action is PhoneAction.TapXY) {
+            cachedFrame(owner, action.screenId)?.snapshot?.takeIf { it.image != null }
+                ?.imageReadPackages?.toSet().orEmpty()
+        } else emptySet()
         val kind = if (coordinate != null) WriteKind.TAP_XY else requestedKind
         if (coordinate != null) point = coordinate
         // OCR supplies a point, never native evidence. A real ordinary target may keep its
@@ -2410,10 +2429,13 @@ class PhoneCore(
         if (!current(owner)) return stoppedOut(summary)
         fun actionSourcesAllowed(sources: Set<String>): Boolean {
             if (policyFailure.get() != null) return false
-            val packages = buildSet { pkg?.let(::add); addAll(sources) }
+            val packages = buildSet { pkg?.let(::add); addAll(sources); addAll(originalImageSources) }
             val refusal = safety.checkReadSources(env.policies(), packages)
-            if (refusal != null) policyFailure.compareAndSet(null,
-                SafetyGate.Result.No(refusal.message, "refused:${refusal.rule}"))
+            if (refusal != null) {
+                // Main coordinates check these sources before their single dispatch.
+                if (driver.screen == PhoneScreen.MAIN && action is PhoneAction.TapXY) targetRefusedBeforeDispatch = true
+                policyFailure.compareAndSet(null, SafetyGate.Result.No(refusal.message, "refused:${refusal.rule}"))
+            }
             if (policyFailure.get() == null) acknowledgementSources.updateAndGet { it + packages }
             return policyFailure.get() == null
         }

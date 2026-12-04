@@ -8174,6 +8174,51 @@ class L10nVi extends L10n {
       'Mấy lần xem hình vừa rồi chưa được: lần lỗi thì tạm đọc chữ trước, lần sau sẽ thử hình lại';
 
   @override
+  String get companionAppearanceTitle => 'Diện mạo căn phòng';
+  @override
+  String get companionAppearanceSubtitle => 'Màu chủ đạo, sáng tối và phông nền';
+  @override
+  String get companionAppearanceTheme => 'Màu chủ đạo';
+  @override
+  String get companionAppearanceFollowApp => 'Theo ứng dụng';
+  @override
+  String get companionAppearanceBrightness => 'Sáng tối giao diện';
+  @override
+  String get companionAppearanceBackdrop => 'Phông nền căn phòng';
+  @override
+  String get companionBackdropTheme => 'Dải màu không khí';
+  @override
+  String get companionBackdropWater => 'Cảnh đáy biển';
+  @override
+  String get companionBackdropScene => 'Cảnh chọn sẵn';
+  @override
+  String get companionBackdropImage => 'Ảnh tự chọn';
+  @override
+  String get companionSceneAurora => 'Cực quang đêm';
+  @override
+  String get companionSceneSunset => 'Chiều tà ấm';
+  @override
+  String get companionSceneForest => 'Rừng thông sương';
+  @override
+  String get companionSceneSakura => 'Đêm trăng hoa anh đào';
+  @override
+  String get companionBackdropPickImage => 'Chọn ảnh';
+  @override
+  String get companionBackdropChangeImage => 'Đổi ảnh';
+  @override
+  String get companionBackdropClearImage => 'Bỏ ảnh';
+  @override
+  String get companionBackdropBlur => 'Làm mờ nền';
+  @override
+  String get companionBackdropDim => 'Phủ tối nền';
+  @override
+  String get companionBackdropImageFailed => 'Chưa đọc được ảnh này, thử ảnh khác nhé';
+  @override
+  String get companionAppearanceReset => 'Về mặc định';
+  @override
+  String get companionSpeechPullHint => 'Kéo xuống để xem lại trò chuyện';
+
+  @override
   String get automaticDiagnosticsRecover => 'Khôi phục bản ghi cục bộ';
 
   @override
@@ -23169,6 +23214,13 @@ class L10nVi extends L10n {
 
   @override
   String get speechCallCueHint => 'Tiếng chuông nhẹ khi câu trả lời chậm bắt đầu';
+
+  @override
+  String get speechCallBackground => 'Giữ cuộc gọi khi chạy nền';
+
+  @override
+  String get speechCallBackgroundHint =>
+      'Vẫn nói chuyện khi chuyển sang ứng dụng khác hoặc khóa màn hình; tắt đi hoặc bị hệ thống thu hồi quyền nền thì cuộc gọi kết thúc';
 
   @override
   String get speechLiveSection => 'Phụ đề trực tiếp';
