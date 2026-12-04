@@ -8170,6 +8170,10 @@ class L10nVi extends L10n {
   String get companionFloatFailed => 'Lượt này chưa xong, vào phòng xem đang dừng ở đâu';
 
   @override
+  String get companionScreenVisionFailed =>
+      'Mấy lần xem hình vừa rồi chưa được: lần lỗi thì tạm đọc chữ trước, lần sau sẽ thử hình lại';
+
+  @override
   String get automaticDiagnosticsRecover => 'Khôi phục bản ghi cục bộ';
 
   @override

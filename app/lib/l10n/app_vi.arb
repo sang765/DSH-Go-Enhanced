@@ -2378,6 +2378,7 @@
   "companionFloatNotReady": "Cô ấy chưa sẵn sàng, vào phòng xem đã",
   "companionFloatCheckTurn": "Chưa kết nối được, vào phòng xem lượt này đã",
   "companionFloatFailed": "Lượt này chưa xong, vào phòng xem đang dừng ở đâu",
+  "companionScreenVisionFailed": "Mấy lần xem hình vừa rồi chưa được: lần lỗi thì tạm đọc chữ trước, lần sau sẽ thử hình lại",
   "automaticDiagnosticsRecover": "Khôi phục bản ghi cục bộ",
   "automaticDiagnosticsRecoverHint": "Chỉ khôi phục bản ghi phân tích trên máy—bỏ qua lỗi cũ, không gửi lại yêu cầu cũ.",
   "automaticDiagnosticsTitle": "Phân tích lỗi tự động",

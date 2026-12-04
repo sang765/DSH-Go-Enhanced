@@ -1309,5 +1309,6 @@
   "companionFloatNotReady": "Cô ấy chưa sẵn sàng, vào phòng xem đã",
   "companionFloatCheckTurn": "Chưa kết nối được, vào phòng xem lượt này đã",
   "companionFloatFailed": "Lượt này chưa xong, vào phòng xem đang dừng ở đâu",
+  "companionScreenVisionFailed": "Mấy lần xem hình vừa rồi chưa được: lần lỗi thì tạm đọc chữ trước, lần sau sẽ thử hình lại",
   "@@locale": "vi"
 }
