@@ -423,8 +423,10 @@ void main() {
         expect(tester.widget<Text>(text).maxLines, 2, reason: 'a long name may use a second line');
         expect(tester.renderObject<RenderParagraph>(text).didExceedMaxLines, isFalse, reason: '$name fits whole');
       }
-      // The description keeps its single line, cut with an ellipsis.
-      expect(tester.widget<Text>(find.text('长上下文，擅长复杂推理')).maxLines, 1);
+      // A long description scrolls instead of being cut with an ellipsis.
+      final desc = find.text('长上下文，擅长复杂推理');
+      expect(desc, findsOneWidget);
+      expect(tester.widget<Text>(desc).maxLines, 1, reason: 'still one line tall');
       expect(tester.takeException(), isNull);
     });
 
@@ -478,6 +480,38 @@ void main() {
       final glm = tester.getRect(_card('GLM 5.3 · X0.79'));
       final qwen = tester.getRect(_card('Qwen3 Coder 480B A35B Instruct · X1.20'));
       expect(glm.left, moreOrLessEquals(qwen.left, epsilon: 0.5), reason: 'one column');
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('long descriptions', () {
+    /// A channel with one short and one very long description, so the marquee
+    /// has something to scroll and something to leave alone in the same sheet.
+    final catalog = ModelCatalog(
+      defaultSelection: const ModelSelection(provider: 'desc', model: 'short'),
+      routableProviders: const ['desc'],
+      groups: [
+        ProviderGroup('desc', 'Descriptions', [
+          const ModelInfo(provider: 'desc', id: 'short', name: 'Short', description: '短描述'),
+          ModelInfo(
+            provider: 'desc',
+            id: 'long',
+            name: 'Long',
+            description: 'October 17 update of DeepSeek V4.1 Flash with much longer reasoning and context windows',
+          ),
+        ]),
+      ],
+      failures: const [],
+    );
+
+    testWidgets('a long description shows whole, not cut, and scrolls', (tester) async {
+      await _openSheetAlone(tester, catalog);
+      const text = 'October 17 update of DeepSeek V4.1 Flash with much longer reasoning and context windows';
+      expect(find.text(text), findsOneWidget);
+      expect(find.text('短描述'), findsOneWidget);
+      final widget = tester.widget<Text>(find.text(text));
+      expect(widget.maxLines, 1, reason: 'one line tall');
+      expect(widget.overflow, null, reason: 'not clipped by an ellipsis');
       expect(tester.takeException(), isNull);
     });
   });

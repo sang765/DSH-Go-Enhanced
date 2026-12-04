@@ -10,6 +10,7 @@ import 'dart:math' as math;
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
@@ -1137,10 +1138,8 @@ class _ModelCard extends StatelessWidget {
                 ),
                 if (description != null && description.isNotEmpty) ...[
                   const SizedBox(height: 2),
-                  Text(
-                    description,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  _MarqueeText(
+                    text: description,
                     style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary),
                   ),
                 ],
@@ -1192,6 +1191,110 @@ class _CheckMark extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// A one-line description that scrolls sideways only when it does not fit.
+/// Short descriptions stay put; long ones slide from the first words to the last
+/// and back, pausing at each end, instead of being cut with an ellipsis.
+/// Reduced motion (or an off [TickerMode]) leaves it at the start; the card's
+/// own semantics still read the full description.
+class _MarqueeText extends StatefulWidget {
+  const _MarqueeText({required this.text, this.style});
+
+  final String text;
+  final TextStyle? style;
+
+  @override
+  State<_MarqueeText> createState() => _MarqueeTextState();
+}
+
+class _MarqueeTextState extends State<_MarqueeText> with SingleTickerProviderStateMixin {
+  /// Dp per second. Slow enough to read a line of description.
+  static const _speed = 24.0;
+
+  /// Pause at each end, in seconds, so the start stays readable before it goes.
+  static const _hold = 1.2;
+
+  final _scroll = ScrollController();
+  Ticker? _ticker;
+  Duration _last = Duration.zero;
+  double _maxScroll = 0;
+  bool _forward = true;
+  double _holdLeft = _hold;
+
+  @override
+  void dispose() {
+    _ticker?.dispose();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(_MarqueeText old) {
+    super.didUpdateWidget(old);
+    if (old.text != widget.text) {
+      _scroll.jumpTo(0);
+      _maxScroll = 0;
+      _forward = true;
+      _holdLeft = _hold;
+    }
+  }
+
+  void _tick(Duration elapsed) {
+    final seconds = (elapsed - _last).inMicroseconds / Duration.microsecondsPerSecond;
+    _last = elapsed;
+    if (_holdLeft > 0) {
+      _holdLeft -= seconds;
+      return;
+    }
+    if (!_scroll.hasClients || _maxScroll <= 0) return;
+    var next = _scroll.offset + (_forward ? 1 : -1) * _speed * seconds;
+    if (next >= _maxScroll) {
+      next = _maxScroll;
+      _forward = false;
+      _holdLeft = _hold;
+    } else if (next <= 0) {
+      next = 0;
+      _forward = true;
+      _holdLeft = _hold;
+    }
+    _scroll.jumpTo(next);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final style = widget.style ?? Theme.of(context).textTheme.bodySmall;
+    final text = Text(widget.text, maxLines: 1, softWrap: false, style: style);
+    return NotificationListener<ScrollMetricsNotification>(
+      onNotification: (n) {
+        if (n.depth == 0) {
+          _maxScroll = n.metrics.maxScrollExtent;
+          final animate = _maxScroll > 0 && TickerMode.valuesOf(context).enabled && !AppMotion.reduced(context);
+          if (animate) {
+            if (_ticker == null) {
+              _last = Duration.zero;
+              _ticker = createTicker(_tick)..start();
+            } else if (!_ticker!.isActive) {
+              _last = Duration.zero;
+              _ticker!.start();
+            }
+          } else {
+            _ticker?.stop();
+          }
+        }
+        return false;
+      },
+      child: SizedBox(
+        height: (style?.fontSize ?? 14) * 1.4,
+        child: SingleChildScrollView(
+          controller: _scroll,
+          scrollDirection: Axis.horizontal,
+          physics: const NeverScrollableScrollPhysics(),
+          child: text,
+        ),
       ),
     );
   }
