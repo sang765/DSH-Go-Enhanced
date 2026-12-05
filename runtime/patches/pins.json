@@ -3371,6 +3371,7 @@
       "schedule-private-scope.diff",
       "deepseek-refusal.diff",
       "deepseek-unnamed-stream-error.diff",
+      "discovery-capabilities.diff",
       "web-empty-reply-notice.diff",
       "profile-root-installation-precedence.diff",
       "plugin-compatibility-exact-version.diff",
@@ -3411,6 +3412,7 @@
       "ohos-client-hmr-idle.diff",
       "ohos-skill-root-events.diff",
       "ohos-piai-empty-models.diff",
+      "model-reasoning-fallback.diff",
       "projection-current-state.diff",
       "brotli-packed-dictionary.diff",
       "companion-screen-lines.diff",
@@ -3420,9 +3422,7 @@
       "companion-screen-empty-piai.diff",
       "phone-task-dispatch-seq.diff",
       "companion-screen-detail.diff",
-      "companion-screen-line-checkpoint.diff",
-      "discovery-capabilities.diff",
-      "model-reasoning-fallback.diff"
+      "companion-screen-line-checkpoint.diff"
     ],
     "ohos": [
       "cordis-effect-dispose-completion.diff",
@@ -3614,6 +3614,7 @@
       "schedule-private-scope.diff",
       "deepseek-refusal.diff",
       "deepseek-unnamed-stream-error.diff",
+      "discovery-capabilities.diff",
       "web-empty-reply-notice.diff",
       "profile-root-installation-precedence.diff",
       "plugin-compatibility-exact-version.diff",
@@ -3654,6 +3655,7 @@
       "ohos-client-hmr-idle.diff",
       "ohos-skill-root-events.diff",
       "ohos-piai-empty-models.diff",
+      "model-reasoning-fallback.diff",
       "projection-current-state.diff",
       "brotli-packed-dictionary.diff",
       "companion-screen-lines.diff",
@@ -3700,9 +3702,7 @@
       "ohos-mcp-start-close.diff",
       "ohos-jobs-active.diff",
       "ohos-piai-text-preabort.diff",
-      "ohos-inspector-unavailable.diff",
-      "discovery-capabilities.diff",
-      "model-reasoning-fallback.diff"
+      "ohos-inspector-unavailable.diff"
     ]
   }
 }
