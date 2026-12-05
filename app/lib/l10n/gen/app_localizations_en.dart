@@ -4943,6 +4943,12 @@ class L10nEn extends L10n {
   String get chatRegenerate => 'Regenerate';
 
   @override
+  String get chatPreviousReplyVersion => 'Previous reply version';
+
+  @override
+  String get chatNextReplyVersion => 'Next reply version';
+
+  @override
   String get chatBranchFromHere => 'Branch here';
 
   @override
@@ -17497,6 +17503,10 @@ class L10nEn extends L10n {
 
   @override
   String get pluginsAfterRestart => 'Takes effect after restart';
+
+  @override
+  String get pluginsPhoneSkillNotCarried =>
+      'Files imported. Phone skills don’t carry over; this phone has to learn it again';
 
   @override
   String get pluginsSettingsChanged => 'Settings just changed';

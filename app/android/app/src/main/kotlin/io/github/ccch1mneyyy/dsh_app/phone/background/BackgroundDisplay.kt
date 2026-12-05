@@ -58,8 +58,7 @@ class BackgroundDisplay internal constructor(
     internal fun previewAvailable(peer: PrivilegedChannel): Boolean = resourceIo.previewAvailable(peer)
     internal fun previewClosed(): Boolean = resourceIo.previewClosed()
     internal fun tryPreview(request: Bundle): Bundle? = resourceIo.tryPreview { peer ->
-        if (request.get(Proto.OP) == Proto.OP_PROBE) peer.tryExecute(request)
-        else peer.tryExecute(OwnerScopeProtocol.request(request))?.let { OwnerScopeProtocol.response(ownerToken, it) }
+        peer.tryExecute(OwnerScopeProtocol.request(request))?.let { OwnerScopeProtocol.response(ownerToken, it) }
     }
 
     override val screen: PhoneScreen = PhoneScreen.BACKGROUND
@@ -593,7 +592,7 @@ class BackgroundDisplay internal constructor(
         val started = if (afterVisualSupported) SystemClock.uptimeMillis() else 0L
         val epoch = localOcr?.enabledEpoch()
         // l10n:keep agent screen protocol
-        val target = currentTarget ?: return ActionResult(false, "后台屏还没有打开应用")
+        val target = currentTarget ?: return ActionResult(false, "后台屏还没有打开应用").beforeWrite()
         if (action is PhoneAction.Key && action.key != PhoneAction.GlobalKey.BACK) {
             // l10n:keep agent screen protocol
             return ActionResult(false, "后台屏不支持该系统键，未执行；请用返回或打开指定应用")
@@ -627,6 +626,7 @@ class BackgroundDisplay internal constructor(
                 fingerprint(action.elementId, request)
                 request.putString(Proto.TEXT, action.text)
                 request.putBoolean(Proto.SUBMIT, action.submit)
+                if (action.requiresPreparedFocus) request.putBoolean(Proto.REQUIRE_PREPARED_FOCUS, true)
                 // 解除限制 › 密码和验证码: the privileged side refuses such inputs unless told so.
                 request.putBoolean(Proto.ALLOW_SECRET, PhoneRegistry.unlocks().secretFields)
             }
@@ -803,6 +803,8 @@ class BackgroundDisplay internal constructor(
                 }
             } catch (error: Exception) { clearSnapshot(); throw error }
                 ?: return ActionResult(false, PhoneTasks.STOPPED_MESSAGE)
+            // A refusal from the second RPC cannot withdraw the first RPC's accepted text.
+            if (inputApplied) reply.putBoolean(Proto.ACCEPTED, true)
             toResult(reply, app, "已在原输入框提交", textAction = true, after = after) // l10n:keep agent input receipt
         }
     }
@@ -880,8 +882,8 @@ class BackgroundDisplay internal constructor(
             // l10n:keep agent coordinate protocol
             val deadlineReached = response.getString(Proto.ERROR) == "deadlineReached"
             val message = if (deadlineReached) Reasons.of("deadlineReached", null, actionAttempted = result.attempted)
-                else if (result.attempted) "后台坐标手势可能已经产生作用，但后续结果未确认。请重新读屏，不要直接重试。" else
-                    "后台坐标动作在注入前被拒绝；原观察不再可用，请重新读屏核对。"
+                else if (result.attempted) "后台坐标手势可能已经产生作用，但后续结果未确认。请用 screen(background:true) 核对后台屏，不要直接重试。" else
+                    "后台坐标动作在注入前被拒绝，原观察不再可用。如需核对后台屏，请用 screen(image:true, background:true) 读取新观察。"
             return ActionResult(false, message, deadlineReached = deadlineReached)
         }
         // The peer copied these facts before injection. Set Changed's baseline before any
@@ -991,27 +993,28 @@ class BackgroundDisplay internal constructor(
 
     private fun toResult(response: Bundle, target: PhoneAppIdentity, okMessage: String, textAction: Boolean = false, after: AfterRead? = null): ActionResult {
         val ok = response.getBoolean(Proto.OK)
+        val code = response.getString(Proto.ERROR)
+        val attempted = response.get(Proto.ACTION_ATTEMPTED)
+        val accepted = response.get(Proto.ACCEPTED)
+        val undispatched = !ok && BackgroundRuntime.stoppedBeforeWrite(code, attempted, accepted)
+        val matchRefused = undispatched && code == "targetMatchRefused"
+        // An older peer can report a foreground change after focusing an editor, without an attempt bit.
+        val reason = if (code == "foregroundChanged" && !undispatched && accepted != true) "inputRejected" else code
         val message = if (ok) okMessage + actionVisualNote(response.get(Proto.VISUAL_CHANGE)) else Reasons.of(
-            response.getString(Proto.ERROR), response.getString(Proto.ERROR_DETAIL),
-            // ACTION_SET_TEXT may have returned true before a later refresh/submit failed.
-            // This acknowledgement is not text readback or business-success evidence.
-            textAccepted = textAction && response.get(Proto.ACCEPTED) == true,
-            actionAttempted = response.get(Proto.ACTION_ATTEMPTED) as? Boolean,
+            reason, response.getString(Proto.ERROR_DETAIL),
+            textAccepted = textAction && accepted == true,
+            actionAttempted = if (accepted == true) true else attempted as? Boolean,
         )
-        if (!ok && response.getString(Proto.ERROR) == "staleSnapshot") {
-            // Invalidate before any optional snapshot decoding or subsequent refresh can fail.
+        if (!ok && code == "staleSnapshot") {
             clearSnapshot()
-            return ActionResult(false, message, staleSnapshot = true)
+            return ActionResult(false, message, staleSnapshot = undispatched)
         }
-        if (!ok && response.getString(Proto.ERROR) == "foregroundChanged") {
-            // Another app is on top and the model has not seen it: nothing was sent. The caller
-            // re-reads the screen (as for a stale snapshot) and the next action goes to what it shows.
+        if (!ok && code == "foregroundChanged") {
             clearSnapshot()
             val now = response.getString(Proto.FG_PKG)
             // l10n:keep agent target identity
             val detail = if (now == null) "后台屏上现在没有应用界面" else "后台屏上现在是 $now"
-            return ActionResult(false, Reasons.withDetail(message, detail),
-                staleSnapshot = !(textAction && response.get(Proto.ACCEPTED) == true))
+            return ActionResult(false, Reasons.withDetail(message, detail), staleSnapshot = undispatched)
         }
         if (!ok) clearSnapshot()
         // The original request's ACK is independent of whether its postread may still publish.
@@ -1031,15 +1034,13 @@ class BackgroundDisplay internal constructor(
         } finally { if (prior == null) collecting.remove() else collecting.set(prior) }
         if (snap == null) coordinateImage.invalidateScope()
         return ActionResult(ok, message, snap,
-            deadlineReached = !ok && response.get(Proto.ACTION_ATTEMPTED) is Boolean &&
-                response.getString(Proto.ERROR) == "deadlineReached",
-            targetMatchRefused = !ok && response.get(Proto.ACTION_ATTEMPTED) == false &&
-                response.getString(Proto.ERROR) == "targetMatchRefused",
-            targetMatchAmbiguous = !ok && response.get(Proto.ACTION_ATTEMPTED) == false &&
-                response.getString(Proto.ERROR) == "targetMatchRefused" && response.get(Proto.DISPATCH_TARGET_AMBIGUOUS) == true,
-            targetMatchCandidates = if (!ok && snap != null && response.get(Proto.ACTION_ATTEMPTED) == false &&
-                response.getString(Proto.ERROR) == "targetMatchRefused")
-                BackgroundDispatchTarget.candidates(response.getString(Proto.DISPATCH_TARGET_CANDIDATES)) else emptyList())
+            deadlineReached = !ok && attempted is Boolean && code == "deadlineReached",
+            targetMatchRefused = matchRefused,
+            targetMatchAmbiguous = matchRefused && response.get(Proto.DISPATCH_TARGET_AMBIGUOUS) == true,
+            targetMatchCandidates = if (matchRefused && snap != null)
+                BackgroundDispatchTarget.candidates(response.getString(Proto.DISPATCH_TARGET_CANDIDATES)) else emptyList()).apply {
+                if (undispatched) beforeWrite()
+            }
     }
 
     private fun actionVisualNote(value: Any?): String {
@@ -1094,7 +1095,10 @@ class BackgroundDisplay internal constructor(
         val overflow = (response.get(Proto.ELEMENT_OVERFLOW) as? Int)?.takeIf {
             it >= 0 && response.get(Proto.COUNT) == decoded.size
         }
-        lastElements = elements
+        // Preparation matches native bounds, but only for rows present in this public result.
+        val targetElements = if (compactRuntime && runtimeWaits.current()?.request?.preparingInput == true)
+            decoded.take(elements.size) else elements
+        lastElements = targetElements
         lastScreenId = id
         val poor = response.getBoolean(Proto.POOR)
         val portrait = response.getBoolean(Proto.PORTRAIT, true)
@@ -1151,7 +1155,7 @@ class BackgroundDisplay internal constructor(
         return@commitObservation ScreenSnapshot(id, text, appLabel, pkg, secure = false, poorTree = poor,
             image = shownImage, imageMime = if (shownImage == null) null else response.getString("imageMime"),
             readPackages = targetReadSources ?: setOf(pkg)).let { shownLocal?.publish(it, nativeText) ?: it }
-            .also { rememberRuntime(it, response, elements, shownLocal) }
+            .also { rememberRuntime(it, response, targetElements, shownLocal) }
     }
 
     private fun runtimeCondition() = collecting.get() != true && runtimeWaits.current()?.request?.condition != null
@@ -1425,6 +1429,6 @@ class BackgroundDisplay internal constructor(
     }
     companion object {
         // l10n:keep agent coordinate protocol
-        private const val COORDINATE_UNKNOWN = "后台坐标请求未获得可信回执，可能已产生作用。请重新读屏，不要直接重试。"
+        private const val COORDINATE_UNKNOWN = "后台坐标请求未获得可信回执，可能已产生作用。请用 screen(background:true) 核对后台屏，不要直接重试。"
     }
 }

@@ -395,5 +395,6 @@
   "pluginsAddRegistryHelp": "Nhập địa chỉ https:// không chứa truy vấn hay đoạn neo. Nếu cần đăng nhập, hãy cấu hình thông tin xác thực trên Host.",
   "pluginsAddInvalid": "Nhập tên plugin, URL kho, hoặc đường dẫn thư mục",
   "pluginsAddInvalidRegistry": "Dùng địa chỉ https:// không chứa truy vấn hay đoạn neo",
-  "pluginsAddInstall": "Cài đặt"
+  "pluginsAddInstall": "Cài đặt",
+  "pluginsPhoneSkillNotCarried": "Đã nhập tệp. Kỹ năng điện thoại không đi theo bản chia sẻ; máy này phải học lại"
 }

@@ -207,6 +207,7 @@ class SafetyGate(
     private val gate: () -> UserGate?,
     private val ownPackage: String = SafetyRules.OWN_PACKAGE,
     private val uiText: PhoneUiText = PhoneUiText.DEFAULT,
+    private val installedPackage: String = ownPackage,
 ) {
     sealed interface Verdict {
         object Allow : Verdict
@@ -254,6 +255,8 @@ class SafetyGate(
         return null
     }
 
+    private fun isOwnWritePackage(pkg: String?): Boolean = pkg == ownPackage || pkg == installedPackage
+
     /** Moves only known first-in-app questions before a plan; action-specific checks stay live. */
     internal fun checkPlanApps(apps: Map<String, String?>): Verdict {
         val p = policies()
@@ -261,7 +264,7 @@ class SafetyGate(
         val pending = apps.filterKeys { pkg ->
             !tasks.isApproved(pkg) && !roundGranted(p, pkg, "first-in-app") &&
                 pkg !in p.confirmEveryWritePackages && pkg !in p.denyPackages &&
-                (pkg != ownPackage || p.unlocks.ownApp) &&
+                !isOwnWritePackage(pkg) &&
                 (!SafetyRules.isSystemPackage(pkg) || p.unlocks.systemPages)
         }
         if (pending.isEmpty()) return Verdict.Allow
@@ -289,16 +292,19 @@ class SafetyGate(
         screen: PhoneScreen = PhoneScreen.MAIN,
         visual: VisualTarget? = null,
         inputApplied: Boolean = false,
+        retryConsent: ((String?, String?) -> Boolean)? = null,
     ): Verdict {
         val app = labelOf(pkg, appLabel)
         if (kind == WriteKind.KEY) return Verdict.Allow // back / home / recents / shade: always a way out
         val p = policies()
         val lifted = p.unlocks
-        if (pkg == ownPackage && !lifted.ownApp) return Verdict.Refuse(OWN_APP, "own-app")
+        if (isOwnWritePackage(pkg) || isOwnWritePackage(target?.packageName))
+            return Verdict.Refuse(OWN_WRITE, "own-app")
         if (pkg != null && pkg in p.denyPackages) return Verdict.Refuse(denied(app), "deny-list")
         // A known background window can veto a coordinate action even if the node's app is unknown.
         val window = visual?.scope
         if (kind == WriteKind.TAP_XY && window is VisualScope.Background) {
+            if (isOwnWritePackage(window.packageName)) return Verdict.Refuse(OWN_WRITE, "own-app")
             checkRead(p, window.packageName, null)?.let { return it }
         }
         if (kind == WriteKind.SCROLL) return Verdict.Allow
@@ -317,7 +323,15 @@ class SafetyGate(
         val forceOnce = kind == WriteKind.TAP_XY && !eligibleVisual
         val everyWrite = pkg != null && pkg in p.confirmEveryWritePackages
         val firstInApp = !forceOnce && !everyWrite && (pkg == null || !tasks.isApproved(pkg))
-        val word = if (kind == WriteKind.TAP || kind == WriteKind.LONG_TAP || kind == WriteKind.TAP_XY) SafetyRules.sensitiveWord(target?.label, target?.viewId) else null
+        val word = when {
+            // eligibleCoordinate already checked the label and view id of this exact target.
+            eligibleVisual && visual?.target === target -> null
+            kind == WriteKind.TAP || kind == WriteKind.LONG_TAP || kind == WriteKind.TAP_XY ->
+                SafetyRules.sensitiveWord(target?.label, target?.viewId)
+            else -> null
+        }
+        val retryKey = word ?: "submit".takeIf { kind == WriteKind.TYPE && submit && !SafetyRules.isSearchTarget(target) }
+        val retryOnce = retryConsent?.invoke(pkg, retryKey) == true
         val reason = when {
             forceOnce -> "tap_xy"
             kind == WriteKind.TYPE && submit && !SafetyRules.isSearchTarget(target) -> "submit"
@@ -330,11 +344,12 @@ class SafetyGate(
         val approvedCoordinate = kind == WriteKind.TAP_XY &&
             (coordinate?.gesture ?: PhoneAction.CoordinateGesture.TAP) == PhoneAction.CoordinateGesture.TAP &&
             !everyWrite && word == null && pkg != null && tasks.isApproved(pkg)
-        if (!unreadableCoordinate && (waived(p) || approvedCoordinate || (!forceOnce && roundGranted(p, pkg, reason)))) return Verdict.Allow
+        if (!retryOnce && !unreadableCoordinate && (waived(p) || approvedCoordinate || (!forceOnce && roundGranted(p, pkg, reason)))) return Verdict.Allow
         val actionApp = appLabel ?: pkg ?: uiText.get("phone_current_app", "当前应用") // l10n:keep test default
         val action = describe(kind, target, actionApp, if (secret) SafetyRules.MASK else typed, submit, point, coordinate, inputApplied) +
             if (kind == WriteKind.TAP_XY && screen == PhoneScreen.BACKGROUND)
                 uiText.get("phone_confirm_background_coordinate", "。这是最近后台截图的位置，请核对目标。此确认卡不含原截图。") else "" // l10n:keep test default
+        if (retryOnce) return confirmationOnce(action, pkg, appLabel, reason)
         if (unreadableCoordinate) return confirmationOnce(
             uiText.get("phone_confirm_unreadable_coordinate", "这是读不到内容的页面上的坐标手势。%1\$s", action), // l10n:keep test default
             pkg, appLabel, "tap_xy")
@@ -530,6 +545,7 @@ class SafetyGate(
         // l10n:keep agent screenshot result
         private const val SCREENSHOT_BLOCKED = "提示：这个窗口禁止截屏，只有文字，没有截图；不能使用 tap_xy 或 OCR。"
         // l10n:keep agent safety result
+        private const val OWN_WRITE = "这是 DSH 自己的界面，不操作。" // l10n:keep agent safety result
         const val OWN_APP = "这是 DSH 自己的界面，不读取也不操作。"
         fun denied(app: String) =
             // l10n:keep agent safety result

@@ -4922,6 +4922,12 @@ class L10nVi extends L10n {
   String get chatRegenerate => 'Tạo lại';
 
   @override
+  String get chatPreviousReplyVersion => 'Bản trả lời trước';
+
+  @override
+  String get chatNextReplyVersion => 'Bản trả lời sau';
+
+  @override
   String get chatBranchFromHere => 'Tạo nhánh tại đây';
 
   @override
@@ -17478,6 +17484,10 @@ class L10nVi extends L10n {
 
   @override
   String get pluginsAfterRestart => 'Có hiệu lực sau khi khởi động lại';
+
+  @override
+  String get pluginsPhoneSkillNotCarried =>
+      'Đã nhập tệp. Kỹ năng điện thoại không đi theo bản chia sẻ; máy này phải học lại';
 
   @override
   String get pluginsSettingsChanged => 'Cài đặt vừa thay đổi';

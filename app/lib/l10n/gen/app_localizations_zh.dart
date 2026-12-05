@@ -4656,6 +4656,12 @@ class L10nZh extends L10n {
   String get chatRegenerate => '重新回答';
 
   @override
+  String get chatPreviousReplyVersion => '上一版回答';
+
+  @override
+  String get chatNextReplyVersion => '下一版回答';
+
+  @override
   String get chatBranchFromHere => '从这里分叉';
 
   @override
@@ -16640,6 +16646,9 @@ class L10nZh extends L10n {
 
   @override
   String get pluginsAfterRestart => '重启后生效';
+
+  @override
+  String get pluginsPhoneSkillNotCarried => '已导入文件；手机技能不会随分享生效，要在这台手机上重新学';
 
   @override
   String get pluginsSettingsChanged => '设置刚被改过';

@@ -246,6 +246,8 @@
   "chatRegenerate": "Tạo lại",
   "chatBranchFromHere": "Tạo nhánh tại đây",
   "chatEditAndResend": "Sửa và gửi lại",
+  "chatPreviousReplyVersion": "Bản trả lời trước",
+  "chatNextReplyVersion": "Bản trả lời sau",
   "chatViewRaw": "Xem văn bản gốc",
   "chatViewMarkdown": "Hiển thị dạng Markdown",
   "chatRegenerateHint": "Tạo lại trong cuộc trò chuyện mới. Bản gốc giữ nguyên.",
