@@ -3149,34 +3149,6 @@
           "before": "a1ad048cbbb7caefe5471c583f076aa8e393f534efbc5b11b625308096efdace"
         }
       }
-    },
-    "discovery-capabilities.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js": {
-          "after": "a1132374286f00639bfee5e7cd65577871cd6d08dfd33d0401601603de9628d0",
-          "before": "71bef2194ebc72d9d86a0ce3a0fe24345b808208a4752fb077f71cf6603b04aa"
-        },
-        "node_modules/@deepseek-ai/dsh-llm/lib/index.js": {
-          "after": "78d499972b3b1a86e52a937960e2269fb3502ae1c35f48ed4cb7bdafc2863f33",
-          "before": "e498311537374b963f955f57c9628961d55fdb518e9de77e86cc56f33f3562b3"
-        }
-      }
-    },
-    "model-reasoning-fallback.diff": {
-      "0.2.2-rc.1": {
-        "node_modules/@deepseek-ai/dsh-llm-deepseek/lib/index.js": {
-          "after": "d26e4c99f08fda89a0a58e3a317d8f2b2ae90d020d745486c0ba0f7163ec17fc",
-          "before": "4bb17cac3768f19be0f9ea303cfdfb0ce78424003a12ab5a3179ee41b4aa0feb"
-        },
-        "node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js": {
-          "after": "7a6b358940a8a29d8f9a64c0ef35d219e4d9dbd1afe1a7d14099d6f38a76c786",
-          "before": "02b653506a732b54517c2de4211d8f4c26ea52481b48015bccb85712dc25dd1a"
-        },
-        "node_modules/@deepseek-ai/dsh-llm/lib/index.js": {
-          "after": "47df6b7d6e067593b0eed20a7174a8dac5f03952f1ad1597f60a238b0f4f0e6e",
-          "before": "a4186aebefa4f3f918a428891c13890ffb7e7bfffa6cc2fa1f52a7e233ac1336"
-        }
-      }
     }
   },
   "schema": 2,
@@ -3371,7 +3343,6 @@
       "schedule-private-scope.diff",
       "deepseek-refusal.diff",
       "deepseek-unnamed-stream-error.diff",
-      "discovery-capabilities.diff",
       "web-empty-reply-notice.diff",
       "profile-root-installation-precedence.diff",
       "plugin-compatibility-exact-version.diff",
@@ -3412,7 +3383,6 @@
       "ohos-client-hmr-idle.diff",
       "ohos-skill-root-events.diff",
       "ohos-piai-empty-models.diff",
-      "model-reasoning-fallback.diff",
       "projection-current-state.diff",
       "brotli-packed-dictionary.diff",
       "companion-screen-lines.diff",
@@ -3614,7 +3584,6 @@
       "schedule-private-scope.diff",
       "deepseek-refusal.diff",
       "deepseek-unnamed-stream-error.diff",
-      "discovery-capabilities.diff",
       "web-empty-reply-notice.diff",
       "profile-root-installation-precedence.diff",
       "plugin-compatibility-exact-version.diff",
@@ -3655,7 +3624,6 @@
       "ohos-client-hmr-idle.diff",
       "ohos-skill-root-events.diff",
       "ohos-piai-empty-models.diff",
-      "model-reasoning-fallback.diff",
       "projection-current-state.diff",
       "brotli-packed-dictionary.diff",
       "companion-screen-lines.diff",
