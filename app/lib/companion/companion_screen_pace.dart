@@ -115,10 +115,14 @@ class CompanionScreenPace {
     r'(?=\s*(?:$|[，。！？；!?;”」』）)\]]|[.,](?![0-9])|了|还|该|就|才|也|呢))',
   );
 
-  // A bare 时间是 after a lap or result can introduce its duration.
+  // A bare 时间是 after a lap, result or running countdown can introduce its
+  // duration. A timer counts only when it ends the clause (右上角的计时器，
+  // 倒计时还在走，) and nothing earlier in it says there is none (没有一个计时器):
+  // an ended or absent timer, or a clock beside one, leaves the time a clock.
   static final _durationContext = RegExp(
-    r'(?:(?:^|[，。！？；,.!?;\n])\s*用时|(?:的|总|净|实际|累计|预计|本次|这次)用时|耗时|成绩(?!单)|'
-    r'圈速|单圈|本圈|[这那上下]一?圈|一圈)(?:[^，。！？；,.!?;\n]|(?<=[0-9])[.,](?=[0-9]))*[，,]$',
+    r'(?:(?:(?:^|[，。！？；,.!?;\n])\s*用时|(?:的|总|净|实际|累计|预计|本次|这次)用时|耗时|成绩(?!单)|'
+    r'圈速|单圈|本圈|[这那上下]一?圈|一圈)(?:[^，。！？；,.!?;\n]|(?<=[0-9])[.,](?=[0-9]))*'
+    r'|(?<![没无][^，。！？；,.!?;\n]*)(?:倒计时|计时器)(?:还在走|在走|还在跑|在跑)?)[，,]$',
   );
 
   // A standalone label can also identify the immediately preceding time.
@@ -129,15 +133,23 @@ class CompanionScreenPace {
 
   // Normalize the digits before checking adjacent signs and separators.
   // A Chinese comma still separates observations, including adjacent counts.
-  static final _arabicIndicDigit = RegExp(r'[\u0660-\u0669\u06f0-\u06f9]');
-  static final _numberChar = RegExp(
-    r'[０-９]|[＋－](?=[.．٫]?[0-9０-９])|[．：٫](?=[0-9０-９])|(?<=[0-9０-９])٬(?=[0-9０-９])',
+  static final _nonAsciiDigit = RegExp(r'\p{Nd}(?<![0-9])', unicode: true);
+  static final _numberChar = RegExp(r'[＋－](?=[.．٫]?[0-9])|[．：٫](?=[0-9])|(?<=[0-9])٬(?=[0-9])');
+
+  // Punctuation after a time label leaves the existing clock and lap cues intact.
+  static final _clockLabelSeparator = RegExp(
+    r'(?<=时间是|时间已经)[\p{Zs}\t]*[:：][\p{Zs}\t]*(?=[0-9])', unicode: true,
   );
 
   static String _withoutClockTimes(String text) {
-    final digits = text.replaceAllMapped(_arabicIndicDigit, (match) {
-      final code = match[0]!.codeUnitAt(0);
-      return (code - (code >= 0x06f0 ? 0x06f0 : 0x0660)).toString();
+    final digits = text.replaceAllMapped(_nonAsciiDigit, (match) {
+      final code = match[0]!.runes.single;
+      var first = code;
+      // Unicode decimal digits run from zero to nine. Adjacent sets can share a range.
+      while (_nonAsciiDigit.hasMatch(String.fromCharCode(first - 1))) {
+        first--;
+      }
+      return ((code - first) % 10).toString();
     });
     final narrow = digits.replaceAllMapped(
       _numberChar,
@@ -146,7 +158,7 @@ class CompanionScreenPace {
         '٬' => ',',
         final fullwidth => String.fromCharCode(fullwidth.codeUnitAt(0) - 0xfee0),
       },
-    );
+    ).replaceAll(_clockLabelSeparator, '');
     return narrow.replaceAllMapped(_clockTime, (match) {
       if (match[3]?.trim() == '时间是') {
         final before = narrow.substring(0, match.start + match[1]!.length);
@@ -159,10 +171,10 @@ class CompanionScreenPace {
   }
 
   /// The words of [text] with every number as one mark, so 18 and 1.8 read alike here.
-  static String _words(String text) => _normalize(_withoutClockTimes(text).replaceAll(_number, '#'));
+  static String _words(String text) => _normalize(text.replaceAll(_number, '#'));
 
   static String _numbers(String text) =>
-      _number.allMatches(_withoutClockTimes(text)).map((match) => match[0]).join(' ').replaceAll('−', '-');
+      _number.allMatches(text).map((match) => match[0]).join(' ').replaceAll('−', '-');
 
   static bool _alike(String left, String right) {
     if (left == right) return true;
@@ -184,9 +196,11 @@ class CompanionScreenPace {
   /// means no related line here, so the caller may consult earlier history.
   static bool? _repeats(String line, Iterable<String> earlier) {
     if (_normalize(line).isEmpty) return null;
-    final words = _words(line);
+    final current = _withoutClockTimes(line);
+    final words = _words(current);
     for (final old in earlier.toList().reversed) {
-      if (_alike(_words(old), words)) return _numbers(old) == _numbers(line);
+      final previous = _withoutClockTimes(old);
+      if (_alike(_words(previous), words)) return _numbers(previous) == _numbers(current);
     }
     return null;
   }

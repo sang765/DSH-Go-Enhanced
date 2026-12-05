@@ -410,6 +410,63 @@ void main() {
       finish(current);
     });
 
+    for (final oldScreen in [false, true]) {
+      test('unrelated history keeps bounded extraction lookups (old screen: $oldScreen)', () {
+        if (oldScreen) {
+          say('screen:host:first', '海上的信号灯又亮了。');
+          finish(begin(claim(), role: character));
+          now += const Duration(hours: 2).inMilliseconds;
+        }
+        var round = 0;
+        void addRounds(int count) {
+          for (var i = 0; i < count; i++) {
+            final user = companionUserMessageId('host', 'ordinary-${round++}');
+            now += const Duration(minutes: 1).inMilliseconds;
+            say(user, '今天又跟家里聊了几句。', role: 'user');
+            say('reply:$user:saved', '嗯，我听着呢。');
+          }
+          while (true) {
+            final batch = store.nextBatch(forceTail: true, estimateTokens: (text) => text.length);
+            if (batch == null) break;
+            expect(store.commitExtraction(batch, {'operations': <MemoryRow>[]}), isTrue);
+          }
+        }
+
+        int pageReads() =>
+            database.status(StatusParameter.cacheHit).current + database.status(StatusParameter.cacheMiss).current;
+        ({int statements, int pages}) measure() {
+          store.close();
+          open();
+          final pending = say(companionUserMessageId('host', 'pending-$round'), '刚刚说到哪儿了？', role: 'user');
+          var statements = 0;
+          late MemoryRow parent;
+          database.trace = SqliteTraceCallback((event) {
+            if (event is SqliteTraceStatement) statements++;
+            return 0;
+          });
+          final before = pageReads();
+          try {
+            parent = claim();
+          } finally {
+            database.trace = null;
+          }
+          final pages = pageReads() - before;
+          final turn = begin(parent, role: character);
+          expect((turn['sources'] as List).map((source) => source['id']), [pending['id']]);
+          finish(turn);
+          return (statements: statements, pages: pages);
+        }
+
+        addRounds(8);
+        final short = measure();
+        addRounds(120);
+        final long = measure();
+        // A fixed number of statements can still visit every ordinary message.
+        expect(long.statements, lessThanOrEqualTo(short.statements * 2));
+        expect(long.pages, lessThanOrEqualTo(short.pages * 2));
+      });
+    }
+
     test('six rounds recover completed earlier sources and the final saved assistant after reopening', () {
       final originals = [say('screen:host:part:lighthouse', '灯塔都熄灯了，你还在替片尾加班。')];
       finish(begin(claim(), role: character));
