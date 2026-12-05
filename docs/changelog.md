@@ -2,6 +2,50 @@
 
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 1.6.1-sub.6 · 2026-12-05
+
+### 中文
+
+- **合并上游 100+ 个提交。** 本次是多轮合并的叠加：手机操控连推五批、对话版本切换、伙伴小屋重做、后台语音通话，以及一批陪伴角色与技能的修复。
+- **新功能：在同一对话里切换回答版本。** 重新生成和编辑重发不再另开新对话——旧回答保留在原处，回答下方出现上一版／下一版箭头来回切换；继续聊会从选中的那版接下去。从列表删除对话只删掉当前选中的那版，其他版本仍在。分支（Branch here）依旧另开新对话，原对话不动。
+- **新功能：伙伴小屋换了样子，外观可自定。** 房间重做了界面与动效，可以单独设置主题配色、明暗，以及房间背景：氛围渐变、海底水景、四套精选景致（极夜微光、暖屿暮霞、松间雾岚、樱雪月夜），或你自己的图片，并支持背景模糊与遮罩。
+- **新功能：语音通话可以在后台与锁屏时继续。** 切到其他应用或锁屏不再挂断，Android 会在通知栏显示通话中并提供静音／挂断；可在设置或通话设置里关掉。Android 的音效与启动音改为跟随媒体音量。
+- **手机操控：更少自我拒绝，证据更可靠。** 完成证据只引用可见文字，带「未发送／已拒绝／已过期」等否定状态的行不再算数；不确定的写操作不会被重新规划重做，下一次计划必须先重读；受保护的设置页按语言识别；DSH 自己的通知与输入框永远不会被点按、聚焦或输入。
+- **手机操控：坐标与派发的修复。** 公共图片源在坐标派发前重新校验，小范围窗口变化复用已有截图；列表身份匹配纳入 native class，并在回执里报告实际滚动到的列表；部分屏幕条件按已观察到的区域判断。
+- **陪伴角色：看屏台词更稳。** 台词改为按经过时间计时，改系统时钟不再卡住；数字与时钟的读法修好；看图失败时回落到文字，下次再试图片；忘记一部分消息时仍保住新事实，并可从标签召回看屏记忆。
+- **技能：判分与回执修正。** 三次未命中（最近五次计分使用）才暂停一个试用技能，你自己停用、拒绝确认或接管后继续都不算未命中；技能读取绑定到已记录的工具结果消息；参数改名通过详情回读串行化。
+- **运行时：proot 升到 5.1.107.104。** Termux 从库里撤掉了 5.1.107.102，不升的话没有下载缓存的机器无法构建运行时。
+- **补 56 条越南语字符串。** 覆盖小屋外观、回答版本、后台通话等新增文案；越南语界面仍无未翻译条目。
+- **验证情况。** CI 全绿（含 golden、本地化与 12 分片测试）；iOS 的引擎任务仍卡在一个与本次无关的旧 pin 上；尚未在真机上验证。
+
+### English
+
+- **Merged 100+ upstream commits.** Several rounds stacked: five phone-control batches, in-place reply versions, the companion room redesign, background voice calls, and a batch of companion and skill fixes.
+- **New: switch reply versions in the same chat.** Regenerate and edit-and-resend no longer open a new chat: the original reply stays where it is, and Previous / Next reply version arrows below it switch between versions. Continuing the conversation picks up from the selected one. Deleting the chat from the list removes only the selected version, and the others stay. Branch here still opens a separate chat and leaves the original alone.
+- **New: the companion room looks different, and its appearance is yours to set.** The room's interface and motion are rebuilt, with its own accent color, brightness and backdrop: an ambient gradient, an ocean scene, four curated scenes (aurora night, warm dusk, misty pines, sakura moon), or your own image, with backdrop blur and a scrim.
+- **New: voice calls keep going in the background and on the lock screen.** Switching apps or locking the phone no longer ends the call; Android shows an ongoing call notification with mute and hang-up, and it can be turned off in Settings or call settings. Android UI sounds and the launch sound now follow the media volume.
+- **Phone control: fewer self-inflicted refusals, sturdier evidence.** Completion evidence only quotes visible text, and rows carrying a negative status (not sent, declined, expired) no longer count; an uncertain write is not redone by replanning, and the next plan must re-read first; protected Settings pages are recognized by language; DSH's own notifications and input fields are never tapped, focused or typed into.
+- **Phone control: coordinate and dispatch fixes.** Public image sources are rechecked before coordinate dispatch and small window changes reuse the existing capture; list identity matching includes the native class and receipts report the list actually scrolled to; partial screen conditions are judged on observed regions.
+- **Companion: steadier screen asides.** Lines are paced on elapsed time, so changing the system clock no longer stalls them; clock and number reading is fixed; a failed glance falls back to text and tries pictures again next time; forgetting part of a message keeps the new facts, and screen memories can be recalled from labels.
+- **Skills: scoring and receipt fixes.** A trial skill suspends on three misses in the latest five scored uses, and stopping it yourself, declining a confirmation or taking over does not count as a miss; skill reads bind to the logged tool result message; parameter renames are serialized through detail readback.
+- **Runtime: proot moves to 5.1.107.104.** Termux dropped 5.1.107.102 from its pool, and a machine without a warm download cache could not build the runtime.
+- **Added 56 Vietnamese strings.** Covering the room appearance, reply versions and background calls; the Vietnamese UI still has no untranslated entries.
+- **Testing.** CI is green (goldens, localization checks and twelve test shards included); the iOS engine job still trips on an older pin unrelated to this work; not yet verified on a real device.
+
+### Tiếng Việt
+
+- **Gộp hơn 100 commit từ upstream.** Nhiều đợt chồng lên nhau: năm đợt điều khiển điện thoại, đổi version câu trả lời ngay trong chat, làm lại phòng của cô ấy, gọi thoại chạy nền, và một loạt bản sửa cho companion cùng kỹ năng.
+- **Mới: đổi version câu trả lời ngay trong cùng cuộc trò chuyện.** Tạo lại và sửa-rồi-gửi-lại không còn mở cuộc trò chuyện mới: câu trả lời cũ vẫn nằm nguyên chỗ đó, dưới nó có mũi tên «Bản trả lời trước» / «Bản trả lời sau» để qua lại giữa các bản. Trò chuyện tiếp thì nối từ bản đang chọn. Xoá cuộc trò chuyện khỏi danh sách chỉ xoá bản đang chọn, các bản khác vẫn còn. Còn «Tạo nhánh tại đây» vẫn mở cuộc trò chuyện riêng và để nguyên bản gốc.
+- **Mới: phòng của cô ấy có diện mạo mới, và bạn tự chỉnh được.** Giao diện cùng chuyển động của phòng được làm lại, có màu chủ đạo, độ sáng tối và phông nền riêng: dải màu không khí, cảnh đáy biển, bốn cảnh chọn sẵn (cực quang đêm, chiều tà ấm, rừng thông sương, đêm trăng hoa anh đào), hoặc ảnh của chính bạn, kèm làm mờ nền và phủ tối.
+- **Mới: gọi thoại chạy nền và giữ được khi khoá màn hình.** Chuyển sang ứng dụng khác hay khoá máy không còn cắt cuộc gọi; Android hiện thông báo đang gọi kèm nút tắt tiếng / gác máy, và có thể tắt trong Cài đặt hoặc cài đặt cuộc gọi. Âm thanh giao diện và âm khởi động trên Android giờ theo âm lượng media.
+- **Điều khiển điện thoại: ít tự từ chối hơn, bằng chứng chắc hơn.** Bằng chứng hoàn thành chỉ trích chữ nhìn thấy được, hàng có trạng thái phủ định (chưa gửi, đã từ chối, hết hạn) không còn được tính; thao tác ghi chưa chắc chắn không bị lập kế hoạch lại để làm lại, kế hoạch kế tiếp buộc phải đọc lại trước; trang Cài đặt được bảo vệ nhận theo ngôn ngữ; thông báo và ô nhập của chính DSH không bao giờ bị chạm, focus hay gõ vào.
+- **Điều khiển điện thoại: sửa về toạ độ và gửi lệnh.** Nguồn ảnh công khai được kiểm lại trước khi gửi toạ độ, thay đổi cửa sổ nhỏ thì dùng lại ảnh chụp sẵn có; so khớp danh sách có thêm native class và biên nhận báo đúng danh sách đã cuộn tới; điều kiện màn hình một phần được xét trên vùng đã quan sát.
+- **Companion: lời thoại nhìn màn hình ổn định hơn.** Lời thoại tính theo thời gian trôi qua nên đổi giờ máy không còn làm đứng; cách đọc giờ và số đã sửa; xem hình thất bại thì tạm đọc chữ và lần sau thử hình lại; quên một phần tin nhắn vẫn giữ được thông tin mới, và ký ức nhìn màn hình gọi lại được theo nhãn.
+- **Kỹ năng: sửa cách tính điểm và biên nhận.** Kỹ năng thử bị tạm dừng khi trượt ba lần trong năm lần tính điểm gần nhất, và tự dừng, từ chối xác nhận hay tiếp quản rồi để chạy tiếp đều không tính là trượt; đọc kỹ năng gắn với tin nhắn kết quả công cụ đã ghi; đổi tên tham số được tuần tự hoá qua đọc lại chi tiết.
+- **Runtime: proot lên 5.1.107.104.** Termux đã bỏ 5.1.107.102 khỏi kho, máy không có cache tải sẵn sẽ không build được runtime.
+- **Bổ sung 56 chuỗi tiếng Việt.** Phủ phần diện mạo phòng, version câu trả lời và gọi thoại nền; giao diện tiếng Việt vẫn không còn mục nào chưa dịch.
+- **Kiểm chứng.** CI xanh (gồm golden, kiểm tra bản dịch và 12 shard test); job engine của iOS vẫn vướng một pin cũ không liên quan tới đợt này; chưa verify trên máy thật.
+
 ## 1.6.1-sub.5 · 2026-12-03
 
 ### 中文
