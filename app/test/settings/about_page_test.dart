@@ -128,7 +128,12 @@ void main() {
           expect(tester.widget<SettingsTile>(row).onTap, isNotNull);
           expect(tester.takeException(), isNull, reason: 'No overflow at $key');
         }
+        // The list builds lazily; the disclaimer needs the scroll it is under.
         final disclaimer = find.text(l10n.stateAppDisclaimer);
+        for (var i = 0; i < 20 && disclaimer.evaluate().isEmpty; i++) {
+          await tester.drag(find.byType(Scrollable).first, const Offset(0, -400));
+          await tester.pumpAndSettle();
+        }
         await tester.ensureVisible(disclaimer);
         await tester.pumpAndSettle();
         expect(disclaimer.hitTestable(), findsOneWidget);
