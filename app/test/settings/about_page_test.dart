@@ -128,7 +128,11 @@ void main() {
           expect(tester.takeException(), isNull, reason: 'No overflow at $key');
         }
         final disclaimer = find.text(
-          english ? 'Built on DeepSeek Harness · Unofficial DeepSeek app' : '基于 DeepSeek Harness 构建 · 非 DeepSeek 官方应用',
+          english
+              ? 'Built on DeepSeek Harness · Unofficial DeepSeek app'
+              : vietnamese
+                  ? 'Xây dựng trên DeepSeek Harness · Ứng dụng DeepSeek không chính thức'
+                  : '基于 DeepSeek Harness 构建 · 非 DeepSeek 官方应用',
         );
         await tester.ensureVisible(disclaimer);
         await tester.pumpAndSettle();
