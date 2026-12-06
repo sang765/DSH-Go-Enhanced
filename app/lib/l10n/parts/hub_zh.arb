@@ -356,6 +356,7 @@
   "hubAboutGithub": "GitHub 主页",
   "hubAboutFork": "DSH-Go-Enhanced 分支",
   "hubAboutForkRepo": "分支仓库",
+  "hubAboutForkAuthor": "分支作者",
   "hubAboutNewVersion": "有新版本",
   "hubValueSet": "已设置",
   "hubValueOff": "未开启",

@@ -11487,6 +11487,9 @@ class L10nZh extends L10n {
   String get hubAboutForkRepo => '分支仓库';
 
   @override
+  String get hubAboutForkAuthor => '分支作者';
+
+  @override
   String get hubAboutNewVersion => '有新版本';
 
   @override

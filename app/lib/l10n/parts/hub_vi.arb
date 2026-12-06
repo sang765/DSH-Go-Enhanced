@@ -195,6 +195,7 @@
   "hubAboutGithub": "Trang cá nhân GitHub",
   "hubAboutFork": "Bản fork của DSH-Go-Enhanced",
   "hubAboutForkRepo": "Kho mã nguồn fork",
+  "hubAboutForkAuthor": "Người duy trì fork",
   "hubAboutNewVersion": "Có bản cập nhật",
   "hubValueSet": "Đã đặt",
   "hubValueOff": "Tắt",

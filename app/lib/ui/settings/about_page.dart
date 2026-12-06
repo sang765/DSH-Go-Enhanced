@@ -93,6 +93,14 @@ class AboutPage extends ConsumerWidget {
             _authorLink(
               context,
               ref,
+              'about-fork-author',
+              l10n.hubAboutForkAuthor,
+              '@${AppInfo.forkAuthor}',
+              'https://github.com/${AppInfo.forkAuthor}',
+            ),
+            _authorLink(
+              context,
+              ref,
               'about-fork',
               l10n.hubAboutForkRepo,
               '@${AppInfo.forkAuthor}',

@@ -12127,6 +12127,9 @@ class L10nEn extends L10n {
   String get hubAboutForkRepo => 'Fork repository';
 
   @override
+  String get hubAboutForkAuthor => 'Fork maintainer';
+
+  @override
   String get hubAboutNewVersion => 'Update available';
 
   @override

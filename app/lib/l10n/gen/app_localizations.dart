@@ -21331,6 +21331,12 @@ abstract class L10n {
   /// **'分支仓库'**
   String get hubAboutForkRepo;
 
+  /// No description provided for @hubAboutForkAuthor.
+  ///
+  /// In zh, this message translates to:
+  /// **'分支作者'**
+  String get hubAboutForkAuthor;
+
   /// No description provided for @hubAboutNewVersion.
   ///
   /// In zh, this message translates to:
