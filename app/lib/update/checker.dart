@@ -121,6 +121,7 @@ class UpdateChecker {
           ...endpoint.kind == EndpointKind.githubApi
               ? const {'accept': 'application/vnd.github+json', 'x-github-api-version': '2022-11-28'}
               : const {'accept': 'application/json'},
+          'cache-control': 'no-cache',
           ...endpoint.headers,
           if (userAgent case final agent? when endpoint.id == UpdateChannel.endpointId) 'user-agent': agent,
         },
