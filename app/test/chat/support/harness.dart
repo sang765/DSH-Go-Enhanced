@@ -10,7 +10,7 @@ import 'package:dsh_app/state/balance_state.dart';
 import 'package:dsh_app/state/chat_state.dart';
 import 'package:dsh_app/state/commands_state.dart';
 import 'package:dsh_app/state/connection_state.dart';
-import 'package:dsh_app/state/features_state.dart' show agentPresetsProvider, permissionStateProvider;
+import 'package:dsh_app/state/features_state.dart' show agentPresetsProvider, permissionStateProvider, skillsProvider;
 import 'package:dsh_app/state/git_branch_state.dart' show GitBranchInfo, gitBranchProvider;
 import 'package:dsh_app/state/models_state.dart';
 import 'package:dsh_app/state/plugins/plugin_readme.dart';
@@ -460,6 +460,9 @@ class ChatHarness {
       balanceRequests.add(key);
       return balance;
     }),
+    // The slash palette lists skills on mount; a fake Host answers no
+    // `features` route, so answer locally instead of leaving an RPC in flight.
+    skillsProvider.overrideWith((ref, sessionId) async => const <SkillInfo>[]),
     hostCommandsProvider.overrideWith((ref, sessionId) async => testHostCommands),
     if (!newChatCatalogs) ...[
       agentPresetsProvider.overrideWith((ref) async => null),
