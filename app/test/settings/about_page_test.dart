@@ -100,16 +100,24 @@ void main() {
       testWidgets('author profiles fit 360dp at 1.3x in $locale $brightness', (tester) async {
         await pump(tester, locale: locale, brightness: brightness, scale: 1.3);
         final english = locale == AppLocale.en;
-        expect(find.text(english ? 'Original author of DSH Go' : 'DSH Go 原作者'), findsOneWidget);
+        final vietnamese = locale == AppLocale.vi;
+        expect(
+          find.text(english
+              ? 'Original author of DSH Go'
+              : vietnamese
+                  ? 'Tác giả gốc của DSH Go'
+                  : 'DSH Go 原作者'),
+          findsOneWidget,
+        );
         expect(find.text('ccch1mneyyy'), findsOneWidget);
         expect(find.text('ccchimneyyy'), findsOneWidget);
         expect(find.text('@cccch1mneyyyy'), findsOneWidget);
         expect(find.text('@ccch1mneyyy'), findsOneWidget);
         expect(find.text('1.0.2 (42)'), findsOneWidget);
         expect(find.byKey(const ValueKey('settings-star')), findsOneWidget);
-        expect(find.text(english ? 'Bilibili profile' : 'B站主页'), findsOneWidget);
-        expect(find.text(english ? 'X profile' : 'X 主页'), findsOneWidget);
-        expect(find.text(english ? 'GitHub profile' : 'GitHub 主页'), findsOneWidget);
+        expect(find.text(english ? 'Bilibili profile' : vietnamese ? 'Trang cá nhân Bilibili' : 'B站主页'), findsOneWidget);
+        expect(find.text(english ? 'X profile' : vietnamese ? 'Trang cá nhân X' : 'X 主页'), findsOneWidget);
+        expect(find.text(english ? 'GitHub profile' : vietnamese ? 'Trang cá nhân GitHub' : 'GitHub 主页'), findsOneWidget);
 
         for (final (key, _) in _profiles) {
           final row = find.byKey(ValueKey(key));
