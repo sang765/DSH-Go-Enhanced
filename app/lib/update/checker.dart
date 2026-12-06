@@ -4,7 +4,6 @@ import 'dart:io';
 import 'release.dart';
 import 'update_config.dart';
 import 'update_http.dart';
-import 'version.dart';
 
 /// Why no endpoint could say what the latest release is. All of them read
 /// "暂时检查不了更新" to the person; the kind is for logs and tests.
@@ -31,7 +30,7 @@ final class CheckFound extends CheckResult {
 
   final ReleaseInfo release;
 
-  /// The endpoint that answered (remembered as the next check's first try).
+  /// The endpoint that reported the selected release.
   final UpdateEndpoint endpoint;
 }
 
@@ -44,7 +43,7 @@ final class CheckFailed extends CheckResult {
   final List<(String, CheckFailure)> attempts;
 }
 
-/// Asks every metadata source and reports the newest release they agree on.
+/// Finds the newest release reported by the available metadata endpoints.
 class UpdateChecker {
   const UpdateChecker({required this.http, required this.sources, this.userAgent});
 
@@ -57,7 +56,7 @@ class UpdateChecker {
 
   static const _timeout = Duration(seconds: 12);
 
-  Future<CheckResult> check({String? preferred, AppVersion? installed}) async {
+  Future<CheckResult> check({String? preferred}) async {
     final endpoints = sources.metadataEndpoints(preferred: preferred);
     final attempts = <(String, CheckFailure)>[];
     CheckFound? latest;

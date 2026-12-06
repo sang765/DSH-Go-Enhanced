@@ -19,12 +19,7 @@
 library;
 
 /// GitHub repository the releases live in.
-/// GitHub repository the releases live in: this fork's own releases.
-const updateRepo = 'sang765/DSH-Go-Enhanced';
-
-/// The original project's repository: the star prompt, share cards and the
-/// community hub keep crediting it (they are not part of the update path).
-const projectRepo = 'ccch1mneyyy/dsh-go';
+const updateRepo = 'ccch1mneyyy/dsh-go';
 
 /// `releases/latest` of the REST API: tag, notes, assets with sizes and
 /// SHA-256 digests. Unauthenticated: 60 requests per hour per IP.
