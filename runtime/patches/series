@@ -188,6 +188,7 @@ schedule-task-schema-on-demand.diff
 schedule-private-scope.diff
 deepseek-refusal.diff
 deepseek-unnamed-stream-error.diff
+discovery-capabilities.diff
 web-empty-reply-notice.diff
 profile-root-installation-precedence.diff
 plugin-compatibility-exact-version.diff
@@ -230,6 +231,7 @@ input-recovery.diff
 ohos-client-hmr-idle.diff
 ohos-skill-root-events.diff
 ohos-piai-empty-models.diff
+model-reasoning-fallback.diff
 projection-current-state.diff
 brotli-packed-dictionary.diff
 companion-screen-lines.diff
