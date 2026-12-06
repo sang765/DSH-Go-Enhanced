@@ -41,7 +41,7 @@ from build_number import MAX_VERSION_CODE, decode
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FLAVORS = ("arm64", "x64")
 FLAVOR_ABI = {"arm64": "arm64-v8a", "x64": "x86_64"}
-CHANNEL_PACKAGES = {"release": "io.github.ccch1mneyyy.dsh_app", "run": "io.github.ccch1mneyyy.dsh_app.run"}
+CHANNEL_PACKAGES = {"release": "io.github.sang765.dsh_app_enhanced", "run": "io.github.sang765.dsh_app_enhanced.run"}
 CHANNEL_PREFIX = {"release": "dsh-go", "run": "dsh-run"}
 CHANNEL_TITLE = {"release": "DSH Go", "run": "DSH Run"}
 REPO = "sang765/DSH-Go-Enhanced"
