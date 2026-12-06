@@ -2,6 +2,44 @@
 
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 1.7.0-sub.1 · 2026-12-06
+
+### 中文
+
+- **合并上游 16 个提交，基础版本升到 1.7.0。** 三批手机操控、伙伴角色的看屏回复更稳、独立的 DSH Run 渠道、域名迁移到 chimneys.ai。
+- **新功能：独立的 DSH Run 预览版渠道。** 用 `DSH_RUN_BUILD=1` 构建的预览版有独立的包名、图标和更新渠道（`dl.chimneys.ai/run/update.json`），与正式版并行安装，不再互相覆盖。
+- **域名迁移到 chimneys.ai。** 分享链接、论坛与下载页都换到新域名；旧 `dshtui.com` 链接仍由同一个 Worker 处理，之前的分享继续可用。
+- **更新检查：同时询问所有来源。** 检查更新时并行询问各个来源，不再因为一个能连上的旧来源而错过另一个来源里更新的版本；只有 GitHub 自带的清单不可用时才会花 API 配额。
+- **手机操控：连续三批改进。** 后台任务移交后保留运行中的 App 与进度，可「接管」继续；采集按每页的截止时间执行并把截断页标记为部分结果；编号目标跨屏保持有效；受保护页面与 DSH 自身的通知、输入框更难被误触。
+- **手机技能：草稿与学习更可靠。** 保存与重试期间保留编辑内容，技能草稿通知能打开对应草稿，部分任务与移交中也能学到文字技能，评审资格放宽。
+- **陪伴角色：看屏台词更稳。** 看屏回复为空时跨适配器回落，重试不再重复，浮窗聊天不会因为她评论屏幕而自问自答；计时措辞、看屏新鲜度与记忆写入失败后的恢复都有修。
+- **运行时：引擎补丁链按 1.7.0 重新固定。** 引擎升到 1.7.0 后重新固定了补丁哈希链；两个只在 fork 存在的引擎补丁（能力发现、模型推理回落）这次随之上移而无法重新固定，暂时从引擎里去掉，相关测试一并移除。
+- **验证情况。** OHOS 编译通过；CI 的其余任务仍在跑；尚未在真机上验证。
+
+### English
+
+- **Merged 16 upstream commits; the base moves to 1.7.0.** Three phone-control batches, steadier companion screen replies, a standalone DSH Run channel, and the domain migration to chimneys.ai.
+- **New: a standalone DSH Run preview channel.** A build with `DSH_RUN_BUILD=1` gets its own package id, icon and update channel (`dl.chimneys.ai/run/update.json`), installs beside the released app instead of replacing it.
+- **Domain migrated to chimneys.ai.** Share links, the forum and the download page moved to the new domain; old `dshtui.com` links still go through the same worker, so earlier shares keep working.
+- **Update checks ask every source.** The sources are asked in parallel instead of returning the first answer, so a reachable but stale source no longer hides a newer release from another one; the API's quota is spent only when GitHub's own manifest is unavailable.
+- **Phone control: three batches.** A handoff keeps the running app and its progress and can be taken over; collection honours a per-page deadline and reports truncated pages as partial; numbered targets stay valid across screens; protected pages and DSH's own notifications and inputs are harder to touch by mistake.
+- **Phone skills: sturdier drafts and learning.** Edits survive save and retry, a skill-draft notification opens that draft, text skills can be learned from partial tasks and handoffs, and review eligibility is relaxed.
+- **Companion: steadier screen replies.** Empty screen replies fall back across adapters, retries no longer duplicate, and her floating-chat answer no longer loops over her own screen comments; timer wording, screen freshness and recovery after a failed memory write are fixed.
+- **Runtime: the engine patch chain was re-pinned for 1.7.0.** Two fork-only engine patches (capability discovery, model reasoning fallback) could not be re-recorded against the new engine and are dropped for now, along with their tests.
+- **Testing.** OHOS compilation passes; the remaining CI jobs are still running; not yet verified on a real device.
+
+### Tiếng Việt
+
+- **Gộp 16 commit từ upstream; bản nền lên 1.7.0.** Ba đợt điều khiển điện thoại, lời thoại nhìn màn hình của cô ấy ổn định hơn, kênh DSH Run độc lập, và chuyển domain sang chimneys.ai.
+- **Mới: kênh xem trước DSH Run độc lập.** Bản build với `DSH_RUN_BUILD=1` có gói riêng, biểu tượng riêng và kênh cập nhật riêng (`dl.chimneys.ai/run/update.json`), cài song song với bản chính mà không ghi đè nhau.
+- **Chuyển domain sang chimneys.ai.** Link chia sẻ, diễn đàn và trang tải đều sang tên miền mới; link `dshtui.com` cũ vẫn do cùng một Worker xử lý nên các bản chia sẻ trước vẫn dùng được.
+- **Kiểm tra cập nhật: hỏi tất cả nguồn.** Các nguồn được hỏi song song thay vì trả về câu trả lời đầu tiên, nên một nguồn cũ nhưng còn kết nối được không còn che mất bản mới hơn từ nguồn khác; hạn mức API chỉ tiêu khi bản `update.json` của GitHub không dùng được.
+- **Điều khiển điện thoại: ba đợt cải tiến.** Lượt chuyển tiếp giữ nguyên App đang chạy và tiến độ của nó, có thể «Tiếp quản»; phần thu thập tôn trọng hạn chót từng trang và đánh dấu trang bị cắt là kết quả một phần; mục tiêu đánh số vẫn hợp lệ khi qua màn hình; trang được bảo vệ cùng thông báo và ô nhập của chính DSH khó bị chạm nhầm hơn.
+- **Kỹ năng điện thoại: bản nháp và việc học chắc chắn hơn.** Nội dung chỉnh sửa được giữ qua lần lưu và thử lại, thông báo bản nháp kỹ năng mở đúng bản nháp đó, học được kỹ năng dạng chữ từ tác vụ một phần và lượt chuyển tiếp, và điều kiện để được xét duyệt nới lỏng hơn.
+- **Companion: lời thoại nhìn màn hình ổn định hơn.** Khi trả lời trống thì tạm đọc chữ trên mọi adapter, thử lại không còn lặp, và câu trả lời trong khung chat nổi không còn tự hỏi tự đáp theo chính lời cô ấy bình luận màn hình; cách đọc bộ đếm thời gian, độ mới của màn hình và phục hồi sau khi ghi ký ức thất bại đều đã sửa.
+- **Runtime: chuỗi bản vá engine được ghim lại cho 1.7.0.** Hai bản vá engine chỉ có ở fork (khám phá khả năng, fallback suy luận model) không ghim lại được trên engine mới nên tạm bỏ ra, kèm hai bài test tương ứng.
+- **Kiểm chứng.** OHOS biên dịch pass; các job CI còn lại vẫn đang chạy; chưa verify trên máy thật.
+
 ## 1.6.1-sub.6 · 2026-12-05
 
 ### 中文
