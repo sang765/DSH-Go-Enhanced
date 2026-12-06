@@ -2,6 +2,29 @@
 
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 1.7.0-sub.2 · 2026-12-06
+
+### 中文
+
+- **恢复本分支的越南语社区内容。** 社区页的插件说明、提示词标题与摘要、分组名称和概览副标题重新提供越南语，缺失时回落到英文；旧的 schema 1 数据仍可读取。
+- **恢复「关于」页的分支署名。** 上游作者资料之下新增一段：维护者（sang765）与仓库地址，两种语言一句话交代清楚。
+- **恢复两个引擎补丁。** 能力发现（把网关列出的每模型视觉与推理元数据带到应用）和模型推理回落（保存的推理强度不再适用时回落到该模型的默认值，而不是让请求失败）。补丁哈希按 `runtime/locks/dsh-0.2.2-rc.1` 全新未打补丁的依赖树重新录制，可复现。
+- **验证情况。** CI 全绿（含 golden、本地化与 12 分片测试，以及引擎补丁链的两目标校验）；尚未在真机上验证。
+
+### English
+
+- **The fork's Vietnamese community content is back.** Plugin notes, prompt titles and summaries, group labels and the overview tagline carry Vietnamese again, falling back to English where a translation is missing; an older schema-1 feed still loads.
+- **The fork's credit is back on the About page.** A section under the upstream author lists the maintainer (sang765) and the repository.
+- **Two engine patches are back.** Capability discovery (a gateway's per-model vision and reasoning metadata reaches the app as inputModalities and reasoningEfforts) and model reasoning fallback (a saved reasoning effort that no longer fits resolves to that model's default instead of failing the request). Their pins are re-recorded against a fresh unpatched tree from `runtime/locks/dsh-0.2.2-rc.1`, so they are reproducible.
+- **Testing.** CI is green (goldens, localization checks, twelve test shards and the two-target engine patch chain check); not yet verified on a real device.
+
+### Tiếng Việt
+
+- **Phần nội dung cộng đồng tiếng Việt của fork đã trở lại.** Ghi chú plugin, tiêu đề và tóm tắt gợi ý, tên nhóm và dòng phụ ở phần tổng quan lại có tiếng Việt, thiếu bản dịch thì lùi về tiếng Anh; dữ liệu schema 1 cũ vẫn đọc được.
+- **Trang Giới thiệu có lại phần ghi công của fork.** Dưới hồ sơ tác giả gốc là một mục riêng: người duy trì (sang765) và địa chỉ kho mã nguồn.
+- **Hai bản vá engine đã trở lại.** Khám phá khả năng (metadata thị giác và suy luận của từng mô hình do gateway liệt kê được đưa tới app) và fallback suy luận model (mức suy luận đã lưu không còn phù hợp thì lùi về mặc định của mô hình thay vì làm hỏng request). Hash được ghi lại trên cây phụ thuộc 0.2.2-rc.1 **chưa vá** dựng từ `runtime/locks/dsh-0.2.2-rc.1`, nên tái lập được.
+- **Kiểm chứng.** CI xanh (gồm golden, kiểm tra bản dịch, 12 shard test và kiểm tra chuỗi bản vá engine cho cả hai target); chưa verify trên máy thật.
+
 ## 1.7.0-sub.1 · 2026-12-06
 
 ### 中文
