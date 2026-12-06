@@ -61,7 +61,7 @@ void _expectTokenOnlyOnChannel(FakeHttp http) {
 }
 
 void main() {
-  final sources = buildUpdateSources(channelToken: _token, channelOrigin: 'https://go.chimneys.ai');
+  final sources = buildUpdateSources(channelToken: _token);
 
   group('channel', () {
     test('the same manifest uses each official channel host and its token', () {
