@@ -12,8 +12,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'support.dart';
 
 const _name = 'dsh-go-1.2.0-arm64.apk';
-const _manifest = 'https://github.com/sang765/DSH-Go-Enhanced/releases/latest/download/update.json';
-const _asset = 'https://github.com/sang765/DSH-Go-Enhanced/releases/download/v1.2.0/$_name';
+const _manifest = 'https://github.com/ccch1mneyyy/dsh-go/releases/latest/download/update.json';
+const _asset = 'https://github.com/ccch1mneyyy/dsh-go/releases/download/v1.2.0/$_name';
 final _bytes = utf8.encode('PK fixed startup-cleanup regression payload');
 
 Map<String, Object?> _release({String version = '1.2.0'}) => {
@@ -153,16 +153,21 @@ void main() {
     expect(r.http.requests, isEmpty);
   });
 
-  test('a newer cached offer keeps its valid APK and does not run startup cleanup', () async {
+  test('a newer cached APK can be verified and reused after an offline restart and refresh', () async {
     final r = _Rig(cachedVersion: '1.2.0', holdCleanup: false);
     r.apk.writeAsBytesSync(_bytes);
     await r.controller.ready;
     expect(r.directoryReads, 0);
+    expect(r.state.apkHere, isFalse, reason: 'the cached APK has not been verified in this process');
+    r.http.routes.clear();
+    expect(await r.controller.check(), UpdateCheckPhase.available);
+    expect(r.state.checkFailure, isNotNull);
     await r.controller.startDownload();
 
     expect(r.state.task, UpdateTaskPhase.ready);
+    expect(r.state.apkHere, isTrue);
     expect(r.apk.readAsBytesSync(), _bytes);
-    expect(r.http.requests, isEmpty, reason: 'the cached APK is rehashed and reused');
+    expect(_httpDownloads(r), isEmpty, reason: 'the cached APK is rehashed and reused without a download');
   });
 
   test('best-effort cleanup failure still permits a later download', () async {

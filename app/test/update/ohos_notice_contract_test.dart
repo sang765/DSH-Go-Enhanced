@@ -55,13 +55,6 @@ void main() {
 
   Map<String, dynamic> manifest({String? page = 'https://updates.example/ohos/releases/1.2.0'}) {
     final result = jsonDecode(fixture('update.json')) as Map<String, dynamic>;
-    // The compiled AppInfo.version's name with a much bigger build: always an
-    // update for the compiled app (both sides carry a build, 9999 wins), and
-    // never ahead of the future version the device test poses as (names
-    // compare first; a build only matters when both sides have one). A
-    // literal pin broke the moment the app bumped past it.
-    final semver = AppInfo.version.split('+').first;
-    result['version'] = '$semver+9999';
     if (page == null) {
       result.remove('page');
     } else {
@@ -136,20 +129,23 @@ void main() {
     expect(apkCalls, isEmpty);
   });
 
-  test('OH cached offer survives failed refresh and preserves four-hour failure backoff', () async {
+  test('OH keeps a cached offer without popping it on failure; retries after four hours', () async {
     SharedPreferences.setMockInitialValues({'update_latest': jsonEncode(manifest())});
     final c = container();
     final control = c.read(appUpdateProvider.notifier);
-    expect(await control.autoCheckIfDue(), isTrue);
+    expect(await control.autoCheckIfDue(), isFalse, reason: 'a failed refresh does not prompt with old metadata');
     expect(c.read(appUpdateProvider).checkFailure, isNotNull);
     expect(c.read(appUpdateProvider).noticePage, isNotNull);
     expect(http.urls, [feed]);
+    http.routes[feed] = (_, _) => textResponse(jsonEncode(manifest()..['version'] = '1.3.0'));
     now = now.add(const Duration(hours: 3));
     expect(await control.autoCheckIfDue(), isFalse);
     expect(http.urls, [feed]);
     now = now.add(const Duration(hours: 1));
     expect(await control.autoCheckIfDue(), isTrue);
     expect(http.urls, [feed, feed]);
+    expect(c.read(appUpdateProvider).latest?.version.name, '1.3.0');
+    expect(c.read(appUpdateProvider).checkFailure, isNull);
     expect(apkCalls, isEmpty);
   });
 
@@ -169,10 +165,7 @@ void main() {
   }
 
   test('OH bundle newer than feed removes stale cache without touching APK directory', () async {
-    // A prerelease build is older than the same release, so pose the device as
-    // the release (not the -sub.N prerelease) to keep the feed behind it.
-    final release = AppInfo.version.split('+').first.split('-').first;
-    device = {'versionName': release, 'versionCode': 100};
+    device = {'versionName': '1.3.0', 'versionCode': 100};
     SharedPreferences.setMockInitialValues({'update_latest': jsonEncode(manifest())});
     final marker = File('${dir.path}/unrelated.apk');
     await marker.writeAsString('owned by neither this OH prompt nor its feed');
@@ -182,7 +175,7 @@ void main() {
     await control.ready;
     expect(c.read(appUpdateProvider).hasUpdate, isFalse);
     expect(await control.check(), UpdateCheckPhase.upToDate);
-    expect(c.read(appUpdateProvider).current.toString(), '$release+100');
+    expect(c.read(appUpdateProvider).current.toString(), '1.3.0+100');
     expect(await marker.exists(), isTrue);
     expect(apkCalls, isEmpty);
   });

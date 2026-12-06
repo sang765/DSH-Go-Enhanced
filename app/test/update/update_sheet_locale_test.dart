@@ -1,7 +1,7 @@
 // The update sheet's release notes in the app's language only: the beta
 // channel's `notesByLocale` first, else that language's section of notes
-// written as 「### 中文 … ### English … ### Tiếng Việt …」, Chinese when the
-// release has nothing in the app's language. The split survives the cache.
+// written as 「### 中文 … ### English …」, Chinese when the release has
+// nothing in the app's language. The split survives the cached offer.
 
 import 'package:dsh_app/runtime/runtime_state.dart';
 import 'package:dsh_app/state/settings_state.dart';
@@ -16,7 +16,6 @@ import '../shell/golden_harness.dart';
 import '../support/english_preview.dart';
 
 const _both = '### 中文\n\n- 插件可以直接显示在原生界面里\n\n### English\n\n- Plugins can show up natively';
-const _three = '$_both\n\n### Tiếng Việt\n\n- Plugin có thể hiện thẳng trong giao diện';
 
 ReleaseInfo _release({String notes = _both, Map<String, String>? byLocale}) => parseUpdateManifest({
   'schema': 1,
@@ -55,28 +54,17 @@ class _Offer extends AppUpdateController {
 void main() {
   group('releaseNotesFor', () {
     test('the source\'s own split wins; English falls back to Chinese', () {
-      final split = _release(byLocale: {'zh': '- 内测', 'en': '- Beta', 'vi': '- Thử nghiệm'});
+      final split = _release(byLocale: {'zh': '- 内测', 'en': '- Beta'});
       expect(releaseNotesFor(split, 'zh'), '- 内测');
       expect(releaseNotesFor(split, 'en'), '- Beta');
-      expect(releaseNotesFor(split, 'vi'), '- Thử nghiệm');
       expect(releaseNotesFor(_release(byLocale: {'zh': '- 内测'}), 'en'), '- 内测');
     });
 
     test('without a split: the language\'s section of the changelog\'s form', () {
-      final release = _release(notes: _three);
+      final release = _release();
       expect(releaseNotesFor(release, 'zh'), '- 插件可以直接显示在原生界面里');
       expect(releaseNotesFor(release, 'en'), '- Plugins can show up natively');
-      expect(releaseNotesFor(release, 'vi'), '- Plugin có thể hiện thẳng trong giao diện');
-      expect(releaseNotesFor(_release(notes: '### 中文\n\n- 只有中文'), 'vi'), '- 只有中文');
-    });
-
-    test('the Vietnamese section beats the Chinese split when only zh is split', () {
-      // The live update.json: notesByLocale has zh/en, while notes also has a
-      // ### Tiếng Việt section.
-      final release = _release(notes: _three, byLocale: {'zh': '- 内测', 'en': '- Beta'});
-      expect(releaseNotesFor(release, 'vi'), '- Plugin có thể hiện thẳng trong giao diện');
-      expect(releaseNotesFor(release, 'en'), '- Beta');
-      expect(releaseNotesFor(release, 'zh'), '- 内测');
+      expect(releaseNotesFor(_release(notes: '### 中文\n\n- 只有中文'), 'en'), '- 只有中文');
     });
 
     test('notes without language sections stay as they are', () {
@@ -86,10 +74,9 @@ void main() {
     });
 
     test('the cached offer keeps the split', () {
-      final split = {'zh': '- 内测', 'en': '- Beta', 'vi': '- Thử nghiệm'};
-      final again = parseUpdateManifest(_release(byLocale: split).toManifestJson());
-      expect(again.notesByLocale, split);
-      expect(releaseNotesFor(again, 'vi'), '- Thử nghiệm');
+      final release = _release(byLocale: {'zh': '- 内测', 'en': '- Beta'});
+      final again = parseUpdateManifest(release.toManifestJson());
+      expect(again.notesByLocale, {'zh': '- 内测', 'en': '- Beta'});
     });
   });
 
