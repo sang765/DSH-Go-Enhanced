@@ -56,6 +56,7 @@ void main() {
     Locale locale = AppLocale.zhCN,
     Brightness brightness = Brightness.light,
     double scale = 1,
+    double quoteSeed = 0,
   }) async {
     AppLocale.use(locale);
     tester.view.devicePixelRatio = 1;
@@ -68,6 +69,7 @@ void main() {
           starLinkOpenerProvider.overrideWithValue((uri) => opener(uri)),
           starPromptStoreProvider.overrideWithValue(store),
           starPromptGateProvider.overrideWithValue(false),
+          aboutQuoteSeedProvider.overrideWithValue(quoteSeed),
         ],
         child: MaterialApp(
           theme: withTestFonts(buildLightTheme()),
@@ -99,6 +101,9 @@ void main() {
     for (final brightness in Brightness.values) {
       testWidgets('author profiles fit 360dp at 1.3x in $locale $brightness', (tester) async {
         await pump(tester, locale: locale, brightness: brightness, scale: 1.3);
+        // The hero card is tall; the author rows sit below the fold at 1.3x.
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -900));
+        await tester.pumpAndSettle();
         final english = locale == AppLocale.en;
         final vietnamese = locale == AppLocale.vi;
         expect(
@@ -141,6 +146,31 @@ void main() {
       });
     }
   }
+
+  testWidgets('the hero shows the short version and the pinned quote', (tester) async {
+    await pump(tester, locale: AppLocale.vi, quoteSeed: 0);
+    final l10n = lookupL10n(AppLocale.vi);
+    expect(find.text(l10n.hubAboutVersion('1.0.2')), findsOneWidget);
+    expect(find.text(l10n.hubAboutQuoteHello), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('time-specific quotes only join their own hours', () {
+    final l10n = lookupL10n(AppLocale.vi);
+    final timed = [
+      l10n.hubAboutQuoteMorning,
+      l10n.hubAboutQuoteNoon,
+      l10n.hubAboutQuoteEvening,
+      l10n.hubAboutQuoteLateNight,
+      l10n.hubAboutQuoteOneAm,
+      l10n.hubAboutQuoteSleepNow,
+    ];
+    for (final (hour, present) in [(9, l10n.hubAboutQuoteMorning), (12, l10n.hubAboutQuoteNoon), (19, l10n.hubAboutQuoteEvening), (23, l10n.hubAboutQuoteLateNight), (3, l10n.hubAboutQuoteOneAm)]) {
+      final pool = aboutQuotes(l10n, DateTime(2026, 1, 1, hour));
+      expect(pool, contains(present), reason: 'hour $hour');
+      expect(pool.where(timed.contains).length, lessThanOrEqualTo(hour >= 22 || hour < 5 ? 3 : 1));
+    }
+  });
 
   testWidgets('each profile opens its exact personal URL without finishing the star prompt', (tester) async {
     await pump(tester);
