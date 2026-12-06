@@ -137,6 +137,42 @@ void main() {
       return store.beginAgentMaintenance(kind: 'extract', claimId: claim['id']! as String)['id']! as String;
     }
 
+    for (final (accepted, oldReceipt) in [(true, false), (false, false), (true, true), (false, true)]) {
+      test('an extraction invitation retains only its own pending source after reopen '
+          '(accepted: $accepted, old receipt: $oldReceipt)', () {
+        final fact = say('book', '我们一起装订了那本画册。');
+        final first = extract();
+        final card = call(first, 'save-book', 'remember', {'source': fact['id'], 'text': fact['text']}).targetId!;
+        store.finishAgentMaintenance(turnId: first, complete: true);
+
+        final invitation = say('ask', '下次问我画册装订好了没有。');
+        final other = say('weather', '看完视频以后外面下雨了。');
+        final old = extract();
+        store.grantAgentCards(turnId: old, cardRevisions: {card: actualCard(card)['row_rev'] as int});
+        final result = call(old, 'schedule', 'ask_later', {
+          'source': invitation['id'], 'card': card, 'whenMs': accepted ? now : now - 1,
+        });
+        expect(result.applied, accepted);
+        if (!accepted) expect(result.code, 'invalid_time');
+        if (oldReceipt) {
+          // Earlier v23 builds stored the opportunity and call receipt but missed the invitation event.
+          database.execute('UPDATE memory_events SET applied_extraction_turn=NULL WHERE message_id=?', [invitation['id']]);
+        }
+
+        reopen();
+        final retry = extract();
+        expect(store.extractionAlreadyChangedMemory(retry), accepted);
+        store.finishAgentMaintenance(turnId: retry, complete: true, storageFullWrites: [
+          for (final row in [invitation, other])
+            (tool: 'remember', input: {'source': row['id'], 'text': row['text']}),
+        ]);
+        reopen();
+        final states = {for (final row in store.messages()) row['id']: row['extraction_state']};
+        expect(states, {'book': 'done', 'ask': accepted ? 'done' : 'pending', 'weather': 'pending'});
+        expect(store.nextFollowup(nowMs: now)?['id'], accepted ? result.targetId : isNull);
+      });
+    }
+
     for (final legacy in [false, true]) {
       for (final savedSecond in [false, true]) {
         test('only the surviving pending source counts (saved second: $savedSecond, v22: $legacy)', () {
@@ -180,6 +216,59 @@ void main() {
         final retry = extract();
         expect((actualCard(saved.targetId!)['evidence'] as List).single['message_id'], second['id']);
         expect(store.extractionAlreadyChangedMemory(retry), isFalse);
+      });
+    }
+
+    for (final retry in ['same invitation', 'new utterance', 'new time']) {
+      test('a shown extraction invitation survives a cold retry with $retry', () {
+        const day = Duration.millisecondsPerDay;
+        store.initializeInitiative({
+          'v': 2, 'lastGreetingAtMs': null, 'inviteAtMs': <int>[], 'signalAtMs': <int>[],
+          'declinedUntilMs': 0, 'night': null,
+        });
+        final card = seed('那只陶杯正在上釉。')['id'] as String;
+        final source = say('invite', '下次问我陶杯上釉好了没有。');
+        final due = now + Duration.millisecondsPerHour;
+        CompanionAgentMemoryResult schedule(String callId, String sourceId, int when) {
+          final turn = extract();
+          store.grantAgentCards(turnId: turn, cardRevisions: {card: actualCard(card)['row_rev'] as int});
+          return call(turn, callId, 'ask_later', {'source': sourceId, 'card': card, 'whenMs': when});
+        }
+
+        String? show() {
+          final ticket = store.nextAgentFollowup(nowMs: now, characterId: null);
+          if (ticket == null) return null;
+          final spend = store.reserveInitiative(
+            kind: 'followup', nowMs: now, maxPerDay: 2, gapMs: 6 * Duration.millisecondsPerHour,
+            followupId: ticket['id'] as String,
+          );
+          if (spend == null) return null;
+          store.settleInitiative(spend, outcome: 'shown');
+          return ticket['id'] as String;
+        }
+
+        final first = schedule('ask', source['id'] as String, due);
+        expect(first.applied, isTrue);
+        now = due - 1;
+        expect(show(), isNull);
+        now = due;
+        expect(show(), first.targetId!);
+        now -= Duration.millisecondsPerMinute;
+        reopen();
+        final nextSource = retry == 'new utterance' ? say('fresh', '我还想让你再问一次。') : source;
+        final next = schedule('ask-again', nextSource['id'] as String, retry == 'new time' ? due + day : due);
+        now = due + day - 1;
+        expect(show(), isNull);
+        now++;
+        if (retry == 'same invitation') {
+          expect(show(), isNull);
+          expect(next.targetId, first.targetId);
+          expect(store.followups().map((row) => row['id']), [first.targetId]);
+        } else {
+          expect(next.applied, isTrue);
+          expect(next.targetId, isNot(first.targetId));
+          expect(show(), next.targetId);
+        }
       });
     }
   });
@@ -382,6 +471,98 @@ void main() {
       expect((extracting['sources'] as List<MemoryRow>).map((row) => row['id']), isNot(contains(repeated['id'])));
       store.finishAgentMaintenance(turnId: extracting['id']! as String, complete: true);
       expect(store.messages().singleWhere((row) => row['id'] == repeated['id'])['extraction_reason'], 'history_cutoff');
+    });
+  }
+
+  for (final (boundary, split, separate) in [
+    ('LF', '\n', true), ('CRLF', '\r\n', true), ('LS', '\u2028', true),
+    ('PS', '\u2029', true), ('VT', '\v', true), ('FF', '\f', true),
+    ('NEL', '\u0085', false), ('tab', '\t', false), ('NBSP', '\u00a0', false), ('ideographic space', '　', false),
+  ]) {
+    for (final edit in [false, true]) {
+      test('forget keeps adjacent facts across $boundary after cold open (edited: $edit)', () {
+        const body = '宇航员👩🏽‍🚀摘了紫色头盔';
+        const last = '船回到了码头';
+        final original = say('original', '$body。');
+        final originalTurn = begin(original);
+        final created = call(originalTurn, 'create', 'remember', {'text': '$body。', 'keywords': ['紫色头盔']});
+        expect(created.applied, isTrue);
+        final target = actualCard(created.targetId!);
+        store.closeAgentTurn(originalTurn);
+        var first = '灯塔的灯亮了';
+        String raw() => '$first$split$body$split$last。';
+        final mixed = say('mixed', raw());
+        store.deleteCard(id: created.targetId!, expectedRowRev: target['row_rev'] as int);
+        if (edit) {
+          first = '灯塔的绿灯亮了';
+          store.editMessage(id: 'mixed', expectedSourceRev: 1, text: raw());
+        }
+        reopen();
+        expect(store.cards(), isEmpty);
+        expect(store.messages().singleWhere((row) => row['id'] == mixed['id'])['text'], raw());
+        final legacy = store.nextBatch(forceTail: true, estimateTokens: (text) => text.length)!;
+        final oldView = legacy.sources.singleWhere((row) => row['id'] == mixed['id']);
+        final claim = store.nextAgentMaintenance(kind: 'extract', offsetMinutes: 0, forceTail: true,
+            estimateTokens: (text) => text.length)!;
+        final turn = store.beginAgentMaintenance(kind: 'extract', claimId: claim['id'] as String);
+        final view = (turn['sources'] as List).cast<MemoryRow>().singleWhere((row) => row['id'] == mixed['id']);
+        final turnId = turn['id'] as String;
+        expect(view['text'], oldView['text']);
+        expect(view['source_rev'], edit ? 2 : 1);
+        for (final (fact, key) in [(first, '灯塔'), (last, '码头')]) {
+          final result = call(turnId, 'keep-$key', 'remember', {
+            'text': fact, 'source': 'mixed', 'keywords': [key],
+          });
+          expect(result.applied, isTrue, reason: result.code);
+        }
+        final restored = call(turnId, 'restore', 'remember', {
+          'text': body, 'source': 'mixed', 'keywords': ['紫色头盔'],
+        });
+        store.finishAgentMaintenance(turnId: turnId, complete: true);
+        reopen();
+        expect((view['text'] as String).contains(body), !separate, reason: 'projected text shown to the extractor');
+        expect(restored.applied, !separate);
+        if (separate) expect(oldView['quote_parts'], [first, '$last。']);
+        expect(store.cards().map((row) => row['text']), unorderedEquals([first, last, if (!separate) body]));
+        final asking = begin(say('ask', '你记得紫色头盔吗？'));
+        final recalled = call(asking, 'read', 'recall', {'query': '紫色头盔'}).recallSelection!;
+        expect(recalled.ids.isEmpty, separate);
+        store.closeAgentTurn(asking);
+      });
+    }
+  }
+
+  for (final (name, split) in [('LS', '\u2028'), ('PS', '\u2029'), ('VT', '\v'), ('FF', '\f')]) {
+    test('a rollback can read the exact removed $name clause for its own source revision', () {
+      const body = '宇航员👩🏽‍🚀摘了紫色头盔';
+      final title = '《引言$split$body$split终章》';
+      final target = seed('$body。');
+      final mixed = say('mixed', '$title。灯塔亮了$split$body$split船回港。');
+
+      void check(int rev, String words) {
+        final row = database.select('SELECT excluded_facts FROM memory_events WHERE message_id=? AND source_rev=?',
+            ['mixed', rev]).single;
+        final fact = (jsonDecode(row['excluded_facts'] as String) as List).single as Map;
+        expect(fact['v19_rev'], rev, reason: 'older readers accept exact spans only on their original revision');
+        final ranges = (fact['v19_spans'] as List).cast<List<Object?>>();
+        expect(ranges, [[words.lastIndexOf(body), words.lastIndexOf(body) + body.length]]);
+        final view = store.nextBatch(forceTail: true, estimateTokens: (t) => t.length)!.sources.single;
+        expect(view['text'], contains(title));
+        expect((view['text'] as String).split(body).length, 2, reason: 'only the protected title still contains these words');
+      }
+
+      store.deleteCard(id: target['id'] as String, expectedRowRev: 1);
+      reopen();
+      check(1, mixed['text'] as String);
+      final edited = '新开场👩🏽‍🚀。$title。灯塔亮了$split$body$split船回港。';
+      store.editMessage(id: 'mixed', expectedSourceRev: 1, text: edited);
+      reopen();
+      check(2, edited);
+      final onlyTitle = '新开场👩🏽‍🚀。$title。灯塔亮了$split船回港。';
+      store.editMessage(id: 'mixed', expectedSourceRev: 2, text: onlyTitle);
+      reopen();
+      final view = store.nextBatch(forceTail: true, estimateTokens: (t) => t.length)!.sources.single;
+      expect(view['text'], onlyTitle, reason: 'an old offset cannot transfer to a book containing the same words');
     });
   }
 

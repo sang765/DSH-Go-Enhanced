@@ -1,5 +1,7 @@
 import 'package:dsh_client/companion.dart' show companionScalarText;
+import 'package:flutter/widgets.dart' show StringCharacters;
 
+import '../pets/pet_name_alias.dart' show unicodeNfc;
 import 'companion_reply.dart' show companionEmotionName, companionWithoutMarks;
 
 /// What each frequency the person picks means, in one place. [glance]: how
@@ -99,7 +101,45 @@ class CompanionScreenPace {
   static String _normalize(String text) =>
       text.toLowerCase().replaceAll(RegExp(r'[\s，。！？、；：,.．!?;:“”「」『』（）()【】\[\]—…]+'), '');
 
-  static final _number = RegExp(r'[-−]?(?:[0-9]+(?:[.,:][0-9]+)*|(?<![.．])\.[0-9]+)');
+  static const _scoreNumerals = '0-9零〇一二两三四五六七八九十百千万亿';
+  static final _hanScoreDigit = RegExp('[零一二三四五六七八九]');
+
+  // Standard written scores also occur beside decimal ones in the same history.
+  // Require explicit place values to equate them. Ambiguous shorthand stays literal.
+  static String _scoreValue(String side) {
+    final digits = side
+        .replaceAll('〇', '零')
+        .replaceAll('两', '二')
+        .replaceAllMapped(_hanScoreDigit, (match) => '零一二三四五六七八九'.indexOf(match[0]!).toString());
+    final places = _scorePlaces.firstMatch(digits);
+    if (places == null) return digits.replaceFirst(_scorePadding, '');
+    final thousands = int.tryParse(places[1] ?? '') ?? 0;
+    final hundreds = int.tryParse(places[2] ?? '') ?? 0;
+    final tens = places[3] == '' ? 1 : int.tryParse(places[3] ?? '') ?? 0;
+    final ones = int.tryParse(places[4] ?? '') ?? 0;
+    return '${thousands * 1000 + hundreds * 100 + tens * 10 + ones}';
+  }
+
+  static final _scorePadding = RegExp(r'^0+(?=[0-9])');
+  static final _scorePlaces = RegExp(r'^(?!.*[千百][1-9]$)(?:([1-9])千)?(?:0?([1-9])百)?(?:0?([1-9]?)十)?(?:0?([1-9]))?$');
+  static const _scoreSpace = r'[\p{Zs}\t]*';
+  // A single Han digit ends a side unless a place marker extends it. In
+  // 二比一一度领先 the second 一 starts the next word.
+  static const _hanDigit = '零〇一二两三四五六七八九';
+  static const _hanSide = '(?:[$_hanDigit十百千万亿]*[十百千万亿](?:[零〇]?[$_hanDigit])?|[$_hanDigit])';
+  static final _number = RegExp(
+    '(?<![$_scoreNumerals])([$_scoreNumerals]+)$_scoreSpace比$_scoreSpace([0-9]+|$_hanSide)|'
+    r'[-−]?(?:[0-9]+(?:[.,:][0-9]+)*|(?<![.．])\.[0-9]+)',
+    unicode: true,
+  );
+
+  // Only a score label licenses dropping display padding or separator spaces.
+  // A clock or duration with the same printed digits keeps its existing meaning.
+  static final _labeledScore = RegExp(
+    '((?:比分|[记计]分牌)(?:仍然|依然|目前|现在|已经|还是|仍|还)?(?:显示|写着|上是|上|为|是)?$_scoreSpace[:：]?$_scoreSpace)'
+    '([0-9]+)$_scoreSpace[:：]$_scoreSpace([0-9]+)(?![0-9:.：])',
+    unicode: true,
+  );
   // Colon numbers need a time-of-day cue; generic prefixes alone can also
   // introduce scores, but may lead into one (已经凌晨1:10).
   // Point-form hours keep their existing bounded wording and sentence ending.
@@ -118,11 +158,12 @@ class CompanionScreenPace {
   // A bare 时间是 after a lap, result or running countdown can introduce its
   // duration. A timer counts only when it ends the clause (右上角的计时器，
   // 倒计时还在走，) and nothing earlier in it says there is none (没有一个计时器):
-  // an ended or absent timer, or a clock beside one, leaves the time a clock.
+  // 没结束的 negates the end of the timer. An absent timer or a nearby clock still leaves the time a clock.
   static final _durationContext = RegExp(
     r'(?:(?:(?:^|[，。！？；,.!?;\n])\s*用时|(?:的|总|净|实际|累计|预计|本次|这次)用时|耗时|成绩(?!单)|'
     r'圈速|单圈|本圈|[这那上下]一?圈|一圈)(?:[^，。！？；,.!?;\n]|(?<=[0-9])[.,](?=[0-9]))*'
-    r'|(?<![没无][^，。！？；,.!?;\n]*)(?:倒计时|计时器)(?:还在走|在走|还在跑|在跑)?)[，,]$',
+    r'|(?:(?<![没无][^，。！？；,.!?;\n]*)|(?:^|[，。！？；,.!?;\n])\s*(?:还|尚)?没(?:有)?(?:结束|停止)的)'
+    r'(?:倒计时|计时器)(?:还在走|在走|还在跑|在跑)?)[，,]$',
   );
 
   // A standalone label can also identify the immediately preceding time.
@@ -159,7 +200,7 @@ class CompanionScreenPace {
         final fullwidth => String.fromCharCode(fullwidth.codeUnitAt(0) - 0xfee0),
       },
     ).replaceAll(_clockLabelSeparator, '');
-    return narrow.replaceAllMapped(_clockTime, (match) {
+    final withoutClocks = narrow.replaceAllMapped(_clockTime, (match) {
       if (match[3]?.trim() == '时间是') {
         final before = narrow.substring(0, match.start + match[1]!.length);
         if (_durationContext.hasMatch(before) || _lapResultLabel.matchAsPrefix(narrow, match.end) != null) {
@@ -168,13 +209,21 @@ class CompanionScreenPace {
       }
       return '${match[1]}${match[2] ?? match[3]}时刻';
     });
+    return withoutClocks.replaceAllMapped(_labeledScore, (match) =>
+        '${match[1]}${match[2]!.replaceFirst(_scorePadding, '')}:${match[3]!.replaceFirst(_scorePadding, '')}');
   }
 
   /// The words of [text] with every number as one mark, so 18 and 1.8 read alike here.
-  static String _words(String text) => _normalize(text.replaceAll(_number, '#'));
+  static String _words(String text) => _normalize(unicodeNfc(text.replaceAll(_number, '#')));
 
-  static String _numbers(String text) =>
-      _number.allMatches(text).map((match) => match[0]).join(' ').replaceAll('−', '-');
+  static String _numbers(String text) => _number
+      .allMatches(text)
+      .map((match) {
+        if (match[1] case final left?) return '${_scoreValue(left)}:${_scoreValue(match[2]!)}';
+        return match[0]!;
+      })
+      .join(' ')
+      .replaceAll('−', '-');
 
   static bool _alike(String left, String right) {
     if (left == right) return true;
@@ -249,19 +298,38 @@ String companionScreenSaw(Object? value) {
     if (clean == words) break;
     words = clean;
   }
-  return String.fromCharCodes(words.runes.take(20)).trim();
+  // The storage budget counts Unicode scalars. Keep each visible character whole.
+  var remaining = 20;
+  var end = 0;
+  for (final grapheme in words.characters) {
+    final size = grapheme.runes.length;
+    if (size > remaining) break;
+    end += grapheme.length;
+    remaining -= size;
+    if (remaining == 0) break;
+  }
+  return words.substring(0, end).trim();
 }
 
+final _quipSentenceEnd = RegExp(r'[。！？!?]|\.(?=\s|$)');
+
 String _screenQuip(String raw) {
-  // Lone surrogates are repaired before NULs go, so removal cannot join two into one emoji.
   final words = companionScreenLineWords(raw);
-  final runes = words.runes.toList();
-  if (runes.length <= 45) return words;
-  final prefix = String.fromCharCodes(runes.take(45));
-  final endings = RegExp(r'[。！？!?]|\.(?=\s|$)').allMatches(words).where((match) => match.end <= prefix.length);
-  return endings.isNotEmpty
-      ? prefix.substring(0, endings.last.end).trimRight()
-      : '${String.fromCharCodes(runes.take(44))}…';
+  var used = 0;
+  var end = 0;
+  var beforeEllipsis = 0;
+  var sentenceEnd = 0;
+  for (final glyph in words.characters) {
+    used += glyph.runes.length;
+    if (used > 45) break;
+    final start = end;
+    end += glyph.length;
+    if (used < 45) beforeEllipsis = end;
+    if (_quipSentenceEnd.matchAsPrefix(words, start) != null) sentenceEnd = end;
+  }
+  if (end == words.length) return words;
+  if (sentenceEnd > 0) return words.substring(0, sentenceEnd).trimRight();
+  return '${words.substring(0, beforeEllipsis)}…';
 }
 
 class CompanionScreenReading {
