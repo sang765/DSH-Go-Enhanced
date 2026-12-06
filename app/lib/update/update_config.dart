@@ -216,6 +216,12 @@ class UpdateEndpoint {
   /// Mirror the endpoint goes through; downloads prefer the same one.
   final String? mirrorId;
 
+  /// Whether [mirrorId] points at a public accelerator rather than our own
+  /// copy or GitHub itself. Accelerators are a last resort: official
+  /// manifests are asked before them, and they cannot override a release
+  /// established by an official source.
+  bool get isAccelerator => mirrorId != null && mirrorId != UpdateMirror.github.id;
+
   /// Sent with the request (the beta channel's token). Never printed.
   final Map<String, String> headers;
 
