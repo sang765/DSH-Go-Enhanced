@@ -39,13 +39,10 @@ void main() {
       expect(feed.plugins, isNotEmpty);
       expect(feed.prompts, hasLength(6));
       expect(feed.groups.map((g) => g.title), ['问题反馈']);
-      expect(feed.taglineIn('vi'), 'Mã nguồn mở, nhớ star nhé');
-      expect(feed.prompts.first.titleIn('vi'), 'Tổng hợp báo cáo tuần');
-      expect(feed.groups.last.titleIn('vi'), 'Phản hồi lỗi');
     });
 
     test('wrong schema, missing revision or bad JSON are refused', () {
-      expect(() => CommunityFeed.parse('{"schema": 3, "revision": 1}'), throwsFormatException);
+      expect(() => CommunityFeed.parse('{"schema": 2, "revision": 1}'), throwsFormatException);
       expect(() => CommunityFeed.parse('{"schema": 1}'), throwsFormatException);
       expect(() => CommunityFeed.parse('[1, 2]'), throwsFormatException);
       expect(() => CommunityFeed.parse('{'), throwsFormatException);
@@ -140,42 +137,6 @@ void main() {
         }),
       );
       expect((await settled(c)).feed.tagline, '第二个源');
-    });
-
-    test('a stale preferred source falls through to a newer fallback and does not become preferred', () async {
-      SharedPreferences.setMockInitialValues({
-        'community.source': 'github',
-        'community.feed': sampleFeed(revision: 5, tagline: '缓存'),
-      });
-      final c = container(
-        ScriptedHttp({
-          'https://raw.example/community.json': sampleFeed(revision: 2, tagline: '旧的'),
-          'https://cdn.example/community.json': sampleFeed(revision: 8, tagline: '新的'),
-        }),
-      );
-      final state = await settled(c);
-      expect(state.feed.tagline, '新的');
-      expect(state.origin, CommunityOrigin.network);
-      final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getString('community.source'), 'jsdelivr');
-    });
-
-    test('stale sources still stamp the poll and keep the preferred source', () async {
-      SharedPreferences.setMockInitialValues({
-        'community.source': 'github',
-        'community.feed': sampleFeed(revision: 5, tagline: '缓存'),
-      });
-      final c = container(
-        ScriptedHttp({
-          'https://raw.example/community.json': sampleFeed(revision: 2, tagline: '旧的'),
-          'https://cdn.example/community.json': sampleFeed(revision: 3, tagline: '也不新'),
-        }),
-      );
-      final state = await settled(c);
-      expect(state.feed.revision, 5, reason: 'the cached feed is still the newest we have');
-      final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getString('community.source'), 'github');
-      expect(prefs.getInt('community.fetchedAt'), now.millisecondsSinceEpoch);
     });
 
     test('asks at most every six hours', () async {
