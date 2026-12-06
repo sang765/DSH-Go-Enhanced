@@ -37,10 +37,9 @@ class CommunityPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final lang = AppLocale.current.languageCode;
     final community = ref.watch(communityProvider);
     final feed = community.value?.feed;
-    final children = <Widget>[_Overview(onOpenForum: onOpenForum, tagline: feed?.taglineIn(lang))];
+    final children = <Widget>[_Overview(onOpenForum: onOpenForum, tagline: feed?.tagline)];
     if (feed == null) {
       // The bundled copy loads in a frame or two; nothing to spin for.
     } else if (feed.isEmpty) {
@@ -151,10 +150,9 @@ class _Prompts extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final lang = AppLocale.current.languageCode;
     void start(CommunityPrompt prompt) {
       Feel.tick();
-      ref.read(repairDraftProvider.notifier).request(prompt.promptIn(lang));
+      ref.read(repairDraftProvider.notifier).request(prompt.prompt);
       Navigator.of(context).popUntil((route) => route.isFirst);
     }
 
@@ -178,8 +176,8 @@ class _Prompts extends ConsumerWidget {
                 FeatureCard(
                   icon: communityPromptIcon(prompt.icon),
                   tint: CommunityHues.prompts,
-                  title: prompt.titleIn(lang),
-                  subtitle: prompt.summaryIn(lang),
+                  title: prompt.title,
+                  subtitle: prompt.summary,
                   onTap: () => start(prompt),
                 ),
             ],
@@ -205,8 +203,8 @@ class _Updates extends StatelessWidget {
       children: [
         for (final update in sorted.take(8))
           ListPageRow(
-            title: update.titleIn(AppLocale.current.languageCode),
-            subtitle: update.summaryIn(AppLocale.current.languageCode),
+            title: update.title,
+            subtitle: update.summary,
             subtitleMaxLines: 2,
             meta: communityDate(update.date),
             chevron: false,
