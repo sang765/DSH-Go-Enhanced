@@ -119,8 +119,8 @@ class ReleaseInfo {
   /// Markdown.
   final String notes;
 
-  /// The same notes per language (`zh`, `en`, `vi`), when the source splits
-  /// them (the beta channel's `update.json`).
+  /// The same notes per language (`zh`, `en`), when the source splits them
+  /// (the beta channel's `update.json`).
   final Map<String, String> notesByLocale;
   final String? title;
   final DateTime? publishedAt;
@@ -293,45 +293,28 @@ Map<String, String> parseSha256Sums(String text) {
   return out;
 }
 
-/// The release notes in [language] (`zh`, `en`, `vi`): the source's own split
+/// The release notes in [language] (`zh`, `en`): the source's own split
 /// first, else that language's section of notes written as
-/// `### 中文 … ### English … ### Tiếng Việt …` (the changelog's form);
-/// Chinese when there is nothing in [language]; the notes as they are when
-/// they have no sections.
+/// `### 中文 … ### English …` (the changelog's form); Chinese when there is
+/// nothing in [language]; the notes as they are when they have no sections.
 String releaseNotesFor(ReleaseInfo release, String language) {
-  final lang = switch (language) {
-    'en' => 'en',
-    'vi' => 'vi',
-    _ => 'zh',
-  };
+  final lang = language == 'en' ? 'en' : 'zh';
   final split = release.notesByLocale;
   if (split[lang]?.trim() case final text? when text.isNotEmpty) return text;
-  final sections = _notesSections(release.notes);
-  // Published manifests split only zh/en: Vietnamese lives in the notes'
-  // own section, so read it before falling back to the Chinese split.
-  if (lang == 'vi') {
-    if (sections['vi']?.trim() case final text? when text.isNotEmpty) return text;
-  }
   if (split['zh']?.trim() case final text? when text.isNotEmpty) return text;
+  final sections = _notesSections(release.notes);
   return (sections[lang] ?? sections['zh'] ?? release.notes).trim();
 }
 
-/// `### 中文` / `### English` / `### Tiếng Việt` sections of [notes]; empty
-/// without them.
+/// `### 中文` / `### English` sections of [notes]; empty without them.
 Map<String, String> _notesSections(String notes) {
-  final heading = RegExp(r'^#{2,3}[ \t]*(中文|English|Tiếng Việt)[ \t]*$', multiLine: true);
+  final heading = RegExp(r'^#{2,3}[ \t]*(中文|English)[ \t]*$', multiLine: true);
   final marks = heading.allMatches(notes).toList();
   if (marks.isEmpty) return const {};
   return {
     for (final (i, m) in marks.indexed)
       if (notes.substring(m.end, i + 1 < marks.length ? marks[i + 1].start : notes.length).trim() case final body
           when body.isNotEmpty)
-        _sectionLanguage(m.group(1)!): body,
+        m.group(1) == 'English' ? 'en' : 'zh': body,
   };
 }
-
-String _sectionLanguage(String heading) => switch (heading) {
-  'English' => 'en',
-  'Tiếng Việt' => 'vi',
-  _ => 'zh',
-};
