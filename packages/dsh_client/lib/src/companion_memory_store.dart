@@ -23,9 +23,13 @@ part 'companion_agent_memory_store.dart';
 part 'companion_memory_scope_store.dart';
 part 'companion_memory_maintenance_store.dart';
 part 'companion_affinity_store.dart';
+part 'companion_affinity_settlement.dart';
 part 'companion_memory_embedding_store.dart';
 part 'companion_notice_store.dart';
 part 'companion_screen_usage_store.dart';
+part 'companion_chat_reply_store.dart';
+part 'companion_host_reply_store.dart';
+part 'companion_host_usage_journal.dart';
 
 const _memoryEvidenceSelect = '''
   SELECT s.*, m.role, m.scope, m.first_seq, m.said_at_utc, m.offset_minutes, m.edited_at_utc
@@ -137,7 +141,7 @@ class CompanionMemoryStore {
       _db.execute('PRAGMA foreign_keys = ON');
       _db.execute('PRAGMA busy_timeout = 1000');
       final version = _db.select('PRAGMA user_version').single['user_version'] as int;
-      if (version > 23) {
+      if (version > 24) {
         throw const DshRemoteException('companion/newer-store', 'This memory store needs a newer app', {'status': 409});
       }
       if (version == 0) {
@@ -427,6 +431,17 @@ class CompanionMemoryStore {
           _db.execute('PRAGMA user_version = 23');
         });
       }
+      if (version < 24) {
+        _transaction(() {
+          if (_db.userVersion >= 24) return;
+          // A copy prepared for a v23 reader can still contain its recorded frame boundaries.
+          final columns = _db.select('PRAGMA table_info(memory_affinity_presentations)');
+          if (!columns.any((row) => row['name'] == 'answer_from_seq')) {
+            _db.execute('ALTER TABLE memory_affinity_presentations ADD COLUMN answer_from_seq INTEGER');
+          }
+          _db.execute('PRAGMA user_version = 24');
+        });
+      }
       _transaction(() {
         // Chat reads a separate window of screen speech, even when the room has none.
         _db.execute('''CREATE INDEX IF NOT EXISTS memory_messages_screen_history
@@ -444,11 +459,33 @@ class CompanionMemoryStore {
           WHERE tool_name='remember' AND state='applied' AND changed_cards!='[]' AND target_id IS NOT NULL''');
         // A v23 retry can recover an invitation by its exact source and successful call receipt.
         _db.execute('''
+          CREATE INDEX IF NOT EXISTS memory_agent_applied_extraction_digest ON memory_agent_calls(input_sha256,tool_name)
+            WHERE state='applied';
+          CREATE INDEX IF NOT EXISTS memory_agent_applied_control_revision ON memory_agent_calls(after_control_revision)
+            WHERE state='applied' AND before_control_revision!=after_control_revision;
+          CREATE TABLE IF NOT EXISTS memory_agent_extraction_context (
+            claim_id TEXT PRIMARY KEY REFERENCES memory_agent_maintenance_claims(id) ON DELETE CASCADE,
+            owners TEXT NOT NULL
+          );
+          CREATE TABLE IF NOT EXISTS memory_agent_extraction_references (
+            turn_id TEXT NOT NULL, call_id TEXT NOT NULL, revisions TEXT NOT NULL, PRIMARY KEY(turn_id,call_id),
+            FOREIGN KEY(turn_id,call_id) REFERENCES memory_agent_calls(turn_id,call_id) ON DELETE CASCADE
+          );
           CREATE INDEX IF NOT EXISTS memory_agent_invitation_source ON memory_followups(message_id,source_rev)
             WHERE agent_origin=1;
           CREATE INDEX IF NOT EXISTS memory_agent_applied_invitation ON memory_agent_calls(target_id)
             WHERE tool_name='ask_later' AND state='applied';
         ''');
+        // Reserve the ability to record one genuine FULL before dispatch. An
+        // existing four-byte value can change even when a new receipt cannot fit.
+        _db.execute("CREATE TABLE IF NOT EXISTS memory_organize_repair ("
+            "turn_id TEXT PRIMARY KEY REFERENCES memory_agent_turns(id) ON DELETE CASCADE, "
+            "phase TEXT NOT NULL CHECK(phase IN ('idle','full','redo'))) WITHOUT ROWID");
+        _db.execute("CREATE TABLE IF NOT EXISTS memory_agent_organize_references ("
+            "turn_id TEXT NOT NULL, call_id TEXT NOT NULL, revisions TEXT NOT NULL, PRIMARY KEY(turn_id,call_id), "
+            "FOREIGN KEY(turn_id,call_id) REFERENCES memory_agent_calls(turn_id,call_id) ON DELETE CASCADE) WITHOUT ROWID");
+        _db.execute("CREATE INDEX IF NOT EXISTS memory_agent_full_organize ON memory_agent_calls(turn_id) "
+            "WHERE code='storage_full'");
         // Retire old turns while keeping unfinished sources pending. Original
         // request receipts and committed cards survive the next extraction.
         _retireAgentMaintenanceOnOpen();
@@ -470,10 +507,15 @@ class CompanionMemoryStore {
           "WHERE sent_at_ms IS NULL AND state='reserved'",
         );
         for (final row in _db.select(
-          'SELECT id,provider,model,raw_usage FROM memory_requests '
-          'WHERE sent_at_ms IS NOT NULL AND terminal IS NULL',
+          '''SELECT id,provider,model,raw_usage,terminal FROM memory_requests
+            WHERE sent_at_ms IS NOT NULL AND (terminal IS NULL OR
+              (state='interrupted' AND terminal='interrupted' AND instr(raw_usage,'"tool-calls"')>0))''',
         )) {
           final terminal = _completedRequestTerminal(row);
+          // Earlier readers classified a completed Host tool round as interrupted.
+          if (row['terminal'] != null && terminal != 'tool-calls') {
+            continue;
+          }
           _db.execute('UPDATE memory_requests SET state=?,terminal=? WHERE id=?', [
             terminal == null ? 'interrupted' : 'finished',
             terminal ?? 'interrupted',
@@ -492,6 +534,9 @@ class CompanionMemoryStore {
       _retryWordingUsage();
       if (!screenMemoryEnabled) _retireDisabledScreenMemory();
       retryDeferredScreenUsage();
+      _retryCompletedChatReplies();
+      _recoverHostReplies();
+      retryDeferredHostChatUsage();
       _retryMaintenanceUsage();
     } catch (_) {
       _db.close();
@@ -516,6 +561,12 @@ class CompanionMemoryStore {
   late CompanionMemoryBudget _requestBudget;
 
   _PendingRawErase? _pendingRawErase;
+  // Reuse receipts for the whole live repair, including calls after its last
+  // missing write. A cold owner re-establishes this from the SQLite receipt.
+  String? _repairingOrganizeTurn;
+  final _unrecordedOrganizeWrites = <(String, String)>{};
+  // SQLITE_FULL rolls back the call receipt. Retain its grants and commit boundary until the turn settles.
+  final _fullExtractionWrites = <String, Map<(String, String), Set<_ExtractionWritePosition>>>{};
   PreparedStatement? _controlRevisionQuery;
 
   void close() {
@@ -1115,6 +1166,15 @@ class CompanionMemoryStore {
     );
     return [for (final row in rows.reversed) Map<String, Object?>.from(row)];
   }
+
+  /// Revisions written since the observer's last sample, including a screen
+  /// source corrected more than once between two samples.
+  bool hasScreenEditSince({required String sessionId, required String? characterId, required int fromSeq}) =>
+      _db.select('''SELECT 1 FROM memory_events e CROSS JOIN memory_messages m ON m.id=e.message_id
+        WHERE e.seq>=? AND e.source_rev>1 AND substr(e.message_id,1,7)='screen:'
+          AND m.session_id=? AND m.character_id IS ? AND m.role='assistant' AND m.scope='real' LIMIT 1''',
+        [fromSeq, sessionId, characterId],
+      ).isNotEmpty;
 
   /// A cheap change token for physical erasure during this open connection.
   /// Deleting an older source still appends a tombstone with a fresh rowid.
@@ -1918,6 +1978,9 @@ class CompanionMemoryStore {
               if (previousExclusions[card['text']] case final prior? when prior['v19_rev'] == source['source_rev'])
                 ...prior,
               'text': card['text'], 'after_seq': afterSeq,
+              // Unmarked old rows may have been written before the separator change.
+              'legacy_clauses': previousExclusions.containsKey(card['text']) &&
+                  previousExclusions[card['text']]?['legacy_clauses'] != false,
             }),
         };
         _db.execute('UPDATE memory_events SET excluded_facts=? WHERE seq=?', [
@@ -1953,8 +2016,8 @@ class CompanionMemoryStore {
   }
 
   // Same sentence spans as the spoken text, so 「我喝咖啡不加糖！」 in a detail is the forgotten 「…。」 too.
-  bool _screenDetailContainsFact(MemoryRow source, MemoryRow fact) =>
-      [source['screen_saw'], source['screen_app_label']].whereType<String>().any((detail) => _screenDetailHas(detail, fact));
+  bool _screenDetailContainsFact(MemoryRow source, MemoryRow fact, {bool stored = false}) =>
+      [source['screen_saw'], source['screen_app_label']].whereType<String>().any((detail) => _screenDetailHas(detail, fact, stored: stored));
 
   static const _screenSentenceEnd = r'[。.!！?？][\t\p{Zs}]*';
   static final _quotedScreenSentence = RegExp(
@@ -1968,9 +2031,10 @@ class CompanionMemoryStore {
   // cannot open a new one (for example, the inch mark in a 15" display).
   static final _straightScreenQuotes = RegExp(r'(?<![0-9０-９])"[^"\r\n]*"');
 
-  bool _screenDetailHas(String detail, MemoryRow fact) {
-    final text = fact['text'] as String;
-    if (_excludedFactSpans(detail, text).isNotEmpty) return true;
+  bool _screenDetailHas(String detail, MemoryRow fact, {bool stored = false}) {
+    Iterable<({int start, int end})> spans(String input) =>
+        stored ? _recordedFactSpans(input, fact) : _excludedFactSpans(input, fact['text'] as String);
+    if (spans(detail).isNotEmpty) return true;
     Set<int>? straightOpeners;
     for (final match in _quotedScreenSentence.allMatches(detail)) {
       final quote = match[1]!;
@@ -1982,7 +2046,7 @@ class CompanionMemoryStore {
       // Keep the surrounding book-title brackets for the existing matcher.
       // Only the words inside this quote gain a sentence boundary.
       final opened = detail.replaceRange(match.start, start, '，');
-      if (_excludedFactSpans(opened, text).any((span) => span.start >= start && span.end <= end)) return true;
+      if (spans(opened).any((span) => span.start >= start && span.end <= end)) return true;
     }
     return false;
   }
@@ -2112,6 +2176,16 @@ class CompanionMemoryStore {
     }
   }
 
+  // A stored exclusion may have been written when these four one-unit breaks
+  // were spaces inside clauses. Preserve the exact old and new matches.
+  Iterable<({int start, int end})> _recordedFactSpans(String text, MemoryRow fact) sync* {
+    final words = fact['text'] as String;
+    yield* _excludedFactSpans(text, words);
+    if (fact['legacy_clauses'] != false && _hardLineBreak.hasMatch(text)) {
+      yield* _excludedFactSpans(text.replaceAll(_hardLineBreak, ' '), words);
+    }
+  }
+
   static final _hardLineBreak = RegExp(r'[\v\f\u2028\u2029]');
 
   // Older readers already understand revision-bound UTF-16 ranges. Supply
@@ -2120,7 +2194,12 @@ class CompanionMemoryStore {
     if (!_hardLineBreak.hasMatch(text)) return fact;
     final words = fact['text'] as String;
     final older = _excludedFactSpans(text.replaceAll(_hardLineBreak, ' '), words).toSet();
-    final extra = _excludedFactSpans(text, words).where((span) => !older.contains(span)).toSet();
+    final current = _excludedFactSpans(text, words).toSet();
+    final extra = current.difference(older);
+    if (fact['legacy_clauses'] != false) {
+      // After an edit, readers with either clause rule can mask this revision.
+      extra.addAll(older.difference(current));
+    }
     if (extra.isEmpty) return fact;
     final prior = _v19Spans(fact, sourceRev);
     final retained = prior.take(fact['line_spans_from'] as int? ?? prior.length).toList();
@@ -2201,7 +2280,7 @@ class CompanionMemoryStore {
       if (kept.isNotEmpty) return {...fact, 'v19_rev': (previous['source_rev'] as int) + 1, 'v19_spans': kept};
     }
     if (fact.containsKey('v19_spans')) fact = Map.of(fact)..remove('v19_rev')..remove('v19_spans');
-    return _excludedFactSpans(text, words).isNotEmpty || _screenDetailContainsFact(previous, fact) ? fact : null;
+    return _recordedFactSpans(text, fact).isNotEmpty || _screenDetailContainsFact(previous, fact, stored: true) ? fact : null;
   }
 
   // An older writer can copy the whole entry into a new source revision.
@@ -2214,7 +2293,7 @@ class CompanionMemoryStore {
     if (excluded.isEmpty) return [text];
     final spans = [
       for (final fact in excluded) ...[
-        ..._excludedFactSpans(text, fact['text'] as String),
+        ..._recordedFactSpans(text, fact),
         for (final range in _v19Spans(fact, sourceRev))
           (start: range.first as int, end: range.last as int),
       ],
@@ -2244,7 +2323,7 @@ class CompanionMemoryStore {
     final view = {...source, 'text': quotes.join('\n'), 'quote_parts': quotes};
     for (final key in ['screen_saw', 'screen_app_label']) {
       final detail = source[key];
-      if (detail is String && excluded.any((fact) => _screenDetailHas(detail, fact))) view.remove(key);
+      if (detail is String && excluded.any((fact) => _screenDetailHas(detail, fact, stored: true))) view.remove(key);
     }
     return view;
   }
@@ -2253,7 +2332,7 @@ class CompanionMemoryStore {
     final current = sources.toList();
     final excluded = [for (final source in current) ..._sourceExcludedFacts(source)];
     for (final fact in excluded) {
-      if (_excludedFactSpans(text, fact['text'] as String).isEmpty) continue;
+      if (_recordedFactSpans(text, fact).isEmpty) continue;
       // A later independent original may explicitly supply the fact again.
       final restated = current.any((source) {
         if ((source['event_seq'] as int) <= (fact['after_seq'] as int)) return false;
@@ -3497,7 +3576,7 @@ class CompanionMemoryStore {
           usage['model'] == row['model']) {
         return switch (usage['terminal']) {
           final String terminal && ('complete' || 'max_tokens' || 'refusal' ||
-              'tool_calls' || 'empty_response' || 'provider_error') => terminal,
+              'tool_calls' || 'tool-calls' || 'empty_response' || 'provider_error') => terminal,
           _ => null,
         };
       }
@@ -3614,16 +3693,11 @@ class CompanionMemoryStore {
 
   /// Import one root snapshot atomically. Root coverage and receipt revisions
   /// have different lifetimes: unknown revision zero preserves old evidence.
-  bool importHostChatUsage({required String deliveryId, required Map<String, Object?> snapshot}) {
+  bool importHostChatUsage({required String deliveryId, required Map<String, Object?> snapshot, int? observedAtMs}) {
     final incoming = CompanionChatUsageSnapshot.fromJson(snapshot);
     return _transaction(() {
       final delivery = _hostDeliveryRow(deliveryId);
-      if (incoming.sessionId != delivery['session_id'] ||
-          incoming.requestId != delivery['request_id'] ||
-          (incoming.instanceId != delivery['instance_id'] &&
-              (incoming.state != 'unknown' || !incoming.gaps.contains('instance-changed')))) {
-        throw _conflict;
-      }
+      _checkHostUsageBinding(delivery, incoming);
       if (incoming.state == 'unknown') {
         // An outstanding read can outlive the owner that issued it.
         if (delivery['state'] == 'settled') return false;
@@ -3638,33 +3712,12 @@ class CompanionMemoryStore {
           UPDATE memory_host_chat_deliveries SET state='unknown',unknown_gaps=?,unknown_instance_id=?,updated_at_ms=?
           WHERE id=?
         ''',
-          [gaps, incoming.instanceId, _checkedNow(), deliveryId],
+          [gaps, incoming.instanceId, _checkedNow(observedAtMs), deliveryId],
         );
         return true;
       }
-      final binding = incoming.binding!;
-      if (binding.archiveId != delivery['archive_id'] ||
-          binding.controlRevision != delivery['control_revision'] ||
-          binding.historyAfterSeq != delivery['history_after_seq']) {
-        throw _conflict;
-      }
       final metadata = _canonicalJson({
-        'v': 1,
-        'instanceId': incoming.instanceId,
-        'sessionId': incoming.sessionId,
-        'requestId': incoming.requestId,
-        'binding': {
-          'archiveId': binding.archiveId,
-          'controlRevision': binding.controlRevision,
-          'historyAfterSeq': binding.historyAfterSeq,
-        },
-        'state': incoming.state,
-        'complete': incoming.complete,
-        'revision': incoming.revision,
-        'gaps': incoming.gaps,
-        'observedAdapterCalls': incoming.observedAdapterCalls,
-        'activeCalls': incoming.activeCalls,
-        'physicalRequests': incoming.physicalRequests,
+        ..._hostUsageCoverage(incoming),
         'receipts': [
           for (final receipt in incoming.receipts) {'receiptId': receipt.receiptId, 'revision': receipt.revision},
         ],
@@ -3672,7 +3725,7 @@ class CompanionMemoryStore {
       final oldRevision = delivery['snapshot_revision'] as int;
       if (incoming.revision == oldRevision && delivery['snapshot_metadata'] != metadata) throw _conflict;
       var changed = false;
-      final at = _checkedNow();
+      final at = _checkedNow(observedAtMs);
       for (final receipt in incoming.receipts) {
         final record = _hostReceiptData(receipt);
         final encoded = _canonicalJson(record);
@@ -3772,6 +3825,42 @@ class CompanionMemoryStore {
       }
       return changed;
     });
+  }
+
+  void _checkHostUsageBinding(MemoryRow delivery, CompanionChatUsageSnapshot incoming) {
+    final binding = incoming.binding;
+    if (incoming.sessionId != delivery['session_id'] ||
+        incoming.requestId != delivery['request_id'] ||
+        (incoming.instanceId != delivery['instance_id'] &&
+            (incoming.state != 'unknown' || !incoming.gaps.contains('instance-changed'))) ||
+        (binding != null &&
+            (binding.archiveId != delivery['archive_id'] ||
+                binding.controlRevision != delivery['control_revision'] ||
+                binding.historyAfterSeq != delivery['history_after_seq']))) {
+      throw _conflict;
+    }
+  }
+
+  MemoryRow _hostUsageCoverage(CompanionChatUsageSnapshot incoming) {
+    final binding = incoming.binding;
+    return {
+      'v': 1,
+      'instanceId': incoming.instanceId,
+      'sessionId': incoming.sessionId,
+      'requestId': incoming.requestId,
+      'binding': binding == null ? null : {
+        'archiveId': binding.archiveId,
+        'controlRevision': binding.controlRevision,
+        'historyAfterSeq': binding.historyAfterSeq,
+      },
+      'state': incoming.state,
+      'complete': incoming.complete,
+      'revision': incoming.revision,
+      'gaps': incoming.gaps,
+      'observedAdapterCalls': incoming.observedAdapterCalls,
+      'activeCalls': incoming.activeCalls,
+      'physicalRequests': incoming.physicalRequests,
+    };
   }
 
   Row _hostDeliveryRow(String id) {

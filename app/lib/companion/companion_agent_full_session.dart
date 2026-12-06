@@ -131,6 +131,11 @@ extension on _CompanionAgentVisit {
           present.add(id);
         } on Object catch (error) {
           debugPrint('Companion screen line $id was not delivered to $session: $error');
+          // The bridge rejected this record before admitting it. A later line
+          // can still reach the same session in front of the user's question.
+          if (error is DshRemoteException && error.code == 'companion/invalid-request' && error.details['status'] == 400) {
+            continue;
+          }
           return;
         }
       }
@@ -394,7 +399,11 @@ class _CompanionFullSession {
             }
             run.unpresentedReplies[source] = (start: 0, end: text.length);
             if (visit.active && identical(visit.run, run)) visit.changed();
-          });
+          }, onQueued: trace.endReason?.kind == 'completed' ? () {
+            run.memory.store.deferConfirmedHostReply(
+              source: run.source, requestId: req, controlRevision: revision, text: text, saidAt: saidAt,
+            );
+          } : null);
         }
         visit.refreshHostUsage();
       }

@@ -121,5 +121,19 @@
   "phoneSkillScriptRenameTitle": "Tên tham số",
   "phoneSkillScriptRenameHint": "Model dùng tên này để truyền giá trị khi phát lại",
   "phoneSkillScriptRenamed": "Đã đổi tên",
-  "phoneSkillScriptGone": "Skill này không còn kịch bản phát lại."
+  "phoneSkillScriptGone": "Skill này không còn kịch bản phát lại.",
+  "phoneSkillImport": "Nhập kỹ năng điện thoại",
+  "phoneSkillImportHint": "Chọn một tệp .md mã hoá UTF-8",
+  "phoneSkillImportPreview": "Xem trước khi nhập",
+  "phoneSkillImportPreviewHint": "Đây là nội dung sẽ được lưu. Việc nhập không chạy tác vụ điện thoại nào.",
+  "phoneSkillImportConfirm": "Xác nhận nhập",
+  "phoneSkillImportDone": "Đã nhập kỹ năng điện thoại",
+  "phoneSkillImportExtension": "Hãy chọn tệp .md.",
+  "phoneSkillImportEncoding": "Tệp không phải văn bản UTF-8 hợp lệ.",
+  "phoneSkillImportFileTooLarge": "Tệp quá lớn, tối đa 96 KiB.",
+  "phoneSkillImportTextTooLong": "Nội dung kỹ năng quá dài, tối đa 32.768 đơn vị mã UTF-16.",
+  "phoneSkillImportReadFailed": "Không đọc được tệp, hãy chọn lại.",
+  "phoneSkillImportInvalid": "Tệp không phải kỹ năng điện thoại hợp lệ. Hãy kiểm tra phần thông tin và phần thân của kỹ năng.",
+  "phoneSkillImportDuplicate": "Đã có kỹ năng cùng tên nên không ghi đè. Hãy đổi tên kỹ năng trong tệp rồi nhập lại.",
+  "phoneSkillImportCheckList": "Có trục trặc khi lưu. Hãy xem danh sách trước để chắc kỹ năng đã được nhập chưa."
 }

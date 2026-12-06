@@ -16358,6 +16358,51 @@ class L10nVi extends L10n {
   String get phoneSkillsTitle => 'Skill điện thoại';
 
   @override
+  String get phoneSkillImport => 'Nhập kỹ năng điện thoại';
+
+  @override
+  String get phoneSkillImportHint => 'Chọn một tệp .md mã hoá UTF-8';
+
+  @override
+  String get phoneSkillImportPreview => 'Xem trước khi nhập';
+
+  @override
+  String get phoneSkillImportPreviewHint => 'Đây là nội dung sẽ được lưu. Việc nhập không chạy tác vụ điện thoại nào.';
+
+  @override
+  String get phoneSkillImportConfirm => 'Xác nhận nhập';
+
+  @override
+  String get phoneSkillImportDone => 'Đã nhập kỹ năng điện thoại';
+
+  @override
+  String get phoneSkillImportExtension => 'Hãy chọn tệp .md.';
+
+  @override
+  String get phoneSkillImportEncoding => 'Tệp không phải văn bản UTF-8 hợp lệ.';
+
+  @override
+  String get phoneSkillImportFileTooLarge => 'Tệp quá lớn, tối đa 96 KiB.';
+
+  @override
+  String get phoneSkillImportTextTooLong => 'Nội dung kỹ năng quá dài, tối đa 32.768 đơn vị mã UTF-16.';
+
+  @override
+  String get phoneSkillImportReadFailed => 'Không đọc được tệp, hãy chọn lại.';
+
+  @override
+  String get phoneSkillImportInvalid =>
+      'Tệp không phải kỹ năng điện thoại hợp lệ. Hãy kiểm tra phần thông tin và phần thân của kỹ năng.';
+
+  @override
+  String get phoneSkillImportDuplicate =>
+      'Đã có kỹ năng cùng tên nên không ghi đè. Hãy đổi tên kỹ năng trong tệp rồi nhập lại.';
+
+  @override
+  String get phoneSkillImportCheckList =>
+      'Có trục trặc khi lưu. Hãy xem danh sách trước để chắc kỹ năng đã được nhập chưa.';
+
+  @override
   String get phoneSkillsSummaryNone => 'Việc DSH làm được sẽ thành skill ở đây';
 
   @override
