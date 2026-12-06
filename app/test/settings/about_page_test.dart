@@ -101,28 +101,22 @@ void main() {
     for (final brightness in Brightness.values) {
       testWidgets('author profiles fit 360dp at 1.3x in $locale $brightness', (tester) async {
         await pump(tester, locale: locale, brightness: brightness, scale: 1.3);
-        // The hero card is tall; the author rows sit below the fold at 1.3x.
-        await tester.drag(find.byType(Scrollable).first, const Offset(0, -900));
+        final l10n = lookupL10n(locale);
+        // The hero card is tall, so the page is checked in two scroll positions:
+        // the app rows sit above it and the author rows below.
+        expect(find.text('1.0.2 (42)'), findsOneWidget);
+        expect(find.byKey(const ValueKey('settings-star')), findsOneWidget);
+
+        await tester.ensureVisible(find.byKey(const ValueKey('about-author-bilibili')));
         await tester.pumpAndSettle();
-        final english = locale == AppLocale.en;
-        final vietnamese = locale == AppLocale.vi;
-        expect(
-          find.text(english
-              ? 'Original author of DSH Go'
-              : vietnamese
-                  ? 'Tác giả gốc của DSH Go'
-                  : 'DSH Go 原作者'),
-          findsOneWidget,
-        );
+        expect(find.text(l10n.hubAboutAuthor), findsOneWidget);
         expect(find.text('ccch1mneyyy'), findsOneWidget);
         expect(find.text('ccchimneyyy'), findsOneWidget);
         expect(find.text('@cccch1mneyyyy'), findsOneWidget);
         expect(find.text('@ccch1mneyyy'), findsOneWidget);
-        expect(find.text('1.0.2 (42)'), findsOneWidget);
-        expect(find.byKey(const ValueKey('settings-star')), findsOneWidget);
-        expect(find.text(english ? 'Bilibili profile' : vietnamese ? 'Trang cá nhân Bilibili' : 'B站主页'), findsOneWidget);
-        expect(find.text(english ? 'X profile' : vietnamese ? 'Trang cá nhân X' : 'X 主页'), findsOneWidget);
-        expect(find.text(english ? 'GitHub profile' : vietnamese ? 'Trang cá nhân GitHub' : 'GitHub 主页'), findsOneWidget);
+        expect(find.text(l10n.hubAboutBilibili), findsOneWidget);
+        expect(find.text(l10n.hubAboutX), findsOneWidget);
+        expect(find.text(l10n.hubAboutGithub), findsOneWidget);
 
         for (final (key, _) in _profiles) {
           final row = find.byKey(ValueKey(key));
@@ -132,13 +126,7 @@ void main() {
           expect(tester.widget<SettingsTile>(row).onTap, isNotNull);
           expect(tester.takeException(), isNull, reason: 'No overflow at $key');
         }
-        final disclaimer = find.text(
-          english
-              ? 'Built on DeepSeek Harness · Unofficial DeepSeek app'
-              : vietnamese
-                  ? 'Xây dựng trên DeepSeek Harness · Ứng dụng DeepSeek không chính thức'
-                  : '基于 DeepSeek Harness 构建 · 非 DeepSeek 官方应用',
-        );
+        final disclaimer = find.text(l10n.stateAppDisclaimer);
         await tester.ensureVisible(disclaimer);
         await tester.pumpAndSettle();
         expect(disclaimer.hitTestable(), findsOneWidget);
