@@ -3536,6 +3536,7 @@
   "hubAboutGithub": "GitHub profile",
   "hubAboutFork": "DSH-Go-Enhanced fork",
   "hubAboutForkRepo": "Fork repository",
+  "hubAboutForkAuthor": "Fork maintainer",
   "hubAboutNewVersion": "Update available",
   "hubValueSet": "Set",
   "hubValueOff": "Off",

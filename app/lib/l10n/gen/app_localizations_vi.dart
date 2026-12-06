@@ -12106,6 +12106,9 @@ class L10nVi extends L10n {
   String get hubAboutFork => 'Bản fork của DSH-Go-Enhanced';
 
   @override
+  String get hubAboutForkAuthor => 'Người duy trì fork';
+
+  @override
   String get hubAboutForkRepo => 'Kho mã nguồn fork';
 
   @override
