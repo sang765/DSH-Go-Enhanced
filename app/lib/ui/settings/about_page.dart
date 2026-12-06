@@ -87,6 +87,19 @@ class AboutPage extends ConsumerWidget {
             ),
           ],
         ),
+        _AboutHeader(title: l10n.hubAboutFork),
+        SettingsSection(
+          children: [
+            _authorLink(
+              context,
+              ref,
+              'about-fork',
+              l10n.hubAboutForkRepo,
+              '@${AppInfo.forkAuthor}',
+              AppInfo.forkUrl,
+            ),
+          ],
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
           child: Column(
@@ -143,4 +156,16 @@ class AboutPage extends ConsumerWidget {
       );
     }
   }
+}
+
+class _AboutHeader extends StatelessWidget {
+  const _AboutHeader({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
+    child: Semantics(header: true, child: Text(title, style: SettingsSection.titleStyle(context))),
+  );
 }
