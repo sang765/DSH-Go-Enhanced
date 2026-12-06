@@ -11484,10 +11484,10 @@ class L10nZh extends L10n {
   String get hubAboutFork => 'DSH-Go-Enhanced 分支';
 
   @override
-  String get hubAboutForkAuthor => '分支作者';
+  String get hubAboutForkRepo => '分支仓库';
 
   @override
-  String get hubAboutForkRepo => '分支仓库';
+  String get hubAboutForkAuthor => '分支作者';
 
   @override
   String get hubAboutNewVersion => '有新版本';

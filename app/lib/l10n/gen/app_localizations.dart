@@ -21325,17 +21325,17 @@ abstract class L10n {
   /// **'DSH-Go-Enhanced 分支'**
   String get hubAboutFork;
 
-  /// No description provided for @hubAboutForkAuthor.
-  ///
-  /// In zh, this message translates to:
-  /// **'分支作者'**
-  String get hubAboutForkAuthor;
-
   /// No description provided for @hubAboutForkRepo.
   ///
   /// In zh, this message translates to:
   /// **'分支仓库'**
   String get hubAboutForkRepo;
+
+  /// No description provided for @hubAboutForkAuthor.
+  ///
+  /// In zh, this message translates to:
+  /// **'分支作者'**
+  String get hubAboutForkAuthor;
 
   /// No description provided for @hubAboutNewVersion.
   ///

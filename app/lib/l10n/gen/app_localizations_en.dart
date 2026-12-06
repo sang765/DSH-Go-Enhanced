@@ -12124,10 +12124,10 @@ class L10nEn extends L10n {
   String get hubAboutFork => 'DSH-Go-Enhanced fork';
 
   @override
-  String get hubAboutForkAuthor => 'Fork maintainer';
+  String get hubAboutForkRepo => 'Fork repository';
 
   @override
-  String get hubAboutForkRepo => 'Fork repository';
+  String get hubAboutForkAuthor => 'Fork maintainer';
 
   @override
   String get hubAboutNewVersion => 'Update available';
