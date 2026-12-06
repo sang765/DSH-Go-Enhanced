@@ -107,7 +107,9 @@ void main() {
         expect(find.text('1.0.2 (42)'), findsOneWidget);
         expect(find.byKey(const ValueKey('settings-star')), findsOneWidget);
 
-        await tester.ensureVisible(find.byKey(const ValueKey('about-author-bilibili')));
+        // Scroll the list itself: the author rows are not built yet, so
+        // ensureVisible alone would fail on a lazy list.
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -900));
         await tester.pumpAndSettle();
         expect(find.text(l10n.hubAboutAuthor), findsOneWidget);
         expect(find.text('ccch1mneyyy'), findsOneWidget);
