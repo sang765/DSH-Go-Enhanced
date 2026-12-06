@@ -14,7 +14,8 @@
 - **手机技能：草稿与学习更可靠。** 保存与重试期间保留编辑内容，技能草稿通知能打开对应草稿，部分任务与移交中也能学到文字技能，评审资格放宽。
 - **陪伴角色：看屏台词更稳。** 看屏回复为空时跨适配器回落，重试不再重复，浮窗聊天不会因为她评论屏幕而自问自答；计时措辞、看屏新鲜度与记忆写入失败后的恢复都有修。
 - **运行时：引擎补丁链按 1.7.0 重新固定。** 引擎升到 1.7.0 后重新固定了补丁哈希链；两个只在 fork 存在的引擎补丁（能力发现、模型推理回落）这次随之上移而无法重新固定，暂时从引擎里去掉，相关测试一并移除。
-- **验证情况。** OHOS 编译通过；CI 的其余任务仍在跑；尚未在真机上验证。
+- **更新与上游对齐。** 更新检查、社区数据与关于页改用上游的实现与数据（社区数据的越南语本地化暂时移除）。
+- **验证情况。** CI 全绿（含 golden、本地化与 12 分片测试）；尚未在真机上验证。
 
 ### English
 
@@ -26,7 +27,8 @@
 - **Phone skills: sturdier drafts and learning.** Edits survive save and retry, a skill-draft notification opens that draft, text skills can be learned from partial tasks and handoffs, and review eligibility is relaxed.
 - **Companion: steadier screen replies.** Empty screen replies fall back across adapters, retries no longer duplicate, and her floating-chat answer no longer loops over her own screen comments; timer wording, screen freshness and recovery after a failed memory write are fixed.
 - **Runtime: the engine patch chain was re-pinned for 1.7.0.** Two fork-only engine patches (capability discovery, model reasoning fallback) could not be re-recorded against the new engine and are dropped for now, along with their tests.
-- **Testing.** OHOS compilation passes; the remaining CI jobs are still running; not yet verified on a real device.
+- **Update plumbing realigned with upstream.** Update checks, community data and the about page now use upstream's implementation and data (the Vietnamese localization of the community feed is dropped for now).
+- **Testing.** CI is green (goldens, localization checks and twelve test shards included); not yet verified on a real device.
 
 ### Tiếng Việt
 
@@ -38,7 +40,8 @@
 - **Kỹ năng điện thoại: bản nháp và việc học chắc chắn hơn.** Nội dung chỉnh sửa được giữ qua lần lưu và thử lại, thông báo bản nháp kỹ năng mở đúng bản nháp đó, học được kỹ năng dạng chữ từ tác vụ một phần và lượt chuyển tiếp, và điều kiện để được xét duyệt nới lỏng hơn.
 - **Companion: lời thoại nhìn màn hình ổn định hơn.** Khi trả lời trống thì tạm đọc chữ trên mọi adapter, thử lại không còn lặp, và câu trả lời trong khung chat nổi không còn tự hỏi tự đáp theo chính lời cô ấy bình luận màn hình; cách đọc bộ đếm thời gian, độ mới của màn hình và phục hồi sau khi ghi ký ức thất bại đều đã sửa.
 - **Runtime: chuỗi bản vá engine được ghim lại cho 1.7.0.** Hai bản vá engine chỉ có ở fork (khám phá khả năng, fallback suy luận model) không ghim lại được trên engine mới nên tạm bỏ ra, kèm hai bài test tương ứng.
-- **Kiểm chứng.** OHOS biên dịch pass; các job CI còn lại vẫn đang chạy; chưa verify trên máy thật.
+- **Cập nhật đồng bộ theo upstream.** Phần kiểm tra cập nhật, dữ liệu cộng đồng và trang giới thiệu dùng bản của upstream (tạm bỏ phần tiếng Việt cho dữ liệu cộng đồng).
+- **Kiểm chứng.** CI xanh (gồm golden, kiểm tra bản dịch và 12 shard test); chưa verify trên máy thật.
 
 ## 1.6.1-sub.6 · 2026-12-05
 
