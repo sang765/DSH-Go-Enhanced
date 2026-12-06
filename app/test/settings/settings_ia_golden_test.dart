@@ -1,6 +1,6 @@
 // Goldens of the regrouped settings (docs/design/settings-ia.md §4.2–4.3):
 // the whole hub on a tall phone, with values in its rows, and the pages it
-// gained — 个性化, 界面, 隐私与分享, 关于 DSH Go Enhanced — light and dark.
+// gained — 个性化, 界面, 隐私与分享, 关于 DSH Go — light and dark.
 //
 //   flutter test --update-goldens test/settings/settings_ia_golden_test.dart
 
@@ -39,7 +39,6 @@ class _FixedVersion extends AppUpdateController {
 }
 
 List<Override> _local({bool autoApprove = false}) => [
-  aboutQuoteSeedProvider.overrideWithValue(0),
   appUpdateProvider.overrideWith(_FixedVersion.new),
   activeHostProvider.overrideWith(() => FixedActiveHost(HostRef.local)),
   hostsProvider.overrideWith(FixedHosts.new),
@@ -96,22 +95,7 @@ void main() {
     ],
   );
 
-  goldenBoth(
-    'about',
-    () => const AboutPage(),
-    overrides: _local,
-    before: (tester) async {
-      // Asset decoding is real async work; without precaching the hero art
-      // occupies space but paints nothing in the still golden frame.
-      await tester.runAsync(
-        () => precacheImage(
-          const AssetImage('assets/brand/about_whale_girl.webp'),
-          tester.element(find.byType(MaterialApp)),
-        ),
-      );
-      await tester.pump();
-    },
-  );
+  goldenBoth('about', () => const AboutPage(), overrides: _local);
 
   // The two pages that also show the host's own settings.
   for (final (name, page) in [('interface', const InterfacePage()), ('privacy', const PrivacyPage())]) {

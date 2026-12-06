@@ -56,7 +56,6 @@ void main() {
     Locale locale = AppLocale.zhCN,
     Brightness brightness = Brightness.light,
     double scale = 1,
-    double quoteSeed = 0,
   }) async {
     AppLocale.use(locale);
     tester.view.devicePixelRatio = 1;
@@ -69,7 +68,6 @@ void main() {
           starLinkOpenerProvider.overrideWithValue((uri) => opener(uri)),
           starPromptStoreProvider.overrideWithValue(store),
           starPromptGateProvider.overrideWithValue(false),
-          aboutQuoteSeedProvider.overrideWithValue(quoteSeed),
         ],
         child: MaterialApp(
           theme: withTestFonts(buildLightTheme()),
@@ -101,20 +99,17 @@ void main() {
     for (final brightness in Brightness.values) {
       testWidgets('author profiles fit 360dp at 1.3x in $locale $brightness', (tester) async {
         await pump(tester, locale: locale, brightness: brightness, scale: 1.3);
-        // The new hero is taller; the author rows are below the fold at 1.3x.
-        await tester.drag(find.byType(Scrollable).first, const Offset(0, -900));
-        await tester.pumpAndSettle();
-        final l10n = lookupL10n(locale);
-        expect(find.text(l10n.hubAboutAuthor), findsOneWidget);
+        final english = locale == AppLocale.en;
+        expect(find.text(english ? 'Original author of DSH Go' : 'DSH Go 原作者'), findsOneWidget);
         expect(find.text('ccch1mneyyy'), findsOneWidget);
         expect(find.text('ccchimneyyy'), findsOneWidget);
         expect(find.text('@cccch1mneyyyy'), findsOneWidget);
         expect(find.text('@ccch1mneyyy'), findsOneWidget);
         expect(find.text('1.0.2 (42)'), findsOneWidget);
         expect(find.byKey(const ValueKey('settings-star')), findsOneWidget);
-        expect(find.text(l10n.hubAboutBilibili), findsOneWidget);
-        expect(find.text(l10n.hubAboutX), findsOneWidget);
-        expect(find.text(l10n.hubAboutGithub), findsOneWidget);
+        expect(find.text(english ? 'Bilibili profile' : 'B站主页'), findsOneWidget);
+        expect(find.text(english ? 'X profile' : 'X 主页'), findsOneWidget);
+        expect(find.text(english ? 'GitHub profile' : 'GitHub 主页'), findsOneWidget);
 
         for (final (key, _) in _profiles) {
           final row = find.byKey(ValueKey(key));
@@ -124,7 +119,9 @@ void main() {
           expect(tester.widget<SettingsTile>(row).onTap, isNotNull);
           expect(tester.takeException(), isNull, reason: 'No overflow at $key');
         }
-        final disclaimer = find.text(l10n.stateAppDisclaimer);
+        final disclaimer = find.text(
+          english ? 'Built on DeepSeek Harness · Unofficial DeepSeek app' : '基于 DeepSeek Harness 构建 · 非 DeepSeek 官方应用',
+        );
         await tester.ensureVisible(disclaimer);
         await tester.pumpAndSettle();
         expect(disclaimer.hitTestable(), findsOneWidget);
@@ -176,41 +173,6 @@ void main() {
     expect(find.text(lookupL10n(AppLocale.en).stateBrowserOpenFailed), findsOneWidget);
     expect(find.text(lookupL10n(AppLocale.en).shellBrowserUrlCopied), findsNothing);
     expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('the hero shows the short version and the pinned quote', (tester) async {
-    await pump(tester, locale: AppLocale.vi, quoteSeed: 0);
-    final l10n = lookupL10n(AppLocale.vi);
-    expect(find.text(l10n.hubAboutVersion('1.0.2')), findsOneWidget);
-    expect(find.text(l10n.hubAboutQuoteHello), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-  test('time-specific quotes only join their own hours', () {
-    final l10n = lookupL10n(AppLocale.vi);
-    final afternoon = aboutQuotes(l10n, DateTime(2026, 1, 1, 15));
-    expect(afternoon, contains(l10n.hubAboutQuoteHello));
-    expect(afternoon, contains(l10n.hubAboutQuoteUseMemo));
-    for (final timed in [
-      l10n.hubAboutQuoteMorning,
-      l10n.hubAboutQuoteNoon,
-      l10n.hubAboutQuoteEvening,
-      l10n.hubAboutQuoteLateNight,
-      l10n.hubAboutQuoteOneAm,
-      l10n.hubAboutQuoteSleepNow,
-    ]) {
-      expect(afternoon, isNot(contains(timed)));
-    }
-
-    expect(aboutQuotes(l10n, DateTime(2026, 1, 1, 8)), contains(l10n.hubAboutQuoteMorning));
-    expect(aboutQuotes(l10n, DateTime(2026, 1, 1, 12)), contains(l10n.hubAboutQuoteNoon));
-    expect(aboutQuotes(l10n, DateTime(2026, 1, 1, 20)), contains(l10n.hubAboutQuoteEvening));
-    for (final hour in [23, 3]) {
-      final night = aboutQuotes(l10n, DateTime(2026, 1, 1, hour));
-      expect(night, contains(l10n.hubAboutQuoteLateNight));
-      expect(night, contains(l10n.hubAboutQuoteOneAm));
-      expect(night, contains(l10n.hubAboutQuoteSleepNow));
-    }
   });
 
   testWidgets('profiles are announced as actionable links', (tester) async {
