@@ -1,40 +1,13 @@
 {
   "companionPhoneConnectionReplaced": "Kết nối điện thoại khác đã tiếp quản. Quay lại cuộc trò chuyện bạn đồng hành hiện tại rồi thử lại.",
-  "@companionPhoneConnectionReplaced": {
-    "description": "A newer callback owner replaced this pending phone connection."
-  },
   "companionPhoneSessionUnavailable": "Máy chủ không tìm thấy cuộc trò chuyện bạn đồng hành này (hoặc preset đã đổi). Mở lại phòng cô ấy.",
-  "@companionPhoneSessionUnavailable": {
-    "description": "The current session no longer resolves to the selected companion."
-  },
   "companionPhoneToolsConflict": "Lượt này chưa gắn được công cụ điện thoại. Mở lại cuộc trò chuyện bạn đồng hành hiện tại rồi thử lại.",
-  "@companionPhoneToolsConflict": {
-    "description": "An older host rejected the companion phone connection without a specific reason code."
-  },
   "companionHostSelectionChanged": "Mô hình trên máy chủ đã đổi. Kiểm tra cuộc trò chuyện hiện tại trước khi gửi.",
-  "@companionHostSelectionChanged": {
-    "description": "Companion session status displayed in the room."
-  },
   "companionLocalDisconnected": "Engine trên máy đã mất kết nối. Kiểm tra xem nó có đang chạy không.",
-  "@companionLocalDisconnected": {
-    "description": "Companion session status displayed in the room."
-  },
   "companionLocalUnavailable": "Engine trên máy không mở được cuộc trò chuyện bạn đồng hành. Kiểm tra engine và preset bạn đồng hành.",
-  "@companionLocalUnavailable": {
-    "description": "Companion session status displayed in the room."
-  },
   "companionLocalModelUnavailable": "Engine trên máy không dùng được mô hình trước đó của cô ấy. Kiểm tra cài đặt mô hình.",
-  "@companionLocalModelUnavailable": {
-    "description": "Companion session status displayed in the room."
-  },
   "companionContinuedOnPhone": "Máy chủ không nhận được tin nhắn đó, nên lượt này chuyển sang chế độ Nhẹ.",
-  "@companionContinuedOnPhone": {
-    "description": "One-turn phone fallback after confirming the host prompt was never dispatched."
-  },
   "companionLogOnDevice": "Lịch sử trên thiết bị",
-  "@companionLogOnDevice": {
-    "description": "Open this companion's local SQLite and earlier phone conversations."
-  },
   "companionSessionUsingTool": "Đang dùng {tool}",
   "@companionSessionUsingTool": {
     "description": "Current tool activity in a companion session, shown on a floating or notification surface.",
@@ -118,6 +91,8 @@
   "companionGreetLate": "Vẫn thức muộn thế à?",
   "companionGreetLong": "Lâu rồi nhỉ! Mình tưởng bạn quên mất rồi.",
   "companionGreetBack": "Hm? Lại về rồi à.",
+  "companionGreetEasterEgg": "Nãy em nghe anh gõ mười cái ở trang Giới thiệu... anh tìm thấy tấm vé giấu kỹ rồi hả?",
+  "companionGreetStargazer": "Oa, em thấy ngôi sao anh thắp cho DSH Go rồi! Có anh soi sáng phía trước, biển sâu chẳng còn tối nữa.",
   "companionWake": "Mm... mình không ngủ đâu. Chỉ nhắm mắt nghỉ một chút thôi.",
   "companionPat1": "Hehe... bạn có thể vuốt tiếp một chút nữa.",
   "companionPat2": "Mmm, dễ chịu quá.",
@@ -197,6 +172,12 @@
   "companionModeLightHint": "Chỉ trò chuyện. Điện thoại nói chuyện với mô hình; không dùng engine",
   "companionModeFull": "Đầy đủ",
   "companionModeFullHint": "DSH trên máy chủ, có công cụ và điều khiển điện thoại",
+  "companionModelTitle": "Model của cô ấy",
+  "companionModelFullHint": "Model cho cuộc trò chuyện của cô ấy; lời cô ấy nói về màn hình và việc ghi nhớ cũng dùng chung",
+  "companionModelFlash": "DeepSeek Flash",
+  "companionModelFlashHint": "Nhanh và tiết kiệm",
+  "companionModelPro": "DeepSeek V4 Pro",
+  "companionModelProHint": "Thông minh hơn, nhưng chậm và tốn hơn",
   "companionLightNoKey": "Chế độ nhẹ cần khóa API DeepSeek. Thêm một khóa trong Cài đặt là mình có thể nói chuyện được.",
   "companionLightBadKey": "Khóa API có vẻ sai, hoặc đã hết hạn.",
   "companionLightBusy": "Bên kia đang bận. Nhắc mình lại sau một chút nhé?",
@@ -1104,8 +1085,17 @@
   "companionLegacyConversation": "Cuộc trò chuyện trước đó (không ghi nhận nhân vật)",
   "companionScreen": "Xem màn hình cùng mình",
   "companionScreenHint": "Xem màn hình cùng bạn và góp lời khi thấy vui — ảnh chụp và chữ đều không được lưu.",
+  "companionScreenSwitch": "Cho cô ấy xem cùng bạn",
   "companionScreenNeedsAccess": "Hãy bật dịch vụ trợ năng của điều khiển điện thoại trước, hoặc cho cô ấy ghi màn hình",
   "companionScreenAllowProjection": "Cho phép ghi màn hình",
+  "companionScreenOpenAccessibility": "Bật trợ năng (khuyên dùng)",
+  "companionScreenOpenAccessibilityHint": "Đọc màn hình chuẩn hơn, xem được cả hình ảnh",
+  "companionScreenMuted": "Cô ấy im lặng đến {time}",
+  "companionScreenUnmute": "Bật lại ngay",
+  "companionScreenStatusOff": "Đang tắt",
+  "companionScreenStatusWatching": "Đang xem · {frequency}",
+  "companionScreenStatusBlind": "Không thấy màn hình — chạm để cấp quyền",
+  "companionScreenStatusAway": "Bật “Ở lại với mình” trước đã",
   "companionScreenVision": "Cho phép hình ảnh màn hình",
   "companionScreenVisionHint": "Không chỉ đọc chữ mà còn gửi cả hình cho mô hình xem được ảnh, kèm vài câu trò chuyện gần đây để cô ấy theo kịp mạch. Trước khi gửi vẫn kiểm tra riêng tư ngay trên máy, ảnh không được lưu.",
   "companionScreenVisionTextOnly": "Cách chụp này chỉ đọc được chữ; muốn xem hình thì cần chụp qua trợ năng kèm OCR trên máy.",
@@ -1125,22 +1115,12 @@
   "companionScreenChatty": "Lắm chuyện",
   "companionScreenChattyHint": "Nói chuyện với bạn thường xuyên hơn",
   "companionScreenLive": "Trực tiếp",
-  "@companionScreenLive": {
-    "description": "Highest screen-watching frequency: she keeps watching and may speak several times a minute."
-  },
   "companionScreenLiveHint": "Cứ tiếp tục xem và có thể lên tiếng vài lần mỗi phút",
-  "@companionScreenLiveHint": {
-    "description": "Subtitle of the Live frequency option."
-  },
   "companionScreenPerHour": "Số câu nhiều nhất mỗi giờ",
-  "@companionScreenPerHour": {
-    "description": "Caption above the choices for how many times an hour she may speak while watching the screen; quips count too."
-  },
   "companionScreenPerHourNone": "Không giới hạn",
-  "@companionScreenPerHourNone": {
-    "description": "Default choice: no hourly limit on what she says while watching the screen."
-  },
+  "companionScreenPerHourCount": "{count} câu",
   "companionScreenUsageAccess": "Cho cô ấy biết bạn đang dùng ứng dụng nào",
+  "companionScreenUsageAccessHint": "Chế độ quay màn hình cần quyền này để biết bạn đang dùng app nào",
   "companionScreenCost": "Khoảng ¥{amount} hôm nay",
   "@companionScreenCost": {
     "placeholders": {
@@ -1149,6 +1129,7 @@
       }
     }
   },
+  "companionScreenCostAtLeast": "Hôm nay ít nhất ¥{amount}",
   "companionNotices": "Cô ấy để ý đến thông báo của bạn",
   "companionNoticesHint": "Khi một ứng dụng bạn chọn có thông báo, cô ấy sẽ xem và chỉ lên tiếng nếu thấy quan trọng",
   "companionNoticesNeedsAccess": "Thêm một bước: cho DSH Go đọc thông báo",
@@ -1246,34 +1227,13 @@
   "companionRawErased": "Xong, lời gốc cũng biến mất rồi.",
   "companionRawKept": "Ừ, lời gốc vẫn ở lại.",
   "companionRawEraseGone": "Lần này muộn rồi; lời gốc vẫn còn ở đây.",
-  "@companionShakeDizzy": {
-    "description": "What she says when the phone is shaken, for any character."
-  },
   "companionSetupWorkshop": "Tìm một bạn trong Xưởng",
-  "@companionSetupWorkshop": {
-    "description": "On the companion setup screen: open the Workshop on its companions to download one."
-  },
   "companionRosterTitle": "Các bạn đồng hành",
   "companionRosterHere": "Đang trong phòng",
   "companionRosterAdd": "Thêm bạn đồng hành",
   "companionRosterBring": "Đưa cô ấy vào phòng",
   "companionRosterRemove": "Xóa khỏi điện thoại này",
   "companionRosterRemoveConfirm": "Xóa “{name}” khỏi điện thoại này? Tệp của cô ấy sẽ bị xóa; ký ức và lời nhắc vẫn còn.",
-  "@companionRosterTitle": {
-    "description": "Her page's group listing every companion installed on the phone."
-  },
-  "@companionRosterHere": {
-    "description": "Under the companion who is in the room now."
-  },
-  "@companionRosterAdd": {
-    "description": "Row that adds another companion (from a file or the Workshop)."
-  },
-  "@companionRosterBring": {
-    "description": "Switch to this companion: she moves into the room, the current one is kept."
-  },
-  "@companionRosterRemove": {
-    "description": "Delete a kept (not active) companion from the phone."
-  },
   "@companionRosterRemoveConfirm": {
     "description": "Confirmation before deleting a kept companion.",
     "placeholders": {
@@ -1282,24 +1242,6 @@
       }
     }
   },
-  "companionModelTitle": "Model của cô ấy",
-  "companionModelFullHint": "Model cho cuộc trò chuyện của cô ấy; lời cô ấy nói về màn hình và việc ghi nhớ cũng dùng chung",
-  "companionModelFlash": "DeepSeek Flash",
-  "companionModelFlashHint": "Nhanh và tiết kiệm",
-  "companionModelPro": "DeepSeek V4 Pro",
-  "companionModelProHint": "Thông minh hơn, nhưng chậm và tốn hơn",
-  "companionScreenSwitch": "Cho cô ấy xem cùng bạn",
-  "companionScreenOpenAccessibility": "Bật trợ năng (khuyên dùng)",
-  "companionScreenOpenAccessibilityHint": "Đọc màn hình chuẩn hơn, xem được cả hình ảnh",
-  "companionScreenMuted": "Cô ấy im lặng đến {time}",
-  "companionScreenUnmute": "Bật lại ngay",
-  "companionScreenStatusOff": "Đang tắt",
-  "companionScreenStatusWatching": "Đang xem · {frequency}",
-  "companionScreenStatusBlind": "Không thấy màn hình — chạm để cấp quyền",
-  "companionScreenStatusAway": "Bật “Ở lại với mình” trước đã",
-  "companionScreenPerHourCount": "{count} câu",
-  "companionScreenUsageAccessHint": "Chế độ quay màn hình cần quyền này để biết bạn đang dùng app nào",
-  "companionScreenCostAtLeast": "Hôm nay ít nhất ¥{amount}",
   "companionMemoryPaused": "Hiện cô ấy chưa tự ghi nhớ chuyện mới được",
   "companionMemoryPausedKey": "Chế độ nhẹ cần điền khóa mô hình trên điện thoại trước",
   "companionMemoryPausedModel": "Cuộc trò chuyện của cô ấy chưa chọn mô hình",
@@ -1332,5 +1274,65 @@
   "companionBackdropImageFailed": "Chưa đọc được ảnh này, thử ảnh khác nhé",
   "companionAppearanceReset": "Về mặc định",
   "companionSpeechPullHint": "Kéo xuống để xem lại trò chuyện",
+  "@companionPhoneConnectionReplaced": {
+    "description": "A newer callback owner replaced this pending phone connection."
+  },
+  "@companionPhoneSessionUnavailable": {
+    "description": "The current session no longer resolves to the selected companion."
+  },
+  "@companionPhoneToolsConflict": {
+    "description": "An older host rejected the companion phone connection without a specific reason code."
+  },
+  "@companionHostSelectionChanged": {
+    "description": "Companion session status displayed in the room."
+  },
+  "@companionLocalDisconnected": {
+    "description": "Companion session status displayed in the room."
+  },
+  "@companionLocalUnavailable": {
+    "description": "Companion session status displayed in the room."
+  },
+  "@companionLocalModelUnavailable": {
+    "description": "Companion session status displayed in the room."
+  },
+  "@companionContinuedOnPhone": {
+    "description": "One-turn phone fallback after confirming the host prompt was never dispatched."
+  },
+  "@companionLogOnDevice": {
+    "description": "Open this companion's local SQLite and earlier phone conversations."
+  },
+  "@companionScreenLive": {
+    "description": "Highest screen-watching frequency: she keeps watching and may speak several times a minute."
+  },
+  "@companionScreenLiveHint": {
+    "description": "Subtitle of the Live frequency option."
+  },
+  "@companionScreenPerHour": {
+    "description": "Caption above the choices for how many times an hour she may speak while watching the screen; quips count too."
+  },
+  "@companionScreenPerHourNone": {
+    "description": "Default choice: no hourly limit on what she says while watching the screen."
+  },
+  "@companionShakeDizzy": {
+    "description": "What she says when the phone is shaken, for any character."
+  },
+  "@companionSetupWorkshop": {
+    "description": "On the companion setup screen: open the Workshop on its companions to download one."
+  },
+  "@companionRosterTitle": {
+    "description": "Her page's group listing every companion installed on the phone."
+  },
+  "@companionRosterHere": {
+    "description": "Under the companion who is in the room now."
+  },
+  "@companionRosterAdd": {
+    "description": "Row that adds another companion (from a file or the Workshop)."
+  },
+  "@companionRosterBring": {
+    "description": "Switch to this companion: she moves into the room, the current one is kept."
+  },
+  "@companionRosterRemove": {
+    "description": "Delete a kept (not active) companion from the phone."
+  },
   "@@locale": "vi"
 }

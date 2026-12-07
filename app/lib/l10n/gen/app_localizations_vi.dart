@@ -5762,6 +5762,14 @@ class L10nVi extends L10n {
   String get companionGreetBack => 'Hm? Lại về rồi à.';
 
   @override
+  String get companionGreetEasterEgg =>
+      'Nãy em nghe anh gõ mười cái ở trang Giới thiệu... anh tìm thấy tấm vé giấu kỹ rồi hả?';
+
+  @override
+  String get companionGreetStargazer =>
+      'Oa, em thấy ngôi sao anh thắp cho DSH Go rồi! Có anh soi sáng phía trước, biển sâu chẳng còn tối nữa.';
+
+  @override
   String get companionWake => 'Mm... mình không ngủ đâu. Chỉ nhắm mắt nghỉ một chút thôi.';
 
   @override
@@ -12094,6 +12102,9 @@ class L10nVi extends L10n {
   String get hubAboutAuthor => 'Tác giả gốc của DSH Go';
 
   @override
+  String get hubAboutWebsite => 'Trang cá nhân';
+
+  @override
   String get hubAboutBilibili => 'Trang cá nhân Bilibili';
 
   @override
@@ -12178,6 +12189,194 @@ class L10nVi extends L10n {
 
   @override
   String get hubQuickPanelItemsNone => 'Chưa chọn gì: vuốt sang trái sẽ không mở được';
+
+  @override
+  String easterEggKnockHint(int remaining) {
+    String _temp0 = intl.Intl.pluralLogic(
+      remaining,
+      locale: localeName,
+      other: 'Còn $remaining lần gõ',
+      one: 'Còn 1 lần gõ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String easterEggKeepsakePill(int unlocked, int total) {
+    return '$unlocked/$total kỷ vật';
+  }
+
+  @override
+  String get easterEggTicketEyebrow => 'SONAR BIỂN SÂU · KÊNH BÍ MẬT';
+
+  @override
+  String get easterEggTicketTitle => 'Anh đã mở được cánh cửa dưới ống khói';
+
+  @override
+  String get easterEggTicketBody =>
+      'Cảm ơn anh đã lần tới tận đây. DSH Go là một chú cá bay nhỏ tự bơi trong điện thoại anh, mong nó cùng anh biến mọi ý tưởng điên rồ thành sự thật.';
+
+  @override
+  String get easterEggTicketFirstEcho => 'Ngày gặp nhau';
+
+  @override
+  String get easterEggTicketHull => 'Phiên bản thân tàu';
+
+  @override
+  String get easterEggTicketBadges => 'Huy hiệu';
+
+  @override
+  String get easterEggOpenCabinet => 'Mở tủ kỷ vật';
+
+  @override
+  String get easterEggKeepTicket => 'Giữ tấm vé này';
+
+  @override
+  String get easterEggCabinetTitle => 'Tủ kỷ vật biển sâu';
+
+  @override
+  String get easterEggCabinetSubtitle => 'Những thứ anh nhặt được dọc đường';
+
+  @override
+  String get easterEggViewTicket => 'Xem vé';
+
+  @override
+  String get easterEggBadgeUnlit => 'Chưa sáng';
+
+  @override
+  String get easterEggBadgeKnockerTitle => 'Người gõ ống khói';
+
+  @override
+  String get easterEggBadgeKnockerDesc => 'Mười lần gõ vào tên tác giả đã đánh thức một tiếng vọng dưới ống khói';
+
+  @override
+  String get easterEggBadgeNightTitle => 'Canh đêm';
+
+  @override
+  String get easterEggBadgeNightDesc => 'Đã dò vào biển sâu trong những giờ yên tĩnh sau nửa đêm';
+
+  @override
+  String get easterEggBadgeNightHint => 'Gợi ý: Ghé đây trong khoảng nửa đêm đến 5 giờ sáng';
+
+  @override
+  String get easterEggBadgeCabinTitle => 'Bạn tri kỷ cabin';
+
+  @override
+  String get easterEggBadgeCabinDesc => 'Có người sống trong Cabin Đồng Hành để chia sẻ bí mật';
+
+  @override
+  String get easterEggBadgeCabinHint => 'Gợi ý: Mời ai đó vào Cabin Đồng Hành và nghe cô ấy nói gì';
+
+  @override
+  String get easterEggBadgeVoyagerTitle => 'Lữ khách chân trời';
+
+  @override
+  String get easterEggBadgeVoyagerDesc => 'Đã ghé bờ chimneys.ai hoặc liên kết một host ở xa';
+
+  @override
+  String get easterEggBadgeVoyagerHint => 'Gợi ý: Ghé chimneys.ai ở trên, hoặc thêm một host từ xa';
+
+  @override
+  String get stargazerBadgeTitle => 'Người ngắm sao';
+
+  @override
+  String stargazerBadgeDesc(String login) {
+    return 'Đã thắp một ngôi sao cho DSH Go trên GitHub · Khắc cho @{login}';
+  }
+
+  @override
+  String get stargazerBadgeHint =>
+      'Gợi ý: Star DSH Go trên GitHub rồi xác minh ở trang Giới thiệu để rèn huy chương mạ vàng này';
+
+  @override
+  String get stargazerInviteEyebrow => 'NGƯỜI NGẮM SAO · HUY CHƯƠNG KỶ VẬT';
+
+  @override
+  String get stargazerInviteTitle => 'Thẻ pixel Người ngắm sao';
+
+  @override
+  String get stargazerInviteBody => 'Star trên GitHub để khảm ngôi sao vàng và đóng dấu mặt sau';
+
+  @override
+  String get stargazerInviteAction => 'Xem kỹ';
+
+  @override
+  String get stargazerPlaqueEyebrow => 'THẺ NGƯỜI NGẮM SAO';
+
+  @override
+  String get stargazerPlaqueTitle => 'Chạm để xem 3D';
+
+  @override
+  String get stargazerTiltHint => 'Kéo 360° để xem · Lật để xem dấu mặt sau';
+
+  @override
+  String get stargazerSheetTitle => 'Xem kỹ thẻ';
+
+  @override
+  String get stargazerInspectFront => 'Mặt trước';
+
+  @override
+  String get stargazerInspectBack => 'Mặt sau';
+
+  @override
+  String get stargazerInspectZoom => 'Cận cảnh';
+
+  @override
+  String get stargazerSheetLead =>
+      'Mỗi ngôi sao GitHub là một ngọn hải đăng dẫn chú cá bay nhỏ này ra khơi xa hơn. Xác minh bằng quyền GitHub chỉ đọc, không phạm vi, để khắc tên anh mãi mãi.';
+
+  @override
+  String get stargazerSignInTitle => 'Kết nối GitHub để xác minh Star';
+
+  @override
+  String get stargazerSignInLead =>
+      'Chỉ đọc hồ sơ công khai và trạng thái star công khai của anh (không có phạm vi repo hay ghi).';
+
+  @override
+  String stargazerVerifySignedIn(String login) {
+    return 'Xác minh @{login} và rèn huy chương';
+  }
+
+  @override
+  String get stargazerConnectAndVerify => 'Kết nối GitHub và xác minh';
+
+  @override
+  String get stargazerOpenRepo => 'Star DSH Go trên GitHub';
+
+  @override
+  String stargazerChecking(String login) {
+    return 'Đang kiểm tra trạng thái star GitHub cho @{login}…';
+  }
+
+  @override
+  String stargazerNotYetStarred(String login) {
+    return 'Đã kết nối với @{login}, nhưng chưa thấy star trên repo. Hãy star repo bên dưới rồi bấm Xác minh lại để rèn huy chương!';
+  }
+
+  @override
+  String get stargazerVerifyAgain => 'Đã star — xác minh lại';
+
+  @override
+  String get stargazerNetworkError => 'Không kết nối được GitHub lúc này. Anh thử lại sau một chút nhé.';
+
+  @override
+  String get stargazerUnconfigured => 'Bản build này chưa cấu hình đăng nhập GitHub.';
+
+  @override
+  String get stargazerForgedTitle => 'Huy chương Sao Mạ Vàng của anh đã xong';
+
+  @override
+  String get stargazerForgedBody =>
+      'Được hiển thị vĩnh viễn ở trang Giới thiệu và trong Hộp kỷ vật — và có người trong Cabin Đồng Hành đang chờ cảm ơn anh.';
+
+  @override
+  String get stargazerEngravedAccount => 'Khắc cho';
+
+  @override
+  String get stargazerEngravedDate => 'Star ngày';
+
+  @override
+  String get stargazerSwitchAccount => 'Đổi tài khoản GitHub';
 
   @override
   String get iosSaveToFiles => 'Lưu vào Tệp';
