@@ -14,7 +14,9 @@ HttpOverrides? _http;
 
 void _freshBinding() {
   final binding = TestWidgetsFlutterBinding.ensureInitialized();
-  HttpOverrides.global = _http ??= _WidgetTestHttp(HttpOverrides.current!);
+  // Captured once, before the binding installs its own overrides: on a bundle's
+  // first file there may be none yet, and the base override is the fallback.
+  HttpOverrides.global = _http ??= _WidgetTestHttp(HttpOverrides.current);
   binding.platformDispatcher.clearAllTestValues();
   for (final view in binding.platformDispatcher.views) {
     view.reset();
@@ -31,10 +33,13 @@ void _freshBinding() {
 class _WidgetTestHttp extends HttpOverrides {
   _WidgetTestHttp(this.refusing);
 
-  final HttpOverrides refusing;
+  final HttpOverrides? refusing;
 
   @override
-  HttpClient createHttpClient(SecurityContext? context) => TestWidgetsFlutterBinding.instance.inTest
-      ? refusing.createHttpClient(context)
-      : super.createHttpClient(context);
+  HttpClient createHttpClient(SecurityContext? context) {
+    final parent = refusing;
+    return TestWidgetsFlutterBinding.instance.inTest && parent != null
+        ? parent.createHttpClient(context)
+        : super.createHttpClient(context);
+  }
 }
