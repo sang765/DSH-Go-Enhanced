@@ -163,10 +163,12 @@ void main() {
 
   testWidgets('the separate project star still opens the repository', (tester) async {
     await pump(tester);
-    // The plaque above is tall; ensureVisible alone leaves this row under the app bar.
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, -400));
+    // The plaque above is tall. Scrolling puts the row under the app bar, where
+    // ensureVisible leaves it, so bring it to the middle and tap it there.
+    final star = find.byKey(const ValueKey('settings-star'));
+    await tester.scrollUntilVisible(star, 200, scrollable: find.byType(Scrollable).first);
     await tester.pumpAndSettle();
-    await tap(tester, 'settings-star');
+    await tester.tap(star, warnIfMissed: false);
     expect(opened.map((uri) => uri.toString()), ['https://github.com/ccch1mneyyy/dsh-go']);
     expect(store.writes.last.finished, isTrue);
   });
