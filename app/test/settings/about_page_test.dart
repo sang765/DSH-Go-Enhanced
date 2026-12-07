@@ -163,6 +163,9 @@ void main() {
 
   testWidgets('the separate project star still opens the repository', (tester) async {
     await pump(tester);
+    // The plaque above is tall; ensureVisible alone leaves this row under the app bar.
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -400));
+    await tester.pumpAndSettle();
     await tap(tester, 'settings-star');
     expect(opened.map((uri) => uri.toString()), ['https://github.com/ccch1mneyyy/dsh-go']);
     expect(store.writes.last.finished, isTrue);
