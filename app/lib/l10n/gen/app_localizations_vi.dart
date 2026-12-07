@@ -12281,7 +12281,7 @@ class L10nVi extends L10n {
 
   @override
   String stargazerBadgeDesc(String login) {
-    return 'Đã thắp một ngôi sao cho DSH Go trên GitHub · Khắc cho @{login}';
+    return 'Đã thắp một ngôi sao cho DSH Go trên GitHub · Khắc cho @$login';
   }
 
   @override
@@ -12334,7 +12334,7 @@ class L10nVi extends L10n {
 
   @override
   String stargazerVerifySignedIn(String login) {
-    return 'Xác minh @{login} và rèn huy chương';
+    return 'Xác minh @$login và rèn huy chương';
   }
 
   @override
@@ -12345,12 +12345,12 @@ class L10nVi extends L10n {
 
   @override
   String stargazerChecking(String login) {
-    return 'Đang kiểm tra trạng thái star GitHub cho @{login}…';
+    return 'Đang kiểm tra trạng thái star GitHub cho @$login…';
   }
 
   @override
   String stargazerNotYetStarred(String login) {
-    return 'Đã kết nối với @{login}, nhưng chưa thấy star trên repo. Hãy star repo bên dưới rồi bấm Xác minh lại để rèn huy chương!';
+    return 'Đã kết nối với @$login, nhưng chưa thấy star trên repo. Hãy star repo bên dưới rồi bấm Xác minh lại để rèn huy chương!';
   }
 
   @override
