@@ -127,6 +127,11 @@ void main() {
         expect(find.text(l10n.hubAboutBilibili), findsOneWidget);
         expect(find.text(l10n.hubAboutX), findsOneWidget);
         expect(find.text(l10n.hubAboutGithub), findsOneWidget);
+
+        // The fork keeps its own section below the upstream author rows, which
+        // the lazy list only builds once they are scrolled into view.
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -400));
+        await tester.pumpAndSettle();
         expect(find.text(l10n.hubAboutForkAuthor), findsOneWidget);
         expect(find.text(l10n.hubAboutForkRepo), findsOneWidget);
 
