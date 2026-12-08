@@ -12,10 +12,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support.dart';
 
-const _api = 'https://api.github.com/repos/ccch1mneyyy/dsh-go/releases/latest';
+const _api = 'https://api.github.com/repos/$updateRepo/releases/latest';
 const _apk = 'dsh-go-0.9.0-arm64.apk';
-const _githubApk = 'https://github.com/ccch1mneyyy/dsh-go/releases/download/v0.9.0/$_apk';
-const _manifest = 'https://github.com/ccch1mneyyy/dsh-go/releases/latest/download/update.json';
+const _githubApk = 'https://github.com/$updateRepo/releases/download/v0.9.0/$_apk';
+const _manifest = 'https://github.com/$updateRepo/releases/latest/download/update.json';
 const _dlFeed = 'https://dl.chimneys.ai/update.json';
 const _dlApk = 'https://dl.chimneys.ai/download/0.9.0/$_apk';
 const _mirror = 'https://dl.example.com';
@@ -26,30 +26,31 @@ void main() {
   group('defaults', () {
     final sources = buildUpdateSources();
 
-    test('dl.chimneys.ai and GitHub first; nothing on go.chimneys.ai', () {
+    test('the fork\'s own GitHub release, then accelerators; no copy of its own', () {
       expect(sources.channel, isNull);
-      expect(sources.feed.toString(), _dlFeed);
-      expect(sources.mirrors.map((m) => m.id), ['dshgo', 'github', 'ghfast', 'gh-proxy']);
+      // This fork publishes no self-hosted copy of the release files, so no
+      // feed of its own: GitHub's manifest asset comes first, the API backs it.
+      expect(sources.feed, isNull);
+      expect(sources.mirrors.map((m) => m.id), ['github', 'ghfast', 'gh-proxy']);
       final endpoints = sources.metadataEndpoints();
-      expect(endpoints.map((e) => e.id), ['feed', 'manifest:github', 'api', 'manifest:ghfast', 'manifest:gh-proxy']);
-      expect(endpoints.map((e) => e.url.toString()).take(3), [_dlFeed, _manifest, _api]);
+      expect(endpoints.map((e) => e.id), ['manifest:github', 'api', 'manifest:ghfast', 'manifest:gh-proxy']);
+      expect(endpoints.map((e) => e.url.toString()).take(2), [_manifest, _api]);
       expect(endpoints.every((e) => e.headers.isEmpty), isTrue);
       final urls = sources.downloadUrls([Uri.parse(_githubApk)]);
       expect(urls.map((u) => u.url.toString()), [
-        _dlApk,
         _githubApk,
         'https://ghfast.top/$_githubApk',
         'https://gh-proxy.com/$_githubApk',
       ]);
-      expect(urls.first.label, 'dl.chimneys.ai');
       expect(urls.every((u) => u.headers.isEmpty), isTrue);
       expect([for (final e in endpoints) e.url.host], isNot(contains('go.chimneys.ai')));
+      expect([for (final e in endpoints) e.url.host], isNot(contains('dl.chimneys.ai')));
     });
 
     test('the shipped configuration (no token in tests) is the same', () {
       final shipped = defaultUpdateSources();
       expect(shipped.channel, isNull);
-      expect(shipped.feed.toString(), _dlFeed);
+      expect(shipped.feed, isNull);
       expect(shipped.metadataEndpoints().map((e) => e.id), sources.metadataEndpoints().map((e) => e.id));
       expect(shipped.mirrors.map((m) => m.id), sources.mirrors.map((m) => m.id));
     });
@@ -285,6 +286,20 @@ void main() {
         buildUpdateSources(updateChannel: 'run', feed: 'https://custom.example/run.json').feed.toString(),
         'https://custom.example/run.json',
       );
+    });
+  });
+
+  group('which repository each thing points at', () {
+    // The app updates from its own releases and credits the project it forked;
+    // asking upstream's releases would offer an APK with another package id,
+    // which the installer then has to reject as `notDsh`.
+    test('updates: the fork; the star prompt and community feed: upstream', () {
+      expect(updateRepo, 'sang765/DSH-Go-Enhanced');
+      expect(upstreamRepo, 'ccch1mneyyy/dsh-go');
+      expect(githubLatestApi.toString(), 'https://api.github.com/repos/sang765/DSH-Go-Enhanced/releases/latest');
+      expect(githubReleasesPage.toString(), 'https://github.com/sang765/DSH-Go-Enhanced/releases/latest');
+      expect(githubLatestAsset(updateManifestName).toString(),
+          'https://github.com/sang765/DSH-Go-Enhanced/releases/latest/download/update.json');
     });
   });
 }

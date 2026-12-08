@@ -6,7 +6,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../update/update_config.dart' show updateRepo;
+import '../update/update_config.dart' show upstreamRepo;
 import '../whale_island/whale_island_client.dart';
 import '../workshop/workshop_models.dart';
 import 'easter_egg_state.dart';
@@ -50,7 +50,7 @@ typedef StargazerRepoCheck = Future<({bool starred, int? starredAtMs})> Function
 typedef WhaleIslandClaimCheck = Future<WhaleIslandClaimResult> Function(Ref ref, String token);
 
 final stargazerRepoCheckProvider = Provider<StargazerRepoCheck>((_) {
-  return (ref, token) => ref.read(workshopGitHubProvider).checkRepoStarred(token, updateRepo);
+  return (ref, token) => ref.read(workshopGitHubProvider).checkRepoStarred(token, upstreamRepo);
 });
 
 final whaleIslandClaimProvider = Provider<WhaleIslandClaimCheck>((_) {

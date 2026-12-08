@@ -18,8 +18,13 @@
 ///   replaces the public GitHub accelerator list (empty string = none).
 library;
 
-/// GitHub repository the releases live in.
-const updateRepo = 'ccch1mneyyy/dsh-go';
+/// GitHub repository this app's releases live in: the fork's own, whose APKs
+/// carry this app's applicationId and signing key.
+const updateRepo = 'sang765/DSH-Go-Enhanced';
+
+/// GitHub repository the upstream project lives in: credited on the About page
+/// and opened by the star prompt, which asks for a star on the original project.
+const upstreamRepo = 'ccch1mneyyy/dsh-go';
 
 /// `releases/latest` of the REST API: tag, notes, assets with sizes and
 /// SHA-256 digests. Unauthenticated: 60 requests per hour per IP.
@@ -148,7 +153,11 @@ const publicMirrors = [
 ];
 
 const _unset = '\u0000';
-const _mirrorDefine = String.fromEnvironment('DSH_UPDATE_MIRROR', defaultValue: updateDownloadOrigin);
+// The fork publishes no copy of the release files, so no self-hosted mirror is
+// asked by default: checks go to GitHub's manifest asset and the API, exactly the
+// two sources the fork itself releases to. `--dart-define=DSH_UPDATE_MIRROR`
+// still adds one when a bucket exists.
+const _mirrorDefine = String.fromEnvironment('DSH_UPDATE_MIRROR', defaultValue: '');
 const _feedDefine = String.fromEnvironment('DSH_UPDATE_FEED', defaultValue: _unset);
 const _mirrorsDefine = String.fromEnvironment('DSH_UPDATE_MIRRORS', defaultValue: _unset);
 const _channelDefine = String.fromEnvironment('DSH_UPDATE_CHANNEL');
@@ -182,7 +191,11 @@ UpdateSources buildUpdateSources({
   String channelToken = '',
   String channelOrigin = updateMirrorOrigin,
 }) {
-  final origin = mirror.trim().replaceFirst(RegExp(r'/+$'), '');
+  final given = mirror.trim().replaceFirst(RegExp(r'/+$'), '');
+  // The Run preview track is published on the upstream copy of the release
+  // files, so it keeps that origin as its default even though this fork asks
+  // GitHub directly for its own releases.
+  final origin = given.isEmpty && updateChannel.trim().toLowerCase() == runUpdateChannel ? updateDownloadOrigin : given;
   if (updateChannel.trim().toLowerCase() == runUpdateChannel) {
     final runFeedUrl = feed ?? (origin.isEmpty ? '' : '$origin$runUpdateFeedPath');
     return UpdateSources(
