@@ -184,7 +184,9 @@ UpdateSources defaultUpdateSources() => buildUpdateSources(
 /// strictly to `<mirror>/run/update.json` (no GitHub, no mirrors, no beta
 /// token); [channelToken] turns on the beta channel at [channelOrigin] ('' = off).
 UpdateSources buildUpdateSources({
-  String mirror = updateDownloadOrigin,
+  // No self-hosted copy by default (see [_mirrorDefine]); the Run track fills
+  // its own origin in below because that track is published on upstream's copy.
+  String mirror = '',
   String? feed,
   String? accelerators,
   String updateChannel = '',
