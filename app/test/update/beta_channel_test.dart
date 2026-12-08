@@ -167,8 +167,9 @@ void main() {
       for (final route in <Route?>[(_, _) => textResponse('Unauthorized', status: 401), null]) {
         var http = FakeHttp({_feed: ?route, _githubFeed: (_, _) => textResponse(fixture('update.json'))});
         var result = await UpdateChecker(http: http, sources: sources).check();
-        expect(http.urls, [_feed, _githubFeed, _api]);
-        expect((result as CheckFound).endpoint.id, 'feed');
+        // GitHub's manifest answered, so the API is not asked.
+        expect(http.urls, [_feed, _githubFeed]);
+        expect((result as CheckFound).endpoint.id, 'manifest:github');
         _expectTokenOnlyOnChannel(http);
 
         http = FakeHttp({_feed: ?route, _api: (_, _) => textResponse(fixture('github_release.json'))});
