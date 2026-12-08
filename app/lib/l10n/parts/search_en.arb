@@ -72,6 +72,7 @@
   "searchKwFluidMotion": "fluid,spring,bounce,glow,smooth",
   "searchKwTextAnimation": "typing animation,letters,chat box,composer",
   "searchKwTextAnimationOptions": "typing speed,letter slide,delete effect,cursor motion",
+  "searchKwMotionDetails": "motion details,progressive blur,shimmer,scramble,toolbar",
   "searchKwNotifyEnabled": "notifications on,turn off notifications",
   "searchKwNotifyDone": "reply done,finished",
   "searchKwNotifyFailed": "error,failed,stopped",

@@ -73,6 +73,7 @@
   "searchKwFluidMotion": "mượt,fluid,lò xo,spring,nảy,bounce,phát sáng,glow,mượt mà,smooth",
   "searchKwTextAnimation": "hiệu ứng gõ,typing animation,chữ cái,letters,ô trò chuyện,chat box,composer",
   "searchKwTextAnimationOptions": "tốc độ gõ,typing speed,trượt chữ,letter slide,hiệu ứng xóa,delete effect,chuyển động con trỏ,cursor motion",
+  "searchKwMotionDetails": "chi tiết chuyển động,mờ dần,mờ cạnh,ánh sáng lướt,xáo trộn chữ,thanh công cụ,motion details,progressive blur,shimmer,scramble,toolbar",
   "searchKwNotifyEnabled": "bật thông báo,notifications on,tắt thông báo,turn off notifications",
   "searchKwNotifyDone": "trả lời xong,reply done,hoàn tất,finished",
   "searchKwNotifyFailed": "lỗi,error,thất bại,failed,đã dừng,stopped",

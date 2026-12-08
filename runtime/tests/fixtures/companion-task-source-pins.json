@@ -43,7 +43,7 @@
         "destination": "dsh-llm/index.lookup-window.js"
       },
       "@deepseek-ai/dsh-llm-deepseek/lib/index.js": {
-        "sha256": "d26e4c99f08fda89a0a58e3a317d8f2b2ae90d020d745486c0ba0f7163ec17fc",
+        "sha256": "983cee1a232cf406bd8e2f83aaa56cf79732a0086146ece45954de3c5bfe97a8",
         "destination": "dsh-llm-deepseek/index.lookup-window.js"
       },
       "@deepseek-ai/dsh-agent/lib/index.js": {
@@ -77,7 +77,7 @@
         "destination": "dsh-llm/index.lookup-window.js"
       },
       "@deepseek-ai/dsh-llm-deepseek/lib/index.js": {
-        "sha256": "d26e4c99f08fda89a0a58e3a317d8f2b2ae90d020d745486c0ba0f7163ec17fc",
+        "sha256": "983cee1a232cf406bd8e2f83aaa56cf79732a0086146ece45954de3c5bfe97a8",
         "destination": "dsh-llm-deepseek/index.lookup-window.js"
       },
       "@deepseek-ai/dsh-agent/lib/index.js": {

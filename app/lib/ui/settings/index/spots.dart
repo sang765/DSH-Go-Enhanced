@@ -1121,6 +1121,34 @@ abstract final class Spots {
     keywords: (l) => l.searchKwTextAnimationOptions,
     condition: SpotCondition.animationsOn,
   );
+  static final progressiveBlur = SettingSpot(
+    'progressive-blur',
+    page: SettingsPageId.performance,
+    title: (l) => l.performanceProgressiveBlur,
+    keywords: (l) => l.searchKwMotionDetails,
+    condition: SpotCondition.animationsOn,
+  );
+  static final textShimmer = SettingSpot(
+    'text-shimmer',
+    page: SettingsPageId.performance,
+    title: (l) => l.performanceTextShimmer,
+    keywords: (l) => l.searchKwMotionDetails,
+    condition: SpotCondition.animationsOn,
+  );
+  static final textScramble = SettingSpot(
+    'text-scramble',
+    page: SettingsPageId.performance,
+    title: (l) => l.performanceTextScramble,
+    keywords: (l) => l.searchKwMotionDetails,
+    condition: SpotCondition.animationsOn,
+  );
+  static final dynamicToolbar = SettingSpot(
+    'dynamic-toolbar',
+    page: SettingsPageId.performance,
+    title: (l) => l.performanceDynamicToolbar,
+    keywords: (l) => l.searchKwMotionDetails,
+    condition: SpotCondition.animationsOn,
+  );
 
   // 通知.
   static final notifyEnabled = SettingSpot(
@@ -1386,6 +1414,10 @@ final _rows = <SettingSpot>[
   Spots.fluidMotion,
   Spots.textAnimation,
   Spots.textAnimationOptions,
+  Spots.progressiveBlur,
+  Spots.textShimmer,
+  Spots.textScramble,
+  Spots.dynamicToolbar,
   Spots.notifyEnabled,
   Spots.notifyDone,
   Spots.notifyFailed,
