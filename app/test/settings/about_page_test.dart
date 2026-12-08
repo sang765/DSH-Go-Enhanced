@@ -78,6 +78,9 @@ void main() {
       ProviderScope(
         overrides: [
           appUpdateProvider.overrideWith(_FixedUpdate.new),
+          // The card's line is picked per session from an hour-aware pool; pin it
+          // so every expectation here sees the same words.
+          aboutQuoteSeedProvider.overrideWithValue(0),
           starLinkOpenerProvider.overrideWithValue((uri) => opener(uri)),
           starPromptStoreProvider.overrideWithValue(store),
           starPromptGateProvider.overrideWithValue(false),
@@ -308,6 +311,9 @@ void main() {
       ProviderScope(
         overrides: [
           appUpdateProvider.overrideWith(_FixedUpdate.new),
+          // The card's line is picked per session from an hour-aware pool; pin it
+          // so every expectation here sees the same words.
+          aboutQuoteSeedProvider.overrideWithValue(0),
           starLinkOpenerProvider.overrideWithValue((uri) => opener(uri)),
           starPromptStoreProvider.overrideWithValue(store),
           starPromptGateProvider.overrideWithValue(false),
@@ -386,6 +392,9 @@ void main() {
       ProviderScope(
         overrides: [
           appUpdateProvider.overrideWith(_FixedUpdate.new),
+          // The card's line is picked per session from an hour-aware pool; pin it
+          // so every expectation here sees the same words.
+          aboutQuoteSeedProvider.overrideWithValue(0),
           starLinkOpenerProvider.overrideWithValue((uri) => opener(uri)),
           starPromptStoreProvider.overrideWithValue(store),
           starPromptGateProvider.overrideWithValue(false),

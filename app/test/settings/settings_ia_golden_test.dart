@@ -40,6 +40,9 @@ class _FixedVersion extends AppUpdateController {
 
 List<Override> _local({bool autoApprove = false}) => [
   appUpdateProvider.overrideWith(_FixedVersion.new),
+  // The card picks one line per session from a pool that also depends on the
+  // hour; 0 always lands on the first line, so the baseline stays put.
+  aboutQuoteSeedProvider.overrideWithValue(0),
   activeHostProvider.overrideWith(() => FixedActiveHost(HostRef.local)),
   hostsProvider.overrideWith(FixedHosts.new),
   localRuntimeProvider.overrideWith(() => FakeRuntime(const LocalRuntimeState(loaded: true, status: runningStatus))),

@@ -2,6 +2,32 @@
 
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 1.7.0-sub.3 · 2026-12-08
+
+### 中文
+
+- **合并上游 156 个提交。** 伙伴角色的一批恢复与修复、鲸屿 3D 盒庭与全球顺号、酒馆画布的一大批性能优化，以及手机操控的 Markdown 技能导入、CI 分片重新平衡。
+- **恢复「关于」页的设计卡片。** 页面顶部重新出现主题化的鲸鱼女仆插画卡片：应用名、以强调色显示的大号版本号，以及一句随当前时段变化、每个会话只选一次的台词（早/午/晚/深夜各有专属句子）。卡片颜色跟随主题与壁纸，文字不叠在插画上，任何语言都保持可读。
+- **越南语补齐。** 上游新增的 139 条文案全部补上越南语（伙伴、鲸屿、动效细节、手机技能、搜索关键词）。
+- **引擎补丁链按合并后的顺序重新校验。** 285 个补丁，Android 248 / HarmonyOS 285，两侧的前后哈希链都连续；上游新增的 6 个补丁与 fork 自己的补丁没有冲突。
+- **验证情况。** CI 全绿（含 golden、本地化检查与全部分片测试）；尚未在真机上验证。
+
+### English
+
+- **Merged 156 upstream commits.** A batch of companion recovery and fixes, the Whale Island 3D diorama with the global serial service, a large set of tavern canvas performance work, Markdown phone skill import, and a CI shard rebalance.
+- **The About page's design card is back.** The top of the page carries the themed whale-girl artwork again: the app name, a large version line in the accent colour, and one of her lines that follows the time of day and stays fixed for the whole session (morning, noon, evening and late night have their own lines). The card's colour field follows the theme and wallpaper, and the text is never laid over the artwork, so every language stays readable.
+- **Vietnamese copy completed.** All 139 new upstream strings have Vietnamese (companion, Whale Island, motion details, phone skills, search keywords).
+- **The engine patch chain is re-checked in the merged order.** 285 patches, 248 for Android and 285 for HarmonyOS, with an unbroken before/after hash chain on both targets; none of upstream's six new patches collide with the fork's own.
+- **Testing.** CI is green (goldens, localization checks and every test shard included); not yet verified on a real device.
+
+### Tiếng Việt
+
+- **Gộp 156 commit từ upstream.** Một loạt phục hồi và sửa lỗi cho bạn đồng hành, Đảo Cá Voi 3D với dịch vụ cấp số toàn cầu, rất nhiều tối ưu hiệu năng cho canvas của quán rượu (tavern), nhập kỹ năng điện thoại từ Markdown, và cân lại số shard CI.
+- **Thẻ thiết kế ở trang Giới thiệu đã trở lại.** Đầu trang lại có tấm thẻ minh hoạ cô hầu cá voi theo chủ đề: tên ứng dụng, dòng phiên bản cỡ lớn màu nhấn, và một câu thoại của cô ấy đổi theo buổi trong ngày và chỉ chọn một lần cho mỗi phiên (sáng, trưa, tối và đêm khuya có câu riêng). Nền thẻ theo chủ đề và hình nền, chữ không đè lên tranh nên ngôn ngữ nào cũng đọc được.
+- **Bổ sung tiếng Việt.** Toàn bộ 139 chuỗi mới của upstream đều có tiếng Việt (bạn đồng hành, Đảo Cá Voi, chi tiết chuyển động, kỹ năng điện thoại, từ khoá tìm kiếm).
+- **Chuỗi bản vá engine được kiểm lại theo thứ tự sau khi gộp.** 285 bản vá, 248 cho Android và 285 cho HarmonyOS, chuỗi hash trước/sau liên tục ở cả hai target; 6 bản vá mới của upstream không xung đột với bản vá riêng của fork.
+- **Kiểm chứng.** CI xanh (gồm golden, kiểm tra bản dịch và toàn bộ shard test); chưa verify trên máy thật.
+
 ## 1.7.0-sub.2 · 2026-12-06
 
 ### 中文
