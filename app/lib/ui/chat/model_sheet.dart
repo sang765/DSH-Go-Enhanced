@@ -18,6 +18,7 @@ import '../../state/models_state.dart';
 import '../../state/settings_state.dart';
 import '../common/app_sheet.dart';
 import '../common/empty_view.dart';
+import '../common/fluid_bits.dart';
 import '../common/pressable.dart';
 import '../common/search_capsule.dart';
 import '../common/segmented_pill.dart';
