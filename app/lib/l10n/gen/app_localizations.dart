@@ -25698,6 +25698,7 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'搜索、资料与设置里的输入框也会生效，不只是聊天框。密码框从不动。'**
   String get performanceTextAnimationEveryFieldHint;
+
   /// No description provided for @performanceMotionDetails.
   ///
   /// In zh, this message translates to:
@@ -38597,6 +38598,7 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'打字速度,上移距离,删除效果,光标运动'**
   String get searchKwTextAnimationOptions;
+
   /// No description provided for @searchKwMotionDetails.
   ///
   /// In zh, this message translates to:

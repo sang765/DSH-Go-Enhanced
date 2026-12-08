@@ -14533,6 +14533,7 @@ class L10nEn extends L10n {
   @override
   String get performanceTextAnimationEveryFieldHint =>
       'Search, profile and settings boxes too, not just the message box. Password fields never animate.';
+
   @override
   String get performanceMotionDetails => 'Motion details';
 
@@ -22037,6 +22038,7 @@ class L10nEn extends L10n {
 
   @override
   String get searchKwTextAnimationOptions => 'typing speed,letter slide,delete effect,cursor motion';
+
   @override
   String get searchKwMotionDetails => 'motion details,progressive blur,shimmer,scramble,toolbar';
 

@@ -13801,6 +13801,7 @@ class L10nZh extends L10n {
 
   @override
   String get performanceTextAnimationEveryFieldHint => '搜索、资料与设置里的输入框也会生效，不只是聊天框。密码框从不动。';
+
   @override
   String get performanceMotionDetails => '动效细节';
 
@@ -20965,6 +20966,7 @@ class L10nZh extends L10n {
 
   @override
   String get searchKwTextAnimationOptions => '打字速度,上移距离,删除效果,光标运动';
+
   @override
   String get searchKwMotionDetails => '动效细节,渐进模糊,扫光,乱序,工具栏';
 
