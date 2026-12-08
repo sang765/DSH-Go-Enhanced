@@ -58,7 +58,7 @@ void main() {
     expect(whaleIslandPosterFileName(unlit), 'dsh_whale_island_preview.png');
   });
 
-  testWidgets('WhaleIslandCollectorPoster renders lit numbered state with snapshot and full engraving in zh & en', (
+  testWidgets('WhaleIslandCollectorPoster renders lit numbered state with snapshot and full engraving in zh, en & vi', (
     tester,
   ) async {
     final data = WhaleIslandPosterData(
@@ -78,7 +78,20 @@ void main() {
 
     for (final locale in AppLocale.supported) {
       AppLocale.use(locale);
+      // The poster's copy follows the locale, so each supported language gets
+      // its own title and days line; only the trait tags are English-only.
       final english = locale == AppLocale.en;
+      final vietnamese = locale == AppLocale.vi;
+      final numberedTitle = english
+          ? 'Whale Island #42'
+          : vietnamese
+          ? 'Đảo Cá Voi số #42'
+          : '第 42 号鲸屿';
+      final daysTogether = english
+          ? '19 days together'
+          : vietnamese
+          ? 'Đồng hành 19 ngày'
+          : '同行 19 天';
       await tester.pumpWidget(
         MaterialApp(
           theme: withTestFonts(buildDarkTheme()),
@@ -100,12 +113,14 @@ void main() {
       expect(find.byKey(const ValueKey('whale-island-collector-poster')), findsOneWidget);
       expect(find.byKey(const ValueKey('whale-island-poster-snapshot')), findsOneWidget);
       expect(find.byKey(const ValueKey('whale-island-poster-cover')), findsNothing);
-      expect(find.text(english ? 'Whale Island #42' : '第 42 号鲸屿'), findsOneWidget);
+      // The trait tags have no Vietnamese words: a non-Chinese locale shows them in English.
+      final englishTags = locale != AppLocale.zhCN;
+      expect(find.text(numberedTitle), findsOneWidget);
       expect(find.text('NO. 00042   ·   ID #1048576'), findsOneWidget);
       expect(find.textContaining('@flyingfish_dev'), findsOneWidget);
-      expect(find.textContaining(english ? '19 days together' : '同行 19 天'), findsOneWidget);
+      expect(find.textContaining(daysTogether), findsOneWidget);
       expect(find.text('DSH-Go  ·  github.com/ccch1mneyyy/dsh-go'), findsOneWidget);
-      for (final tag in _sampleDna.summaryTags(english: english)) {
+      for (final tag in _sampleDna.summaryTags(english: englishTags)) {
         expect(find.text(tag), findsWidgets);
       }
       expect(tester.takeException(), isNull);

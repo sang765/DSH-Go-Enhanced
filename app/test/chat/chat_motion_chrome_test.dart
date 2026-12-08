@@ -11,6 +11,7 @@ import 'package:dsh_app/ui/chat/chat_screen.dart';
 import 'package:dsh_app/ui/chat/composer.dart';
 import 'package:dsh_app/ui/chat/model_sheet.dart';
 import 'package:dsh_app/ui/common/expandable_toolbar.dart';
+import 'package:dsh_app/ui/common/fluid_bits.dart';
 import 'package:dsh_app/ui/common/progressive_blur.dart';
 import 'package:dsh_app/ui/common/status_dot.dart';
 import 'package:dsh_app/ui/common/text_scramble.dart';
@@ -269,7 +270,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('ComposerModelPill and ModelChip scramble without jitter or overflow on model switch', (tester) async {
+    testWidgets('ComposerModelPill crossfades its two-tone words and ModelChip scrambles on model switch', (tester) async {
       usePhoneView(tester);
       final harness = ChatHarness(session: 's1');
       final selection = ValueNotifier<ModelSelection>(testCatalog.defaultSelection!);
@@ -301,7 +302,7 @@ void main() {
       );
       await pumpFrames(tester);
 
-      expect(find.descendant(of: find.byType(ComposerModelPill), matching: find.byType(TextScramble)), findsOneWidget);
+      expect(find.descendant(of: find.byType(ComposerModelPill), matching: find.byType(FluidTextSwap)), findsOneWidget);
       expect(find.descendant(of: find.byType(ModelChip), matching: find.byType(TextScramble)), findsWidgets);
 
       selection.value = const ModelSelection(
@@ -310,14 +311,17 @@ void main() {
         reasoningEffort: 'low',
       );
       await tester.pump();
-      final pillScramble = find.descendant(of: find.byType(ComposerModelPill), matching: find.byType(TextScramble));
-      final lockedSize = tester.getSize(pillScramble);
+      final pill = find.byKey(const ValueKey('composer-model'));
+      final before = tester.getSize(pill);
 
+      // The crossfade keeps the old words under the new ones, so the pill holds
+      // its size for the switch instead of collapsing between them.
       await tester.pump(const Duration(milliseconds: 70));
-      expect(tester.getSize(pillScramble), lockedSize);
+      expect(tester.getSize(pill).height, before.height);
 
       await tester.pump(const Duration(milliseconds: 280));
-      expect(find.text('V41 Flash 低'), findsOneWidget);
+      // The fork's pill leads with the provider, then the model dimmed.
+      expect(find.textContaining('V41 Flash', findRichText: true), findsOneWidget);
       expect(find.text('V41 Flash'), findsWidgets);
       expect(tester.takeException(), isNull);
     });

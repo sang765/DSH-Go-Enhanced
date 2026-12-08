@@ -93,6 +93,17 @@ void window(
   addTearDown(tester.platformDispatcher.clearAllTestValues);
 }
 
+/// Brings [finder] to the middle of its scroll view.
+///
+/// `ensureVisible` only guarantees the widget is inside the viewport bounds; the
+/// page draws its title in a bar pinned over the top of the list, so a row parked
+/// at the top edge cannot be tapped (the bar takes the hit). Centring it keeps the
+/// tap on the row at large text scales too.
+Future<void> reveal(WidgetTester tester, Finder finder) async {
+  await Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
+  await tester.pumpAndSettle();
+}
+
 Future<ByteData> png(int width, int height) async {
   final recorder = ui.PictureRecorder();
   Canvas(recorder).drawRect(Rect.fromLTWH(0, 0, width.toDouble(), height.toDouble()), Paint()..color = Colors.blue);
@@ -304,8 +315,7 @@ void main() {
           final widths = <double>[];
           for (final mode in PerformanceMode.values) {
             final row = find.byKey(ValueKey('performance-mode-${mode.name}'));
-            await tester.ensureVisible(row);
-            await tester.pumpAndSettle();
+            await reveal(tester, row);
             final rect = tester.getRect(row);
             expect(rect.height, greaterThanOrEqualTo(48));
             expect(rect.left, closeTo(16, 0.01));
@@ -318,12 +328,12 @@ void main() {
           }
           expect(widths.toSet(), hasLength(1));
           final blur = find.byKey(const ValueKey('performance-blur'));
-          await tester.ensureVisible(blur);
+          await reveal(tester, blur);
           await tester.tap(blur);
           await tester.pumpAndSettle();
           expect(c.read(performancePrefsProvider).blur, isTrue);
           final reset = find.byKey(const ValueKey('performance-reset-effects'));
-          await tester.ensureVisible(reset);
+          await reveal(tester, reset);
           await tester.tap(reset);
           await tester.pumpAndSettle();
           expect(c.read(performancePrefsProvider).blur, isNull);
@@ -343,7 +353,7 @@ void main() {
       expect(scoped(tester), isTrue);
       expect(FrameClock.instance.enabled, isTrue);
       final fluid = find.byKey(const ValueKey('performance-fluid'));
-      await tester.ensureVisible(fluid);
+      await reveal(tester, fluid);
       await tester.tap(fluid);
       await tester.pumpAndSettle();
       expect(c.read(performancePrefsProvider).fluid, isFalse);
@@ -374,8 +384,7 @@ void main() {
       await c.read(performancePrefsProvider.notifier).setAnimations(true);
       await c.read(performancePrefsProvider.notifier).setFluid(true);
       await tester.pumpAndSettle();
-      await tester.ensureVisible(fluid);
-      await tester.pumpAndSettle();
+      await reveal(tester, fluid);
       expect(tester.widget<SettingsSwitchTile>(fluid).value, isTrue);
       expect(scoped(tester), isTrue);
       await tester.tap(fluid);
@@ -391,7 +400,7 @@ void main() {
       await c.read(performancePrefsProvider.notifier).setFluid(false);
       await tester.pumpAndSettle();
       final reset = find.byKey(const ValueKey('performance-reset-effects'));
-      await tester.ensureVisible(reset);
+      await reveal(tester, reset);
       await tester.tap(reset);
       await tester.pumpAndSettle();
       expect(c.read(performancePrefsProvider).fluid, isNull);
@@ -413,8 +422,7 @@ void main() {
       expect(scope(tester).dynamicToolbar, isTrue);
 
       final details = find.byKey(const ValueKey('performance-motion-details'));
-      await tester.ensureVisible(details);
-      await tester.pumpAndSettle();
+      await reveal(tester, details);
       expect(find.descendant(of: details, matching: find.text('3/4')), findsOneWidget);
       expect(find.byKey(const ValueKey('performance-text-scramble')), findsNothing);
 
@@ -423,7 +431,7 @@ void main() {
       await tester.pumpAndSettle();
       final scramble = find.byKey(const ValueKey('performance-text-scramble'));
       expect(scramble, findsOneWidget);
-      await tester.ensureVisible(scramble);
+      await reveal(tester, scramble);
       await tester.tap(scramble);
       await tester.pumpAndSettle();
 
@@ -433,7 +441,7 @@ void main() {
 
       // Turning blur off also disables progressiveBlur.
       final blur = find.byKey(const ValueKey('performance-blur'));
-      await tester.ensureVisible(blur);
+      await reveal(tester, blur);
       await tester.tap(blur);
       await tester.pumpAndSettle();
       expect(scope(tester).progressiveBlur, isFalse);
@@ -441,7 +449,7 @@ void main() {
 
       // Reset returns to profile defaults.
       final reset = find.byKey(const ValueKey('performance-reset-effects'));
-      await tester.ensureVisible(reset);
+      await reveal(tester, reset);
       await tester.tap(reset);
       await tester.pumpAndSettle();
       expect(c.read(performancePrefsProvider).hasEffectOverrides, isFalse);

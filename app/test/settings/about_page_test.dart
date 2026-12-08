@@ -104,7 +104,10 @@ void main() {
     if (finder.evaluate().isEmpty) {
       await tester.scrollUntilVisible(finder, 250, scrollable: find.byType(Scrollable).first);
     }
-    await tester.ensureVisible(finder);
+    // The page keeps its title in a bar pinned over the top of the list, so a row
+    // parked at the viewport edge takes no taps: centre it instead of just
+    // bringing it inside the bounds.
+    await Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
     await tester.pumpAndSettle();
   }
 
@@ -267,7 +270,7 @@ void main() {
     // Visiting chimneys.ai lights up the Horizon Voyager keepsake badge.
     await tap(tester, 'about-author-website');
     expect(opened.last.toString(), 'https://chimneys.ai');
-    await tester.ensureVisible(authorRow);
+    await scrollIntoView(tester, authorRow);
     await tester.tap(authorRow);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('easter-egg-cabinet-sheet')), findsOneWidget);
