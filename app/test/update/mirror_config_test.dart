@@ -16,7 +16,6 @@ const _api = 'https://api.github.com/repos/$updateRepo/releases/latest';
 const _apk = 'dsh-go-0.9.0-arm64.apk';
 const _githubApk = 'https://github.com/$updateRepo/releases/download/v0.9.0/$_apk';
 const _manifest = 'https://github.com/$updateRepo/releases/latest/download/update.json';
-const _dlFeed = 'https://dl.chimneys.ai/update.json';
 const _dlApk = 'https://dl.chimneys.ai/download/0.9.0/$_apk';
 const _mirror = 'https://dl.example.com';
 const _mirrorFeed = '$_mirror/update.json';
@@ -56,10 +55,9 @@ void main() {
     });
 
     test('preference cannot move an accelerator ahead of official sources', () {
-      expect(sources.metadataEndpoints(preferred: 'api').map((e) => e.id).first, 'feed');
-      expect(sources.metadataEndpoints(preferred: 'api')[2].id, 'api');
+      expect(sources.metadataEndpoints(preferred: 'api').map((e) => e.id).first, 'manifest:github');
+      expect(sources.metadataEndpoints(preferred: 'api')[1].id, 'api');
       expect(sources.metadataEndpoints(preferred: 'manifest:gh-proxy').map((e) => e.id), [
-        'feed',
         'manifest:github',
         'api',
         'manifest:gh-proxy',
@@ -67,43 +65,42 @@ void main() {
       ]);
     });
 
-    test('our update.json and GitHub agree: prefer our APK URL', () async {
+    test('GitHub\'s manifest and the API agree: GitHub\'s APK URL wins', () async {
       final manifest = jsonEncode({
         'schema': 1,
         'version': '0.9.0+10251518',
         'tag': 'v0.9.0',
         'assets': {
-          'arm64': {'name': _apk, 'size': 185254217, 'sha256': '1c' * 32, 'url': _dlApk},
+          'arm64': {'name': _apk, 'size': 185254217, 'sha256': '1c' * 32, 'url': _githubApk},
         },
       });
-      final http = FakeHttp({_dlFeed: (_, _) => textResponse(manifest), _manifest: (_, _) => textResponse(manifest)});
+      final http = FakeHttp({_manifest: (_, _) => textResponse(manifest)});
       final result = await UpdateChecker(http: http, sources: sources).check(preferred: 'api');
-      expect(http.urls, [_dlFeed, _manifest]);
+      expect(http.urls, [_manifest]);
       final found = result as CheckFound;
-      expect(found.endpoint.id, 'feed');
-      final urls = sources.downloadUrls([found.release.apks[ApkFlavor.arm64]!.url, Uri.parse(_githubApk)]);
-      expect(urls.map((u) => u.url.toString()).take(2), [_dlApk, _githubApk]);
+      expect(found.endpoint.id, 'manifest:github');
+      final urls = sources.downloadUrls([found.release.apks[ApkFlavor.arm64]!.url]);
+      expect(urls.map((u) => u.url.toString()).first, _githubApk);
     });
 
-    test('ours is down: GitHub\'s update.json, then the API, then accelerators', () async {
-      var http = FakeHttp({_manifest: (_, _) => textResponse(fixture('update.json'))});
+    test('GitHub is down: the API, then the accelerators', () async {
+      var http = FakeHttp({_api: (_, _) => textResponse(fixture('github_release.json'))});
       var result = await UpdateChecker(http: http, sources: sources).check();
-      expect(http.urls, [_dlFeed, _manifest]);
-      expect((result as CheckFound).endpoint.id, 'manifest:github');
+      expect(http.urls, [_manifest, _api]);
+      expect((result as CheckFound).endpoint.id, 'api');
 
       // ghfast.top refusing a network (403) costs one request.
       http = FakeHttp({
-        _dlFeed: (_, _) => textResponse('<html>502</html>', status: 502),
         'https://ghfast.top/$_manifest': (_, _) => textResponse('Forbidden', status: 403),
         'https://gh-proxy.com/$_manifest': (_, _) => textResponse(fixture('update.json')),
       });
       result = await UpdateChecker(http: http, sources: sources).check();
       expect((result as CheckFound).endpoint.id, 'manifest:gh-proxy');
-      expect(http.urls, [_dlFeed, _manifest, _api, 'https://ghfast.top/$_manifest', 'https://gh-proxy.com/$_manifest']);
+      expect(http.urls, [_manifest, _api, 'https://ghfast.top/$_manifest', 'https://gh-proxy.com/$_manifest']);
 
       http = FakeHttp({_api: (_, _) => textResponse(fixture('github_release.json'))});
       result = await UpdateChecker(http: http, sources: sources).check();
-      expect(http.urls, [_dlFeed, _manifest, _api]);
+      expect(http.urls, [_manifest, _api]);
       expect((result as CheckFound).endpoint.id, 'api');
     });
   });

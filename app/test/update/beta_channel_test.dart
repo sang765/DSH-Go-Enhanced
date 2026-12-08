@@ -23,7 +23,6 @@ const _api = 'https://api.github.com/repos/$updateRepo/releases/latest';
 const _apk = 'dsh-go-1.2.0-arm64.apk';
 const _betaApk = 'https://go.chimneys.ai/beta/1.2.0/$_apk';
 const _githubApk = 'https://github.com/$updateRepo/releases/download/v1.2.0/$_apk';
-const _dlFeed = 'https://dl.chimneys.ai/update.json';
 const _githubFeed = 'https://github.com/$updateRepo/releases/latest/download/update.json';
 
 final _bytes = utf8.encode('PK pretend this is the 1.2.0 beta for arm64');
@@ -116,8 +115,8 @@ void main() {
       }
       expect(sources.metadataEndpoints(preferred: 'manifest:ghfast').map((e) => e.id).take(3), [
         'beta',
-        'feed',
         'manifest:github',
+        'api',
       ]);
       expect(sources.metadataEndpoints().first.toString(), isNot(contains(_token)));
     });
@@ -126,7 +125,6 @@ void main() {
       final urls = sources.downloadUrls([Uri.parse(_betaApk), Uri.parse(_githubApk)]);
       expect(urls.map((u) => u.url.toString()), [
         _betaApk,
-        'https://dl.chimneys.ai/download/1.2.0/$_apk',
         _githubApk,
         'https://ghfast.top/$_githubApk',
         'https://gh-proxy.com/$_githubApk',
@@ -141,11 +139,10 @@ void main() {
     test('the beta and release feeds agree: use the channel with its token', () async {
       final http = FakeHttp({
         _feed: _guarded((_, _) => textResponse(_manifest())),
-        _dlFeed: (_, _) => textResponse(fixture('update.json')),
         _githubFeed: (_, _) => textResponse(fixture('update.json')),
       });
       final result = await UpdateChecker(http: http, sources: sources).check(preferred: 'api');
-      expect(http.urls, [_feed, _dlFeed, _githubFeed]);
+      expect(http.urls, [_feed, _githubFeed]);
       _expectTokenOnlyOnChannel(http);
       final found = result as CheckFound;
       expect(found.endpoint.id, 'beta');
@@ -168,9 +165,9 @@ void main() {
 
     test('the channel refuses (token revoked) or is down: the public sources answer, without the token', () async {
       for (final route in <Route?>[(_, _) => textResponse('Unauthorized', status: 401), null]) {
-        var http = FakeHttp({_feed: ?route, _dlFeed: (_, _) => textResponse(fixture('update.json'))});
+        var http = FakeHttp({_feed: ?route, _githubFeed: (_, _) => textResponse(fixture('update.json'))});
         var result = await UpdateChecker(http: http, sources: sources).check();
-        expect(http.urls, [_feed, _dlFeed, _githubFeed, _api]);
+        expect(http.urls, [_feed, _githubFeed, _api]);
         expect((result as CheckFound).endpoint.id, 'feed');
         _expectTokenOnlyOnChannel(http);
 
@@ -270,7 +267,7 @@ void main() {
       expect(c.read(appUpdateProvider).source, 'go.chimneys.ai');
       await controller.install();
       expect(installer.calls, containsAllInOrder(['inspect', 'install']));
-      expect(http.urls, [_feed, _dlFeed, _githubFeed, _api, _betaApk]);
+      expect(http.urls, [_feed, _githubFeed, _api, _betaApk]);
       _expectTokenOnlyOnChannel(http);
     });
 
