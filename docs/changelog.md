@@ -2,6 +2,29 @@
 
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 1.7.0-sub.4 · 2026-12-09
+
+### 中文
+
+- **修复：更新检查指向上游的版本。** 应用此前询问上游仓库的 release，于是把上游的 1.7.0 当成新版本推给我们这个包名不同的构建；下载下来的安装包只能以「不是本应用」告终。现在更新只询问本分支自己的 release，并且不再假设存在一个自建的文件镜像（本分支并没有），检查直接走 GitHub 的清单和 API。
+- **保留上游署名。** 「点 Star」提示、社区内容、星标验证与分享卡片仍然指向上游项目——它们本来就是在致敬上游。
+- **DSH Run 预览通道不变。** 该通道发布在上游的文件副本上，因此它继续用那个来源作为默认。
+- **验证情况。** CI 全绿；尚未在真机上验证更新流程。
+
+### English
+
+- **Fixed: update checks pointed at the upstream release.** The app asked the upstream repository for its latest release, so it offered upstream's 1.7.0 to a build whose package id is this fork's; the downloaded APK could only end in "not this app". Updates now ask this fork's own releases, and no longer assume a self-hosted copy of the release files exists (this fork publishes none), so a check goes straight to GitHub's manifest and the API.
+- **Upstream credit stays.** The star prompt, the community feed, the stargazer check and the share cards keep pointing at the upstream project, which is what they credit.
+- **The DSH Run preview track is unchanged.** That track is published on the upstream copy of the release files, so it keeps that origin as its default.
+- **Testing.** CI is green; the update flow is not yet verified on a real device.
+
+### Tiếng Việt
+
+- **Sửa: kiểm tra cập nhật đang trỏ vào bản phát hành của upstream.** App hỏi kho upstream bản release mới nhất, nên nó chào bản 1.7.0 của upstream cho một bản build có package id của fork; gói tải về chỉ có thể kết thúc bằng «không phải ứng dụng này». Giờ phần cập nhật chỉ hỏi release của chính fork, và không còn giả định có một bản sao tệp tự dựng (fork không có), nên một lượt kiểm tra đi thẳng tới manifest và API của GitHub.
+- **Vẫn giữ ghi công upstream.** Lời nhắc mời tặng Star, nội dung cộng đồng, phần xác minh star và thẻ chia sẻ vẫn trỏ về dự án upstream — đó là thứ chúng ghi công.
+- **Kênh xem trước DSH Run không đổi.** Kênh đó được phát hành trên bản sao tệp của upstream nên vẫn dùng nguồn đó làm mặc định.
+- **Kiểm chứng.** CI xanh; chưa verify luồng cập nhật trên máy thật.
+
 ## 1.7.0-sub.3 · 2026-12-08
 
 ### 中文
