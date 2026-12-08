@@ -320,8 +320,15 @@ void main() {
       expect(tester.getSize(pill).height, before.height);
 
       await tester.pump(const Duration(milliseconds: 280));
-      // The fork's pill leads with the provider, then the model dimmed.
-      expect(find.textContaining('V41 Flash', findRichText: true), findsOneWidget);
+      // The fork's pill leads with the provider, then the model dimmed: one
+      // RichText inside the pill, while the chips show the model name alone.
+      expect(
+        find.descendant(
+          of: find.byType(ComposerModelPill),
+          matching: find.textContaining('V41 Flash', findRichText: true),
+        ),
+        findsOneWidget,
+      );
       expect(find.text('V41 Flash'), findsWidgets);
       expect(tester.takeException(), isNull);
     });
