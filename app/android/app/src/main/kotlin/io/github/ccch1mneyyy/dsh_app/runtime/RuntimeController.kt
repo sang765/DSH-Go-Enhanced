@@ -971,7 +971,7 @@ class RuntimeController private constructor(private val app: Context) : DshProce
                 checkRecoveryWrite(mainProfileOnly = false)
                 val source = File(path)
                 check(source.isFile) { "export file not found: $path" }
-                val extractor = TarExtractor(installer.rootfs, { })
+                val extractor = TarExtractor(installer.rootfs, onProgress = { })
                 source.inputStream().use { raw ->
                     extractor.extract(raw, source.name, include = { name ->
                         name == "root" || name.startsWith("root/")
