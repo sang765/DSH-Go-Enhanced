@@ -288,6 +288,19 @@ void main() {
       expect(remote.system, isTrue, reason: 'no Chinese name in its package');
       expect(remote.title, 'api-remote-access');
       expect(remote.description, isNull, reason: 'English one-liners are not shown');
+      // The page follows the UI language: this row carries both languages, so
+      // an English UI reads its English and a Chinese UI its Chinese.
+      expect(loop.description, contains('协调模型请求'));
+      final english = inventoryItems(inventory, bundles, locale: 'en');
+      final englishLoop = english.global.firstWhere((i) => i.entryId == 'include:agent-loop');
+      expect(englishLoop.title, 'agent-loop');
+      expect(englishLoop.description, 'The concrete agent loop plugin for the DeepSeek Harness');
+      // An untranslated engine row is known by its module name in either
+      // language; an English UI can read its plain English line, a Chinese one
+      // stays single-line.
+      final englishRemote = english.global.firstWhere((i) => i.entryId == 'include:remote-access');
+      expect(englishRemote.title, 'api-remote-access');
+      expect(englishRemote.description, contains('Method-level'));
       expect(chineseText(LocalizedText.plain('远程访问')), '远程访问');
       expect(chineseText(LocalizedText.plain('Remote access')), isNull);
       expect(chineseText(const LocalizedText({'en': 'a', 'zh-cn': '甲'})), '甲');

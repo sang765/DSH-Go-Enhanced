@@ -19,6 +19,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/l10n.dart';
 import 'connection_state.dart';
 import 'engine_error_text.dart';
+import 'locale_state.dart';
 import 'media_catalog.dart' show mediaKeyRefsOf;
 import 'plugins_state.dart';
 
@@ -1087,9 +1088,26 @@ class InventoryItem {
 
 final _cjk = RegExp(r'[\u3400-\u9fff]');
 
-/// The Chinese variant of a package text (`zh`, `zh-CN`…, or plain text
-/// written in Chinese); null when the package has none — English is never
-/// shown in its place.
+/// A package text in the language the UI shows. Plugins ship `{en, zh}` maps
+/// (schemastery's `.i18n()`), so a reader that only looked for Chinese left
+/// every English UI showing Chinese titles and descriptions.
+///
+/// A Chinese UI keeps the fork's older rule: a package with no Chinese at all is
+/// one of the engine's own components, and an English one-liner under its
+/// Chinese name reads as noise, so it stays single-line. Every other language
+/// shows whatever text it can read.
+String? localizedText(LocalizedText? text, [String locale = 'zh']) {
+  if (text == null) return null;
+  if (locale.toLowerCase().split(RegExp('[-_]')).first == 'zh') return chineseText(text);
+  return text.resolve(locale).trim().ifEmptyNull;
+}
+
+extension on String {
+  String? get ifEmptyNull => isEmpty ? null : this;
+}
+
+/// The Chinese variant of a package text, whatever the UI shows. Only used to
+/// tell a plugin's own row from one of the engine's built-in components.
 String? chineseText(LocalizedText? text) {
   if (text == null) return null;
   for (final MapEntry(:key, :value) in text.values.entries) {
@@ -1103,8 +1121,9 @@ String? chineseText(LocalizedText? text) {
 /// and version each entry comes from. Pure for testing.
 ({List<InventoryItem> global, Map<String, List<InventoryItem>> presets}) inventoryItems(
   PluginInventory inventory,
-  List<PluginBundle> bundles,
-) {
+  List<PluginBundle> bundles, {
+  String locale = 'zh',
+}) {
   ({String? source, String? bundle, String? version}) origin(String? entryId, String moduleName) {
     PluginBundle? owner;
     for (final b in bundles) {
@@ -1117,13 +1136,17 @@ String? chineseText(LocalizedText? text) {
       }
       return (source: null, bundle: null, version: null);
     }
-    final title = owner.meta?.title?.resolve('zh');
+    final title = owner.meta?.title?.resolve(locale);
     final name =
         _bundleNames[owner.name] ?? (title == null || title == owner.name ? shortModuleName(owner.name) : title);
     return (source: name, bundle: owner.name, version: owner.version);
   }
 
-  String titleOf(PluginDisplayMeta? meta, String moduleName) => chineseText(meta?.title) ?? shortModuleName(moduleName);
+  // A package with no Chinese name is one of the engine's own components: it is
+  // known by its module name, so the scoped package name never becomes a title.
+  String titleOf(PluginDisplayMeta? meta, String moduleName) => chineseText(meta?.title) == null
+      ? shortModuleName(moduleName)
+      : localizedText(meta?.title, locale) ?? shortModuleName(moduleName);
 
   final providedBy = <String, List<String>>{};
   for (final preset in inventory.presets) {
@@ -1142,7 +1165,7 @@ String? chineseText(LocalizedText? text) {
           entryId: e.entryId,
           moduleName: e.moduleName,
           title: titleOf(e.meta, e.moduleName),
-          description: chineseText(e.meta?.description),
+          description: localizedText(e.meta?.description, locale),
           system: chineseText(e.meta?.title) == null,
           icon: e.meta?.icon,
           status: inventoryStatus(enabled: e.enabled, fiberPhase: e.fiberPhase),
@@ -1164,7 +1187,7 @@ String? chineseText(LocalizedText? text) {
               entryId: row.entryId ?? row.moduleName,
               moduleName: row.moduleName,
               title: titleOf(row.meta, row.moduleName),
-              description: chineseText(row.meta?.description),
+              description: localizedText(row.meta?.description, locale),
               system: chineseText(row.meta?.title) == null,
               icon: row.meta?.icon,
               status: inventoryStatus(enabled: row.enabled, fiberPhase: row.fiberPhase, conditional: row.conditional),
@@ -1221,6 +1244,9 @@ final pluginInventoryProvider = FutureProvider.autoDispose<InventorySnapshot?>((
     }
   }
   final bundles = await ref.watch(installedPluginsProvider.future).catchError((Object _) => null) ?? const [];
-  final items = inventoryItems(inventory, bundles);
+  // Watching the choice (not just reading the current locale) rebuilds the rows
+  // when the UI language changes.
+  ref.watch(appLanguageProvider);
+  final items = inventoryItems(inventory, bundles, locale: AppLocale.current.languageCode);
   return InventorySnapshot(inventory: inventory, global: items.global, presets: items.presets);
 }, retry: (_, _) => null);
