@@ -293,12 +293,13 @@ Map<String, String> parseSha256Sums(String text) {
   return out;
 }
 
-/// The release notes in [language] (`zh`, `en`): the source's own split
-/// first, else that language's section of notes written as
-/// `### 中文 … ### English …` (the changelog's form); Chinese when there is
-/// nothing in [language]; the notes as they are when they have no sections.
+/// The release notes in [language]: the source's own split first, else that
+/// language's section of notes written as `### 中文 … ### English …
+/// ### Tiếng Việt …` (the changelog's form). Chinese when the notes have
+/// nothing in [language] — it is the fallback every release is written in
+/// first — and the notes as they are when they have no sections at all.
 String releaseNotesFor(ReleaseInfo release, String language) {
-  final lang = language == 'en' ? 'en' : 'zh';
+  final lang = _noteLanguage(language);
   final split = release.notesByLocale;
   if (split[lang]?.trim() case final text? when text.isNotEmpty) return text;
   if (split['zh']?.trim() case final text? when text.isNotEmpty) return text;
@@ -306,15 +307,25 @@ String releaseNotesFor(ReleaseInfo release, String language) {
   return (sections[lang] ?? sections['zh'] ?? release.notes).trim();
 }
 
-/// `### 中文` / `### English` sections of [notes]; empty without them.
+/// The language a note section is written in, from a UI language (`vi-VN` → `vi`).
+String _noteLanguage(String language) {
+  final code = language.trim().toLowerCase().replaceAll('_', '-').split('-').first;
+  return code.isEmpty ? 'zh' : code;
+}
+
+/// `### 中文` / `### English` / `### Tiếng Việt` sections of [notes]; empty
+/// without them. Headings are matched by their own words, so a translator's
+/// label for the same language still lands in the same place.
 Map<String, String> _notesSections(String notes) {
-  final heading = RegExp(r'^#{2,3}[ \t]*(中文|English)[ \t]*$', multiLine: true);
-  final marks = heading.allMatches(notes).toList();
+  const labels = {'中文': 'zh', 'English': 'en', 'Tiếng Việt': 'vi', 'Tieng Viet': 'vi'};
+  final names = labels.keys.map(RegExp.escape).join('|');
+  final heading = RegExp('^#{2,3}[ \\t]*($names)[ \\t]*\$', multiLine: true);
+  final marks = [for (final m in heading.allMatches(notes)) (m, labels[m.group(1)!]!)];
   if (marks.isEmpty) return const {};
   return {
-    for (final (i, m) in marks.indexed)
-      if (notes.substring(m.end, i + 1 < marks.length ? marks[i + 1].start : notes.length).trim() case final body
-          when body.isNotEmpty)
-        m.group(1) == 'English' ? 'en' : 'zh': body,
+    for (final (i, (m, code)) in marks.indexed)
+      if (notes.substring(m.end, i + 1 < marks.length ? marks[i + 1].$1.start : notes.length).trim()
+          case final body when body.isNotEmpty)
+        code: body,
   };
 }

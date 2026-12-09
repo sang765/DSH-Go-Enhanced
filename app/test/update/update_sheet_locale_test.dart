@@ -1,7 +1,8 @@
 // The update sheet's release notes in the app's language only: the beta
 // channel's `notesByLocale` first, else that language's section of notes
-// written as 「### 中文 … ### English …」, Chinese when the release has
-// nothing in the app's language. The split survives the cached offer.
+// written as 「### 中文 … ### English … ### Tiếng Việt …」, Chinese when the
+// release has nothing in the app's language. The split survives the cached
+// offer.
 
 import 'package:dsh_app/runtime/runtime_state.dart';
 import 'package:dsh_app/state/settings_state.dart';
@@ -65,6 +66,21 @@ void main() {
       expect(releaseNotesFor(release, 'zh'), '- 插件可以直接显示在原生界面里');
       expect(releaseNotesFor(release, 'en'), '- Plugins can show up natively');
       expect(releaseNotesFor(_release(notes: '### 中文\n\n- 只有中文'), 'en'), '- 只有中文');
+    });
+
+    test('a Vietnamese app reads the Vietnamese section', () {
+      const notes = '### 中文\n\n- 只有中文\n\n### English\n\n- Only English\n\n### Tiếng Việt\n\n- Chỉ có tiếng Việt';
+      expect(releaseNotesFor(_release(notes: notes), 'vi'), '- Chỉ có tiếng Việt');
+      // A regional tag names the same language.
+      expect(releaseNotesFor(_release(notes: notes), 'vi-VN'), '- Chỉ có tiếng Việt');
+      // Without a Vietnamese section it still falls back to Chinese, not English.
+      const noVi = '### 中文\n\n- 只有中文\n\n### English\n\n- Only English';
+      expect(releaseNotesFor(_release(notes: noVi), 'vi'), '- 只有中文');
+    });
+
+    test('a translator\'s own heading still lands in its language', () {
+      const notes = '### 中文\n\n- 只有中文\n\n### Tieng Viet\n\n- Khong dau';
+      expect(releaseNotesFor(_release(notes: notes), 'vi'), '- Khong dau');
     });
 
     test('notes without language sections stay as they are', () {
