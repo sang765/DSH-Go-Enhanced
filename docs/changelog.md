@@ -2,6 +2,23 @@
 
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 1.7.0-sub.6 · 2026-12-09
+
+### 中文
+
+- **修复：两段新对话框文案把换行写成了字面字符。** Ubuntu rootfs 维护模式与挂载指南这两段说明里，段落之间的换行存成了两个可见字符，界面上会原样显示出来。现在改为真实换行。
+- **修复：新的搜索关键词只有越南语。** 应用的关键词列表一直中英并列，这样用英文搜索也能命中；这三条新关键词补上了对应的英文说法。
+
+### English
+
+- **Fixed: two new dialogs stored their line breaks as visible characters.** The rootfs maintenance mode and mount guide paragraphs held literal backslash-n pairs, which the UI would show as text; they now hold real line breaks.
+- **Fixed: the new search keywords were Vietnamese only.** Keyword lists in this app carry both languages so an English search still finds the page; the three new ones now include the English wording.
+
+### Tiếng Việt
+
+- **Sửa: hai hộp thoại mới lưu xuống dòng thành ký tự hiển thị.** Hai đoạn giải thích của chế độ bảo trì rootfs và hướng dẫn gắn kết đang chứa cặp gạch chéo-n dưới dạng chữ, giao diện sẽ hiện nguyên văn. Giờ đã là xuống dòng thật.
+- **Sửa: từ khoá tìm kiếm mới chỉ có tiếng Việt.** Danh sách từ khoá của app luôn có cả tiếng Anh để gõ tiếng Anh vẫn tìm ra trang; ba từ khoá mới đã bổ sung phần tiếng Anh.
+
 ## 1.7.0-sub.5 · 2026-12-09
 
 ### 中文
