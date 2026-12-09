@@ -6,6 +6,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
@@ -53,6 +54,132 @@ final pluginReadmeProvider = FutureProvider.autoDispose.family<String?, String>(
   }
   return null;
 });
+
+/// A README that ships in the package's repository.
+///
+/// Plugins often keep one per language next to the code (`README.md`,
+/// `README_vi.md`, `README_en.md` …); the one the sheet shows follows the app's
+/// language, falling back to the English one.
+@immutable
+class ReadmeFile {
+  const ReadmeFile({required this.name, required this.url, this.language});
+
+  final String name;
+  final Uri url;
+
+  /// Lowercase language suffix from the name, null for a plain `README.md`.
+  final String? language;
+
+  @override
+  bool operator ==(Object other) => other is ReadmeFile && other.name == name;
+  @override
+  int get hashCode => name.hashCode;
+}
+
+// README.md / README.zh.md / README_en.md / README-vi-VN.md, and the .txt form.
+final _readmeName = RegExp(r'^readme(?:[._-]([a-z]{2,3}(?:[_-][a-z]{2,4})?))?\.(?:md|markdown|txt)$', caseSensitive: false);
+
+/// Language suffixes that count as English. `uk` is in the list because plugin
+/// repositories use it for English copy as often as `en`/`us`.
+const _englishReadmes = {'en', 'us', 'uk', 'gb'};
+
+/// The language of a README file name, or null when it is not one.
+String? readmeLanguageOf(String name) => _readmeName.firstMatch(name)?.group(1)?.toLowerCase().replaceAll('_', '-');
+
+/// The README to show for [locale]: the locale's own, then its language, then
+/// English, then the plain file. Null when the repository has none.
+ReadmeFile? preferredReadme(List<ReadmeFile> files, String locale) {
+  if (files.isEmpty) return null;
+  final wanted = locale.trim().toLowerCase().replaceAll('_', '-');
+  final language = wanted.split('-').first;
+  ReadmeFile? byLanguage(bool Function(String code) test) =>
+      files.where((f) => f.language != null && test(f.language!)).firstOrNull;
+  return files.where((f) => f.language == wanted).firstOrNull ??
+      byLanguage((code) => code == language || code.split('-').first == language) ??
+      byLanguage(_englishReadmes.contains) ??
+      files.where((f) => f.language == null).firstOrNull;
+}
+
+/// README files in the package's repository (its directory in a monorepo), the
+/// plain one last. One listing request; empty when the host has no contents API
+/// answer, is not GitHub, or the package declares no repository.
+final pluginReadmeFilesProvider =
+    FutureProvider.autoDispose.family<List<ReadmeFile>, ({String repositoryUrl, String? directory})>((ref, key) async {
+  final base = _githubRawBase(key.repositoryUrl);
+  final repo = _githubRepo(key.repositoryUrl);
+  if (base == null || repo == null) return const [];
+  final directory = key.directory?.replaceAll(RegExp(r'^/|/$'), '') ?? '';
+  // A listed file's raw address is built from the base: `download_url` is null
+  // outside the repository root, and it is the same address anyway.
+  final listingUrl = Uri.https(
+    'api.github.com',
+    '/repos/${repo.$1}/${repo.$2}/contents/${directory.isEmpty ? '' : '$directory/'}',
+  );
+  final client = http.Client();
+  ref.onDispose(client.close);
+  try {
+    final response = await client
+        .get(listingUrl, headers: const {'accept': 'application/vnd.github+json', 'user-agent': 'dsh-go'})
+        .timeout(const Duration(seconds: 8));
+    if (response.statusCode != 200) return const [];
+    final listing = jsonDecode(utf8.decode(response.bodyBytes));
+    if (listing is! List) return const [];
+    final files = <ReadmeFile>[];
+    for (final entry in listing) {
+      if (entry is! Map) continue;
+      final name = entry['name'];
+      if (name is! String) continue;
+      final language = readmeLanguageOf(name);
+      if (language == null && !_readmeName.hasMatch(name)) continue;
+      files.add(ReadmeFile(name: name, url: base.resolve('$directory/$name'), language: language));
+    }
+    files.sort((a, b) => (a.language == null ? 1 : 0).compareTo(b.language == null ? 1 : 0));
+    return files;
+  } catch (_) {
+    return const [];
+  }
+});
+
+/// The README language the reader picked for [name]; null follows the app.
+final readmeLanguageProvider = NotifierProvider.autoDispose.family<_ReadmeLanguage, String?, String>(_ReadmeLanguage.new);
+
+class _ReadmeLanguage extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  void choose(String? language) => state = language;
+}
+
+/// The text of the README at [url] ('' when none is chosen or nothing answers).
+final pluginReadmeTextProvider = FutureProvider.autoDispose.family<String?, String>((ref, url) async {
+  if (url.isEmpty) return null;
+  final client = http.Client();
+  ref.onDispose(client.close);
+  return fetchReadmeFile(client, Uri.parse(url));
+});
+
+/// (owner, repo) of a GitHub repository URL, null for anything else.
+(String, String)? _githubRepo(String? repositoryUrl) {
+  final uri = Uri.tryParse(repositoryUrl ?? '');
+  if (uri == null || uri.host.toLowerCase() != 'github.com') return null;
+  final segments = uri.pathSegments.where((s) => s.isNotEmpty).toList();
+  if (segments.length < 2) return null;
+  final repo = segments[1].endsWith('.git') ? segments[1].substring(0, segments[1].length - 4) : segments[1];
+  return (segments[0], repo);
+}
+
+/// The text of [file], or null when nothing answers.
+Future<String?> fetchReadmeFile(http.Client client, Uri url) async {
+  try {
+    final response = await client.get(url).timeout(const Duration(seconds: 8));
+    if (response.statusCode != 200) return null;
+    if (response.bodyBytes.length > pluginReadmeMaxBytes) return null;
+    final text = utf8.decode(response.bodyBytes, allowMalformed: true).trim();
+    return text.isEmpty ? null : text;
+  } catch (_) {
+    return null;
+  }
+}
 
 /// `https://github.com/owner/repo` → `https://raw.githubusercontent.com/owner/repo/HEAD/`.
 Uri? _githubRawBase(String? repositoryUrl) {

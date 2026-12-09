@@ -869,5 +869,9 @@
   "pluginsAddRegistryHelp": "填写不带查询参数和片段的 https:// 地址；如需登录，请在主机上配置凭据。",
   "pluginsAddInvalid": "请填写插件名、仓库地址或目录路径",
   "pluginsAddInvalidRegistry": "请填写不带查询参数和片段的 https:// 地址",
-  "pluginsAddInstall": "安装"
+  "pluginsAddInstall": "安装",
+  "pluginsReadme": "README",
+  "pluginsReadmeChoose": "选择 README 语言",
+  "pluginsReadmeLanguage": "显示 {language} 版 README",
+  "pluginsReadmeOriginal": "原文"
 }

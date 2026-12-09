@@ -18,7 +18,9 @@ import '../../state/plugins/plugin_readme.dart';
 import '../../state/runtime_capabilities_state.dart';
 import '../../update/version.dart';
 import '../common/app_sheet.dart';
+import '../common/choice_sheet.dart';
 import '../common/list_page_row.dart';
+import '../common/pressable.dart';
 import '../common/sheet_navigator.dart';
 import '../chat/render/markdown_body.dart';
 import '../engine_settings/engine_settings_page.dart';
@@ -130,6 +132,18 @@ class MarketPluginSheet extends ConsumerWidget {
             : description;
     final translatable = [title, ?description].where((text) => pluginNeedsTranslation(text, locale)).toList();
     final readme = ref.watch(pluginReadmeProvider(plugin.name));
+    // One README per language may sit in the repository; the app's language wins,
+    // English is the fallback, and the reader can pick another one.
+    final readmes = ref.watch(
+      pluginReadmeFilesProvider((
+        repositoryUrl: plugin.repositoryUrl ?? plugin.homepage ?? '',
+        directory: plugin.repositoryDirectory,
+      )),
+    );
+    final files = readmes.value ?? const <ReadmeFile>[];
+    final picked = ref.watch(readmeLanguageProvider(plugin.name));
+    final shownFile = picked == null ? preferredReadme(files, locale) : files.where((f) => f.language == picked).firstOrNull ?? preferredReadme(files, locale);
+    final readmeText = ref.watch(pluginReadmeTextProvider(shownFile?.url?.toString() ?? '')).value;
 
     Widget? jobView;
     if (job != null && job.isActive) {
@@ -209,10 +223,10 @@ class MarketPluginSheet extends ConsumerWidget {
                 SelectableText(shownDescription, style: theme.textTheme.bodyMedium?.copyWith(height: 1.7)),
               ],
               if (listing != null) ...[const SizedBox(height: 24), MarketRiskCard(listing: listing)],
-              if (readme.isLoading) ...[
+              if (readmeText == null && readme.isLoading) ...[
                 const SizedBox(height: 24),
                 const Center(child: CircularProgressIndicator()),
-              ] else if (readme.value case final String? text when text != null) ...[
+              ] else if (readmeText ?? readme.value case final String? text when text != null) ...[
                 const SizedBox(height: 24),
                 _ReadmeSection(
                   text: resolveReadmeUrls(
@@ -220,6 +234,13 @@ class MarketPluginSheet extends ConsumerWidget {
                     repositoryUrl: plugin.repositoryUrl ?? plugin.homepage,
                     directory: plugin.repositoryDirectory,
                   ),
+                  language: readmeText == null ? null : shownFile?.language,
+                  languages: [
+                    for (final file in files)
+                      if (file.language != null) file.language!,
+                    if (files.any((f) => f.language == null)) null,
+                  ],
+                  onPick: (language) => ref.read(readmeLanguageProvider(plugin.name).notifier).choose(language),
                 ),
               ],
               const SizedBox(height: 20),
@@ -774,21 +795,80 @@ class BundleSheet extends ConsumerWidget {
 List<PluginBundleRow> bundleSettingsRows(PluginBundle bundle, PluginConfigState? config) =>
     bundleConfigRows(bundle, config);
 
-/// A plugin's npm README, rendered with the app's own GitHub-flavoured
-/// Markdown (tables, task lists, code, images, details…) rather than a web
-/// view: it stays inside the sheet and inherits the app's theme.
-class _ReadmeSection extends StatelessWidget {
-  const _ReadmeSection({required this.text});
+/// A plugin's README, rendered with the app's own GitHub-flavoured Markdown
+/// (tables, task lists, code, images, details…) rather than a web view: it
+/// stays inside the sheet and inherits the app's theme.
+///
+/// The repository may carry one per language: the one for the app's language is
+/// shown, English when there is none, and the dropdown next to the title lists
+/// every other one.
+class _ReadmeSection extends ConsumerWidget {
+  const _ReadmeSection({
+    required this.text,
+    required this.language,
+    required this.languages,
+    required this.onPick,
+  });
 
   final String text;
 
+  /// Language suffix of the README on screen, or null for the plain file.
+  final String? language;
+
+  /// Every language the repository offers (null for the plain README), in the
+  /// order the picker shows them.
+  final List<String?> languages;
+
+  final ValueChanged<String?> onPick;
+
+  String _label(String? code) => code == null ? appL10n.pluginsReadmeOriginal : code.toUpperCase();
+
+  Future<void> _choose(BuildContext context) async {
+    // The plain README is offered as an empty code: a sheet pops null when it
+    // is dismissed, so the two cannot share one value.
+    final picked = await showChoiceSheet<int>(
+      context,
+      title: appL10n.pluginsReadmeChoose,
+      choices: [
+        for (final (index, code) in languages.indexed) Choice(index, _label(code)),
+      ],
+      selected: languages.indexWhere((code) => code == language),
+    );
+    if (picked != null) onPick(languages[picked]);
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('README', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+        Row(
+          children: [
+            Text(appL10n.pluginsReadme, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+            const SizedBox(width: 6),
+            if (languages.length > 1)
+              Pressable(
+                onTap: () => unawaited(_choose(context)),
+                semanticLabel: '${appL10n.pluginsReadme} · ${_label(language)}',
+                haptic: false,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        _label(language),
+                        style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary),
+                      ),
+                      const SizedBox(width: 2),
+                      Icon(AppIcons.expand, size: 16, color: theme.colorScheme.primary),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
         const SizedBox(height: 10),
         ListPageCard(
           margin: EdgeInsets.zero,

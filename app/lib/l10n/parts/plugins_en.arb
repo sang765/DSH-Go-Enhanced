@@ -394,5 +394,9 @@
   "pluginsAddRegistryHelp": "Enter an https:// address without a query or fragment. If it needs a login, configure credentials on the Host.",
   "pluginsAddInvalid": "Enter a plugin name, repository URL, or directory path",
   "pluginsAddInvalidRegistry": "Use an https:// address without a query or fragment",
-  "pluginsAddInstall": "Install"
+  "pluginsAddInstall": "Install",
+  "pluginsReadme": "README",
+  "pluginsReadmeChoose": "Choose the README language",
+  "pluginsReadmeLanguage": "Show the README in {language}",
+  "pluginsReadmeOriginal": "Original"
 }

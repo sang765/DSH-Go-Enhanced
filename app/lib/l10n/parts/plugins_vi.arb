@@ -396,5 +396,9 @@
   "pluginsAddInvalid": "Nhập tên plugin, URL kho, hoặc đường dẫn thư mục",
   "pluginsAddInvalidRegistry": "Dùng địa chỉ https:// không chứa truy vấn hay đoạn neo",
   "pluginsAddInstall": "Cài đặt",
-  "pluginsPhoneSkillNotCarried": "Đã nhập tệp. Kỹ năng điện thoại không đi theo bản chia sẻ; máy này phải học lại"
+  "pluginsPhoneSkillNotCarried": "Đã nhập tệp. Kỹ năng điện thoại không đi theo bản chia sẻ; máy này phải học lại",
+  "pluginsReadme": "README",
+  "pluginsReadmeChoose": "Chọn ngôn ngữ README",
+  "pluginsReadmeLanguage": "Hiện README bằng {language}",
+  "pluginsReadmeOriginal": "Bản gốc"
 }

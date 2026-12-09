@@ -45,6 +45,35 @@ void main() {
     expect(text, contains('![shot](docs/shot.png)'));
   });
 
+  test('the README shown follows the app language, English is the fallback', () {
+    ReadmeFile file(String name, String? language) =>
+        ReadmeFile(name: name, url: Uri.parse('https://example.com/$name'), language: language);
+    final files = [
+      file('README_vi.md', 'vi'),
+      file('README_zh.md', 'zh'),
+      file('README_us.md', 'us'),
+      file('README.md', null),
+    ];
+    expect(preferredReadme(files, 'vi')!.name, 'README_vi.md');
+    expect(preferredReadme(files, 'zh-cn')!.name, 'README_zh.md');
+    // English is spelled en/us/uk by plugin repositories.
+    expect(preferredReadme(files, 'en')!.name, 'README_us.md');
+    // A language the repository does not ship falls back to English, not the plain one.
+    expect(preferredReadme(files, 'ja')!.name, 'README_us.md');
+    expect(preferredReadme([file('README.md', null)], 'ja')!.name, 'README.md');
+    expect(preferredReadme(const [], 'vi'), isNull);
+  });
+
+  test('only README files are listed, with their language', () {
+    expect(readmeLanguageOf('README.md'), isNull);
+    expect(readmeLanguageOf('README_vi.md'), 'vi');
+    expect(readmeLanguageOf('README.zh-CN.md'), 'zh-cn');
+    expect(readmeLanguageOf('README-uk.markdown'), 'uk');
+    expect(readmeLanguageOf('README-en.txt'), 'en');
+    expect(readmeLanguageOf('CHANGELOG.md'), isNull);
+    expect(readmeLanguageOf('READMEx.md'), isNull);
+  });
+
   test('non-GitHub repositories leave the README alone', () {
     const md = '![x](img/x.png)';
     expect(resolveReadmeUrls(md, repositoryUrl: 'https://gitlab.com/a/b'), md);
