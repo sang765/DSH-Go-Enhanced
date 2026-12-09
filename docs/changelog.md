@@ -2,6 +2,20 @@
 
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 1.7.0-sub.7 · 2026-12-09
+
+### 中文
+
+- **修复：更新说明只显示中文。** 更新弹窗此前只认两种语言的段落，凡不是英文的一律当中文，于是越南语界面拿到的是更新说明的中文部分，尽管每个版本的说明都写好了三种语言。现在按界面语言取对应段落（`vi-VN` 也算），没有该语言时才回落到中文。
+
+### English
+
+- **Fixed: the update notes only showed Chinese.** The update sheet knew two note sections and treated anything that was not English as Chinese, so a Vietnamese app was handed the Chinese half of the changelog even though every release carries all three languages. It now reads the section for the app's own language (`vi-VN` included) and falls back to Chinese only when that language is missing.
+
+### Tiếng Việt
+
+- **Sửa: phần «Có gì mới» chỉ hiện tiếng Trung.** Hộp thoại cập nhật trước đây chỉ biết hai ngôn ngữ, cái gì không phải tiếng Anh thì coi là tiếng Trung, nên giao diện tiếng Việt nhận được nửa tiếng Trung của changelog, dù bản nào cũng có đủ ba thứ tiếng. Giờ nó lấy đúng phần theo ngôn ngữ giao diện (`vi-VN` cũng tính), chỉ khi thiếu ngôn ngữ đó mới lùi về tiếng Trung.
+
 ## 1.7.0-sub.6 · 2026-12-09
 
 ### 中文
