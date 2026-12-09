@@ -2,6 +2,38 @@
 
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 1.7.0-sub.5 · 2026-12-09
+
+### 中文
+
+- **合并上游 18 个提交。** 伙伴小屋（邻居、串门、明信片）、Android SAF 目录共享与 rootfs 维护模式、酒馆画布的一批修复与性能优化，以及分享服务对 If-Range 的支持。
+- **修复：更新检查指向上游的版本。** 应用此前询问上游仓库的 release，把上游的 1.7.0 当成新版本推给本分支包名不同的构建，下载后只能以「不是本应用」结束。现在只询问本分支自己的 release，并直接走 GitHub 的清单与 API。
+- **插件市场：README 支持多语言。** 详情页会按应用语言显示仓库里对应的 README（`README.md`、`README_vi.md`、`README_en.md` 等），没有该语言时回落到英文，标题旁的菜单可切换其他语言。已安装插件的详情页也显示 README。
+- **修复：插件市场列表显示中文。** 插件包自带的标题与描述是 `{en, zh}` 映射，此前只读取中文，英文界面下仍显示中文；现在跟随界面语言。
+- **越南语补齐。** 上游新增的 152 条文案（文件共享、伙伴小屋、搜索关键词）全部补上越南语，新增 `file_sharing_vi` 与 `social_vi` 两个文件。
+- **引擎补丁链重新录制。** 上游替换了多个 pi-ai 补丁，链已按合并后的顺序在干净的 0.2.2-rc.1 树上重新录制，两个目标均校验通过。
+- **验证情况。** CI 全绿（含 golden、本地化检查、全部分片测试与补丁链校验）；尚未在真机上验证。
+
+### English
+
+- **Merged 18 upstream commits.** The companion porch (neighbors, visits, postcards), Android SAF directory sharing with rootfs maintenance mode, a batch of tavern canvas fixes and performance work, and If-Range support in the share service.
+- **Fixed: update checks pointed at the upstream release.** The app asked the upstream repository for its latest release, so it offered upstream's 1.7.0 to a build whose package id is this fork's; the downloaded APK could only end in "not this app". Updates now ask this fork's own releases, going straight to GitHub's manifest and the API.
+- **Plugin market: READMEs in several languages.** A detail sheet shows the README matching the app's language (`README.md`, `README_vi.md`, `README_en.md` …), falls back to English when that language is missing, and offers a menu beside the title to switch. An installed plugin's sheet shows its README too.
+- **Fixed: the plugin list read Chinese.** Plugin bundles ship their titles and descriptions as `{en, zh}` maps, and the list only kept the Chinese variant, so an English UI still read Chinese; it now follows the UI language.
+- **Vietnamese copy completed.** All 152 new upstream strings (file sharing, porch, search keywords) have Vietnamese, with `file_sharing_vi` and `social_vi` as new files.
+- **The engine patch chain is re-recorded.** Upstream replaced several pi-ai patches, so the chain was re-recorded in the merged order on a clean 0.2.2-rc.1 tree and validates for both targets.
+- **Testing.** CI is green (goldens, localization checks, every test shard and the patch chain included); not yet verified on a real device.
+
+### Tiếng Việt
+
+- **Gộp 18 commit từ upstream.** Hiên nhà của bạn đồng hành (hàng xóm, ghé thăm, bưu thiếp), chia sẻ thư mục bằng Android SAF kèm chế độ bảo trì rootfs, một loạt sửa lỗi và tối ưu hiệu năng cho canvas của quán rượu, và hỗ trợ If-Range ở dịch vụ chia sẻ.
+- **Sửa: kiểm tra cập nhật đang trỏ vào bản phát hành của upstream.** App hỏi kho upstream bản release mới nhất, nên nó chào bản 1.7.0 của upstream cho một build có package id của fork; gói tải về chỉ có thể kết thúc bằng «không phải ứng dụng này». Giờ phần cập nhật chỉ hỏi release của chính fork, đi thẳng tới manifest và API của GitHub.
+- **Chợ plugin: README đa ngôn ngữ.** Sheet chi tiết hiện README khớp ngôn ngữ app (`README.md`, `README_vi.md`, `README_en.md` …), thiếu ngôn ngữ đó thì lùi về tiếng Anh, và có menu cạnh tiêu đề để đổi. Plugin đã cài cũng hiện README.
+- **Sửa: danh sách plugin hiện tiếng Trung.** Bundle plugin gửi tiêu đề và mô tả dạng map `{en, zh}`, mà danh sách chỉ lấy bản tiếng Trung nên giao diện tiếng Anh vẫn đọc tiếng Trung; giờ nó theo ngôn ngữ giao diện.
+- **Bổ sung tiếng Việt.** Toàn bộ 152 chuỗi mới của upstream (chia sẻ tệp, hiên nhà, từ khoá tìm kiếm) đều có tiếng Việt, thêm hai tệp mới `file_sharing_vi` và `social_vi`.
+- **Chuỗi bản vá engine được ghi lại.** Upstream thay một loạt bản vá pi-ai, nên chuỗi được ghi lại theo thứ tự sau khi gộp trên cây 0.2.2-rc.1 sạch và kiểm qua ở cả hai target.
+- **Kiểm chứng.** CI xanh (gồm golden, kiểm tra bản dịch, toàn bộ shard test và chuỗi bản vá); chưa verify trên máy thật.
+
 ## 1.7.0-sub.4 · 2026-12-09
 
 ### 中文
