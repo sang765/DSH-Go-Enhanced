@@ -11170,7 +11170,7 @@ class L10nVi extends L10n {
 
   @override
   String get fileSharingEnableRootBody =>
-      'Thao tác này dừng hẳn Ubuntu và engine DSH, đồng thời khoá khởi động engine để việc sửa từ bên ngoài không đụng vào container đang chạy.\\n\\nToàn bộ rootfs (gồm thư viện hệ thống, script và cấu hình) sẽ mở cho những trình quản lý tệp SAF mà bạn cho phép. Sửa xong nhớ tắt chế độ bảo trì để engine khởi động lại được.';
+      'Thao tác này dừng hẳn Ubuntu và engine DSH, đồng thời khoá khởi động engine để việc sửa từ bên ngoài không đụng vào container đang chạy.\n\nToàn bộ rootfs (gồm thư viện hệ thống, script và cấu hình) sẽ mở cho những trình quản lý tệp SAF mà bạn cho phép. Sửa xong nhớ tắt chế độ bảo trì để engine khởi động lại được.';
 
   @override
   String get fileSharingEnableRootConfirm => 'Dừng engine và bật';
@@ -11199,7 +11199,7 @@ class L10nVi extends L10n {
 
   @override
   String get fileSharingMountGuideBody =>
-      'Hệ thống của bạn không có sẵn trình chọn DocumentsUI (hay gặp ở vài ROM Android tuỳ biến). Hãy gắn kết thủ công bằng trình quản lý tệp SAF:\\n\\n1. Mở MT Manager hoặc Material Files\\n2. Chọn \"Thêm bộ nhớ cục bộ\" / \"Storage Access Framework\" ở thanh bên\\n3. Chọn mục thư mục làm việc hoặc rootfs của DSH Go để cấp quyền\\n\\nLưu ý: thư mục này sẽ không hiện qua USB (MTP). Tắt công tắc là quyền của các mục đã lưu bị thu hồi ngay.';
+      'Hệ thống của bạn không có sẵn trình chọn DocumentsUI (hay gặp ở vài ROM Android tuỳ biến). Hãy gắn kết thủ công bằng trình quản lý tệp SAF:\n\n1. Mở MT Manager hoặc Material Files\n2. Chọn \"Thêm bộ nhớ cục bộ\" / \"Storage Access Framework\" ở thanh bên\n3. Chọn mục thư mục làm việc hoặc rootfs của DSH Go để cấp quyền\n\nLưu ý: thư mục này sẽ không hiện qua USB (MTP). Tắt công tắc là quyền của các mục đã lưu bị thu hồi ngay.';
 
   @override
   String get fileSharingMountGuideEnableFirst =>
@@ -22212,7 +22212,8 @@ class L10nVi extends L10n {
       'workspace,chỉ mục,index,khôi phục,recovery,cứu vãn,rescue,trò chuyện bị mất,missing chats,trò chuyện không mở được,chats won\'t open';
 
   @override
-  String get searchKwWorkspaceShare => 'chia sẻ thư mục làm việc,saf,truy cập tệp,hàng xóm,mt manager';
+  String get searchKwWorkspaceShare =>
+      'chia sẻ thư mục làm việc,saf,DocumentsProvider,thư mục,truy cập bên ngoài,mt manager';
 
   @override
   String get searchKwRootMaintenance => 'bảo trì rootfs,khởi động bị khoá,sửa thư viện hệ thống,saf';
