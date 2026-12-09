@@ -140,16 +140,6 @@ final pluginReadmeFilesProvider =
   }
 });
 
-/// The README language the reader picked for [name]; null follows the app.
-final readmeLanguageProvider = NotifierProvider.autoDispose.family<_ReadmeLanguage, String?, String>(_ReadmeLanguage.new);
-
-class _ReadmeLanguage extends Notifier<String?> {
-  @override
-  String? build() => null;
-
-  void choose(String? language) => state = language;
-}
-
 /// The text of the README at [url] ('' when none is chosen or nothing answers).
 final pluginReadmeTextProvider = FutureProvider.autoDispose.family<String?, String>((ref, url) async {
   if (url.isEmpty) return null;
@@ -157,6 +147,25 @@ final pluginReadmeTextProvider = FutureProvider.autoDispose.family<String?, Stri
   ref.onDispose(client.close);
   return fetchReadmeFile(client, Uri.parse(url));
 });
+
+/// The README language the reader picked for a package; null follows the app.
+/// Keyed by package: switching language here does not follow the reader to
+/// another plugin.
+final readmeLanguageProvider = NotifierProvider.autoDispose.family<ReadmeLanguageController, String?, String>(
+  ReadmeLanguageController.new,
+);
+
+class ReadmeLanguageController extends Notifier<String?> {
+  ReadmeLanguageController(this.package);
+
+  /// The package this choice belongs to (the provider's family key).
+  final String package;
+
+  @override
+  String? build() => null;
+
+  void choose(String? language) => state = language;
+}
 
 /// (owner, repo) of a GitHub repository URL, null for anything else.
 (String, String)? _githubRepo(String? repositoryUrl) {

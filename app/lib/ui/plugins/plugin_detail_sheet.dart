@@ -143,7 +143,7 @@ class MarketPluginSheet extends ConsumerWidget {
     final files = readmes.value ?? const <ReadmeFile>[];
     final picked = ref.watch(readmeLanguageProvider(plugin.name));
     final shownFile = picked == null ? preferredReadme(files, locale) : files.where((f) => f.language == picked).firstOrNull ?? preferredReadme(files, locale);
-    final readmeText = ref.watch(pluginReadmeTextProvider(shownFile?.url?.toString() ?? '')).value;
+    final readmeText = ref.watch(pluginReadmeTextProvider(shownFile?.url.toString() ?? '')).value;
 
     Widget? jobView;
     if (job != null && job.isActive) {
