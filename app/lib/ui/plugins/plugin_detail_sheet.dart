@@ -131,19 +131,6 @@ class MarketPluginSheet extends ConsumerWidget {
             ? (translation.of(description, to: locale) ?? description)
             : description;
     final translatable = [title, ?description].where((text) => pluginNeedsTranslation(text, locale)).toList();
-    final readme = ref.watch(pluginReadmeProvider(plugin.name));
-    // One README per language may sit in the repository; the app's language wins,
-    // English is the fallback, and the reader can pick another one.
-    final readmes = ref.watch(
-      pluginReadmeFilesProvider((
-        repositoryUrl: plugin.repositoryUrl ?? plugin.homepage ?? '',
-        directory: plugin.repositoryDirectory,
-      )),
-    );
-    final files = readmes.value ?? const <ReadmeFile>[];
-    final picked = ref.watch(readmeLanguageProvider(plugin.name));
-    final shownFile = picked == null ? preferredReadme(files, locale) : files.where((f) => f.language == picked).firstOrNull ?? preferredReadme(files, locale);
-    final readmeText = ref.watch(pluginReadmeTextProvider(shownFile?.url.toString() ?? '')).value;
 
     Widget? jobView;
     if (job != null && job.isActive) {
@@ -223,26 +210,11 @@ class MarketPluginSheet extends ConsumerWidget {
                 SelectableText(shownDescription, style: theme.textTheme.bodyMedium?.copyWith(height: 1.7)),
               ],
               if (listing != null) ...[const SizedBox(height: 24), MarketRiskCard(listing: listing)],
-              if (readmeText == null && readme.isLoading) ...[
-                const SizedBox(height: 24),
-                const Center(child: CircularProgressIndicator()),
-              ] else if (readmeText ?? readme.value case final String? text when text != null) ...[
-                const SizedBox(height: 24),
-                _ReadmeSection(
-                  text: resolveReadmeUrls(
-                    normalizeReadme(text),
-                    repositoryUrl: plugin.repositoryUrl ?? plugin.homepage,
-                    directory: plugin.repositoryDirectory,
-                  ),
-                  language: readmeText == null ? null : shownFile?.language,
-                  languages: [
-                    for (final file in files)
-                      if (file.language != null) file.language!,
-                    if (files.any((f) => f.language == null)) null,
-                  ],
-                  onPick: (language) => ref.read(readmeLanguageProvider(plugin.name).notifier).choose(language),
-                ),
-              ],
+              PluginReadmeSection(
+                package: plugin.name,
+                repositoryUrl: plugin.repositoryUrl ?? plugin.homepage,
+                directory: plugin.repositoryDirectory,
+              ),
               const SizedBox(height: 20),
               ListPageCard(
                 margin: EdgeInsets.zero,
@@ -608,6 +580,14 @@ class BundleSheet extends ConsumerWidget {
                     style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary, height: 1.6),
                   ),
                 ),
+              if (!gone)
+                PluginReadmeSection(
+                  // A bundle carries no repository of its own; the market entry
+                  // for the same package does, and a local install has none.
+                  package: bundle.name,
+                  repositoryUrl: market?.plugin.repositoryUrl ?? market?.plugin.homepage,
+                  directory: market?.plugin.repositoryDirectory,
+                ),
               if (!gone) PluginReloadAction(bundle: bundle),
               if (configSeats.isNotEmpty) ...[
                 // A third-party plugin's own config page in DSH Web: its
@@ -801,8 +781,58 @@ List<PluginBundleRow> bundleSettingsRows(PluginBundle bundle, PluginConfigState?
 ///
 /// The repository may carry one per language: the one for the app's language is
 /// shown, English when there is none, and the dropdown next to the title lists
-/// every other one.
-class _ReadmeSection extends ConsumerWidget {
+/// every other one. Without a repository (a local install, a package that names
+/// none) npm's own README is shown, which is a single document.
+class PluginReadmeSection extends ConsumerWidget {
+  const PluginReadmeSection({
+    super.key,
+    required this.package,
+    required this.repositoryUrl,
+    this.directory,
+  });
+
+  /// The package: keys the reader's language choice.
+  final String package;
+
+  final String? repositoryUrl;
+  final String? directory;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final locale = Localizations.localeOf(context).languageCode;
+    final files = ref
+            .watch(pluginReadmeFilesProvider((repositoryUrl: repositoryUrl ?? '', directory: directory)))
+            .value ??
+        const <ReadmeFile>[];
+    final picked = ref.watch(readmeLanguageProvider(package));
+    final shown = picked == null
+        ? preferredReadme(files, locale)
+        : files.where((file) => file.language == picked).firstOrNull ?? preferredReadme(files, locale);
+    final fromFile = shown == null ? null : ref.watch(pluginReadmeTextProvider(shown.url.toString())).value;
+    // npm answers with one document for the package, whatever language it is in:
+    // the fallback for a repository without README files.
+    final fromNpm = fromFile == null ? ref.watch(pluginReadmeProvider(package)).value : null;
+    final text = fromFile ?? fromNpm;
+    if (text == null) return const SizedBox.shrink();
+    final languages = [
+      for (final file in files)
+        if (file.language != null) file.language!,
+      if (files.any((file) => file.language == null)) null,
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(top: 24),
+      child: _ReadmeSection(
+        text: resolveReadmeUrls(normalizeReadme(text), repositoryUrl: repositoryUrl, directory: directory),
+        language: fromFile == null ? null : shown?.language,
+        languages: languages,
+        onPick: (language) => ref.read(readmeLanguageProvider(package).notifier).choose(language),
+      ),
+    );
+  }
+}
+
+/// The README title, its language dropdown, and the rendered text.
+class _ReadmeSection extends StatelessWidget {
   const _ReadmeSection({
     required this.text,
     required this.language,
@@ -824,8 +854,8 @@ class _ReadmeSection extends ConsumerWidget {
   String _label(String? code) => code == null ? appL10n.pluginsReadmeOriginal : code.toUpperCase();
 
   Future<void> _choose(BuildContext context) async {
-    // The plain README is offered as an empty code: a sheet pops null when it
-    // is dismissed, so the two cannot share one value.
+    // The choice is the list index: a sheet pops null when dismissed, so the
+    // plain README cannot be keyed by null.
     final picked = await showChoiceSheet<int>(
       context,
       title: appL10n.pluginsReadmeChoose,
@@ -838,7 +868,7 @@ class _ReadmeSection extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
