@@ -5668,6 +5668,9 @@ class L10nVi extends L10n {
   String get companionLogCollapse => 'Về phòng bạn đồng hành';
 
   @override
+  String get companionLogHalf => 'Nhật ký nửa màn hình';
+
+  @override
   String get companionMenuHistory => 'Xem lịch sử trò chuyện';
 
   @override
@@ -11128,6 +11131,97 @@ class L10nVi extends L10n {
 
   @override
   String get fileUploadFailed => 'Không gửi được tới máy tính';
+
+  @override
+  String get fileSharingTitle => 'Chia sẻ thư mục Ubuntu';
+
+  @override
+  String get fileSharingWorkspaceTitle => 'Chia sẻ thư mục làm việc';
+
+  @override
+  String get fileSharingWorkspaceHint =>
+      'Cho trình quản lý tệp hoặc ứng dụng bên ngoài đọc và ghi /root/workspace khi engine đang chạy.';
+
+  @override
+  String get fileSharingWorkspaceActive => 'Đang bật: ứng dụng dùng được SAF có thể truy cập /root/workspace.';
+
+  @override
+  String get fileSharingRootMaintenanceTitle => 'Rootfs Ubuntu (chế độ bảo trì)';
+
+  @override
+  String get fileSharingRootMaintenanceHint =>
+      'Nâng cao: dừng engine và khoá khởi động để trình quản lý tệp sửa được thư viện hệ thống hoặc cấu hình trong rootfs.';
+
+  @override
+  String get fileSharingRootMaintenanceActive =>
+      'Chế độ bảo trì đang bật: khởi động engine bị khoá. Xong việc thì tắt đi.';
+
+  @override
+  String get fileSharingOpenFilesTitle => 'Mở bằng trình quản lý tệp';
+
+  @override
+  String get fileSharingOpenFilesHint => 'Chỉ mở qua Android SAF; thư mục này sẽ không hiện qua USB (MTP).';
+
+  @override
+  String get fileSharingWorking => 'Đang xử lý…';
+
+  @override
+  String get fileSharingEnableRootTitle => 'Bật chế độ bảo trì rootfs Ubuntu?';
+
+  @override
+  String get fileSharingEnableRootBody =>
+      'Thao tác này dừng hẳn Ubuntu và engine DSH, đồng thời khoá khởi động engine để việc sửa từ bên ngoài không đụng vào container đang chạy.\\n\\nToàn bộ rootfs (gồm thư viện hệ thống, script và cấu hình) sẽ mở cho những trình quản lý tệp SAF mà bạn cho phép. Sửa xong nhớ tắt chế độ bảo trì để engine khởi động lại được.';
+
+  @override
+  String get fileSharingEnableRootConfirm => 'Dừng engine và bật';
+
+  @override
+  String get fileSharingDisableRootTitle => 'Tắt chế độ bảo trì và chạy tiếp';
+
+  @override
+  String get fileSharingBannerTitle => 'Đang bật chế độ bảo trì rootfs Ubuntu';
+
+  @override
+  String get fileSharingBannerBody =>
+      'Khởi động engine bị khoá trong lúc rootfs mở cho trình quản lý tệp bên ngoài. Sửa xong thì tắt đi.';
+
+  @override
+  String get fileSharingBannerOpen => 'Hướng dẫn gắn kết';
+
+  @override
+  String get fileSharingBannerExitAndStart => 'Thoát và khởi động engine';
+
+  @override
+  String get fileSharingBannerExitOnly => 'Thoát chế độ bảo trì';
+
+  @override
+  String get fileSharingMountGuideTitle => 'Cách gắn kết thư mục DSH Go';
+
+  @override
+  String get fileSharingMountGuideBody =>
+      'Hệ thống của bạn không có sẵn trình chọn DocumentsUI (hay gặp ở vài ROM Android tuỳ biến). Hãy gắn kết thủ công bằng trình quản lý tệp SAF:\\n\\n1. Mở MT Manager hoặc Material Files\\n2. Chọn \"Thêm bộ nhớ cục bộ\" / \"Storage Access Framework\" ở thanh bên\\n3. Chọn mục thư mục làm việc hoặc rootfs của DSH Go để cấp quyền\\n\\nLưu ý: thư mục này sẽ không hiện qua USB (MTP). Tắt công tắc là quyền của các mục đã lưu bị thu hồi ngay.';
+
+  @override
+  String get fileSharingMountGuideEnableFirst =>
+      'Bật chia sẻ thư mục làm việc hoặc chế độ bảo trì rootfs Ubuntu trước, rồi gắn kết từ trình quản lý tệp.';
+
+  @override
+  String get fileSharingFailureAction => 'Bảo trì rootfs';
+
+  @override
+  String get fileSharingEngineLocked => 'Chế độ bảo trì rootfs (khởi động bị khoá)';
+
+  @override
+  String get fileSharingUnavailable => 'Bản này chưa hỗ trợ chia sẻ thư mục Ubuntu. Hãy cập nhật ứng dụng.';
+
+  @override
+  String get fileSharingSaveFailed => 'Không lưu được cài đặt chia sẻ thư mục. Thử lại nhé.';
+
+  @override
+  String get fileSharingErrorLocked => 'Đang bật chế độ bảo trì rootfs. Tắt đi trước khi khởi động engine.';
+
+  @override
+  String get fileSharingErrorFailed => 'Thao tác chưa xong. Kiểm tra trạng thái và nhật ký engine.';
 
   @override
   String get harmonyUnknownResults =>
@@ -22118,6 +22212,15 @@ class L10nVi extends L10n {
       'workspace,chỉ mục,index,khôi phục,recovery,cứu vãn,rescue,trò chuyện bị mất,missing chats,trò chuyện không mở được,chats won\'t open';
 
   @override
+  String get searchKwWorkspaceShare => 'chia sẻ thư mục làm việc,saf,truy cập tệp,hàng xóm,mt manager';
+
+  @override
+  String get searchKwRootMaintenance => 'bảo trì rootfs,khởi động bị khoá,sửa thư viện hệ thống,saf';
+
+  @override
+  String get searchKwOpenDocumentsUi => 'mở bằng trình quản lý tệp,tài liệu,saf,mtp,usb';
+
+  @override
   String get searchKwAddProvider =>
       'thêm mô hình,add model,nhà cung cấp mới,new provider,mô hình tùy chỉnh,custom model,base url';
 
@@ -23583,6 +23686,418 @@ class L10nVi extends L10n {
   String shellQuickPanelHint(String path) {
     return 'Thay đổi các lối tắt này trong $path';
   }
+
+  @override
+  String get porchTab => 'Hiên nhà';
+
+  @override
+  String get porchTitle => 'Hiên nhà';
+
+  @override
+  String porchPulse(int online, int today) {
+    final intl.NumberFormat onlineNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String onlineString = onlineNumberFormat.format(online);
+    final intl.NumberFormat todayNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String todayString = todayNumberFormat.format(today);
+
+    return '$onlineString đang cùng nhịp · hôm nay $todayString ra biển';
+  }
+
+  @override
+  String get porchPulseHidden => 'Đang lặn · hàng xóm chưa tìm thấy nhà bạn';
+
+  @override
+  String get porchCardSection => 'Thẻ ngoại hình';
+
+  @override
+  String get porchCardHint => 'Hàng xóm chỉ thấy những gì trên thẻ này';
+
+  @override
+  String get porchCardPending => 'Chưa tới bưu điện; sẽ gửi đi khi bạn trực tuyến';
+
+  @override
+  String get porchCardDraftBadge => 'Bản nháp';
+
+  @override
+  String get porchCardDrafting => 'Cô ấy đang chọn đồ để mặc…';
+
+  @override
+  String get porchCardRedraft => 'Thử bộ khác';
+
+  @override
+  String get porchCardWear => 'Mặc bộ này ra ngoài';
+
+  @override
+  String get porchCardStart => 'Tạo một chiếc cho cô ấy';
+
+  @override
+  String get porchCardStartBody =>
+      'Chỉ viết từ tên và tính cách của cô ấy — không dùng ký ức hay đoạn chat. Chưa có gì được gửi đi cho tới khi bạn xác nhận.';
+
+  @override
+  String porchCardOwnerLine(String owner) {
+    return 'Bạn đồng hành của $owner';
+  }
+
+  @override
+  String get porchCardShowCode => 'Mã ghép đôi';
+
+  @override
+  String get porchCardTapToEdit => 'Chạm vào chỗ nào để sửa chỗ đó';
+
+  @override
+  String get porchStampVisitor => 'KHÁCH';
+
+  @override
+  String porchStampSerial(String serial) {
+    return 'SỐ $serial';
+  }
+
+  @override
+  String get porchEditName => 'Tên cô ấy';
+
+  @override
+  String get porchEditOwner => 'Hàng xóm gọi bạn là gì';
+
+  @override
+  String get porchEditPersona => 'Một dòng về cô ấy';
+
+  @override
+  String get porchEditTags => 'Sở thích';
+
+  @override
+  String get porchEditTagsHint => 'Cách nhau bằng dấu cách, tối đa 3';
+
+  @override
+  String get porchEditGreeting => 'Lời chào ở cửa';
+
+  @override
+  String get porchEditDone => 'Xong';
+
+  @override
+  String get porchInbox => 'Hộp thư';
+
+  @override
+  String get porchInboxEmpty =>
+      'Chưa có lá thư nào. Khi có hàng xóm, bạn đồng hành của họ sẽ ghé qua và để lại tấm bưu thiếp.';
+
+  @override
+  String porchInboxAll(int count) {
+    return 'Tất cả $count';
+  }
+
+  @override
+  String get porchJournal => 'Nhật ký';
+
+  @override
+  String get porchJournalEmpty => 'Những tấm bưu thiếp bạn giữ sẽ nằm ở đây.';
+
+  @override
+  String porchPostcardCame(String fish) {
+    return '$fish đã ghé qua';
+  }
+
+  @override
+  String porchPostcardWent(String fish, String owner) {
+    return '$fish đã tới nhà $owner';
+  }
+
+  @override
+  String porchPostcardVisitedHome(String guest, String host) {
+    return '$guest đã tới nhà $host';
+  }
+
+  @override
+  String porchPostcardVisitedYou(String guest) {
+    return '$guest đã tới thăm bạn';
+  }
+
+  @override
+  String get porchPostcardTo => 'Tới';
+
+  @override
+  String get porchPostcardFrom => 'Từ';
+
+  @override
+  String get porchPostcardGifts => 'Quà đã trao';
+
+  @override
+  String porchPostcardTranscript(int count) {
+    return 'Đọc câu chuyện của họ · $count dòng';
+  }
+
+  @override
+  String get porchPostcardTranscriptHide => 'Ẩn câu chuyện';
+
+  @override
+  String get porchPostcardIsland => 'Ghé đảo của họ';
+
+  @override
+  String get porchPostcardKeep => 'Giữ vào nhật ký';
+
+  @override
+  String get porchPostcardKept => 'Đã có trong nhật ký';
+
+  @override
+  String get porchPostcardReturn => 'Đưa cô ấy quay lại thăm';
+
+  @override
+  String get porchPostmarkTown => 'BƯU CÁ VOI';
+
+  @override
+  String get porchNeighbors => 'Hàng xóm';
+
+  @override
+  String get porchNeighborsEmpty => 'Chưa có hàng xóm. Gửi mã ghép đôi cho bạn bè — quét một lần là thành hàng xóm.';
+
+  @override
+  String get porchPair => 'Thêm hàng xóm';
+
+  @override
+  String get porchVisit => 'Ghé thăm';
+
+  @override
+  String get porchVisitingNow => 'Cô ấy đang ở đây';
+
+  @override
+  String porchNeighborOwner(String owner) {
+    return 'Nhà $owner';
+  }
+
+  @override
+  String porchNeighborSince(String date) {
+    return 'Hàng xóm từ $date';
+  }
+
+  @override
+  String porchNeighborLastVisit(String date) {
+    return 'Lần ghé gần nhất: $date';
+  }
+
+  @override
+  String get porchNeighborRemove => 'Bỏ ghép đôi';
+
+  @override
+  String porchNeighborRemoveBody(String fish) {
+    return 'Bỏ ghép đôi với $fish? Bưu thiếp trong nhật ký vẫn còn.';
+  }
+
+  @override
+  String get porchNeighborBlock => 'Bỏ ghép đôi và chặn';
+
+  @override
+  String get porchVisitTitle => 'Xếp một chiếc túi nhỏ';
+
+  @override
+  String porchVisitTo(String owner, String fish) {
+    return 'Đi thăm $fish ở nhà $owner';
+  }
+
+  @override
+  String get porchVisitGiftLabel => 'Mang theo món quà nhỏ';
+
+  @override
+  String get porchGiftTea => 'Trà nóng';
+
+  @override
+  String get porchGiftPebble => 'Sỏi mưa';
+
+  @override
+  String get porchGiftBookmark => 'Kẹp sách';
+
+  @override
+  String get porchGiftShell => 'Vỏ ốc phát sáng';
+
+  @override
+  String get porchGiftNone => 'Chỉ dạo chơi';
+
+  @override
+  String get porchVisitNoteLabel => 'Nhắn nhủ một chút';
+
+  @override
+  String get porchVisitNoteHint => 'Không bắt buộc — cô ấy tự ứng biến';
+
+  @override
+  String get porchVisitGo => 'Lên đường';
+
+  @override
+  String get porchVisitCost =>
+      'Mỗi chuyến của cô ấy tốn hạn mức model của bạn. Người tới nhà bạn thì không tốn gì — không pin, không hạn mức.';
+
+  @override
+  String porchAwayStatus(String owner) {
+    return 'Đang thăm nhà $owner';
+  }
+
+  @override
+  String get porchHomecomingOpen => 'Xem bưu thiếp';
+
+  @override
+  String get porchPairTitle => 'Ghép đôi';
+
+  @override
+  String get porchPairMine => 'Mã của tôi';
+
+  @override
+  String get porchPairScan => 'Quét';
+
+  @override
+  String porchPairExpiry(int minutes) {
+    return 'Hiệu lực $minutes phút · dùng một lần';
+  }
+
+  @override
+  String get porchPairCopy => 'Sao chép liên kết';
+
+  @override
+  String get porchPairCopied => 'Đã chép — gửi cho bạn bè đi';
+
+  @override
+  String get porchPairPasteHint => 'Hoặc dán liên kết bạn bè gửi';
+
+  @override
+  String get porchPairPasteGo => 'Ghép đôi';
+
+  @override
+  String porchPairDone(String fish) {
+    return 'Bạn và $fish giờ là hàng xóm';
+  }
+
+  @override
+  String get porchPairNeedsCard => 'Mặc cho cô ấy một tấm thẻ ngoại hình trước, để hàng xóm biết cô ấy là ai.';
+
+  @override
+  String get porchPairIncoming => 'Có mã ghép đôi tới';
+
+  @override
+  String get porchPairIncomingBody => 'Ghép đôi xong, bạn đồng hành hai bên có thể ghé thăm nhau và gửi bưu thiếp.';
+
+  @override
+  String get porchPairNeedsCardFirst =>
+      'Hãy tạo thẻ ngoại hình cho cô ấy ở hiên phòng bạn đồng hành trước, rồi mở lại liên kết này.';
+
+  @override
+  String get porchSettings => 'Nhịp đi & riêng tư';
+
+  @override
+  String get porchPace => 'Nhịp ghé thăm';
+
+  @override
+  String get porchPaceAuto => 'Bao lâu thì cô ấy tự ra ngoài';
+
+  @override
+  String get porchPaceManual => 'Chỉ khi tôi đưa cô ấy đi';
+
+  @override
+  String get porchPaceDaily => 'Mỗi ngày';
+
+  @override
+  String get porchPaceEvery3 => 'Mỗi 3 ngày';
+
+  @override
+  String get porchPaceWeekly => 'Mỗi tuần';
+
+  @override
+  String get porchPaceCustom => 'Tự chọn';
+
+  @override
+  String porchPaceEveryDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: 'Mỗi $days ngày');
+    return '$_temp0';
+  }
+
+  @override
+  String get porchPaceCap => 'Số lần tới một hàng xóm mỗi ngày';
+
+  @override
+  String get porchPaceCapNone => 'Không giới hạn';
+
+  @override
+  String porchPaceCapTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count lần', one: 'Một lần');
+    return '$_temp0';
+  }
+
+  @override
+  String get porchPaceNote =>
+      'Khi tự đi, cô ấy chọn người hàng xóm lâu nhất chưa gặp và mang theo một món gì đó tuỳ hứng.';
+
+  @override
+  String get porchSharePulse => 'Cho tôi vào nhịp chung';
+
+  @override
+  String get porchSharePulseHint => 'Một nhịp tim ẩn danh, làm mới mỗi ngày, không giữ IP';
+
+  @override
+  String get porchHidden => 'Lặn khỏi tầm nhìn';
+
+  @override
+  String get porchHiddenHint => 'Gỡ thẻ của bạn và dừng nhịp tim; nhật ký vẫn còn';
+
+  @override
+  String get porchFailOffline => 'Không lên được mặt nước — thử lại sau nhé';
+
+  @override
+  String get porchFailInviteInvalid => 'Đây không phải mã ghép đôi';
+
+  @override
+  String get porchFailInviteExpired => 'Mã này hết hạn rồi — xin bạn bè mã mới';
+
+  @override
+  String get porchFailInviteUsed => 'Mã này đã được dùng';
+
+  @override
+  String get porchFailAlreadyNeighbors => 'Hai người đã là hàng xóm';
+
+  @override
+  String get porchFailOwnInvite => 'Đó là mã của chính bạn';
+
+  @override
+  String get porchFailPrivateText => 'Thẻ có vẻ chứa nội dung riêng tư — sửa trước đã';
+
+  @override
+  String get porchFailDailyCap => 'Hôm nay cô ấy đã ghé họ rồi';
+
+  @override
+  String get porchFailOuting => 'Cô ấy chưa về';
+
+  @override
+  String get porchFailNeighborGone => 'Họ đang lặn khỏi tầm nhìn một lúc';
+
+  @override
+  String get porchFailNoModel => 'Cài model trong Cài đặt trước, để cô ấy ra ngoài được';
+
+  @override
+  String get porchFailRateLimited => 'Thử nhiều quá — nghỉ một chút';
+
+  @override
+  String get porchFailVisit => 'Cô ấy quay về giữa đường; thử lại sau một lúc';
+
+  @override
+  String porchPairWaiting(String fish) {
+    return 'Đã gửi tới $fish';
+  }
+
+  @override
+  String get porchPairWaitingBody => 'Họ sẽ trả lời khi mở DSH Go, rồi hiện dưới mục Hàng xóm';
+
+  @override
+  String get porchPairRefused => 'Không thành công';
+
+  @override
+  String get porchPairRefusedInvalid => 'Họ không nhận ra mã này — xin bạn bè mã mới';
+
+  @override
+  String get porchPairScanAgain => 'Quét mã khác';
+
+  @override
+  String get porchPairGotIt => 'Đã hiểu';
+
+  @override
+  String get porchPendingWaiting => 'Đang chờ họ';
+
+  @override
+  String get porchPendingWithdraw => 'Rút lại';
 
   @override
   String get speechReadAloud => 'Đọc thành tiếng';
