@@ -5571,7 +5571,6 @@
   "pluginsAddInstall": "Cài đặt",
   "pluginsReadme": "README",
   "pluginsReadmeChoose": "Chọn ngôn ngữ README",
-  "pluginsReadmeLanguage": "Hiện README bằng {language}",
   "pluginsReadmeOriginal": "Bản gốc",
   "plugslotsSurfaceComposerTools": "Công cụ bảng dấu cộng",
   "plugslotsSurfaceSessionActions": "Hành động trò chuyện",

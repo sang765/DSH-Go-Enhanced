@@ -399,6 +399,5 @@
   "pluginsPhoneSkillNotCarried": "Đã nhập tệp. Kỹ năng điện thoại không đi theo bản chia sẻ; máy này phải học lại",
   "pluginsReadme": "README",
   "pluginsReadmeChoose": "Chọn ngôn ngữ README",
-  "pluginsReadmeLanguage": "Hiện README bằng {language}",
   "pluginsReadmeOriginal": "Bản gốc"
 }

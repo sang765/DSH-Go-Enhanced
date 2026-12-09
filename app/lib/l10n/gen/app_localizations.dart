@@ -33529,12 +33529,29 @@ abstract class L10n {
   /// **'安装'**
   String get pluginsAddInstall;
 
+  /// No description provided for @pluginsReadme.
+  ///
+  /// In zh, this message translates to:
+  /// **'README'**
+  String get pluginsReadme;
+
+  /// No description provided for @pluginsReadmeChoose.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择 README 语言'**
+  String get pluginsReadmeChoose;
+
+  /// No description provided for @pluginsReadmeOriginal.
+  ///
+  /// In zh, this message translates to:
+  /// **'原文'**
+  String get pluginsReadmeOriginal;
+
   /// No description provided for @plugslotsSurfaceComposerTools.
   ///
   /// In zh, this message translates to:
   /// **'加号面板'**
   String get plugslotsSurfaceComposerTools;
-
   /// No description provided for @plugslotsSurfaceSessionActions.
   ///
   /// In zh, this message translates to:

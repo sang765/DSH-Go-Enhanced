@@ -19044,6 +19044,15 @@ class L10nVi extends L10n {
   String get pluginsAddInstall => 'Cài đặt';
 
   @override
+  String get pluginsReadme => 'README';
+
+  @override
+  String get pluginsReadmeChoose => 'Chọn ngôn ngữ README';
+
+  @override
+  String get pluginsReadmeOriginal => 'Bản gốc';
+
+  @override
   String get plugslotsSurfaceComposerTools => 'Công cụ bảng dấu cộng';
 
   @override

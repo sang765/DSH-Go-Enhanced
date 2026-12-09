@@ -19079,6 +19079,15 @@ class L10nEn extends L10n {
   String get pluginsAddInstall => 'Install';
 
   @override
+  String get pluginsReadme => 'README';
+
+  @override
+  String get pluginsReadmeChoose => 'Choose the README language';
+
+  @override
+  String get pluginsReadmeOriginal => 'Original';
+
+  @override
   String get plugslotsSurfaceComposerTools => 'Plus panel tools';
 
   @override

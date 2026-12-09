@@ -5571,7 +5571,6 @@
   "pluginsAddInstall": "Install",
   "pluginsReadme": "README",
   "pluginsReadmeChoose": "Choose the README language",
-  "pluginsReadmeLanguage": "Show the README in {language}",
   "pluginsReadmeOriginal": "Original",
   "plugslotsSurfaceComposerTools": "Plus panel tools",
   "plugslotsSurfaceSessionActions": "Chat actions",

@@ -18144,6 +18144,15 @@ class L10nZh extends L10n {
   String get pluginsAddInstall => '安装';
 
   @override
+  String get pluginsReadme => 'README';
+
+  @override
+  String get pluginsReadmeChoose => '选择 README 语言';
+
+  @override
+  String get pluginsReadmeOriginal => '原文';
+
+  @override
   String get plugslotsSurfaceComposerTools => '加号面板';
 
   @override
