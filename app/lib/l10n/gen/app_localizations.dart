@@ -33552,6 +33552,7 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'加号面板'**
   String get plugslotsSurfaceComposerTools;
+
   /// No description provided for @plugslotsSurfaceSessionActions.
   ///
   /// In zh, this message translates to:
