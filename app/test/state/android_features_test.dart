@@ -84,6 +84,9 @@ const _rows = {
   'pet-overlay-framing',
   'auto-safe',
   'engine-import',
+  'saf-workspace-share',
+  'saf-root-maintenance',
+  'saf-open-documents-ui',
   'feel-sounds',
   'feel-launch-sound',
 };
