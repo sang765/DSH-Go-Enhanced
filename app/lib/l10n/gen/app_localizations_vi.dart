@@ -22213,13 +22213,14 @@ class L10nVi extends L10n {
 
   @override
   String get searchKwWorkspaceShare =>
-      'chia sẻ thư mục làm việc,saf,DocumentsProvider,thư mục,truy cập bên ngoài,mt manager';
+      'chia sẻ thư mục làm việc,chia sẻ workspace,workspace sharing,saf,DocumentsProvider,thư mục,folder,mt manager,truy cập ngoài,external access';
 
   @override
-  String get searchKwRootMaintenance => 'bảo trì rootfs,khởi động bị khoá,sửa thư viện hệ thống,saf';
+  String get searchKwRootMaintenance =>
+      'bảo trì rootfs,rootfs maintenance,chế độ bảo trì,maintenance mode,sửa chữa,repair,khởi động bị khoá,lock startup,saf';
 
   @override
-  String get searchKwOpenDocumentsUi => 'mở bằng trình quản lý tệp,tài liệu,saf,mtp,usb';
+  String get searchKwOpenDocumentsUi => 'mở bằng trình quản lý tệp,open in file manager,tài liệu,documents,saf,mtp,usb';
 
   @override
   String get searchKwAddProvider =>
