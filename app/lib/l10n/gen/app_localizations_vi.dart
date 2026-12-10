@@ -22759,7 +22759,8 @@ class L10nVi extends L10n {
   String get shellRuntimeExtractFailed => 'Không giải nén được tệp';
 
   @override
-  String get shellRuntimeUpgradeBlocked => 'Runtime mới không khớp với hệ Linux đang cài. Dựng lại sẽ thay hệ đó nhưng vẫn giữ trò chuyện, workspace, plugin, cài đặt và skill của anh.';
+  String get shellRuntimeUpgradeBlocked =>
+      'Runtime mới không khớp với hệ Linux đang cài. Dựng lại sẽ thay hệ đó nhưng vẫn giữ trò chuyện, workspace, plugin, cài đặt và skill của anh.';
 
   @override
   String get shellRuntimeRebuild => 'Dựng lại và giữ dữ liệu';

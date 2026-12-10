@@ -16,3 +16,11 @@ test/share/share_card_golden_test.dart
 test/terminal/terminal_geometry_test.dart
 test/terminal/terminal_golden_test.dart
 test/terminal/terminal_page_test.dart
+test/chat/slash_hint_visibility_test.dart
+test/chat/slash_palette_dismiss_test.dart
+test/chat/slash_pick_intent_test.dart
+test/chat/stop_screen_reconnect_test.dart
+test/chat/stream_motion_test.dart
+test/chat/text_scale_test.dart
+test/chat/tool_image_preview_test.dart
+test/engine/engine_screen_actions_test.dart
