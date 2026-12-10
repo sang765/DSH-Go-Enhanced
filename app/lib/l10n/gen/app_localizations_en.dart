@@ -22750,6 +22750,13 @@ class L10nEn extends L10n {
   String get shellRuntimeRebuild => 'Rebuild and keep my data';
 
   @override
+  String get shellRuntimeRebuildTitle => 'Rebuild the runtime?';
+
+  @override
+  String get shellRuntimeRebuildBody =>
+      'This deletes the installed Linux system and installs this build’s own.\n\nKept: chats, workspaces, plugins, settings, interface settings and skills.\nLost: system packages you installed yourself (apt, pip into the system).\n\nYour files elsewhere in the workspace stay where they are.';
+
+  @override
   String get shellInstallLogs => 'Installation logs';
 
   @override

@@ -9,6 +9,7 @@ import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
 import '../../state/android_features.dart';
 import '../../state/notify_state.dart';
+import '../common/app_dialog.dart';
 import '../common/app_sheet.dart';
 import '../common/progress_halo.dart';
 import '../engine/diagnostics_export_card.dart';
@@ -124,16 +125,40 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
   /// the chats, workspaces, plugins, settings and skills the user owns.
   Future<void> _rebuildKeepingUserData() async {
     if (_rebuilding) return;
+    final l10n = context.l10n;
+    final confirmed = await showAppDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l10n.shellRuntimeRebuildTitle),
+        content: Text(l10n.shellRuntimeRebuildBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: DshColors.of(dialog).danger,
+              foregroundColor: DshColors.of(dialog).onDanger,
+            ),
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(l10n.shellRuntimeRebuild),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
     setState(() => _rebuilding = true);
     try {
       await ref.read(localRuntimeProvider.notifier).resetKeeping(ResetKeep.userData);
       if (!mounted) return;
       _install();
     } catch (_) {
-      // A reset that failed or whose outcome is unknown leaves the status to the
-      // native side; the button comes back so the person can try again.
+      // A failed or indeterminate reset leaves the phase to the native side.
       if (mounted) setState(() => _rebuilding = false);
+      return;
     }
+    // The install now owns the screen (the view turns into `installing`), so the
+    // buttons no longer need to stay disabled; a later failure of that install
+    // must be able to offer Retry again.
+    if (mounted) setState(() => _rebuilding = false);
   }
 
   _SetupView _viewFor(LocalRuntimeState state, {required bool launchFailed}) {
