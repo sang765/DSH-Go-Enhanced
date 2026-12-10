@@ -21628,6 +21628,19 @@ class L10nZh extends L10n {
   String get shellRuntimeExtractFailed => '解压时出错';
 
   @override
+  String get shellRuntimeUpgradeBlocked => '新运行环境与已安装的 Linux 系统不匹配。重建会替换该系统，但保留你的对话、工作区、插件、设置和技能。';
+
+  @override
+  String get shellRuntimeRebuild => '重建并保留数据';
+
+  @override
+  String get shellRuntimeRebuildTitle => '重建运行环境？';
+
+  @override
+  String get shellRuntimeRebuildBody =>
+      '会删除已安装的 Linux 系统，换成这个版本自带的。\n\n保留：对话、工作区、插件、设置、界面配置和技能。\n丢失：你自己安装的系统软件包（apt、pip 装进系统的）。\n\n工作区里其他位置的你的文件不受影响。';
+
+  @override
   String get shellInstallLogs => '安装日志';
 
   @override

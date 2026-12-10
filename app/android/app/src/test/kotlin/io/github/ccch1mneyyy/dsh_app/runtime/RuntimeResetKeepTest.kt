@@ -23,6 +23,7 @@ class RuntimeResetKeepTest {
 
     private val ui = ResetKeep.UI_AND_SKILLS.paths
     private val plugins = ResetKeep.PLUGINS_AND_SETTINGS.paths
+    private val chats = ResetKeep.CHATS_AND_WORKSPACES.paths
 
     private fun write(root: File, vararg paths: String) {
         for (path in paths) File(root, path).apply { parentFile!!.mkdirs() }.writeText(path.substringAfterLast('/'))
@@ -300,6 +301,17 @@ class RuntimeResetKeepTest {
         for (gone in ResetKeep.ALL) assertFalse(gone, File(base, "rootfs/$gone").exists())
     }
 
+    @Test fun keepingChatsSurvivesAWholeSystemRebuild() {
+        installed()
+        retireRuntime(base, retired, keep, chats)
+        install()
+        assertSettled()
+        assertEquals("s1.jsonl", text("root/.dsh/sessions/s1.jsonl"))
+        // The system beneath it is this build's, and the other kinds were not kept.
+        for (gone in ui + plugins) assertNull(gone, text(gone))
+        assertNull("root/.dsh/.credentials.yaml", text("root/.dsh/.credentials.yaml"))
+    }
+
     @Test fun keptCopiesReplaceFreshOnes() {
         installed()
         retireRuntime(base, retired, keep, ui)
@@ -509,7 +521,11 @@ class RuntimeResetKeepTest {
 
     @Test fun wireNames() {
         assertEquals(setOf(ResetKeep.UI_AND_SKILLS), ResetKeep.fromWire(listOf("uiAndSkills", "bogus")))
-        assertEquals(ResetKeep.entries.toSet(), ResetKeep.fromWire(listOf("pluginsAndSettings", "uiAndSkills")))
+        assertEquals(ResetKeep.entries.toSet(), ResetKeep.fromWire(ResetKeep.ALL_WIRE))
+        assertEquals(
+            setOf(ResetKeep.UI_AND_SKILLS, ResetKeep.PLUGINS_AND_SETTINGS, ResetKeep.CHATS_AND_WORKSPACES),
+            ResetKeep.fromWire(listOf("chatsAndWorkspaces", "pluginsAndSettings", "uiAndSkills")),
+        )
         assertTrue(ResetKeep.fromWire(emptyList()).isEmpty())
         // No kept path lies inside another (a restore moves each one on its own).
         for (a in ResetKeep.ALL) for (b in ResetKeep.ALL) if (a != b) assertFalse("$a in $b", a.startsWith("$b/"))

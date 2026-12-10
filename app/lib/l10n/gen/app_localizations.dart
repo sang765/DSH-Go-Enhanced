@@ -39847,6 +39847,30 @@ abstract class L10n {
   /// **'解压时出错'**
   String get shellRuntimeExtractFailed;
 
+  /// No description provided for @shellRuntimeUpgradeBlocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'新运行环境与已安装的 Linux 系统不匹配。重建会替换该系统，但保留你的对话、工作区、插件、设置和技能。'**
+  String get shellRuntimeUpgradeBlocked;
+
+  /// No description provided for @shellRuntimeRebuild.
+  ///
+  /// In zh, this message translates to:
+  /// **'重建并保留数据'**
+  String get shellRuntimeRebuild;
+
+  /// No description provided for @shellRuntimeRebuildTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'重建运行环境？'**
+  String get shellRuntimeRebuildTitle;
+
+  /// No description provided for @shellRuntimeRebuildBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'会删除已安装的 Linux 系统，换成这个版本自带的。\n\n保留：对话、工作区、插件、设置、界面配置和技能。\n丢失：你自己安装的系统软件包（apt、pip 装进系统的）。\n\n工作区里其他位置的你的文件不受影响。'**
+  String get shellRuntimeRebuildBody;
+
   /// No description provided for @shellInstallLogs.
   ///
   /// In zh, this message translates to:

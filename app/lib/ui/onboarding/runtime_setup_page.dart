@@ -9,6 +9,7 @@ import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
 import '../../state/android_features.dart';
 import '../../state/notify_state.dart';
+import '../common/app_dialog.dart';
 import '../common/app_sheet.dart';
 import '../common/progress_halo.dart';
 import '../engine/diagnostics_export_card.dart';
@@ -86,6 +87,16 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
   /// The person picked 「本机」 (or nothing was asked): leaves the choice.
   bool _installRequested = false;
 
+  /// A reset that keeps everything the user wrote is in flight.
+  bool _rebuilding = false;
+
+  /// The upgrade stopped because the new engine may not match the installed
+  /// Linux system. Rebuilding under it is the way out: the runtime goes, the
+  /// user's own data is carried across.
+  bool _upgradeBlocked(LocalRuntimeState state) =>
+      state.status.phase == RuntimePhase.error &&
+      (state.status.error?.contains('runtime_upgrade_blocked:base') ?? false);
+
   /// Asks where DSH runs before installing.
   bool get _asks => widget.choose && widget.onRemote != null;
 
@@ -108,6 +119,46 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
     // Sample the time left from the start.
     ref.read(installEtaProvider);
     unawaited(ref.read(runtimeInstallProvider.notifier).install(dropKept: dropKept));
+  }
+
+  /// 「重建运行环境」: deletes the Linux system and installs this build's, keeping
+  /// the chats, workspaces, plugins, settings and skills the user owns.
+  Future<void> _rebuildKeepingUserData() async {
+    if (_rebuilding) return;
+    final l10n = context.l10n;
+    final confirmed = await showAppDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l10n.shellRuntimeRebuildTitle),
+        content: Text(l10n.shellRuntimeRebuildBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: DshColors.of(dialog).danger,
+              foregroundColor: DshColors.of(dialog).onDanger,
+            ),
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(l10n.shellRuntimeRebuild),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    setState(() => _rebuilding = true);
+    try {
+      await ref.read(localRuntimeProvider.notifier).resetKeeping(ResetKeep.userData);
+      if (!mounted) return;
+      _install();
+    } catch (_) {
+      // A failed or indeterminate reset leaves the phase to the native side.
+      if (mounted) setState(() => _rebuilding = false);
+      return;
+    }
+    // The install now owns the screen (the view turns into `installing`), so the
+    // buttons no longer need to stay disabled; a later failure of that install
+    // must be able to offer Retry again.
+    if (mounted) setState(() => _rebuilding = false);
   }
 
   _SetupView _viewFor(LocalRuntimeState state, {required bool launchFailed}) {
@@ -274,6 +325,22 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
         ),
         const Spacer(flex: 2),
         if (view == _SetupView.failed) ...[
+          if (_upgradeBlocked(state)) ...[
+            Text(
+              l10n.shellRuntimeUpgradeBlocked,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary),
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: _rebuilding ? null : () => unawaited(_rebuildKeepingUserData()),
+                child: Text(l10n.shellRuntimeRebuild),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
           Row(
             children: [
               Expanded(
@@ -284,7 +351,10 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: FilledButton(onPressed: () => _install(), child: Text(l10n.commonRetry)),
+                child: FilledButton(
+                  onPressed: _rebuilding ? null : () => _install(),
+                  child: Text(l10n.commonRetry),
+                ),
               ),
             ],
           ),

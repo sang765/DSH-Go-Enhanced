@@ -563,7 +563,11 @@ class BackgroundSettingsInfo {
 /// What 「重置运行环境」 keeps of the old /root (Kotlin `ResetKeep`); the next
 /// install puts it back.
 class ResetKeep {
-  const ResetKeep({this.uiAndSkills = false, this.pluginsAndSettings = false});
+  const ResetKeep({
+    this.uiAndSkills = false,
+    this.pluginsAndSettings = false,
+    this.chatsAndWorkspaces = false,
+  });
 
   /// `$DSH_HOME/dsh-go` (ui.json) and the user's skills.
   final bool uiAndSkills;
@@ -571,22 +575,40 @@ class ResetKeep {
   /// Installed plugins with their settings, `cordis.patch.yml` and `.env`.
   final bool pluginsAndSettings;
 
+  /// The session store, attached files and the workspace registry they open in.
+  final bool chatsAndWorkspaces;
+
   /// The reset dialog's starting choice.
   static const suggested = ResetKeep(uiAndSkills: true);
 
-  List<String> get wire => [if (uiAndSkills) 'uiAndSkills', if (pluginsAndSettings) 'pluginsAndSettings'];
+  /// Everything the user put in; what an upgrade that rebuilds the system keeps.
+  static const userData = ResetKeep(
+    uiAndSkills: true,
+    pluginsAndSettings: true,
+    chatsAndWorkspaces: true,
+  );
 
-  ResetKeep copyWith({bool? uiAndSkills, bool? pluginsAndSettings}) => ResetKeep(
+  List<String> get wire => [
+    if (uiAndSkills) 'uiAndSkills',
+    if (pluginsAndSettings) 'pluginsAndSettings',
+    if (chatsAndWorkspaces) 'chatsAndWorkspaces',
+  ];
+
+  ResetKeep copyWith({bool? uiAndSkills, bool? pluginsAndSettings, bool? chatsAndWorkspaces}) => ResetKeep(
     uiAndSkills: uiAndSkills ?? this.uiAndSkills,
     pluginsAndSettings: pluginsAndSettings ?? this.pluginsAndSettings,
+    chatsAndWorkspaces: chatsAndWorkspaces ?? this.chatsAndWorkspaces,
   );
 
   @override
   bool operator ==(Object other) =>
-      other is ResetKeep && other.uiAndSkills == uiAndSkills && other.pluginsAndSettings == pluginsAndSettings;
+      other is ResetKeep &&
+      other.uiAndSkills == uiAndSkills &&
+      other.pluginsAndSettings == pluginsAndSettings &&
+      other.chatsAndWorkspaces == chatsAndWorkspaces;
 
   @override
-  int get hashCode => Object.hash(uiAndSkills, pluginsAndSettings);
+  int get hashCode => Object.hash(uiAndSkills, pluginsAndSettings, chatsAndWorkspaces);
 
   @override
   String toString() => 'ResetKeep(${wire.join(', ')})';
