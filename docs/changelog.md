@@ -2,6 +2,23 @@
 
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 1.7.0-sub.8 · 2026-12-10
+
+### 中文
+
+- **新增：引擎升级被拦下时，可以在保留自己数据的前提下重建运行环境。** 新引擎和已装的 Linux 系统对不上时，升级会停住，重试仍然是同一个结果，唯一的路是重置——而重置会连对话一起删掉。现在这种情况下，安装失败页会多一个「重建并保留数据」按钮：删掉旧的 Linux 系统，装上这个版本自带的，对话、工作区、插件、设置、界面配置和技能都跟过来。你自己 `apt` / `pip` 装进系统的软件包会丢，按钮按下前有确认框写清楚这两边。
+- **修复：重建后若安装再次失败，按钮不会再卡住。** 之前重建进行中时会把两个按钮都禁用，而重置成功后这个标记没有清掉，于是紧接着的安装一旦失败（空间不足、校验失败），重建和重试都点不动，只能离开页面。现在安装接手屏幕后就清掉这个标记。
+
+### English
+
+- **New: an engine upgrade that is blocked can now rebuild the runtime while keeping your own data.** When the new engine does not match the installed Linux system, the upgrade stops, retrying reaches the same refusal, and the only way out was a reset that took the chats with it. The install-failure screen now offers "Rebuild and keep my data": the old Linux system goes, this build's own takes its place, and your chats, workspaces, plugins, settings, interface settings and skills come across. System packages you installed yourself with `apt` or `pip` are lost, and a confirmation names both sides before anything is deleted.
+- **Fixed: the buttons no longer stick if the install fails right after a rebuild.** Both buttons were disabled while a rebuild ran, but the flag was only cleared when the reset itself failed, so a rebuild whose install then failed (storage, checksum) left Rebuild and Retry dead until the page was left. The flag now clears as soon as the install takes over.
+
+### Tiếng Việt
+
+- **Mới: nâng cấp engine bị chặn giờ có thể dựng lại runtime mà vẫn giữ dữ liệu của anh.** Khi engine mới không khớp với hệ Linux đang cài, quá trình nâng cấp dừng lại, bấm thử lại vẫn ra đúng kết quả đó, và lối duy nhất là đặt lại — mà đặt lại thì mất luôn hội thoại. Màn hình lỗi cài đặt giờ có thêm nút "Dựng lại và giữ dữ liệu": hệ Linux cũ bị xoá, hệ của bản này vào chỗ đó, còn trò chuyện, workspace, plugin, cài đặt, cài đặt giao diện và skill của anh được mang theo. Các gói hệ thống anh tự cài bằng `apt` hoặc `pip` sẽ mất, và có hộp thoại xác nhận ghi rõ cả hai phía trước khi xoá.
+- **Sửa: nút không còn bị kẹt nếu bước cài ngay sau đó thất bại.** Hai nút từng bị vô hiệu trong lúc dựng lại, nhưng cờ chỉ được xoá khi chính bước đặt lại lỗi, nên nếu đặt lại xong mà cài hỏng (hết chỗ, sai checksum) thì Dựng lại lẫn Thử lại đều bấm không được cho tới khi rời trang. Giờ cờ được xoá ngay khi bước cài tiếp quản màn hình.
+
 ## 1.7.0-sub.7 · 2026-12-09
 
 ### 中文
