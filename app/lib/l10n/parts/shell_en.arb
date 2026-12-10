@@ -30,6 +30,8 @@
   "shellRuntimeContinuing": "Continuing shortly",
   "shellRuntimeRestoreFailed": "Couldn’t restore saved content",
   "shellRuntimeExtractFailed": "Couldn’t extract files",
+  "shellRuntimeUpgradeBlocked": "The new runtime doesn’t match the Linux system already installed. Rebuilding replaces that system and keeps your chats, workspaces, plugins, settings and skills.",
+  "shellRuntimeRebuild": "Rebuild and keep my data",
   "shellInstallLogs": "Installation logs",
   "shellRuntimeLocalOnly": "Everything runs on this phone",
   "shellRuntimeContinueWithoutKept": "Continue without restoring",

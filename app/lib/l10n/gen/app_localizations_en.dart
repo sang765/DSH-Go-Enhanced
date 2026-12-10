@@ -22743,6 +22743,12 @@ class L10nEn extends L10n {
   String get shellRuntimeExtractFailed => 'Couldn’t extract files';
 
   @override
+  String get shellRuntimeUpgradeBlocked => 'The new runtime doesn’t match the Linux system already installed. Rebuilding replaces that system and keeps your chats, workspaces, plugins, settings and skills.';
+
+  @override
+  String get shellRuntimeRebuild => 'Rebuild and keep my data';
+
+  @override
   String get shellInstallLogs => 'Installation logs';
 
   @override

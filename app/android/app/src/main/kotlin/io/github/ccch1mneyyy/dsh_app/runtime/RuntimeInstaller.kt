@@ -320,11 +320,24 @@ enum class ResetKeep(val wire: String, val paths: List<String>) {
     UI_AND_SKILLS("uiAndSkills", listOf("root/.dsh/dsh-go", "root/.dsh/skills", "root/.agents/skills")),
 
     /** Installed plugins with their settings, the global settings layer and the home `.env`. */
-    PLUGINS_AND_SETTINGS("pluginsAndSettings", listOf("root/.dsh/profiles", "root/.dsh/cordis.patch.yml", "root/.dsh/.env"));
+    PLUGINS_AND_SETTINGS("pluginsAndSettings", listOf("root/.dsh/profiles", "root/.dsh/cordis.patch.yml", "root/.dsh/.env")),
+
+    /**
+     * The conversations themselves: the session store, the files a message attached and the
+     * workspace registry they open in. The same three entries `dsh-app-plugins export` calls the
+     * rescue copy, so a reset never keeps less than that export does.
+     */
+    CHATS_AND_WORKSPACES("chatsAndWorkspaces", listOf(
+        "root/.dsh/sessions", "root/.dsh/attachments",
+        "root/.dsh/storages/workspace.json", "root/.dsh/storages/workspace",
+    ));
 
     companion object {
         /** Every path a reset can keep; none lies inside another. */
         val ALL: List<String> = entries.flatMap { it.paths }
+
+        /** The wire names of [ALL], for round-trip tests and callers that want everything. */
+        val ALL_WIRE: List<String> = entries.map { it.wire }
 
         fun fromWire(names: Collection<String>): Set<ResetKeep> = entries.filterTo(LinkedHashSet()) { it.wire in names }
     }

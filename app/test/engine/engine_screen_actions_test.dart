@@ -171,6 +171,9 @@ void main() {
     expect(resetDeletes(ResetKeep.suggested), '对话、工作区、插件和设置');
     expect(resetDeletes(const ResetKeep(pluginsAndSettings: true)), '对话、工作区、界面配置和技能');
     expect(resetDeletes(const ResetKeep(uiAndSkills: true, pluginsAndSettings: true)), '对话和工作区');
+    // The upgrade-rescue path keeps chats too; the reset dialog never sets it,
+    // so the label still describes the reset the button performs.
+    expect(resetDeletes(ResetKeep.userData), '对话、工作区、插件和设置');
   });
 
   // The home-import channel exists only on Android; the OS-only gate used to
