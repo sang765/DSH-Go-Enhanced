@@ -4,7 +4,7 @@
 <resources>
     <string name="phone_a11y_label">DSH · Điều khiển điện thoại</string>
     <string name="phone_a11y_description">Chỉ hoạt động khi bạn nhờ DSH làm việc gì đó trên điện thoại: ứng dụng đọc chữ trên màn hình hiện tại (và chụp ảnh màn hình khi cần), rồi chạm, gõ và vuốt theo ý bạn. Nội dung màn hình được gửi tới mô hình DeepSeek mà bạn đã chọn trong DSH. Trong lúc chạy, một thanh ở đầu màn hình cho phép bạn tạm dừng, dừng hẳn hoặc xen ý bất cứ lúc nào; các thao tác như gửi, thanh toán hay xóa sẽ hỏi lại bạn trước. DSH không bao giờ tự điền mật khẩu hay mã xác nhận, không tự thanh toán, cũng không đổi cài đặt hệ thống hoặc quyền.</string>
-    <!-- The control: ball, capsule and card (phone/a11y/OverlayBall.kt, OverlayCapsule.kt); docs/design/phone-overlay.md. -->
+    <!-- The control: ball, capsule and card (phone/a11y/OverlayBall.kt, OverlayCapsule.kt); docs/design/phone-control.md. -->
     <string name="overlay_ball_running">DSH đang dùng điện thoại của bạn. Chạm để mở rộng, giữ để dừng</string>
     <string name="overlay_ball_paused">Đã tạm dừng. Chạm để mở rộng, giữ để dừng</string>
     <string name="overlay_ball_waiting">DSH đang đợi bạn. Chạm để mở rộng</string>
