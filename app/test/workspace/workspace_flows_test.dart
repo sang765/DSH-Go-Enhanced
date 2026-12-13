@@ -14,6 +14,7 @@ import 'package:dsh_app/ui/common/list_page_row.dart';
 import 'package:dsh_app/ui/common/search_capsule.dart';
 import 'package:dsh_app/ui/shell/home_shell.dart';
 import 'package:dsh_app/ui/shell/sessions_drawer.dart';
+import 'package:dsh_app/l10n/l10n.dart' show appL10n;
 import 'package:dsh_app/ui/theme/app_icons.dart';
 import 'package:dsh_app/ui/workspace/directory_picker.dart';
 import 'package:dsh_app/ui/workspace/workspace_switcher.dart';
@@ -136,7 +137,15 @@ void main() {
         await tester.enterText(search, query);
         await tester.pump();
         final rows = tester.widgetList<ListPageRow>(find.byType(ListPageRow));
-        expect(rows.where((row) => row.subtitle != null).map((row) => row.title), expected, reason: query);
+        // The fork's clone-repository action row keeps its hint subtitle while
+        // filtering; it is an action, not a workspace result.
+        expect(
+          rows
+              .where((row) => row.subtitle != null && row.onTap != null && row.title != l10n.remoteWorkspaceClone)
+              .map((row) => row.title),
+          expected,
+          reason: query,
+        );
       }
 
       await check('  pAD  ', ['Launch Pad']);

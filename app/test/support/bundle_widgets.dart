@@ -39,8 +39,9 @@ class _RefusingRequest implements HttpClientRequest {
     final name = invocation.memberName.toString();
     var base = name.startsWith('Symbol("') ? name.substring(8, name.length - 2) : name;
     if (base.endsWith('=')) return null;
-    if (base == 'close') return Future<HttpClientResponse>.value(_RefusingResponse());
-    throw StateError('HTTP requests are refused in widget tests');
+    if (base == 'close' || base == 'done') return Future<HttpClientResponse>.value(_RefusingResponse());
+    if (base == 'abort') return Future<void>.value();
+    return null;
   }
 }
 
