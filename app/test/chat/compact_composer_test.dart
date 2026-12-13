@@ -185,15 +185,6 @@ void main() {
     final field = find.byType(TextField);
     await tester.showKeyboard(field);
     await pumpFrames(tester);
-    // TEMP diagnostic for the merge branch: trace every shortening of the
-    // controller around the fold.
-    tester.widget<TextField>(field).controller!.addListener(() {
-      final value = tester.widget<TextField>(field).controller!.text;
-      if (value.startsWith('first') && value.length < 12) {
-        // ignore: avoid_print
-        print('DIAG controller=<$value> len=${value.length}\n${StackTrace.current}');
-      }
-    });
     await tester.longPress(find.byType(AttachButton));
     await pumpFrames(tester);
     expect(find.byIcon(AppIcons.send), findsNothing);
