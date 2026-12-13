@@ -12,13 +12,18 @@ void bundledWidgets(String path, void Function() body) => bundled(path, body, fr
 
 HttpOverrides? _http;
 
-class _PassThroughHttp extends HttpOverrides {}
+class _RefusingClient implements HttpClient {
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw StateError('HTTP requests are refused in widget tests');
+}
 
 void _freshBinding() {
   final binding = TestWidgetsFlutterBinding.ensureInitialized();
-  // A file that cleared the overrides leaves `current` null for the rest of
-  // the bundle; wrap whatever is there, or the default behavior itself.
-  HttpOverrides.global = _http ??= _WidgetTestHttp(HttpOverrides.current ?? _PassThroughHttp());
+  // Whatever a file left on the global override (a file may clear it too),
+  // widget tests never dial out: every request through the global override
+  // fails at once, so a bundle cannot hang on real sockets.
+  HttpOverrides.global = _http ??= _WidgetTestHttp(HttpOverrides.current);
   binding.platformDispatcher.clearAllTestValues();
   for (final view in binding.platformDispatcher.views) {
     view.reset();
@@ -33,12 +38,13 @@ void _freshBinding() {
 /// tests before then reached their local servers. Here the binding is already
 /// there, so the 400s are kept to widget tests.
 class _WidgetTestHttp extends HttpOverrides {
-  _WidgetTestHttp(this.refusing);
+  _WidgetTestHttp(this.previous);
 
-  final HttpOverrides refusing;
+  final HttpOverrides? previous;
 
   @override
-  HttpClient createHttpClient(SecurityContext? context) => TestWidgetsFlutterBinding.instance.inTest
-      ? refusing.createHttpClient(context)
-      : super.createHttpClient(context);
+  HttpClient createHttpClient(SecurityContext? context) =>
+      TestWidgetsFlutterBinding.instance.inTest
+          ? _RefusingClient()
+          : previous?.createHttpClient(context) ?? super.createHttpClient(context);
 }
