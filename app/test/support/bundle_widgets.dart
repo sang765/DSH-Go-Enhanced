@@ -1,6 +1,7 @@
 // `bundle.dart` for files that use the widget binding. The binding outlives
 // the file here, so what one file left on it is put back before the next.
 
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
