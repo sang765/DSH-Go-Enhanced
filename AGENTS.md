@@ -1,5 +1,3 @@
-# AGENTS.md
-
 dsh-Go is the mobile app for DeepSeek Harness: a Flutter native UI + a pure Dart client + a patched DSH engine runtime. The Android build runs `dsh web` inside PRoot; the HarmonyOS build shares the same Dart code, with ArkTS as the host (`app/ohos/`), and the engine runs in Node inside the app process (`runtime/ohos/`, see [docs/architecture.md §3B](docs/architecture.md)). Before making changes, read [CONTRIBUTING.md](CONTRIBUTING.md) (contribution and verification contract) and [docs/architecture.md](docs/architecture.md).
 
 ## Repository layout
@@ -145,6 +143,7 @@ More defense is not better. The test is one question: **will the thing this bran
 
 - Code review: follow `.agents/skills/review` (evidence first; only substantive problems introduced by this change).
 - Bug reports: `.agents/skills/bug`; security audit: `.agents/skills/vuln-check`; broad audit: `.agents/skills/audit`.
+- Flutter motion: `.agents/skills/flutter-motion` (design, implement and review animations and micro-interactions).
 
 ## Editing this file
 

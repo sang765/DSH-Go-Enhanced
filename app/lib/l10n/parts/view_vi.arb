@@ -40,7 +40,6 @@
   "viewBalanceCheckFailed": "Hiện không thể kiểm tra số dư",
   "viewBalanceNoAlert": "Tắt",
   "viewBalanceBannerHidden": "Đã ẩn cảnh báo số dư cho tới lần mở sau",
-
   "viewBalanceTurnOff": "Tắt",
   "viewBalanceBelow": "Dưới {value}",
   "viewBalanceAlert": "Cảnh báo số dư thấp",
@@ -181,7 +180,6 @@
   "viewTipQueuedRecall": "Tin nhắn đang chờ có thể kéo lại vào ô soạn để sửa",
   "viewTipKeyboard": "Với bàn phím: Ctrl+Enter để gửi, nhấn Esc hai lần để dừng",
   "viewTipShareIn": "Chia sẻ văn bản hoặc hình ảnh từ ứng dụng khác sang DSH Go Enhanced để mở cuộc trò chuyện mới.",
-
   "viewTipShareSelect": "Khi chia sẻ cuộc trò chuyện, nhấn giữ và trượt để chọn nhiều tin nhắn cùng lúc",
   "viewTipChartDrag": "Kéo ngang qua biểu đồ trong một phản hồi để đọc từng điểm",
   "viewTipCopyPath": "Nhấn giữ một tệp trong thẻ thay đổi để sao chép đường dẫn",
@@ -255,7 +253,6 @@
   "viewContinuePrompt": "Tiếp tục cuộc trò chuyện được đính kèm ở đây:",
   "viewContinueRange": "Lượt {first}–{second} trên tổng {third, plural, =1{1 lượt} other{{third} lượt}}",
   "viewContinueHeader": "> Cuộc trò chuyện DSH Go Enhanced được chia sẻ · {value}\n",
-
   "viewContinueUser": "\n## Người dùng\n\n",
   "viewImageCount": "{count, plural, =1{1 hình ảnh} other{{count} hình ảnh}}",
   "viewContinueAttachments": "\n(Tệp đính kèm: {value})\n",
@@ -272,12 +269,10 @@
   "viewShareOpenFailed": "Không thể mở bảng chia sẻ",
   "viewShareLinkFailed": "Không thể tạo liên kết. Hãy thử lại sau.",
   "viewShareLinkText": "“{first}” · Cuộc trò chuyện DSH Go Enhanced\n{second}",
-
   "viewShareEmpty": "Cuộc trò chuyện này chưa có nội dung",
   "viewShareMessageCount": "{count, plural, =1{1 tin nhắn} other{{count} tin nhắn}}",
   "viewShareToolCount": "{count, plural, =1{1 lần gọi công cụ} other{{count} lần gọi công cụ}}",
   "viewShareFileHint": "Phát lại và tiếp tục trong DSH Go Enhanced",
-
   "viewShareWebHint": "Mở trong mọi trình duyệt, ngay cả khi không có mạng",
   "viewShareMarkdownHint": "Văn bản thuần, đọc được ở mọi nơi",
   "viewShareLinkHint": "Mã hóa đầu cuối. Máy chủ không thể thấy nội dung của bạn.",
@@ -410,5 +405,21 @@
   "viewZipEncrypted": "Đã mã hóa",
   "viewAudioBack": "Lùi 15 giây",
   "viewAudioForward": "Tiến 15 giây",
-  "viewPlaybackSpeed": "Tốc độ phát"
+  "viewPlaybackSpeed": "Tốc độ phát",
+  "viewUiPlotRange": "Viết phạm vi dạng [min, max]",
+  "viewUiPlotEmpty": "Không có hàm, điểm hay đánh dấu nào để vẽ",
+  "viewUiQuizAnswer": "answer phải trỏ tới một lựa chọn: chỉ số tính từ 0, hoặc nguyên văn nội dung lựa chọn",
+  "viewUiSummaryPlot": "Đồ thị: {value}",
+  "viewUiSummaryQuiz": "Bài kiểm tra: {value}",
+  "viewUiReplyForm": "Gửi: {value}",
+  "viewUiSubmitted": "Đã gửi",
+  "viewUiSubmittedValue": "Đã gửi: {value}",
+  "viewUiSubmitAfterEnd": "Gửi được sau khi câu trả lời kết thúc",
+  "viewUiQuizCorrect": "Chính xác!",
+  "viewUiQuizWrong": "Chưa đúng đâu",
+  "viewUiQuizAnswerIs": "Đáp án: {value}",
+  "viewUiQuizCheck": "Kiểm tra",
+  "viewUiQuizRetry": "Thử lại",
+  "viewUiQuizPickAll": "Chọn tất cả đáp án đúng",
+  "viewChartArea": "Biểu đồ vùng"
 }

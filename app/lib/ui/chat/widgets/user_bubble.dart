@@ -73,6 +73,8 @@ class UserBubble extends StatefulWidget {
     this.pendingActions = const [],
     this.onEdit,
     this.onQuote,
+    this.onTap,
+    this.stamp,
   });
 
   final String text;
@@ -94,6 +96,12 @@ class UserBubble extends StatefulWidget {
 
   /// "引用" in the long-press menu (and in 选择文字); null leaves it out.
   final ValueChanged<String>? onQuote;
+
+  /// A tap on the bubble (its text or its padding); the list opens [stamp].
+  final VoidCallback? onTap;
+
+  /// The line under the bubble that a tap opens (when it was sent).
+  final Widget? stamp;
 
   @override
   State<UserBubble> createState() => _UserBubbleState();
@@ -220,18 +228,26 @@ class _UserBubbleState extends State<UserBubble> {
       container: true,
       header: true,
       onLongPress: () => _menu(context),
-      child: DecoratedBox(
-        decoration: bubbleDecoration,
-        child: Padding(
-          padding: themeStyle.pack == null
-              ? const EdgeInsets.symmetric(horizontal: 16, vertical: 8)
-              : EdgeInsets.symmetric(horizontal: themeStyle.shapes.bubblePadH, vertical: themeStyle.shapes.bubblePadV),
-          child: MessageSelection(
-            text: _shown,
-            onQuote: widget.onQuote,
-            onEdit: widget.onEdit,
-            onMore: () => _menu(context),
-            child: content,
+      // The padding's taps; the text's come through MessageSelection.
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: DecoratedBox(
+          decoration: bubbleDecoration,
+          child: Padding(
+            padding: themeStyle.pack == null
+                ? const EdgeInsets.symmetric(horizontal: 16, vertical: 8)
+                : EdgeInsets.symmetric(
+                    horizontal: themeStyle.shapes.bubblePadH,
+                    vertical: themeStyle.shapes.bubblePadV,
+                  ),
+            child: MessageSelection(
+              text: _shown,
+              onQuote: widget.onQuote,
+              onEdit: widget.onEdit,
+              onMore: () => _menu(context),
+              onTap: widget.onTap,
+              child: content,
+            ),
           ),
         ),
       ),
@@ -287,6 +303,7 @@ class _UserBubbleState extends State<UserBubble> {
                     child: GenerateParamsLine(header: header),
                   ),
                 ),
+              ?widget.stamp,
               _PendingSlot(label: widget.pendingLabel, icon: widget.pendingIcon, actions: widget.pendingActions),
             ],
           ),

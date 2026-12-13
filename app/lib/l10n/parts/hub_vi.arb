@@ -41,7 +41,6 @@
   "hubSettingsStorageTitle": "Cho AI truy cập tệp trên điện thoại?",
   "hubSettingsStorageAllow": "Cho phép truy cập",
   "hubSettingsStorageDenied": "Chưa được cấp quyền truy cập bộ nhớ. Hãy bật “All files access” cho DSH Go Enhanced trong cài đặt hệ thống, rồi thử lại.",
-
   "hubSettingsRestartRequired": "Có hiệu lực sau khi khởi động lại engine",
   "hubSettingsRestartNow": "Khởi động lại ngay",
   "hubSettingsInterface": "Giao diện",
@@ -188,7 +187,6 @@
   "hubAboutQuoteNotAssistant": "Tớ không phải trợ lý ảo. Tớ là cá... à, là bạn. Hehe.",
   "hubAboutQuoteThreeAm": "Câu này tớ đặt lúc 3h sáng. Đừng hỏi tại sao.",
   "hubAboutQuoteAskMe": "Đừng search Google nữa, hỏi tớ trước. Tớ biết hết... đại loại thế.",
-
   "hubAboutAuthor": "Tác giả gốc của DSH Go",
   "hubAboutWebsite": "Trang web cá nhân",
   "hubAboutBilibili": "Trang cá nhân Bilibili",
@@ -325,5 +323,18 @@
   "whaleIslandPosterSaveFailed": "Chưa lưu được — thử chia sẻ qua hệ thống xem sao",
   "whaleIslandPosterSubtitle": "1 trong 829.440 mô hình độc nhất · Bản đánh số",
   "whaleIslandPosterUnlitHint": "Bản xem thử · Gửi Star trên GitHub để khắc số của bạn",
-  "whaleIslandGithubIdTag": "ID #{id}"
+  "whaleIslandGithubIdTag": "ID #{id}",
+  "hubSessionShowInChat": "Xem trong trò chuyện",
+  "hubSessionShowSteps": "Xem các bước",
+  "easterEggBadgeWorkshopTitle": "Nhà sáng tạo Workshop",
+  "easterEggBadgeWorkshopDesc": "Tác phẩm workshop của anh đã được đăng tải, chia sẻ cho nhiều thuyền trưởng hơn rồi",
+  "easterEggBadgeWorkshopHint": "Gợi ý: Xuất bản một tác phẩm được duyệt trên workshop để thắp sáng dấu ấn nhà sáng tạo",
+  "whaleIslandCardUnnumbered": "Đảo Cá Voi · Chưa đánh số",
+  "whaleIslandCardPalette": "Bảng màu thẻ",
+  "whaleIslandCardVerseCreamStudio": "Ánh nắng chiều rơi lên tấm toan,\nkhông có gì phải vội cả.",
+  "whaleIslandCardVerseMidnightGalaxy": "Đêm đã rất khuya,\nngôi sao và ngọn đèn vẫn còn thức.",
+  "whaleIslandCardVerseForestLetter": "Lá thư mới viết được một nửa,\ncây ngoài cửa sổ lại thêm xanh.",
+  "whaleIslandCardVerseSunsetAmber": "Khi mặt trời xuống núi,\ncăn nhà lại sáng đèn lên.",
+  "whaleIslandCardVerseDeepseaCabin": "Ngoài khoang là biển sâu thẳm,\ntrong khoang là ngọn đèn thật ấm.",
+  "whaleIslandCardVerseSakuraLoft": "Trà nguội được một nửa,\nhoa vẫn còn rơi."
 }

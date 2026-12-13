@@ -1,0 +1,23 @@
+{
+  "@@locale": "vi",
+  "viewUiTimerStart": "Bắt đầu",
+  "viewUiTimerPause": "Tạm dừng",
+  "viewUiTimerResume": "Tiếp tục",
+  "viewUiTimerReset": "Đặt lại",
+  "viewUiTimerPaused": "Đã tạm dừng",
+  "viewUiTimerDone": "Hết giờ",
+  "viewUiTimerDays": "{count, plural, =1{ngày} other{ngày}}",
+  "viewUiTimerLeftTitle": "Đếm ngược",
+  "viewUiTimerSinceTitle": "Đã trôi qua",
+  "viewUiTimerLeft": "Còn {days, plural, =1{1 ngày} other{{days} ngày}} {rest} nữa",
+  "viewUiTimerSince": "{days, plural, =1{1 ngày} other{{days} ngày}} {rest} trước",
+  "viewUiTimerUntil": "Đếm ngược cần một thời điểm đọc được (ví dụ 2026-12-31T00:00:00+08:00)",
+  "viewUiTimerSeconds": "Bộ hẹn giờ chạy từ 1 giây đến 1 ngày",
+  "viewUiSummaryTimer": "Bộ hẹn giờ: {value}",
+  "viewUiChecklistFirst": "Chỉ hiện {limit} mục đầu",
+  "viewUiChecklistProgress": "{done}/{total}",
+  "viewUiChecklistAllDone": "Hoàn thành tất cả",
+  "viewUiChecklistClear": "Bỏ chọn tất cả",
+  "viewUiSummaryChecklist": "Danh sách việc: {value}",
+  "viewUiSummaryApp": "[Ứng dụng mini] {value}"
+}

@@ -42,7 +42,6 @@
   "workshopNoDescription": "Tác giả không viết mô tả.",
   "workshopSource": "Nguồn",
   "workshopMinApp": "Cần DSH Go Enhanced {version} trở lên.",
-
   "@workshopMinApp": {
     "placeholders": {
       "version": {
@@ -176,5 +175,33 @@
         "type": "String"
       }
     }
-  }
+  },
+  "workshopKindTheme": "Gói giao diện",
+  "workshopCategoryAll": "Tất cả danh mục",
+  "workshopCategoryAi": "AI",
+  "workshopCategoryGame": "Trò chơi",
+  "workshopCategoryAnimal": "Động vật",
+  "workshopCategoryAnime": "Anime",
+  "workshopCategoryDsh": "DSH",
+  "workshopCategoryFandom": "Fandom",
+  "workshopCategoryMinimal": "Tối giản",
+  "workshopCategoryGlass": "Kính",
+  "workshopCategoryRetro": "Cổ điển",
+  "workshopCategoryOriginal": "Sáng tác gốc",
+  "workshopCategoryOther": "Khác",
+  "workshopResetFilters": "Đặt lại bộ lọc",
+  "workshopStatUpdated": "Đã cập nhật",
+  "workshopInstallDoneTheme": "Cài xong rồi! Vào trang “Giao diện” là đổi được ngay.",
+  "workshopThemePreviewAction": "Xem thử giao diện",
+  "workshopThemePreviewTitle": "Xem thử giao diện",
+  "workshopThemePreviewLoading": "Đang chuẩn bị bản xem thử…",
+  "workshopThemePreviewTabChat": "Trò chuyện",
+  "workshopThemePreviewTabNew": "Trò chuyện mới",
+  "workshopThemePreviewLight": "Sáng",
+  "workshopThemePreviewDark": "Tối",
+  "workshopThemePreviewApplyApp": "Dùng thử trên toàn App",
+  "workshopThemePreviewApplyHint": "Chỉ xem thử trong bộ nhớ, không ghi vào thư viện giao diện; thoát bản xem thử sẽ tự khôi phục giao diện hiện tại của anh.",
+  "workshopThemePreviewStop": "Thoát xem thử",
+  "workshopThemePreviewInstall": "Cài ngay",
+  "workshopThemePreviewActiveBanner": "Đang xem thử trên toàn App, thoát ra sẽ tự khôi phục"
 }
