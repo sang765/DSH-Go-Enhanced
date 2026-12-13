@@ -109,7 +109,7 @@
  }
  /**
  * The level a request that names no effort runs at, when the profile
-@@ -2073,11 +2080,9 @@
+@@ -2073,11 +2080,10 @@
  function impliedReasoningLevel(model) {
  	return getSupportedThinkingLevels(model).find((level) => level === "off");
  }

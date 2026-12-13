@@ -83,8 +83,8 @@
     "companion/dsh-llm-pi-ai.diff": {
       "0.3.0-rc.1": {
         "node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js": {
-          "after": "bcd29044440a292848745420e48ea74a500c26604b477f553e4e2ba370a9727b",
-          "before": "4fe28ab99bdcdfd21d6a3fe2d1a2a6223466f4e294fb164a1c6d0d59d6701ee8"
+          "after": "8c3bd2169be225e43b2faa84d47e7fcd8e51b611acefcb74f5d026b2abcd9cc3",
+          "before": "1e0414b3c2c06b9fd2329cdbe213b0841dc67d659f7de2ea98323fc617d12523"
         }
       }
     },
@@ -1255,7 +1255,7 @@
           "before": "11f8538fff5f93326be9235d8e774858be4e9625aa659aeceb811a008f075cc7"
         },
         "node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js": {
-          "after": "5b2c1dbd7bda9754399b1dc1e10f052459e00ce4ee6f03cd79714879c9b2ed13",
+          "after": "1e0414b3c2c06b9fd2329cdbe213b0841dc67d659f7de2ea98323fc617d12523",
           "before": "74b6c4803fe43fd6cf3f68e02c49f821ac990e596bac07d3cafda48425310da5"
         },
         "node_modules/@deepseek-ai/dsh-llm/lib/index.js": {
@@ -1371,8 +1371,8 @@
     "ohos/dsh-llm-pi-ai.diff": {
       "0.3.0-rc.1": {
         "node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js": {
-          "after": "4c312adad6957a18efbfe29f10d19d907d040bda9660874a5caf668e32ecc8ea",
-          "before": "bcd29044440a292848745420e48ea74a500c26604b477f553e4e2ba370a9727b"
+          "after": "07c527dc20187ad1de097a96f31b89708eb7b4713b9030e343d87f533463b398",
+          "before": "8c3bd2169be225e43b2faa84d47e7fcd8e51b611acefcb74f5d026b2abcd9cc3"
         }
       }
     },
