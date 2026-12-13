@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -12,16 +13,19 @@ class L10nVi extends L10n {
   String get a11yRestoreTitle => 'Tự khôi phục trợ năng';
 
   @override
-  String get searchKwA11yRestore => 'trợ năng,khôi phục,kết nối lại,phục hồi tự động,quyền,ADB,Shizuku,Sui,root';
+  String get searchKwA11yRestore =>
+      'trợ năng,khôi phục,kết nối lại,phục hồi tự động,quyền,ADB,Shizuku,Sui,root';
 
   @override
   String get a11yRestoreNeedsGrant => 'Cần cấp quyền';
 
   @override
-  String get a11yRestoreNotice => 'Sau khi được cấp quyền, trợ năng sẽ được bật lại nếu bị tắt trong Cài đặt hệ thống. Để dừng điều khiển điện thoại, hãy tắt trong DSH Go Enhanced.';
+  String get a11yRestoreNotice =>
+      'Sau khi được cấp quyền, trợ năng sẽ được bật lại nếu bị tắt trong Cài đặt hệ thống. Để dừng điều khiển điện thoại, hãy tắt trong DSH Go Enhanced.';
 
   @override
-  String get a11yRestoreForceStop => 'Sau khi buộc dừng, hãy mở lại DSH Go Enhanced để khôi phục dịch vụ.';
+  String get a11yRestoreForceStop =>
+      'Sau khi buộc dừng, hãy mở lại DSH Go Enhanced để khôi phục dịch vụ.';
 
   @override
   String get a11yRestoreGrant => 'Cấp quyền và bật';
@@ -30,13 +34,15 @@ class L10nVi extends L10n {
   String get a11yRestoreGrantShizuku => 'Cấp với Shizuku';
 
   @override
-  String get a11yRestoreGrantShizukuPermission => 'Cấp quyền cho Shizuku, rồi cấp quyền';
+  String get a11yRestoreGrantShizukuPermission =>
+      'Cấp quyền cho Shizuku, rồi cấp quyền';
 
   @override
   String get a11yRestoreGrantAdb => 'Cấp với ADB trực tiếp';
 
   @override
-  String get a11yRestoreRootNote => 'Dùng kết nối root đã được cấp quyền để chỉ cấp riêng quyền này.';
+  String get a11yRestoreRootNote =>
+      'Dùng kết nối root đã được cấp quyền để chỉ cấp riêng quyền này.';
 
   @override
   String get a11yRestoreSetup => 'Thiết lập Shizuku hoặc gỡ lỗi không dây';
@@ -48,7 +54,8 @@ class L10nVi extends L10n {
   String get a11yRestoreWaitingSui => 'Cho phép yêu cầu trong Sui';
 
   @override
-  String get a11yRestoreComputer => 'Hoặc kết nối với máy tính và chạy một lần:';
+  String get a11yRestoreComputer =>
+      'Hoặc kết nối với máy tính và chạy một lần:';
 
   @override
   String get a11yRestoreCopy => 'Sao chép lệnh';
@@ -90,7 +97,8 @@ class L10nVi extends L10n {
   String get accessFeatureBackground => 'Chạy tiếp trong nền';
 
   @override
-  String get accessFeatureBackgroundNeeds => 'Báo cho bạn khi tác vụ xong; cần thông báo và quyền chạy nền';
+  String get accessFeatureBackgroundNeeds =>
+      'Báo cho bạn khi tác vụ xong; cần thông báo và quyền chạy nền';
 
   @override
   String get accessFeatureVoice => 'Nhập bằng giọng nói';
@@ -110,10 +118,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get accessVoiceMetered => 'Bạn đang dùng dữ liệu di động; lượt tải sẽ dùng dữ liệu này';
+  String get accessVoiceMetered =>
+      'Bạn đang dùng dữ liệu di động; lượt tải sẽ dùng dữ liệu này';
 
   @override
-  String get accessFilesRiskBody => 'AI có thể đọc và chỉnh ảnh, tệp tải về và tài liệu của bạn.';
+  String get accessFilesRiskBody =>
+      'AI có thể đọc và chỉnh ảnh, tệp tải về và tài liệu của bạn.';
 
   @override
   String accessStepCount(int index, int total) {
@@ -159,28 +169,33 @@ class L10nVi extends L10n {
   String get accessStorageTitle => 'Cho phép truy cập tệp';
 
   @override
-  String get accessStorageWhy => 'Cho AI đọc và ghi ảnh, tệp tải về và tài liệu';
+  String get accessStorageWhy =>
+      'Cho AI đọc và ghi ảnh, tệp tải về và tài liệu';
 
   @override
   String get accessNotifyTitle => 'Cho phép thông báo';
 
   @override
-  String get accessNotifyWhy => 'Báo cho bạn khi tác vụ xong hoặc cần bạn xử lý';
+  String get accessNotifyWhy =>
+      'Báo cho bạn khi tác vụ xong hoặc cần bạn xử lý';
 
   @override
   String get accessBatteryTitle => 'Cho phép chạy trong nền';
 
   @override
-  String get accessBatteryWhy => 'Tác vụ vẫn chạy khi bạn chuyển sang ứng dụng khác';
+  String get accessBatteryWhy =>
+      'Tác vụ vẫn chạy khi bạn chuyển sang ứng dụng khác';
 
   @override
-  String get accessVendorBackgroundWhy => 'Tránh hệ thống cắt tác vụ khi chạy nền';
+  String get accessVendorBackgroundWhy =>
+      'Tránh hệ thống cắt tác vụ khi chạy nền';
 
   @override
   String get accessAutostartTitle => 'Cho phép tự khởi động';
 
   @override
-  String get accessAutostartWhy => 'Giúp DSH Go Enhanced chạy lại sau khi hệ thống dọn nó';
+  String get accessAutostartWhy =>
+      'Giúp DSH Go Enhanced chạy lại sau khi hệ thống dọn nó';
 
   @override
   String accessVivoAutostartPath(String app) {
@@ -196,13 +211,15 @@ class L10nVi extends L10n {
   String get accessA11yTitle => 'Bật Trợ năng';
 
   @override
-  String get accessA11yWhy => 'Điều khiển điện thoại đọc màn hình và chạm qua đó';
+  String get accessA11yWhy =>
+      'Điều khiển điện thoại đọc màn hình và chạm qua đó';
 
   @override
   String get accessPopupTitle => 'Cho phép cửa sổ bật lên trong nền';
 
   @override
-  String get accessPopupWhy => 'Đưa bạn quay lại DSH Go Enhanced khi điều khiển điện thoại xong';
+  String get accessPopupWhy =>
+      'Đưa bạn quay lại DSH Go Enhanced khi điều khiển điện thoại xong';
 
   @override
   String accessVivoPopupPath(String app) {
@@ -218,7 +235,8 @@ class L10nVi extends L10n {
   String get accessOverlayTitle => 'Cho phép hiện lên trên ứng dụng khác';
 
   @override
-  String get accessOverlayWhy => 'Cho thú cưng của bạn hiện lên trên ứng dụng khác';
+  String get accessOverlayWhy =>
+      'Cho thú cưng của bạn hiện lên trên ứng dụng khác';
 
   @override
   String get accessOverlayGreyed => 'Công tắc bị mờ?';
@@ -227,16 +245,20 @@ class L10nVi extends L10n {
   String get accessRestrictedTitle => 'Cho phép cài đặt bị hạn chế trước';
 
   @override
-  String get accessRestrictedTap => 'Trong Trợ năng, chạm “DSH Phone Control”; khi hiện “Cài đặt bị hạn chế”, chạm OK';
+  String get accessRestrictedTap =>
+      'Trong Trợ năng, chạm “DSH Phone Control”; khi hiện “Cài đặt bị hạn chế”, chạm OK';
 
   @override
-  String get accessRestrictedMenu => 'Trong Thông tin ứng dụng, chạm ba dấu chấm ở góc trên bên phải rồi chọn “Cho phép cài đặt bị hạn chế”';
+  String get accessRestrictedMenu =>
+      'Trong Thông tin ứng dụng, chạm ba dấu chấm ở góc trên bên phải rồi chọn “Cho phép cài đặt bị hạn chế”';
 
   @override
-  String get accessRestrictedAdvanced => 'Trong Thông tin ứng dụng, mở “Cài đặt nâng cao” rồi bật “Cho phép cài đặt bị hạn chế”';
+  String get accessRestrictedAdvanced =>
+      'Trong Thông tin ứng dụng, mở “Cài đặt nâng cao” rồi bật “Cho phép cài đặt bị hạn chế”';
 
   @override
-  String get accessRestrictedBack => 'Quay lại Trợ năng, bật “DSH Phone Control”';
+  String get accessRestrictedBack =>
+      'Quay lại Trợ năng, bật “DSH Phone Control”';
 
   @override
   String get accessRestrictedHelp => 'Xem cách làm';
@@ -274,7 +296,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get accessSummaryMessage => 'Bật phần còn lại bất cứ lúc nào trong Cài đặt › Chung › Quyền hệ thống';
+  String get accessSummaryMessage =>
+      'Bật phần còn lại bất cứ lúc nào trong Cài đặt › Chung › Quyền hệ thống';
 
   @override
   String get accessFinishFailed => 'Không hoàn tất được thiết lập';
@@ -1269,10 +1292,12 @@ class L10nVi extends L10n {
   String get activityTraceWaiting => 'Chờ bạn';
 
   @override
-  String get activityTraceNoSteps => 'Không có bước nào được tính thời gian trong lượt này';
+  String get activityTraceNoSteps =>
+      'Không có bước nào được tính thời gian trong lượt này';
 
   @override
-  String get activityUsageInputIncludesCache => 'Đầu vào bao gồm cả lần trúng cache';
+  String get activityUsageInputIncludesCache =>
+      'Đầu vào bao gồm cả lần trúng cache';
 
   @override
   String get activityCacheHit => 'Trúng cache';
@@ -1302,13 +1327,15 @@ class L10nVi extends L10n {
   String get activityUsageLastRequest => 'Yêu cầu trước';
 
   @override
-  String get activityUsageBreakdownEstimate => 'Mỗi mục ước tính riêng, tổng có thể lệch chút';
+  String get activityUsageBreakdownEstimate =>
+      'Mỗi mục ước tính riêng, tổng có thể lệch chút';
 
   @override
   String get activityUsageCumulativeInput => 'Tổng đầu vào';
 
   @override
-  String get activityUsageContextFull => 'Ngữ cảnh gần đầy. Gửi /compact để nén';
+  String get activityUsageContextFull =>
+      'Ngữ cảnh gần đầy. Gửi /compact để nén';
 
   @override
   String get activityUsageCompactContext => 'Nén ngữ cảnh';
@@ -1464,7 +1491,11 @@ class L10nVi extends L10n {
   }
 
   @override
-  String activityTraceSpanSemantics(String title, String detail, String duration) {
+  String activityTraceSpanSemantics(
+    String title,
+    String detail,
+    String duration,
+  ) {
     return '$title $detail, thời lượng $duration';
   }
 
@@ -1692,10 +1723,12 @@ class L10nVi extends L10n {
   String get activityQuotaRefresh => 'Làm mới mức sử dụng';
 
   @override
-  String get activityQuotaPermissionDenied => 'Gói đăng ký này không xem được mức sử dụng';
+  String get activityQuotaPermissionDenied =>
+      'Gói đăng ký này không xem được mức sử dụng';
 
   @override
-  String get activityQuotaAuthError => 'Phiên đăng nhập hết hạn hoặc bị từ chối — kiểm tra lại đăng nhập gói đăng ký';
+  String get activityQuotaAuthError =>
+      'Phiên đăng nhập hết hạn hoặc bị từ chối — kiểm tra lại đăng nhập gói đăng ký';
 
   @override
   String get activityQuotaNetworkError => 'Lỗi mạng. Thử lại sau nhé.';
@@ -1707,10 +1740,12 @@ class L10nVi extends L10n {
   String get activityQuotaLoading => 'Đang tải mức sử dụng gói đăng ký…';
 
   @override
-  String get activityQuotaUnavailable => 'Chưa tải được mức sử dụng — thử lại sau nhé';
+  String get activityQuotaUnavailable =>
+      'Chưa tải được mức sử dụng — thử lại sau nhé';
 
   @override
-  String get activityQuotaUnsupported => 'Máy chủ này không hỗ trợ xem mức sử dụng';
+  String get activityQuotaUnsupported =>
+      'Máy chủ này không hỗ trợ xem mức sử dụng';
 
   @override
   String get activityQuotaSignedOut => 'Gói đăng ký đã đăng xuất';
@@ -1753,7 +1788,8 @@ class L10nVi extends L10n {
   String get activityTipHoldSpeed => 'Nhấn giữ thanh này để xem tốc độ ra chữ';
 
   @override
-  String get activityTipSteer => 'Cứ nhắn khi đang chạy để điều hướng trực tiếp';
+  String get activityTipSteer =>
+      'Cứ nhắn khi đang chạy để điều hướng trực tiếp';
 
   @override
   String get activityTipSendModes => 'Nhấn giữ Gửi để xếp hàng hoặc ngắt';
@@ -1777,10 +1813,12 @@ class L10nVi extends L10n {
   String get activityTipExport => 'Gửi /export để lưu trò chuyện thành ZIP';
 
   @override
-  String get activityTipSwipePanel => 'Vuốt trái để mở thông tin và bảng lối tắt';
+  String get activityTipSwipePanel =>
+      'Vuốt trái để mở thông tin và bảng lối tắt';
 
   @override
-  String get activityTipHoldSettings => 'Nhấn giữ bánh răng Cài đặt để tìm kiếm';
+  String get activityTipHoldSettings =>
+      'Nhấn giữ bánh răng Cài đặt để tìm kiếm';
 
   @override
   String get activityTipFork => 'Nhấn giữ phản hồi để phân nhánh hoặc thử lại';
@@ -1795,10 +1833,12 @@ class L10nVi extends L10n {
   String get activityTipReadAloud => 'Chạm Đọc thành tiếng dưới mọi phản hồi';
 
   @override
-  String get activityTipShareReplay => 'Liên kết chia sẻ xem lại và tiếp tục được';
+  String get activityTipShareReplay =>
+      'Liên kết chia sẻ xem lại và tiếp tục được';
 
   @override
-  String get activityTipArchiveRestore => 'Tìm trò chuyện đã lưu trữ bằng ô tìm kiếm';
+  String get activityTipArchiveRestore =>
+      'Tìm trò chuyện đã lưu trữ bằng ô tìm kiếm';
 
   @override
   String get activityTipWebMode => 'Chuyển sang DSH Web đầy đủ bất cứ lúc nào';
@@ -1807,13 +1847,15 @@ class L10nVi extends L10n {
   String get activityTipRemoteHosts => 'Kết nối máy tính qua Remote hoặc SSH';
 
   @override
-  String get activityTipAllFeatures => 'Nút tròn ở cuối danh sách mở mọi tính năng';
+  String get activityTipAllFeatures =>
+      'Nút tròn ở cuối danh sách mở mọi tính năng';
 
   @override
   String get activityTipPetDrag => 'Kéo thú cưng, nhấn giữ để đổi';
 
   @override
-  String get activityTipCompanionPat => 'Vuốt đầu bạn đồng hành, không tốn token';
+  String get activityTipCompanionPat =>
+      'Vuốt đầu bạn đồng hành, không tốn token';
 
   @override
   String get activityTipTavern => 'Nhập thẻ nhân vật trong Quán rượu';
@@ -1822,22 +1864,28 @@ class L10nVi extends L10n {
   String get activityTipWorkshop => 'Lấy giao diện và thú cưng trong Xưởng';
 
   @override
-  String get activityTipSchedules => 'Dùng Tự động hóa cho các lượt chạy định kỳ';
+  String get activityTipSchedules =>
+      'Dùng Tự động hóa cho các lượt chạy định kỳ';
 
   @override
-  String get activityTipAndroidFloatPet => 'Bật thú cưng nổi để nhắc khi đang dùng app khác';
+  String get activityTipAndroidFloatPet =>
+      'Bật thú cưng nổi để nhắc khi đang dùng app khác';
 
   @override
-  String get activityTipAndroidSnapAsk => 'Nhấn giữ thú cưng nổi để chụp và hỏi';
+  String get activityTipAndroidSnapAsk =>
+      'Nhấn giữ thú cưng nổi để chụp và hỏi';
 
   @override
-  String get activityTipAndroidPetJump => 'Chạm hai lần vào thú cưng nổi để trả lời';
+  String get activityTipAndroidPetJump =>
+      'Chạm hai lần vào thú cưng nổi để trả lời';
 
   @override
-  String get activityTipAndroidPhoneControl => 'Điều khiển điện thoại để AI chạm giúp bạn';
+  String get activityTipAndroidPhoneControl =>
+      'Điều khiển điện thoại để AI chạm giúp bạn';
 
   @override
-  String get activityTipIosLiveActivity => 'Theo dõi lượt chạy trên Dynamic Island';
+  String get activityTipIosLiveActivity =>
+      'Theo dõi lượt chạy trên Dynamic Island';
 
   @override
   String get activityTipIosPetPip => 'Dùng PiP thú cưng khi chuyển ứng dụng';
@@ -1846,16 +1894,20 @@ class L10nVi extends L10n {
   String get activityTipIosLinux => 'Cài Alpine Linux trong engine cục bộ';
 
   @override
-  String get activityTipIosPhoneControl => 'Điều khiển điện thoại dùng kết nối dev cục bộ';
+  String get activityTipIosPhoneControl =>
+      'Điều khiển điện thoại dùng kết nối dev cục bộ';
 
   @override
-  String get activityTipOhosSystemActions => 'Thao tác hệ thống mở ứng dụng giúp bạn';
+  String get activityTipOhosSystemActions =>
+      'Thao tác hệ thống mở ứng dụng giúp bạn';
 
   @override
-  String get activityTipOhosLinux => 'Bật Linux trong Cài đặt để chạy dòng lệnh';
+  String get activityTipOhosLinux =>
+      'Bật Linux trong Cài đặt để chạy dòng lệnh';
 
   @override
-  String get activityTipOhosWidget => 'Ghim thẻ Bạn đồng hành ra màn hình chính';
+  String get activityTipOhosWidget =>
+      'Ghim thẻ Bạn đồng hành ra màn hình chính';
 
   @override
   String get androidShellTitle => 'Android Shell';
@@ -1864,25 +1916,30 @@ class L10nVi extends L10n {
   String get androidShellEntryHint => 'Kênh lệnh hệ thống riêng, mặc định tắt';
 
   @override
-  String get androidShellSubtitle => 'Chạy lệnh hệ thống Android trên điện thoại này qua Shizuku hoặc ADB tự kết nối (tách khỏi bash trong Ubuntu).';
+  String get androidShellSubtitle =>
+      'Chạy lệnh hệ thống Android trên điện thoại này qua Shizuku hoặc ADB tự kết nối (tách khỏi bash trong Ubuntu).';
 
   @override
   String get androidShellEnable => 'Cho phép Android Shell';
 
   @override
-  String get androidShellEnableHint => 'Độc lập với chế độ không làm phiền và xác nhận trên màn hình.\n\nChỉ thêm một kênh lệnh Android; các công cụ Ubuntu như bash và run_code vẫn chạy song song.';
+  String get androidShellEnableHint =>
+      'Độc lập với chế độ không làm phiền và xác nhận trên màn hình.\n\nChỉ thêm một kênh lệnh Android; các công cụ Ubuntu như bash và run_code vẫn chạy song song.';
 
   @override
-  String get androidShellConfirmationNote => 'Mọi lệnh đều cần xác nhận và có thể thay đổi cài đặt cùng tệp của hệ thống.';
+  String get androidShellConfirmationNote =>
+      'Mọi lệnh đều cần xác nhận và có thể thay đổi cài đặt cùng tệp của hệ thống.';
 
   @override
-  String get androidShellMasterOff => 'Bật Điều khiển điện thoại ở trang trước trước đã.';
+  String get androidShellMasterOff =>
+      'Bật Điều khiển điện thoại ở trang trước trước đã.';
 
   @override
   String get androidShellRiskTitle => 'Cho phép lệnh hệ thống Android?';
 
   @override
-  String get androidShellRiskBody => 'Chạy bằng UID thực của kênh, có thể sửa ứng dụng, cài đặt và tệp dùng chung—quy tắc ứng dụng trên màn hình không chặn được hoàn toàn.\n\nMỗi lệnh vẫn cần xác nhận của hệ thống. Chỉ cho phép những lệnh bạn tin.';
+  String get androidShellRiskBody =>
+      'Chạy bằng UID thực của kênh, có thể sửa ứng dụng, cài đặt và tệp dùng chung—quy tắc ứng dụng trên màn hình không chặn được hoàn toàn.\n\nMỗi lệnh vẫn cần xác nhận của hệ thống. Chỉ cho phép những lệnh bạn tin.';
 
   @override
   String get androidShellRiskAction => 'Cho phép Android Shell';
@@ -1897,13 +1954,15 @@ class L10nVi extends L10n {
   String get androidShellReady => 'Đã kết nối';
 
   @override
-  String get androidShellShizukuHint => 'Dùng Shizuku đang chạy (cần cấp quyền riêng). Không cần Android 14, Trợ năng hay chế độ không làm phiền.';
+  String get androidShellShizukuHint =>
+      'Dùng Shizuku đang chạy (cần cấp quyền riêng). Không cần Android 14, Trợ năng hay chế độ không làm phiền.';
 
   @override
   String get androidShellAdb => 'ADB tự kết nối';
 
   @override
-  String get androidShellAdbHint => 'Chỉ kết nối gỡ lỗi không dây của chính điện thoại này bằng định danh ADB riêng của ứng dụng.';
+  String get androidShellAdbHint =>
+      'Chỉ kết nối gỡ lỗi không dây của chính điện thoại này bằng định danh ADB riêng của ứng dụng.';
 
   @override
   String get androidShellInstalled => 'Đã cài Shizuku';
@@ -1924,7 +1983,8 @@ class L10nVi extends L10n {
   String get androidShellAuthorize => 'Yêu cầu cấp quyền Shizuku';
 
   @override
-  String get androidShellAuthorizeHint => 'Cài và khởi động Shizuku trước, rồi bấm đây để cấp quyền cho dsh-Go. Mở hay làm mới trang này sẽ không tự hỏi.';
+  String get androidShellAuthorizeHint =>
+      'Cài và khởi động Shizuku trước, rồi bấm đây để cấp quyền cho dsh-Go. Mở hay làm mới trang này sẽ không tự hỏi.';
 
   @override
   String get androidShellStatus => 'Trạng thái thực thi';
@@ -1942,10 +2002,12 @@ class L10nVi extends L10n {
   String get androidShellStop => 'Dừng Android Shell';
 
   @override
-  String get androidShellStopHint => 'Hủy lệnh đang chạy và dừng Android Shell; điều khiển màn hình vẫn bật.';
+  String get androidShellStopHint =>
+      'Hủy lệnh đang chạy và dừng Android Shell; điều khiển màn hình vẫn bật.';
 
   @override
-  String get androidShellPairingGuide => 'Trong Tùy chọn nhà phát triển → Gỡ lỗi không dây, bấm “Ghép đôi thiết bị bằng mã ghép đôi”. Mã chỉ dùng một lần—không lưu, không ghi log.';
+  String get androidShellPairingGuide =>
+      'Trong Tùy chọn nhà phát triển → Gỡ lỗi không dây, bấm “Ghép đôi thiết bị bằng mã ghép đôi”. Mã chỉ dùng một lần—không lưu, không ghi log.';
 
   @override
   String get androidShellStartPairing => 'Mở hướng dẫn ghép đôi';
@@ -1963,7 +2025,8 @@ class L10nVi extends L10n {
   String get androidShellPairPort => 'Cổng ghép đôi (không bắt buộc)';
 
   @override
-  String get androidShellPairPortHint => 'Cổng trong hộp thoại ghép đôi (không phải cổng ở trang Gỡ lỗi không dây chính). Để trống để tự dò.';
+  String get androidShellPairPortHint =>
+      'Cổng trong hộp thoại ghép đôi (không phải cổng ở trang Gỡ lỗi không dây chính). Để trống để tự dò.';
 
   @override
   String get androidShellConnect => 'Kết nối ADB';
@@ -1975,7 +2038,8 @@ class L10nVi extends L10n {
   String get androidShellConnectPort => 'Cổng kết nối (không bắt buộc)';
 
   @override
-  String get androidShellConnectPortHint => 'Cổng trong mục “Địa chỉ IP & cổng” ở trang Gỡ lỗi không dây (không phải cổng ghép đôi). Chỉ kết nối điện thoại này; để trống để tự dò.';
+  String get androidShellConnectPortHint =>
+      'Cổng trong mục “Địa chỉ IP & cổng” ở trang Gỡ lỗi không dây (không phải cổng ghép đôi). Chỉ kết nối điện thoại này; để trống để tự dò.';
 
   @override
   String androidShellErrorCode(String code) {
@@ -1997,103 +2061,131 @@ class L10nVi extends L10n {
   String get androidShellErrorShizukuMissing => 'Cài Shizuku trước đã.';
 
   @override
-  String get androidShellErrorShizukuStopped => 'Khởi động Shizuku, rồi làm mới trạng thái.';
+  String get androidShellErrorShizukuStopped =>
+      'Khởi động Shizuku, rồi làm mới trạng thái.';
 
   @override
-  String get androidShellErrorPermissionRequired => 'Cần cấp quyền rõ ràng trong Shizuku.';
+  String get androidShellErrorPermissionRequired =>
+      'Cần cấp quyền rõ ràng trong Shizuku.';
 
   @override
-  String get androidShellErrorAdbNotPaired => 'Ghép đôi điện thoại này với gỡ lỗi không dây, rồi kết nối ADB.';
+  String get androidShellErrorAdbNotPaired =>
+      'Ghép đôi điện thoại này với gỡ lỗi không dây, rồi kết nối ADB.';
 
   @override
-  String get androidShellErrorConnectFailed => 'Kết nối thất bại. Kiểm tra kênh đã chọn và cổng gỡ lỗi không dây rồi thử lại.';
+  String get androidShellErrorConnectFailed =>
+      'Kết nối thất bại. Kiểm tra kênh đã chọn và cổng gỡ lỗi không dây rồi thử lại.';
 
   @override
-  String get androidShellErrorIdentityChanged => 'Định danh của kênh đã thay đổi. Hãy dừng rồi cấp quyền hoặc kết nối lại.';
+  String get androidShellErrorIdentityChanged =>
+      'Định danh của kênh đã thay đổi. Hãy dừng rồi cấp quyền hoặc kết nối lại.';
 
   @override
-  String get androidShellErrorHelperStartFailed => 'Trợ lý Android Shell không khởi động được. Lệnh đã không chạy.';
+  String get androidShellErrorHelperStartFailed =>
+      'Trợ lý Android Shell không khởi động được. Lệnh đã không chạy.';
 
   @override
-  String get androidShellErrorBusy => 'Đang có thao tác khác chạy. Thử lại sau hoặc dừng Android Shell.';
+  String get androidShellErrorBusy =>
+      'Đang có thao tác khác chạy. Thử lại sau hoặc dừng Android Shell.';
 
   @override
-  String get androidShellErrorInvalidArguments => 'Dữ liệu không hợp lệ: mã ghép đôi phải gồm 6 chữ số và cổng từ 1–65535.';
+  String get androidShellErrorInvalidArguments =>
+      'Dữ liệu không hợp lệ: mã ghép đôi phải gồm 6 chữ số và cổng từ 1–65535.';
 
   @override
   String get androidShellErrorCancelled => 'Thao tác đã bị hủy.';
 
   @override
-  String get androidShellErrorTimeout => 'Thao tác hết thời gian chờ. Hãy kiểm tra kết quả trước; không bao giờ tự động thử lại lệnh đã gửi.';
+  String get androidShellErrorTimeout =>
+      'Thao tác hết thời gian chờ. Hãy kiểm tra kết quả trước; không bao giờ tự động thử lại lệnh đã gửi.';
 
   @override
-  String get androidShellErrorConfirmationDenied => 'Lệnh không được phê duyệt.';
+  String get androidShellErrorConfirmationDenied =>
+      'Lệnh không được phê duyệt.';
 
   @override
-  String get androidShellErrorCleanupFailed => 'Dọn dẹp chưa xong. Thử dừng lại trước khi chạy lệnh mới.';
+  String get androidShellErrorCleanupFailed =>
+      'Dọn dẹp chưa xong. Thử dừng lại trước khi chạy lệnh mới.';
 
   @override
-  String get androidShellErrorLocked => 'Điện thoại đang khóa. Mở khóa rồi thử lại.';
+  String get androidShellErrorLocked =>
+      'Điện thoại đang khóa. Mở khóa rồi thử lại.';
 
   @override
-  String get androidShellErrorConfirmationUnavailable => 'Không hiện được xác nhận hệ thống. Quay lại ứng dụng và kiểm tra quyền thông báo.';
+  String get androidShellErrorConfirmationUnavailable =>
+      'Không hiện được xác nhận hệ thống. Quay lại ứng dụng và kiểm tra quyền thông báo.';
 
   @override
-  String get androidShellErrorTransportLost => 'Kênh đã mất kết nối. Kiểm tra kết quả trước—không tự thử lại lệnh đã gửi. Kết nối lại nếu cần.';
+  String get androidShellErrorTransportLost =>
+      'Kênh đã mất kết nối. Kiểm tra kết quả trước—không tự thử lại lệnh đã gửi. Kết nối lại nếu cần.';
 
   @override
-  String get androidShellErrorProtocolMismatch => 'Bản này không hỗ trợ giao thức Shell. Cập nhật ứng dụng.';
+  String get androidShellErrorProtocolMismatch =>
+      'Bản này không hỗ trợ giao thức Shell. Cập nhật ứng dụng.';
 
   @override
-  String get androidShellErrorNativeUnavailable => 'Module hệ thống Android Shell không có trong bản build này.';
+  String get androidShellErrorNativeUnavailable =>
+      'Module hệ thống Android Shell không có trong bản build này.';
 
   @override
-  String get androidShellErrorInvalidResponse => 'Không nhận được trạng thái hợp lệ từ hệ thống. Làm mới hoặc cập nhật ứng dụng.';
+  String get androidShellErrorInvalidResponse =>
+      'Không nhận được trạng thái hợp lệ từ hệ thống. Làm mới hoặc cập nhật ứng dụng.';
 
   @override
-  String get androidShellErrorStopped => 'Phiên này đã kết thúc hoặc đang tạm dừng. Bật lại rồi thử.';
+  String get androidShellErrorStopped =>
+      'Phiên này đã kết thúc hoặc đang tạm dừng. Bật lại rồi thử.';
 
   @override
-  String get androidShellErrorStopFailed => 'Chưa xác nhận được việc dừng. Làm mới trạng thái rồi thử dừng lại.';
+  String get androidShellErrorStopFailed =>
+      'Chưa xác nhận được việc dừng. Làm mới trạng thái rồi thử dừng lại.';
 
   @override
-  String get androidShellErrorUnknown => 'Không xác nhận được kết quả. Hãy kiểm tra trước; không bao giờ tự động thử lại lệnh đã gửi.';
+  String get androidShellErrorUnknown =>
+      'Không xác nhận được kết quả. Hãy kiểm tra trước; không bao giờ tự động thử lại lệnh đã gửi.';
 
   @override
   String get androidBackgroundProtectionTitle => 'Bảo vệ nền nâng cao';
 
   @override
-  String get androidBackgroundProtectionAudioHint => 'Phát âm thanh im lặng khi các tác vụ cục bộ chạy trong nền. Có thể tốn pin hơn.';
+  String get androidBackgroundProtectionAudioHint =>
+      'Phát âm thanh im lặng khi các tác vụ cục bộ chạy trong nền. Có thể tốn pin hơn.';
 
   @override
-  String get androidBackgroundProtectionLocationHint => 'Dùng vị trí tương đối để giữ hoạt động (không lưu, không gửi); có thể tốn pin hơn. Tắt sẽ dừng cập nhật nhưng không thu hồi quyền hệ thống.';
+  String get androidBackgroundProtectionLocationHint =>
+      'Dùng vị trí tương đối để giữ hoạt động (không lưu, không gửi); có thể tốn pin hơn. Tắt sẽ dừng cập nhật nhưng không thu hồi quyền hệ thống.';
 
   @override
-  String get androidBackgroundProtectionNeedsLocation => 'Chưa có quyền vị trí. Chạm để bật trong cài đặt ứng dụng → Quyền.';
+  String get androidBackgroundProtectionNeedsLocation =>
+      'Chưa có quyền vị trí. Chạm để bật trong cài đặt ứng dụng → Quyền.';
 
   @override
-  String get androidBackgroundProtectionNeedsAlways => 'Vị trí nền chưa hoạt động. Chạm để đặt Vị trí thành “Cho phép mọi lúc” trong cài đặt ứng dụng.';
+  String get androidBackgroundProtectionNeedsAlways =>
+      'Vị trí nền chưa hoạt động. Chạm để đặt Vị trí thành “Cho phép mọi lúc” trong cài đặt ứng dụng.';
 
   @override
-  String get backgroundProtectionDescription => 'Mặc định tắt. Chỉ chạy khi có tác vụ cục bộ ở nền; hệ thống vẫn có thể tạm dừng.';
+  String get backgroundProtectionDescription =>
+      'Mặc định tắt. Chỉ chạy khi có tác vụ cục bộ ở nền; hệ thống vẫn có thể tạm dừng.';
 
   @override
   String get backgroundProtectionAudio => 'Bảo vệ bằng âm thanh im lặng';
 
   @override
-  String get backgroundProtectionAudioHint => 'Phát âm thanh im lặng khi chạy tác vụ ở nền (tốn pin hơn). Không ảnh hưởng ghi âm, cuộc gọi hay phát giọng nói.';
+  String get backgroundProtectionAudioHint =>
+      'Phát âm thanh im lặng khi chạy tác vụ ở nền (tốn pin hơn). Không ảnh hưởng ghi âm, cuộc gọi hay phát giọng nói.';
 
   @override
   String get backgroundProtectionLocation => 'Bảo vệ bằng vị trí trong nền';
 
   @override
-  String get backgroundProtectionLocationHint => 'Cần quyền vị trí “Mọi lúc”, tốn pin hơn và liên quan đến quyền riêng tư vị trí. Tọa độ không được lưu.';
+  String get backgroundProtectionLocationHint =>
+      'Cần quyền vị trí “Mọi lúc”, tốn pin hơn và liên quan đến quyền riêng tư vị trí. Tọa độ không được lưu.';
 
   @override
   String get backgroundProtectionTask => 'Bảo vệ tác vụ liên tục';
 
   @override
-  String get backgroundProtectionTaskHint => 'Chỉ yêu cầu hệ thống cấp tác vụ liên tục trong lúc chạy tác vụ cục bộ. Tính khả dụng tùy vào bản build và sự chấp thuận của hệ thống.';
+  String get backgroundProtectionTaskHint =>
+      'Chỉ yêu cầu hệ thống cấp tác vụ liên tục trong lúc chạy tác vụ cục bộ. Tính khả dụng tùy vào bản build và sự chấp thuận của hệ thống.';
 
   @override
   String get backgroundProtectionStatus => 'Trạng thái hiện tại';
@@ -2102,52 +2194,67 @@ class L10nVi extends L10n {
   String get backgroundProtectionOff => 'Bảo vệ nâng cao đang tắt';
 
   @override
-  String get backgroundProtectionReady => 'Sẵn sàng. Tự khởi động khi tác vụ cục bộ chuyển ra nền.';
+  String get backgroundProtectionReady =>
+      'Sẵn sàng. Tự khởi động khi tác vụ cục bộ chuyển ra nền.';
 
   @override
-  String get backgroundProtectionAudioActive => 'Bảo vệ bằng âm thanh im lặng đang chạy';
+  String get backgroundProtectionAudioActive =>
+      'Bảo vệ bằng âm thanh im lặng đang chạy';
 
   @override
-  String get backgroundProtectionLocationActive => 'Bảo vệ bằng vị trí trong nền đang chạy';
+  String get backgroundProtectionLocationActive =>
+      'Bảo vệ bằng vị trí trong nền đang chạy';
 
   @override
-  String get backgroundProtectionBothActive => 'Bảo vệ bằng âm thanh im lặng và vị trí trong nền đang chạy';
+  String get backgroundProtectionBothActive =>
+      'Bảo vệ bằng âm thanh im lặng và vị trí trong nền đang chạy';
 
   @override
-  String get backgroundProtectionTaskActive => 'Bảo vệ tác vụ liên tục của hệ thống đang chạy';
+  String get backgroundProtectionTaskActive =>
+      'Bảo vệ tác vụ liên tục của hệ thống đang chạy';
 
   @override
-  String get backgroundProtectionLocationRestricted => 'Hệ thống giới hạn quyền vị trí. Giữ ứng dụng mở hoặc dùng máy chủ từ xa.';
+  String get backgroundProtectionLocationRestricted =>
+      'Hệ thống giới hạn quyền vị trí. Giữ ứng dụng mở hoặc dùng máy chủ từ xa.';
 
   @override
-  String get backgroundProtectionNeedsAlways => 'Bảo vệ bằng vị trí chưa hoạt động. Chạm để đặt Vị trí thành “Mọi lúc” trong cài đặt hệ thống.';
+  String get backgroundProtectionNeedsAlways =>
+      'Bảo vệ bằng vị trí chưa hoạt động. Chạm để đặt Vị trí thành “Mọi lúc” trong cài đặt hệ thống.';
 
   @override
-  String get backgroundProtectionLocationServicesOff => 'Dịch vụ vị trí đang tắt. Chạm để kiểm tra cài đặt hệ thống.';
+  String get backgroundProtectionLocationServicesOff =>
+      'Dịch vụ vị trí đang tắt. Chạm để kiểm tra cài đặt hệ thống.';
 
   @override
-  String get backgroundProtectionTaskUnavailable => 'Bản này không xin được tác vụ liên tục. Giữ ứng dụng mở hoặc dùng máy chủ từ xa.';
+  String get backgroundProtectionTaskUnavailable =>
+      'Bản này không xin được tác vụ liên tục. Giữ ứng dụng mở hoặc dùng máy chủ từ xa.';
 
   @override
-  String get backgroundProtectionUnavailable => 'Bảo vệ không khả dụng; quay lại ứng dụng và thử lại, hoặc dùng máy chủ từ xa cho tác vụ dài.';
+  String get backgroundProtectionUnavailable =>
+      'Bảo vệ không khả dụng; quay lại ứng dụng và thử lại, hoặc dùng máy chủ từ xa cho tác vụ dài.';
 
   @override
-  String get backgroundProtectionCleanup => 'Đang kết thúc phiên bảo vệ trước...';
+  String get backgroundProtectionCleanup =>
+      'Đang kết thúc phiên bảo vệ trước...';
 
   @override
-  String get backgroundProtectionUpdateFailed => 'Không cập nhật được bảo vệ nền. Kiểm tra trạng thái rồi thử lại.';
+  String get backgroundProtectionUpdateFailed =>
+      'Không cập nhật được bảo vệ nền. Kiểm tra trạng thái rồi thử lại.';
 
   @override
   String get remoteBackgroundProtectionTitle => 'Bảo vệ kết nối Remote';
 
   @override
-  String get remoteBackgroundAudioHint => 'Phát âm thanh im lặng khi ở nền (có thể tốn pin hơn). Hệ thống vẫn có thể tạm dừng kết nối.';
+  String get remoteBackgroundAudioHint =>
+      'Phát âm thanh im lặng khi ở nền (có thể tốn pin hơn). Hệ thống vẫn có thể tạm dừng kết nối.';
 
   @override
-  String get remoteBackgroundLocationHint => 'Chỉ dùng vị trí nền tương đối (không lưu, không gửi). Có thể tốn pin hơn.';
+  String get remoteBackgroundLocationHint =>
+      'Chỉ dùng vị trí nền tương đối (không lưu, không gửi). Có thể tốn pin hơn.';
 
   @override
-  String get remoteBackgroundLocationPermission => 'Cấp quyền vị trí nền trước đã.';
+  String get remoteBackgroundLocationPermission =>
+      'Cấp quyền vị trí nền trước đã.';
 
   @override
   String get botsFolderGone => 'Thư mục này không còn nữa';
@@ -2185,7 +2292,8 @@ class L10nVi extends L10n {
   String get botsFolderCurrent => 'Thư mục hiện tại';
 
   @override
-  String get botsFolderUnavailable => 'Kết nối hoặc thư mục đã thay đổi. Mở lại để tiếp tục.';
+  String get botsFolderUnavailable =>
+      'Kết nối hoặc thư mục đã thay đổi. Mở lại để tiếp tục.';
 
   @override
   String get botsFolderNoChoices => 'Không còn thư mục nào khác trên máy chủ.';
@@ -2194,7 +2302,8 @@ class L10nVi extends L10n {
   String get botsFolderConfirm => 'Dùng thư mục làm việc này?';
 
   @override
-  String get botsFolderRefused => 'Máy chủ từ chối thư mục này. Có thể nó không còn, không truy cập được hoặc được bảo vệ. Chọn thư mục khác hoặc thử lại.';
+  String get botsFolderRefused =>
+      'Máy chủ từ chối thư mục này. Có thể nó không còn, không truy cập được hoặc được bảo vệ. Chọn thư mục khác hoặc thử lại.';
 
   @override
   String botsChildCount(int count) {
@@ -2309,7 +2418,8 @@ class L10nVi extends L10n {
   String get botsTeamNotEnabled => 'Đội agent đang tắt';
 
   @override
-  String get botsTeamDescription => 'Các agent cùng làm việc trên một bảng nhiệm vụ chung';
+  String get botsTeamDescription =>
+      'Các agent cùng làm việc trên một bảng nhiệm vụ chung';
 
   @override
   String get botsTeamEnabling => 'Đang bật…';
@@ -2391,7 +2501,8 @@ class L10nVi extends L10n {
   String get botsNoMemberMessages => 'Chưa có tin nhắn nào giữa các thành viên';
 
   @override
-  String get botsMessagesIncomplete => 'Một số tin nhắn của thành viên chưa tải được · Thử lại';
+  String get botsMessagesIncomplete =>
+      'Một số tin nhắn của thành viên chưa tải được · Thử lại';
 
   @override
   String botsDateTime(String date, String time) {
@@ -2474,7 +2585,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get botsDeleteBotBody => 'Các cuộc trò chuyện vẫn giữ lại. Bộ nhớ của nó chuyển vào kho lưu trữ.';
+  String get botsDeleteBotBody =>
+      'Các cuộc trò chuyện vẫn giữ lại. Bộ nhớ của nó chuyển vào kho lưu trữ.';
 
   @override
   String get botsTokensToday => 'Token 24h';
@@ -2513,7 +2625,8 @@ class L10nVi extends L10n {
   String get botsUsage => 'Mức sử dụng';
 
   @override
-  String get botsUsageScanning => 'Vẫn đang đếm các cuộc trò chuyện cũ. Tổng số sẽ cập nhật sau.';
+  String get botsUsageScanning =>
+      'Vẫn đang đếm các cuộc trò chuyện cũ. Tổng số sẽ cập nhật sau.';
 
   @override
   String get botsUsageRefresh => 'Làm mới';
@@ -2767,7 +2880,8 @@ class L10nVi extends L10n {
   String get botsNewGroup => 'Nhóm mới';
 
   @override
-  String get botsDuplicateCreated => 'Đã sao chép. Nó sẽ xuất hiện trong danh sách ngay thôi.';
+  String get botsDuplicateCreated =>
+      'Đã sao chép. Nó sẽ xuất hiện trong danh sách ngay thôi.';
 
   @override
   String get botsDuplicate => 'Nhân bản Bot';
@@ -2781,7 +2895,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get botsDuplicateBody => 'Bot mới giữ nguyên công việc, hướng dẫn và cài đặt mô hình, bắt đầu với cuộc trò chuyện và bộ nhớ cá nhân mới, và lấy tên từ máy chủ. Khi có mô hình, nó sẽ mở đầu bằng lời chào.';
+  String get botsDuplicateBody =>
+      'Bot mới giữ nguyên công việc, hướng dẫn và cài đặt mô hình, bắt đầu với cuộc trò chuyện và bộ nhớ cá nhân mới, và lấy tên từ máy chủ. Khi có mô hình, nó sẽ mở đầu bằng lời chào.';
 
   @override
   String get botsChooseModelStart => 'Chọn mô hình để bắt đầu';
@@ -2837,7 +2952,8 @@ class L10nVi extends L10n {
   String get botsUpdateForPhone => 'Cập nhật để dùng trên điện thoại';
 
   @override
-  String get botsInstallDescription => 'Bot luôn sẵn sàng, mỗi bot có bộ nhớ và vai trò riêng';
+  String get botsInstallDescription =>
+      'Bot luôn sẵn sàng, mỗi bot có bộ nhớ và vai trò riêng';
 
   @override
   String botsInstallOnHost(String host) {
@@ -2903,7 +3019,8 @@ class L10nVi extends L10n {
   String get botsRoleHint => 'Nó làm gì, trong một câu';
 
   @override
-  String get botsNewInstructionsHint => 'Cách nó hoạt động và những điều cần lưu ý';
+  String get botsNewInstructionsHint =>
+      'Cách nó hoạt động và những điều cần lưu ý';
 
   @override
   String get botsAppearance => 'Ngoại hình';
@@ -2937,7 +3054,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get botsTextCompletenessUnknown => 'Không xác nhận được đây là toàn bộ nội dung';
+  String get botsTextCompletenessUnknown =>
+      'Không xác nhận được đây là toàn bộ nội dung';
 
   @override
   String get botsRoomGone => 'Trò chuyện nhóm này không còn nữa';
@@ -2980,7 +3098,8 @@ class L10nVi extends L10n {
   String get botsRemoveMember => 'Xóa khỏi nhóm';
 
   @override
-  String get botsDeleteRoomBody => 'Bản ghi của nhóm vẫn giữ lại. Bộ nhớ chuyển vào kho lưu trữ.';
+  String get botsDeleteRoomBody =>
+      'Bản ghi của nhóm vẫn giữ lại. Bộ nhớ chuyển vào kho lưu trữ.';
 
   @override
   String botsNamedAdmin(String name) {
@@ -3165,24 +3284,21 @@ class L10nVi extends L10n {
 
   @override
   String botsYearMonth(int year, String month) {
-    String _temp0 = intl.Intl.selectLogic(
-      month,
-      {
-        '1': 'Thg 1',
-        '2': 'Thg 2',
-        '3': 'Thg 3',
-        '4': 'Thg 4',
-        '5': 'Thg 5',
-        '6': 'Thg 6',
-        '7': 'Thg 7',
-        '8': 'Thg 8',
-        '9': 'Thg 9',
-        '10': 'Thg 10',
-        '11': 'Thg 11',
-        '12': 'Thg 12',
-        'other': '$month',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'Thg 1',
+      '2': 'Thg 2',
+      '3': 'Thg 3',
+      '4': 'Thg 4',
+      '5': 'Thg 5',
+      '6': 'Thg 6',
+      '7': 'Thg 7',
+      '8': 'Thg 8',
+      '9': 'Thg 9',
+      '10': 'Thg 10',
+      '11': 'Thg 11',
+      '12': 'Thg 12',
+      'other': '$month',
+    });
     return '$_temp0 $year';
   }
 
@@ -3293,22 +3409,27 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get botsPetOverlayNoPack => 'Mời một nhân vật vào Room Bạn đồng hành trước đã';
+  String get botsPetOverlayNoPack =>
+      'Mời một nhân vật vào Room Bạn đồng hành trước đã';
 
   @override
-  String get botsPetOverlayPackBroken => 'Gói nhân vật chưa đầy đủ. Nhập lại trong Room Bạn đồng hành.';
+  String get botsPetOverlayPackBroken =>
+      'Gói nhân vật chưa đầy đủ. Nhập lại trong Room Bạn đồng hành.';
 
   @override
-  String get botsPetOverlayUnavailable => 'Điện thoại này hiện không hiển thị được bạn đồng hành';
+  String get botsPetOverlayUnavailable =>
+      'Điện thoại này hiện không hiển thị được bạn đồng hành';
 
   @override
-  String get botsPetOverlayCompanionHint => 'Nhấn để chơi với bạn ấy, nhấn hai lần để mở trò chuyện. Tốn pin hơn thú cưng pixel. Sẽ dừng khi tắt màn hình hoặc ẩn cửa sổ.';
+  String get botsPetOverlayCompanionHint =>
+      'Nhấn để chơi với bạn ấy, nhấn hai lần để mở trò chuyện. Tốn pin hơn thú cưng pixel. Sẽ dừng khi tắt màn hình hoặc ẩn cửa sổ.';
 
   @override
   String get botsPetOverlayLoading => 'Đang gọi bạn đồng hành ra…';
 
   @override
-  String get botsPetOverlayFallback => 'Bạn đồng hành không ra được. Thú cưng pixel sẽ thay thế.';
+  String get botsPetOverlayFallback =>
+      'Bạn đồng hành không ra được. Thú cưng pixel sẽ thay thế.';
 
   @override
   String get botsPetOverlayFraming => 'Khung hình';
@@ -3365,13 +3486,15 @@ class L10nVi extends L10n {
   String get botsPetImport => 'Nhập';
 
   @override
-  String get botsPetImportHint => 'Tự mang thú cưng pixel của bạn: một tệp zip với pack.json và các bảng khung PNG; định dạng nằm trong docs/design/pets.md trong kho mã nguồn. Nhấn giữ một thú cưng đã nhập để xóa.';
+  String get botsPetImportHint =>
+      'Tự mang thú cưng pixel của bạn: một tệp zip với pack.json và các bảng khung PNG; định dạng nằm trong docs/design/pets.md trong kho mã nguồn. Nhấn giữ một thú cưng đã nhập để xóa.';
 
   @override
   String get botsPetMake => 'Tạo thú cưng bằng AI';
 
   @override
-  String get botsPetMakeSubtitle => 'Biến GIF, nhãn dán hoặc theme thành gói thú cưng';
+  String get botsPetMakeSubtitle =>
+      'Biến GIF, nhãn dán hoặc theme thành gói thú cưng';
 
   @override
   String botsPetImportDone(String name) {
@@ -3384,16 +3507,19 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get botsPetCodexBody => 'Hầu hết được giữ nguyên. Có vài điểm khác biệt:';
+  String get botsPetCodexBody =>
+      'Hầu hết được giữ nguyên. Có vài điểm khác biệt:';
 
   @override
   String get botsPetCodexOk => 'Đã hiểu';
 
   @override
-  String get botsPetCodexLoops => 'Các động tác lặp cho đến khi trạng thái thay đổi, thay vì trở về trạng thái rảnh sau vài vòng như trong Codex';
+  String get botsPetCodexLoops =>
+      'Các động tác lặp cho đến khi trạng thái thay đổi, thay vì trở về trạng thái rảnh sau vài vòng như trong Codex';
 
   @override
-  String get botsPetCodexRoamLeft => 'Đi sang trái dùng bản lật của dãy đi sang phải';
+  String get botsPetCodexRoamLeft =>
+      'Đi sang trái dùng bản lật của dãy đi sang phải';
 
   @override
   String get botsPetCodexDrag => 'Kéo luôn dùng dãy quay mặt sang phải';
@@ -3408,13 +3534,16 @@ class L10nVi extends L10n {
   String get botsPetCodexWebp => 'Bảng WebP đã được chuyển sang PNG';
 
   @override
-  String get botsPetCodexCustomTracks => 'Các dãy động tác tùy chỉnh không gắn với trạng thái nào';
+  String get botsPetCodexCustomTracks =>
+      'Các dãy động tác tùy chỉnh không gắn với trạng thái nào';
 
   @override
-  String get botsPetCodexFps => 'Tốc độ khung hình được làm tròn đến mili giây nguyên';
+  String get botsPetCodexFps =>
+      'Tốc độ khung hình được làm tròn đến mili giây nguyên';
 
   @override
-  String get botsPetCodexOneShot => 'Điểm mà động tác phát một lần quay về do DSH quyết định';
+  String get botsPetCodexOneShot =>
+      'Điểm mà động tác phát một lần quay về do DSH quyết định';
 
   @override
   String get botsPetCodexMissingAuthor => 'Gói không ghi tên tác giả';
@@ -3455,7 +3584,8 @@ class L10nVi extends L10n {
   String get botsPetImportTooLarge => 'Gói thú cưng này quá lớn';
 
   @override
-  String get botsPetImportStorage => 'Không lưu được trên điện thoại. Thử lại nhé';
+  String get botsPetImportStorage =>
+      'Không lưu được trên điện thoại. Thử lại nhé';
 
   @override
   String botsPetRemoveTitle(String name) {
@@ -3544,10 +3674,12 @@ class L10nVi extends L10n {
   String get botsTerminalCloseBody => 'Các tiến trình bên trong sẽ kết thúc';
 
   @override
-  String get botsTerminalUnsupported => 'Terminal không dùng được với kết nối này';
+  String get botsTerminalUnsupported =>
+      'Terminal không dùng được với kết nối này';
 
   @override
-  String get botsTerminalSupportedHosts => 'Dùng được trên điện thoại này, máy chủ SSH hoặc máy tính Remote';
+  String get botsTerminalSupportedHosts =>
+      'Dùng được trên điện thoại này, máy chủ SSH hoặc máy tính Remote';
 
   @override
   String get botsTerminalOpening => 'Đang mở terminal…';
@@ -3741,7 +3873,8 @@ class L10nVi extends L10n {
   String get botsRelayLimit => 'Giới hạn Relay của Bot';
 
   @override
-  String get botsRelayLimitHint => 'Tạm dừng sau số lượt gọi Bot sang Bot này kể từ tin nhắn cuối của bạn. Nhập số nguyên từ 1 đến 200, hoặc để trống dùng mặc định.';
+  String get botsRelayLimitHint =>
+      'Tạm dừng sau số lượt gọi Bot sang Bot này kể từ tin nhắn cuối của bạn. Nhập số nguyên từ 1 đến 200, hoặc để trống dùng mặc định.';
 
   @override
   String botsRelayLimitDefault(int count) {
@@ -3755,7 +3888,8 @@ class L10nVi extends L10n {
   String get botsRelayLimitRestore => 'Khôi phục mặc định';
 
   @override
-  String get botsRelayLimitConnectionChanged => 'Kết nối đã thay đổi. Đóng bảng này rồi mở lại.';
+  String get botsRelayLimitConnectionChanged =>
+      'Kết nối đã thay đổi. Đóng bảng này rồi mở lại.';
 
   @override
   String get botsMobileUnsupportedTitle => 'DS Bot chưa có trên điện thoại';
@@ -3764,19 +3898,23 @@ class L10nVi extends L10n {
   String get botsMobileApiRequired => 'Hiện hãy dùng trong DSH Web';
 
   @override
-  String get botsMobileApiMissing => 'Chưa có trên điện thoại. Hiện hãy dùng trong DSH Web.';
+  String get botsMobileApiMissing =>
+      'Chưa có trên điện thoại. Hiện hãy dùng trong DSH Web.';
 
   @override
-  String get botsCreationConnectionChanged => 'Kết nối đã thay đổi. Mở lại biểu mẫu này để tạo trên máy chủ hiện tại.';
+  String get botsCreationConnectionChanged =>
+      'Kết nối đã thay đổi. Mở lại biểu mẫu này để tạo trên máy chủ hiện tại.';
 
   @override
   String get botsTeamModeOff => 'Cuộc trò chuyện này chưa bật chế độ nhóm';
 
   @override
-  String get botsTeamModeHint => 'Khi bật, agent chính có thể tuyển thêm đồng đội chia nhau việc, mọi người cùng dùng chung một bảng nhiệm vụ.';
+  String get botsTeamModeHint =>
+      'Khi bật, agent chính có thể tuyển thêm đồng đội chia nhau việc, mọi người cùng dùng chung một bảng nhiệm vụ.';
 
   @override
-  String get botsTeamModeKept => 'Đồng đội và nhiệm vụ trước đó vẫn còn nguyên.';
+  String get botsTeamModeKept =>
+      'Đồng đội và nhiệm vụ trước đó vẫn còn nguyên.';
 
   @override
   String get botsTeamModeOn => 'Bật chế độ nhóm';
@@ -3785,13 +3923,15 @@ class L10nVi extends L10n {
   String get botsTeamModeTurnOff => 'Tắt chế độ nhóm';
 
   @override
-  String get botsTeamModeOffDone => 'Đã tắt chế độ nhóm, đồng đội và nhiệm vụ vẫn còn nguyên';
+  String get botsTeamModeOffDone =>
+      'Đã tắt chế độ nhóm, đồng đội và nhiệm vụ vẫn còn nguyên';
 
   @override
   String get botsTeamModeFailed => 'Chưa chuyển được, anh thử lại nhé';
 
   @override
-  String get botsTeamModeUnsupported => 'Kết nối này chưa thể chuyển chế độ nhóm';
+  String get botsTeamModeUnsupported =>
+      'Kết nối này chưa thể chuyển chế độ nhóm';
 
   @override
   String get brandXiaomi => 'Xiaomi / Redmi';
@@ -3881,7 +4021,8 @@ class L10nVi extends L10n {
   String get catalogSubagents => 'Subagent';
 
   @override
-  String get catalogSubagentsSummary => 'Phả hệ và trạng thái; nhấn để trò chuyện';
+  String get catalogSubagentsSummary =>
+      'Phả hệ và trạng thái; nhấn để trò chuyện';
 
   @override
   String get catalogReference => 'Tệp và trò chuyện tham chiếu';
@@ -4046,7 +4187,8 @@ class L10nVi extends L10n {
   String get catalogEngine => 'Engine cục bộ';
 
   @override
-  String get catalogEngineSummary => 'Trạng thái engine và nhật ký trên điện thoại này';
+  String get catalogEngineSummary =>
+      'Trạng thái engine và nhật ký trên điện thoại này';
 
   @override
   String get catalogDiagnostics => 'Chẩn đoán';
@@ -4079,7 +4221,8 @@ class L10nVi extends L10n {
   String get catalogOpenChat => 'Trò chuyện đang mở';
 
   @override
-  String get catalogOpenOrCreateChat => 'Mở hoặc bắt đầu một trò chuyện trước đã';
+  String get catalogOpenOrCreateChat =>
+      'Mở hoặc bắt đầu một trò chuyện trước đã';
 
   @override
   String get catalogCordisHostClient => 'Backend và giao diện';
@@ -4097,7 +4240,8 @@ class L10nVi extends L10n {
   String get catalogCordisStopFailed => 'Không thể dừng';
 
   @override
-  String get catalogCordisRemoveOne => 'Thao tác này sẽ dừng và xóa plugin này.';
+  String get catalogCordisRemoveOne =>
+      'Thao tác này sẽ dừng và xóa plugin này.';
 
   @override
   String get catalogCordisRemove => 'Xóa';
@@ -4204,7 +4348,8 @@ class L10nVi extends L10n {
   String get chatEditFailedSubmission => 'Sửa và gửi lại';
 
   @override
-  String get chatErrReasoningEffortUnsupported => 'Mô hình này không hỗ trợ mức độ suy luận đã chọn. Hãy đổi mức độ hoặc mô hình khác.';
+  String get chatErrReasoningEffortUnsupported =>
+      'Mô hình này không hỗ trợ mức độ suy luận đã chọn. Hãy đổi mức độ hoặc mô hình khác.';
 
   @override
   String get chatSteerNextStep => 'Điều hướng · Bước tiếp theo';
@@ -4237,7 +4382,8 @@ class L10nVi extends L10n {
   String get chatContinuedInNewChat => 'Đã tiếp tục trong cuộc trò chuyện mới';
 
   @override
-  String get chatReadOriginalImageFailed => 'Không đọc được ảnh gốc. Thử lại nhé.';
+  String get chatReadOriginalImageFailed =>
+      'Không đọc được ảnh gốc. Thử lại nhé.';
 
   @override
   String get chatRegenerateFailed => 'Không thể tạo lại';
@@ -4246,7 +4392,8 @@ class L10nVi extends L10n {
   String get chatRegeneratedInNewChat => 'Đã tạo lại trong cuộc trò chuyện mới';
 
   @override
-  String get chatOpenedInNewChatReattach => 'Đã mở trong cuộc trò chuyện mới. Thêm lại tệp đính kèm.';
+  String get chatOpenedInNewChatReattach =>
+      'Đã mở trong cuộc trò chuyện mới. Thêm lại tệp đính kèm.';
 
   @override
   String get chatOpenedInNewChat => 'Đã mở trong cuộc trò chuyện mới';
@@ -4300,13 +4447,15 @@ class L10nVi extends L10n {
   String get chatSteer => 'Điều hướng';
 
   @override
-  String get chatSteerHint => 'AI sẽ thấy ở bước tiếp theo, không làm gián đoạn';
+  String get chatSteerHint =>
+      'AI sẽ thấy ở bước tiếp theo, không làm gián đoạn';
 
   @override
   String get chatInterruptAndSend => 'Ngắt và gửi';
 
   @override
-  String get chatInterruptHint => 'Dừng tác vụ hiện tại và xử lý việc này trước';
+  String get chatInterruptHint =>
+      'Dừng tác vụ hiện tại và xử lý việc này trước';
 
   @override
   String get chatQueue => 'Xếp hàng';
@@ -4332,7 +4481,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get chatAttachmentPermission => 'Cần quyền — bật trong cài đặt hệ thống.';
+  String get chatAttachmentPermission =>
+      'Cần quyền — bật trong cài đặt hệ thống.';
 
   @override
   String get chatOpenAttachmentFailed => 'Không mở được tệp đính kèm';
@@ -4663,22 +4813,27 @@ class L10nVi extends L10n {
   String get chatVoicePermissionOff => 'Quyền truy cập micrô đang tắt';
 
   @override
-  String get chatVoicePermissionNeeded => 'Nhập bằng giọng nói cần quyền truy cập micrô';
+  String get chatVoicePermissionNeeded =>
+      'Nhập bằng giọng nói cần quyền truy cập micrô';
 
   @override
-  String get chatVoiceUnavailable => 'Nhận diện giọng nói không khả dụng trên điện thoại này';
+  String get chatVoiceUnavailable =>
+      'Nhận diện giọng nói không khả dụng trên điện thoại này';
 
   @override
   String get chatVoiceNotHeard => 'Không nghe rõ. Thử lại nhé.';
 
   @override
-  String get chatVoiceTranscriptionFailed => 'Không phiên âm được đoạn ghi âm này';
+  String get chatVoiceTranscriptionFailed =>
+      'Không phiên âm được đoạn ghi âm này';
 
   @override
-  String get chatVoiceNetworkFailed => 'Không phiên âm được. Kiểm tra kết nối của bạn.';
+  String get chatVoiceNetworkFailed =>
+      'Không phiên âm được. Kiểm tra kết nối của bạn.';
 
   @override
-  String get chatVoiceLanguageUnsupported => 'Ngôn ngữ này hiện chưa được hỗ trợ';
+  String get chatVoiceLanguageUnsupported =>
+      'Ngôn ngữ này hiện chưa được hỗ trợ';
 
   @override
   String get chatVoiceMicrophoneBusy => 'Micrô đang được sử dụng';
@@ -4849,10 +5004,12 @@ class L10nVi extends L10n {
   String get chatMoreActions => 'Thêm thao tác';
 
   @override
-  String get chatAlreadyInDownloads => 'Đã có trong Downloads trên điện thoại này';
+  String get chatAlreadyInDownloads =>
+      'Đã có trong Downloads trên điện thoại này';
 
   @override
-  String get chatArtifactCopyPathOnly => 'Kết nối này không đọc được tệp. Bạn có thể sao chép đường dẫn.';
+  String get chatArtifactCopyPathOnly =>
+      'Kết nối này không đọc được tệp. Bạn có thể sao chép đường dẫn.';
 
   @override
   String get chatReplying => 'Đang trả lời';
@@ -4985,25 +5142,29 @@ class L10nVi extends L10n {
   String get chatCommandCompactUsage => '/compact không nhận đối số';
 
   @override
-  String get chatCommandHistoryChanged => 'Cuộc trò chuyện đã thay đổi. Thử lại.';
+  String get chatCommandHistoryChanged =>
+      'Cuộc trò chuyện đã thay đổi. Thử lại.';
 
   @override
   String get chatCommandCompactionFailed => 'Không nén được. Thử lại.';
 
   @override
-  String get chatCommandCompactionIncomplete => 'Nén chưa xong. Kiểm tra cuộc trò chuyện.';
+  String get chatCommandCompactionIncomplete =>
+      'Nén chưa xong. Kiểm tra cuộc trò chuyện.';
 
   @override
   String get chatCommandPlanEnabled => 'Đã bật chế độ lập kế hoạch';
 
   @override
-  String get chatCommandPlanEnabling => 'Chế độ lập kế hoạch bắt đầu từ bước tiếp theo';
+  String get chatCommandPlanEnabling =>
+      'Chế độ lập kế hoạch bắt đầu từ bước tiếp theo';
 
   @override
   String get chatCommandPlanDisabled => 'Đã tắt chế độ lập kế hoạch';
 
   @override
-  String get chatCommandPlanDisabling => 'Chế độ lập kế hoạch kết thúc ở bước tiếp theo';
+  String get chatCommandPlanDisabling =>
+      'Chế độ lập kế hoạch kết thúc ở bước tiếp theo';
 
   @override
   String get chatCommandPlanCancelled => 'Đã hủy vào chế độ lập kế hoạch';
@@ -5012,7 +5173,8 @@ class L10nVi extends L10n {
   String get chatCommandPlanInactive => 'Chế độ lập kế hoạch đang tắt';
 
   @override
-  String get chatCommandPlanNoAttachments => 'Không thể đính kèm tệp khi thoát chế độ lập kế hoạch';
+  String get chatCommandPlanNoAttachments =>
+      'Không thể đính kèm tệp khi thoát chế độ lập kế hoạch';
 
   @override
   String get chatCommandNoGoal => 'Chưa có mục tiêu';
@@ -5027,7 +5189,8 @@ class L10nVi extends L10n {
   String get chatCommandGoalCleared => 'Đã xóa mục tiêu';
 
   @override
-  String get chatCommandGoalInvalid => 'Không thể làm vậy lúc này. Kiểm tra mục tiêu.';
+  String get chatCommandGoalInvalid =>
+      'Không thể làm vậy lúc này. Kiểm tra mục tiêu.';
 
   @override
   String get chatCommandGoalExists => 'Đã có mục tiêu. Hãy sửa hoặc xóa trước.';
@@ -5051,7 +5214,13 @@ class L10nVi extends L10n {
   String get chatCommandGoalBlocked => 'Cần xử lý';
 
   @override
-  String chatCommandGoalSummary(String title, String objective, String status, int rounds, int max) {
+  String chatCommandGoalSummary(
+    String title,
+    String objective,
+    String status,
+    int rounds,
+    int max,
+  ) {
     return '$title\n$objective\n$status · Lượt $rounds/$max';
   }
 
@@ -5059,7 +5228,8 @@ class L10nVi extends L10n {
   String get chatCommandFailed => 'Lệnh thất bại';
 
   @override
-  String get chatImageStorageDenied => 'Không lưu được. Quyền truy cập bộ nhớ đang tắt.';
+  String get chatImageStorageDenied =>
+      'Không lưu được. Quyền truy cập bộ nhớ đang tắt.';
 
   @override
   String get chatImageCannotSave => 'Không lưu được ảnh này';
@@ -5104,13 +5274,16 @@ class L10nVi extends L10n {
   String get chatViewMarkdown => 'Hiển thị dạng Markdown';
 
   @override
-  String get chatRegenerateHint => 'Tạo lại trong cuộc trò chuyện mới. Bản gốc giữ nguyên.';
+  String get chatRegenerateHint =>
+      'Tạo lại trong cuộc trò chuyện mới. Bản gốc giữ nguyên.';
 
   @override
-  String get chatBranchHint => 'Tiếp tục trong cuộc trò chuyện mới. Bản gốc giữ nguyên.';
+  String get chatBranchHint =>
+      'Tiếp tục trong cuộc trò chuyện mới. Bản gốc giữ nguyên.';
 
   @override
-  String get chatEditResendHint => 'Sửa trong cuộc trò chuyện mới; bản gốc giữ nguyên (thêm lại tệp)';
+  String get chatEditResendHint =>
+      'Sửa trong cuộc trò chuyện mới; bản gốc giữ nguyên (thêm lại tệp)';
 
   @override
   String get chatSaveToPhotos => 'Lưu vào Ảnh';
@@ -5155,7 +5328,8 @@ class L10nVi extends L10n {
   String get chatTurnBlocked => 'Lượt này đã bị chặn';
 
   @override
-  String get chatTurnEngineRestarted => 'Engine đã khởi động lại, làm gián đoạn lượt này';
+  String get chatTurnEngineRestarted =>
+      'Engine đã khởi động lại, làm gián đoạn lượt này';
 
   @override
   String get chatSignInAgain => 'Đăng nhập lại';
@@ -5259,7 +5433,8 @@ class L10nVi extends L10n {
   String get chatNoOutput => 'Không có đầu ra';
 
   @override
-  String get chatSearchIncomplete => 'Không đọc được một số thư mục nên kết quả có thể chưa đầy đủ';
+  String get chatSearchIncomplete =>
+      'Không đọc được một số thư mục nên kết quả có thể chưa đầy đủ';
 
   @override
   String get chatToolDeclined => 'Lời gọi công cụ này đã bị từ chối';
@@ -5316,7 +5491,8 @@ class L10nVi extends L10n {
   String get chatErrApiKey => 'Khóa API không hợp lệ hoặc đã hết hạn';
 
   @override
-  String get chatErrForbidden => 'Thông tin xác thực không khả dụng hoặc bị từ chối quyền';
+  String get chatErrForbidden =>
+      'Thông tin xác thực không khả dụng hoặc bị từ chối quyền';
 
   @override
   String get chatErrBalance => 'Số dư không đủ';
@@ -5328,10 +5504,12 @@ class L10nVi extends L10n {
   String get chatErrRateLimit => 'Quá nhiều yêu cầu. Thử lại sau.';
 
   @override
-  String get chatErrContextLength => 'Cuộc trò chuyện quá dài. Nếu /compact thất bại, hãy thử cuộc trò chuyện hoặc mô hình mới.';
+  String get chatErrContextLength =>
+      'Cuộc trò chuyện quá dài. Nếu /compact thất bại, hãy thử cuộc trò chuyện hoặc mô hình mới.';
 
   @override
-  String get chatErrModelUnavailable => 'Dịch vụ mô hình tạm thời không khả dụng';
+  String get chatErrModelUnavailable =>
+      'Dịch vụ mô hình tạm thời không khả dụng';
 
   @override
   String get chatErrModelTimeout => 'Mô hình hết thời gian chờ';
@@ -5538,16 +5716,19 @@ class L10nVi extends L10n {
   String get chatTimelineResumePlan => 'Tiếp tục toàn bộ kế hoạch';
 
   @override
-  String get chatTimelinePauseHint => 'DSH sẽ dừng tại điểm an toàn và giữ lại toàn bộ tiến trình đã làm';
+  String get chatTimelinePauseHint =>
+      'DSH sẽ dừng tại điểm an toàn và giữ lại toàn bộ tiến trình đã làm';
 
   @override
-  String get chatTimelineResumeHint => 'DSH sẽ tiếp tục công việc từ nơi đã dừng';
+  String get chatTimelineResumeHint =>
+      'DSH sẽ tiếp tục công việc từ nơi đã dừng';
 
   @override
   String get chatTimelineDiscuss => 'Nhắn';
 
   @override
-  String get chatTimelineDiscussHint => 'Lời nhắn được lưu vào dòng thời gian; DSH sẽ đọc và phản hồi tại điểm an toàn';
+  String get chatTimelineDiscussHint =>
+      'Lời nhắn được lưu vào dòng thời gian; DSH sẽ đọc và phản hồi tại điểm an toàn';
 
   @override
   String get chatTimelinePriority => 'Ưu tiên';
@@ -5573,16 +5754,19 @@ class L10nVi extends L10n {
   String get chatTimelineYou => 'Anh';
 
   @override
-  String get chatTimelineAsked => 'Đã báo cho DSH; nó sẽ xử lý tại điểm an toàn';
+  String get chatTimelineAsked =>
+      'Đã báo cho DSH; nó sẽ xử lý tại điểm an toàn';
 
   @override
   String get chatTimelineNoted => 'Đã gửi lời nhắn cho DSH';
 
   @override
-  String get chatTimelineSavedOnly => 'Đã lưu vào dòng thời gian nhưng chưa báo được cho DSH; anh có thể nhắn lại sau';
+  String get chatTimelineSavedOnly =>
+      'Đã lưu vào dòng thời gian nhưng chưa báo được cho DSH; anh có thể nhắn lại sau';
 
   @override
-  String get chatTimelineUnavailable => 'Host này không thể đổi dòng thời gian từ điện thoại';
+  String get chatTimelineUnavailable =>
+      'Host này không thể đổi dòng thời gian từ điện thoại';
 
   @override
   String get chatTimelineEditFailed => 'Chưa sửa được; anh thử lại nhé';
@@ -5633,16 +5817,20 @@ class L10nVi extends L10n {
   String get chatTimelineMsgReference => 'Tham chiếu phản hồi';
 
   @override
-  String get chatTimelineMsgPause => 'Tại điểm an toàn, tạm dừng các tác vụ đang chạy hoặc chưa bắt đầu trong phạm vi này và ghi lại lý do. Giữ nguyên tiến trình đã lưu và trạng thái bị chặn hiện có. Nếu còn công việc khác theo yêu cầu, hãy tiếp tục xử lý; nếu không thì kết thúc lượt.';
+  String get chatTimelineMsgPause =>
+      'Tại điểm an toàn, tạm dừng các tác vụ đang chạy hoặc chưa bắt đầu trong phạm vi này và ghi lại lý do. Giữ nguyên tiến trình đã lưu và trạng thái bị chặn hiện có. Nếu còn công việc khác theo yêu cầu, hãy tiếp tục xử lý; nếu không thì kết thúc lượt.';
 
   @override
-  String get chatTimelineMsgResume => 'Tiếp tục công việc trong phạm vi đã chọn, giữ nguyên tiến trình. Kiểm tra các phụ thuộc bị chặn trước, rồi đặt một tác vụ lá đủ điều kiện thành đang chạy.';
+  String get chatTimelineMsgResume =>
+      'Tiếp tục công việc trong phạm vi đã chọn, giữ nguyên tiến trình. Kiểm tra các phụ thuộc bị chặn trước, rồi đặt một tác vụ lá đủ điều kiện thành đang chạy.';
 
   @override
-  String get chatTimelineMsgControlReply => 'Ghi lại các thay đổi trạng thái tác vụ, rồi dùng tham chiếu phản hồi với timeline_reply để báo kết quả hoặc trở ngại.';
+  String get chatTimelineMsgControlReply =>
+      'Ghi lại các thay đổi trạng thái tác vụ, rồi dùng tham chiếu phản hồi với timeline_reply để báo kết quả hoặc trở ngại.';
 
   @override
-  String get chatTimelineMsgNoteRequest => 'Tại điểm an toàn, xử lý lời nhắn của người dùng; dùng tham chiếu phản hồi với timeline_reply để lưu kết quả, rồi tiếp tục công việc đang làm.';
+  String get chatTimelineMsgNoteRequest =>
+      'Tại điểm an toàn, xử lý lời nhắn của người dùng; dùng tham chiếu phản hồi với timeline_reply để lưu kết quả, rồi tiếp tục công việc đang làm.';
 
   @override
   String get chatTimelineMsgUserNote => 'Lời nhắn của người dùng';
@@ -5896,50 +6084,55 @@ class L10nVi extends L10n {
 
   @override
   String commonMonthDay(String month, int day) {
-    String _temp0 = intl.Intl.selectLogic(
-      month,
-      {
-        '1': 'Thg 1',
-        '2': 'Thg 2',
-        '3': 'Thg 3',
-        '4': 'Thg 4',
-        '5': 'Thg 5',
-        '6': 'Thg 6',
-        '7': 'Thg 7',
-        '8': 'Thg 8',
-        '9': 'Thg 9',
-        '10': 'Thg 10',
-        '11': 'Thg 11',
-        '12': 'Thg 12',
-        'other': '$month',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'Thg 1',
+      '2': 'Thg 2',
+      '3': 'Thg 3',
+      '4': 'Thg 4',
+      '5': 'Thg 5',
+      '6': 'Thg 6',
+      '7': 'Thg 7',
+      '8': 'Thg 8',
+      '9': 'Thg 9',
+      '10': 'Thg 10',
+      '11': 'Thg 11',
+      '12': 'Thg 12',
+      'other': '$month',
+    });
     return '$_temp0 $day';
   }
 
   @override
-  String get companionPhoneConnectionReplaced => 'Kết nối điện thoại khác đã tiếp quản. Quay lại cuộc trò chuyện bạn đồng hành hiện tại rồi thử lại.';
+  String get companionPhoneConnectionReplaced =>
+      'Kết nối điện thoại khác đã tiếp quản. Quay lại cuộc trò chuyện bạn đồng hành hiện tại rồi thử lại.';
 
   @override
-  String get companionPhoneSessionUnavailable => 'Máy chủ không tìm thấy cuộc trò chuyện bạn đồng hành này (hoặc preset đã đổi). Mở lại phòng cô ấy.';
+  String get companionPhoneSessionUnavailable =>
+      'Máy chủ không tìm thấy cuộc trò chuyện bạn đồng hành này (hoặc preset đã đổi). Mở lại phòng cô ấy.';
 
   @override
-  String get companionPhoneToolsConflict => 'Lượt này chưa gắn được công cụ điện thoại. Mở lại cuộc trò chuyện bạn đồng hành hiện tại rồi thử lại.';
+  String get companionPhoneToolsConflict =>
+      'Lượt này chưa gắn được công cụ điện thoại. Mở lại cuộc trò chuyện bạn đồng hành hiện tại rồi thử lại.';
 
   @override
-  String get companionHostSelectionChanged => 'Mô hình trên máy chủ đã đổi. Kiểm tra cuộc trò chuyện hiện tại trước khi gửi.';
+  String get companionHostSelectionChanged =>
+      'Mô hình trên máy chủ đã đổi. Kiểm tra cuộc trò chuyện hiện tại trước khi gửi.';
 
   @override
-  String get companionLocalDisconnected => 'Engine trên máy đã mất kết nối. Kiểm tra xem nó có đang chạy không.';
+  String get companionLocalDisconnected =>
+      'Engine trên máy đã mất kết nối. Kiểm tra xem nó có đang chạy không.';
 
   @override
-  String get companionLocalUnavailable => 'Engine trên máy không mở được cuộc trò chuyện bạn đồng hành. Kiểm tra engine và preset bạn đồng hành.';
+  String get companionLocalUnavailable =>
+      'Engine trên máy không mở được cuộc trò chuyện bạn đồng hành. Kiểm tra engine và preset bạn đồng hành.';
 
   @override
-  String get companionLocalModelUnavailable => 'Engine trên máy không dùng được mô hình trước đó của cô ấy. Kiểm tra cài đặt mô hình.';
+  String get companionLocalModelUnavailable =>
+      'Engine trên máy không dùng được mô hình trước đó của cô ấy. Kiểm tra cài đặt mô hình.';
 
   @override
-  String get companionContinuedOnPhone => 'Máy chủ không nhận được tin nhắn đó, nên lượt này chuyển sang chế độ Nhẹ.';
+  String get companionContinuedOnPhone =>
+      'Máy chủ không nhận được tin nhắn đó, nên lượt này chuyển sang chế độ Nhẹ.';
 
   @override
   String get companionLogOnDevice => 'Lịch sử trên thiết bị';
@@ -5976,19 +6169,23 @@ class L10nVi extends L10n {
   String get companionAssistantChoose => 'Chọn trợ lý mặc định';
 
   @override
-  String get companionAssistantChooseHint => 'Đặt DSH Go Companion làm trợ lý mặc định trong Cài đặt Android để gọi cô ấy bất cứ lúc nào.';
+  String get companionAssistantChooseHint =>
+      'Đặt DSH Go Companion làm trợ lý mặc định trong Cài đặt Android để gọi cô ấy bất cứ lúc nào.';
 
   @override
-  String get companionAssistantSelected => 'Cô ấy đang là trợ lý mặc định của bạn. Chạm để đổi lại bất cứ lúc nào.';
+  String get companionAssistantSelected =>
+      'Cô ấy đang là trợ lý mặc định của bạn. Chạm để đổi lại bất cứ lúc nào.';
 
   @override
-  String get companionAssistantSettingsMissing => 'Không mở được trình chọn trợ lý. Tìm “Trợ lý kỹ thuật số mặc định” trong Cài đặt.';
+  String get companionAssistantSettingsMissing =>
+      'Không mở được trình chọn trợ lý. Tìm “Trợ lý kỹ thuật số mặc định” trong Cài đặt.';
 
   @override
   String get companionAssistantSharePage => 'Đưa văn bản trang vào khi thức';
 
   @override
-  String get companionAssistantSharePageHint => 'Chỉ gửi kèm phần chữ trên màn hình mà Android cho phép trong lượt này; xóa được trước khi gửi.';
+  String get companionAssistantSharePageHint =>
+      'Chỉ gửi kèm phần chữ trên màn hình mà Android cho phép trong lượt này; xóa được trước khi gửi.';
 
   @override
   String get companionAssistantPageAttached => 'Đã đính kèm văn bản trang';
@@ -5997,10 +6194,12 @@ class L10nVi extends L10n {
   String get companionAssistantCalendarAccess => 'Cho phép truy cập lịch';
 
   @override
-  String get companionAssistantCalendarHint => 'Cho cô ấy và công cụ điện thoại đọc các sự kiện hiển thị (kết quả gửi tới mô hình đang dùng).';
+  String get companionAssistantCalendarHint =>
+      'Cho cô ấy và công cụ điện thoại đọc các sự kiện hiển thị (kết quả gửi tới mô hình đang dùng).';
 
   @override
-  String get companionAssistantCalendarAllowed => 'Đã bật truy cập lịch. Chạm để thu hồi trong quyền hệ thống.';
+  String get companionAssistantCalendarAllowed =>
+      'Đã bật truy cập lịch. Chạm để thu hồi trong quyền hệ thống.';
 
   @override
   String get companionAssistantAppPermissions => 'Mở quyền ứng dụng Android';
@@ -6012,22 +6211,26 @@ class L10nVi extends L10n {
   String get companionSend => 'Gửi';
 
   @override
-  String get companionNotConnected => 'Mình chưa gọi được engine ngay lúc này. Nhắc mình lại sau một chút nhé?';
+  String get companionNotConnected =>
+      'Mình chưa gọi được engine ngay lúc này. Nhắc mình lại sau một chút nhé?';
 
   @override
   String get companionSendFailed => 'Chưa gửi được nhỉ. Nói lại lần nữa?';
 
   @override
-  String get companionAgentRetryClosed => 'Mình có thể đã bắt đầu việc đó rồi, và không muốn làm lại lần hai. Xem trong Nhiệm vụ đã, rồi bảo mình có tiếp tục không nhé?';
+  String get companionAgentRetryClosed =>
+      'Mình có thể đã bắt đầu việc đó rồi, và không muốn làm lại lần hai. Xem trong Nhiệm vụ đã, rồi bảo mình có tiếp tục không nhé?';
 
   @override
-  String get companionPhoneRunStopped => 'Công việc trên điện thoại mới làm dở nên mình đã tạm dừng thay vì làm lại một bước. Hãy kiểm tra điện thoại hiện tại, rồi bảo mình có nên tiếp tục không.';
+  String get companionPhoneRunStopped =>
+      'Công việc trên điện thoại mới làm dở nên mình đã tạm dừng thay vì làm lại một bước. Hãy kiểm tra điện thoại hiện tại, rồi bảo mình có nên tiếp tục không.';
 
   @override
   String get companionLogTitle => 'Nhật ký';
 
   @override
-  String get companionContextUnsupported => 'Máy chủ này quá cũ cho tính cách và ký ức của cô ấy — chỉ lời bạn nói được gửi đi. Cập nhật máy chủ hoặc chuyển sang chế độ Nhẹ.';
+  String get companionContextUnsupported =>
+      'Máy chủ này quá cũ cho tính cách và ký ức của cô ấy — chỉ lời bạn nói được gửi đi. Cập nhật máy chủ hoặc chuyển sang chế độ Nhẹ.';
 
   @override
   String get companionLogEmpty => 'Chưa nói gì cả.';
@@ -6074,7 +6277,8 @@ class L10nVi extends L10n {
   String get companionLogHalf => 'Nhật ký nửa màn hình';
 
   @override
-  String get companionOrbFrameHint => 'Kéo để di chuyển cô ấy, chụm hai ngón để thu phóng';
+  String get companionOrbFrameHint =>
+      'Kéo để di chuyển cô ấy, chụm hai ngón để thu phóng';
 
   @override
   String get companionOrbFrameReset => 'Đặt lại';
@@ -6092,13 +6296,15 @@ class L10nVi extends L10n {
   String get companionMenuRestartHint => 'Bắt đầu một cuộc trò chuyện mới';
 
   @override
-  String get companionMenuRestartConfirm => 'Cô ấy sẽ bắt đầu lại từ đầu; các cuộc trò chuyện cũ vẫn an toàn trên máy chủ.';
+  String get companionMenuRestartConfirm =>
+      'Cô ấy sẽ bắt đầu lại từ đầu; các cuộc trò chuyện cũ vẫn an toàn trên máy chủ.';
 
   @override
   String get companionMenuRemovePack => 'Xóa tài nguyên';
 
   @override
-  String get companionMenuRemoveConfirm => 'Chỉ xóa tài nguyên nhân vật trên điện thoại này; trò chuyện vẫn nguyên. Nhập lại lúc nào cũng được.';
+  String get companionMenuRemoveConfirm =>
+      'Chỉ xóa tài nguyên nhân vật trên điện thoại này; trò chuyện vẫn nguyên. Nhập lại lúc nào cũng được.';
 
   @override
   String companionCreditAuthor(String name) {
@@ -6109,7 +6315,8 @@ class L10nVi extends L10n {
   String get companionSetupTitle => 'Đón cô ấy về nhà';
 
   @override
-  String get companionSetupBody => 'Tài nguyên nhân vật không nằm trong bản cài ứng dụng. Nhập gói zip để gặp cô ấy.';
+  String get companionSetupBody =>
+      'Tài nguyên nhân vật không nằm trong bản cài ứng dụng. Nhập gói zip để gặp cô ấy.';
 
   @override
   String get companionSetupImport => 'Nhập gói tài nguyên';
@@ -6123,28 +6330,35 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionFailedBodyPlain => 'Bạn đồng hành chưa tải được lúc nãy. Thử lại trước đã; nếu vẫn không được, hãy nhập lại gói tài nguyên.';
+  String get companionFailedBodyPlain =>
+      'Bạn đồng hành chưa tải được lúc nãy. Thử lại trước đã; nếu vẫn không được, hãy nhập lại gói tài nguyên.';
 
   @override
-  String get companionPackBroken => 'Không mở được tệp này — có thể đã hỏng hoặc không phải gói tài nguyên.';
+  String get companionPackBroken =>
+      'Không mở được tệp này — có thể đã hỏng hoặc không phải gói tài nguyên.';
 
   @override
-  String get companionPackRuntimeMismatch => 'Runtime trong gói này không khớp với phiên bản ứng dụng của bạn.';
+  String get companionPackRuntimeMismatch =>
+      'Runtime trong gói này không khớp với phiên bản ứng dụng của bạn.';
 
   @override
-  String get companionPackNoRuntime => 'Gói chỉ có nhân vật — hãy nhập gói tài nguyên đầy đủ kèm runtime trước.';
+  String get companionPackNoRuntime =>
+      'Gói chỉ có nhân vật — hãy nhập gói tài nguyên đầy đủ kèm runtime trước.';
 
   @override
-  String get companionPackNoModel => 'Không tìm thấy mô hình Live2D (.model3.json). Nén cả thư mục mô hình thành zip rồi thử lại.';
+  String get companionPackNoModel =>
+      'Không tìm thấy mô hình Live2D (.model3.json). Nén cả thư mục mô hình thành zip rồi thử lại.';
 
   @override
-  String get companionPackUnsafe => 'Đã chặn: gói này chứa tệp hoặc đường dẫn không được phép.';
+  String get companionPackUnsafe =>
+      'Đã chặn: gói này chứa tệp hoặc đường dẫn không được phép.';
 
   @override
   String get companionPackTooLarge => 'Gói tài nguyên này quá lớn.';
 
   @override
-  String get companionPackStorage => 'Không ghi được tệp. Hãy kiểm tra dung lượng trống của điện thoại.';
+  String get companionPackStorage =>
+      'Không ghi được tệp. Hãy kiểm tra dung lượng trống của điện thoại.';
 
   @override
   String companionGreetFirst(String name) {
@@ -6152,16 +6366,19 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionGreetMorning => 'Buổi sáng! Đừng bỏ bữa sáng hôm nay nhé.';
+  String get companionGreetMorning =>
+      'Buổi sáng! Đừng bỏ bữa sáng hôm nay nhé.';
 
   @override
   String get companionGreetNoon => 'Trưa rồi đấy. Bạn ăn chưa?';
 
   @override
-  String get companionGreetAfternoon => 'Buổi chiều tốt lành. Mình vừa đang mơ mộng thôi.';
+  String get companionGreetAfternoon =>
+      'Buổi chiều tốt lành. Mình vừa đang mơ mộng thôi.';
 
   @override
-  String get companionGreetEvening => 'Buổi tối tốt lành. Hôm nay của bạn thế nào?';
+  String get companionGreetEvening =>
+      'Buổi tối tốt lành. Hôm nay của bạn thế nào?';
 
   @override
   String get companionGreetLate => 'Vẫn thức muộn thế à?';
@@ -6173,10 +6390,12 @@ class L10nVi extends L10n {
   String get companionGreetBack => 'Hm? Lại về rồi à.';
 
   @override
-  String get companionGreetEasterEgg => 'Nghe thấy bạn gõ mười cái bên trang Giới thiệu rồi đó... tìm ra tấm vé giấu kín chưa?';
+  String get companionGreetEasterEgg =>
+      'Nghe thấy bạn gõ mười cái bên trang Giới thiệu rồi đó... tìm ra tấm vé giấu kín chưa?';
 
   @override
-  String get companionGreetStargazer => 'Oa, thấy ngôi sao bạn thắp cho DSH Go rồi! Có ánh sáng của bạn dẫn đường, biển sâu chẳng tối chút nào.';
+  String get companionGreetStargazer =>
+      'Oa, thấy ngôi sao bạn thắp cho DSH Go rồi! Có ánh sáng của bạn dẫn đường, biển sâu chẳng tối chút nào.';
 
   @override
   String companionGreetWorkshopLikes(int total) {
@@ -6199,7 +6418,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionWake => 'Mm... mình không ngủ đâu. Chỉ nhắm mắt nghỉ một chút thôi.';
+  String get companionWake =>
+      'Mm... mình không ngủ đâu. Chỉ nhắm mắt nghỉ một chút thôi.';
 
   @override
   String get companionPat1 => 'Hehe... bạn có thể vuốt tiếp một chút nữa.';
@@ -6253,7 +6473,8 @@ class L10nVi extends L10n {
   String get companionTease1 => 'Thôi đi, mình đang chóng mặt rồi.';
 
   @override
-  String get companionTease2 => 'Thêm một cái chọc nữa là mình phớt lờ bạn đấy!';
+  String get companionTease2 =>
+      'Thêm một cái chọc nữa là mình phớt lờ bạn đấy!';
 
   @override
   String get companionTease3 => 'Bạn có việc gì hay hơn để làm không?';
@@ -6262,10 +6483,12 @@ class L10nVi extends L10n {
   String get companionShake1 => 'Oa, đừng lắc nữa!';
 
   @override
-  String get companionShake2 => 'Mình chóng mặt quá… nước sóng sánh khắp nơi rồi.';
+  String get companionShake2 =>
+      'Mình chóng mặt quá… nước sóng sánh khắp nơi rồi.';
 
   @override
-  String get companionShake3 => 'Tiếp tục thế là mình bắt đầu thổi bong bóng đấy!';
+  String get companionShake3 =>
+      'Tiếp tục thế là mình bắt đầu thổi bong bóng đấy!';
 
   @override
   String get companionShakeDizzy => 'Đầu mình đang quay…';
@@ -6298,7 +6521,8 @@ class L10nVi extends L10n {
   String get companionArriving => 'Cô ấy đang bơi lại đây…';
 
   @override
-  String get companionPrivacyLine => 'Tài nguyên ở lại trên điện thoại này. Tin nhắn đi qua máy chủ hiện tại.';
+  String get companionPrivacyLine =>
+      'Tài nguyên ở lại trên điện thoại này. Tin nhắn đi qua máy chủ hiện tại.';
 
   @override
   String get companionMemoryTitle => 'Những gì cô ấy nhớ';
@@ -6319,7 +6543,8 @@ class L10nVi extends L10n {
   String get companionMemorySearchTitle => 'Tìm kiếm ký ức';
 
   @override
-  String get companionMemorySearchDescription => 'Tải mô hình ~24 MB để tìm ký ức liên quan ngay trên điện thoại này.';
+  String get companionMemorySearchDescription =>
+      'Tải mô hình ~24 MB để tìm ký ức liên quan ngay trên điện thoại này.';
 
   @override
   String get companionMemorySearchDownload => 'Tải mô hình';
@@ -6331,10 +6556,12 @@ class L10nVi extends L10n {
   String get companionMemorySearchDownloading => 'Đang tải…';
 
   @override
-  String get companionMemorySearchFailed => 'Chưa chuẩn bị được mô hình cục bộ. Thử tải lại.';
+  String get companionMemorySearchFailed =>
+      'Chưa chuẩn bị được mô hình cục bộ. Thử tải lại.';
 
   @override
-  String get companionMemorySearchUnavailable => 'Tìm kiếm ký ức cục bộ không có sẵn trên thiết bị này.';
+  String get companionMemorySearchUnavailable =>
+      'Tìm kiếm ký ức cục bộ không có sẵn trên thiết bị này.';
 
   @override
   String companionMemoryScope(String host) {
@@ -6351,7 +6578,8 @@ class L10nVi extends L10n {
   String get companionMemorySave => 'Lưu';
 
   @override
-  String get companionMemoryHint => 'Ví dụ: mình thích trà không đường và không uống cà phê';
+  String get companionMemoryHint =>
+      'Ví dụ: mình thích trà không đường và không uống cà phê';
 
   @override
   String get companionMemoryForget => 'Quên';
@@ -6363,13 +6591,16 @@ class L10nVi extends L10n {
   String get companionMemoryEmpty => 'Chưa lưu gì cả';
 
   @override
-  String get companionMemoryEmptyHint => 'Cô ấy ghi nhận dần khi bạn trò chuyện — hoặc bạn viết ra điều muốn cô ấy nhớ.';
+  String get companionMemoryEmptyHint =>
+      'Cô ấy ghi nhận dần khi bạn trò chuyện — hoặc bạn viết ra điều muốn cô ấy nhớ.';
 
   @override
-  String get companionMemoryUnsupported => 'Máy chủ này chưa lưu được ký ức của cô ấy';
+  String get companionMemoryUnsupported =>
+      'Máy chủ này chưa lưu được ký ức của cô ấy';
 
   @override
-  String get companionMemoryUnsupportedHint => 'Không dùng được qua relay DSH Remote, hoặc bridge dsh-go của máy chủ này cần cập nhật.';
+  String get companionMemoryUnsupportedHint =>
+      'Không dùng được qua relay DSH Remote, hoặc bridge dsh-go của máy chủ này cần cập nhật.';
 
   @override
   String get companionMemoryLoadFailed => 'Không tải được';
@@ -6378,7 +6609,8 @@ class L10nVi extends L10n {
   String get companionMemoryRetry => 'Thử lại';
 
   @override
-  String get companionMemoryConflict => 'Vừa được thay đổi ở chỗ khác, nên đã được làm mới';
+  String get companionMemoryConflict =>
+      'Vừa được thay đổi ở chỗ khác, nên đã được làm mới';
 
   @override
   String get companionMemoryFull => 'Danh sách đã đầy. Hãy xóa bớt trước đã';
@@ -6420,7 +6652,8 @@ class L10nVi extends L10n {
   String get companionRest2 => 'Kể đi, mình đang nghe.';
 
   @override
-  String get companionTouchHintHome => 'Chạm vào vỏ sò, bong bóng và cái gối, hoặc kéo đồ ăn vặt tới miệng cô ấy';
+  String get companionTouchHintHome =>
+      'Chạm vào vỏ sò, bong bóng và cái gối, hoặc kéo đồ ăn vặt tới miệng cô ấy';
 
   @override
   String get companionMenuMode => 'Cách cô ấy nói chuyện';
@@ -6429,19 +6662,22 @@ class L10nVi extends L10n {
   String get companionModeLight => 'Nhẹ';
 
   @override
-  String get companionModeLightHint => 'Chỉ trò chuyện. Điện thoại nói chuyện với mô hình; không dùng engine';
+  String get companionModeLightHint =>
+      'Chỉ trò chuyện. Điện thoại nói chuyện với mô hình; không dùng engine';
 
   @override
   String get companionModeFull => 'Đầy đủ';
 
   @override
-  String get companionModeFullHint => 'DSH trên máy chủ, có công cụ và điều khiển điện thoại';
+  String get companionModeFullHint =>
+      'DSH trên máy chủ, có công cụ và điều khiển điện thoại';
 
   @override
   String get companionModelTitle => 'Model của cô ấy';
 
   @override
-  String get companionModelFullHint => 'Model cho cuộc trò chuyện của cô ấy; lời cô ấy nói về màn hình và việc ghi nhớ cũng dùng chung';
+  String get companionModelFullHint =>
+      'Model cho cuộc trò chuyện của cô ấy; lời cô ấy nói về màn hình và việc ghi nhớ cũng dùng chung';
 
   @override
   String get companionModelFlash => 'DeepSeek Flash';
@@ -6456,28 +6692,35 @@ class L10nVi extends L10n {
   String get companionModelProHint => 'Thông minh hơn, nhưng chậm và tốn hơn';
 
   @override
-  String get companionLightNoKey => 'Chế độ nhẹ cần khóa API DeepSeek. Thêm một khóa trong Cài đặt là mình có thể nói chuyện được.';
+  String get companionLightNoKey =>
+      'Chế độ nhẹ cần khóa API DeepSeek. Thêm một khóa trong Cài đặt là mình có thể nói chuyện được.';
 
   @override
   String get companionLightBadKey => 'Khóa API có vẻ sai, hoặc đã hết hạn.';
 
   @override
-  String get companionLightBusy => 'Bên kia đang bận. Nhắc mình lại sau một chút nhé?';
+  String get companionLightBusy =>
+      'Bên kia đang bận. Nhắc mình lại sau một chút nhé?';
 
   @override
-  String get companionNotConnectedTryLight => 'Mình chưa gọi được máy tính của bạn lúc này. Hãy kiểm tra kết nối, hoặc chuyển sang Nhẹ trong Cách cô ấy nói chuyện.';
+  String get companionNotConnectedTryLight =>
+      'Mình chưa gọi được máy tính của bạn lúc này. Hãy kiểm tra kết nối, hoặc chuyển sang Nhẹ trong Cách cô ấy nói chuyện.';
 
   @override
-  String get companionHostModelUnavailable => 'Máy tính của bạn chưa có mô hình nào sẵn. Hãy chọn một mô hình để mình nói chuyện, hoặc chuyển sang Nhẹ trong Cách cô ấy nói chuyện.';
+  String get companionHostModelUnavailable =>
+      'Máy tính của bạn chưa có mô hình nào sẵn. Hãy chọn một mô hình để mình nói chuyện, hoặc chuyển sang Nhẹ trong Cách cô ấy nói chuyện.';
 
   @override
-  String get companionHostUnavailable => 'Mình chưa thể bắt đầu cuộc trò chuyện này qua máy tính của bạn. Hãy kiểm tra kết nối và bản cập nhật, hoặc chuyển sang Nhẹ trong Cách cô ấy nói chuyện.';
+  String get companionHostUnavailable =>
+      'Mình chưa thể bắt đầu cuộc trò chuyện này qua máy tính của bạn. Hãy kiểm tra kết nối và bản cập nhật, hoặc chuyển sang Nhẹ trong Cách cô ấy nói chuyện.';
 
   @override
-  String get companionMenuRestartLightHint => 'Bắt đầu cuộc trò chuyện mới và giữ lại các bản ghi cũ';
+  String get companionMenuRestartLightHint =>
+      'Bắt đầu cuộc trò chuyện mới và giữ lại các bản ghi cũ';
 
   @override
-  String get companionMenuRestartLightConfirm => 'Bắt đầu một cuộc trò chuyện mới. Ký ức và bản ghi trò chuyện trước đó vẫn được giữ lại.';
+  String get companionMenuRestartLightConfirm =>
+      'Bắt đầu một cuộc trò chuyện mới. Ký ức và bản ghi trò chuyện trước đó vẫn được giữ lại.';
 
   @override
   String get companionInviteRest => 'Nằm nghỉ trên gối với mình một lát nhé?';
@@ -6492,49 +6735,57 @@ class L10nVi extends L10n {
   String get companionInviteYes1 => 'Hehe, chỉ một chút thôi.';
 
   @override
-  String get companionInviteYes2 => 'Mình sẽ nằm thoải mái. Bạn cũng thư giãn đi.';
+  String get companionInviteYes2 =>
+      'Mình sẽ nằm thoải mái. Bạn cũng thư giãn đi.';
 
   @override
   String get companionMenuPace => 'Tần suất cô ấy lên tiếng';
 
   @override
-  String get companionPaceHint => 'Cô ấy chỉ lên tiếng khi bạn ngồi yên bên cạnh — không bao giờ đêm khuya, và tối đa một lời mời mỗi lần ghé.';
+  String get companionPaceHint =>
+      'Cô ấy chỉ lên tiếng khi bạn ngồi yên bên cạnh — không bao giờ đêm khuya, và tối đa một lời mời mỗi lần ghé.';
 
   @override
   String get companionPaceQuiet => 'Yên tĩnh';
 
   @override
-  String get companionPaceQuietHint => 'Không bao giờ tự ý; cô ấy nói khi bạn nói với cô ấy';
+  String get companionPaceQuietHint =>
+      'Không bao giờ tự ý; cô ấy nói khi bạn nói với cô ấy';
 
   @override
   String get companionPaceRare => 'Thỉnh thoảng';
 
   @override
-  String get companionPaceRareHint => 'Tối đa 2 lần một ngày, cách nhau ít nhất 6 giờ';
+  String get companionPaceRareHint =>
+      'Tối đa 2 lần một ngày, cách nhau ít nhất 6 giờ';
 
   @override
   String get companionPaceOften => 'Thường xuyên';
 
   @override
-  String get companionPaceOftenHint => 'Tối đa 6 lần một ngày, cách nhau ít nhất 2 giờ';
+  String get companionPaceOftenHint =>
+      'Tối đa 6 lần một ngày, cách nhau ít nhất 2 giờ';
 
   @override
   String get companionPaceChatty => 'Lắm chuyện';
 
   @override
-  String get companionPaceChattyHint => 'Tối đa 12 lần một ngày, cách nhau ít nhất nửa giờ';
+  String get companionPaceChattyHint =>
+      'Tối đa 12 lần một ngày, cách nhau ít nhất nửa giờ';
 
   @override
   String get companionSetupBundled => 'Đón cô ấy về nhà';
 
   @override
-  String get companionSetupBodyBundled => 'Cô ấy có sẵn trong ứng dụng — một chạm là giải nén ngay trên máy. Bạn cũng nhập được gói khác hoặc mô hình Live2D nén zip.';
+  String get companionSetupBodyBundled =>
+      'Cô ấy có sẵn trong ứng dụng — một chạm là giải nén ngay trên máy. Bạn cũng nhập được gói khác hoặc mô hình Live2D nén zip.';
 
   @override
   String get companionSetupImportOther => 'Nhập gói khác';
 
   @override
-  String get companionMenuRemoveConfirmBundled => 'Chỉ xóa tài nguyên đã giải nén trên điện thoại này; trò chuyện vẫn an toàn và đón cô ấy lại lúc nào cũng được.';
+  String get companionMenuRemoveConfirmBundled =>
+      'Chỉ xóa tài nguyên đã giải nén trên điện thoại này; trò chuyện vẫn an toàn và đón cô ấy lại lúc nào cũng được.';
 
   @override
   String get companionHug1 => 'Mm... một cái ôm.';
@@ -6573,25 +6824,31 @@ class L10nVi extends L10n {
   String get companionCloser2 => 'Ở bên bạn thấy ngày càng dễ dàng hơn.';
 
   @override
-  String get companionCloser3 => 'Nhớ ghé lại thường xuyên nhé? Mình sẽ nhớ bạn.';
+  String get companionCloser3 =>
+      'Nhớ ghé lại thường xuyên nhé? Mình sẽ nhớ bạn.';
 
   @override
-  String get companionCloser4 => 'Ngồi yên cùng bạn ở đây cũng thấy dễ chịu rồi.';
+  String get companionCloser4 =>
+      'Ngồi yên cùng bạn ở đây cũng thấy dễ chịu rồi.';
 
   @override
-  String get companionCloser5 => 'Không biết từ lúc nào, có bạn ở đây đã thành một phần trong ngày của mình.';
+  String get companionCloser5 =>
+      'Không biết từ lúc nào, có bạn ở đây đã thành một phần trong ngày của mình.';
 
   @override
   String get companionPatClose => 'Mình thích lúc bạn vuốt đầu mình lắm.';
 
   @override
-  String get companionHugClose => 'Bạn có thể ôm mình chặt hơn đấy, bạn biết không.';
+  String get companionHugClose =>
+      'Bạn có thể ôm mình chặt hơn đấy, bạn biết không.';
 
   @override
-  String get companionTaskDoneUntitled => 'Nhiệm vụ của bạn bên kia đã xong rồi.';
+  String get companionTaskDoneUntitled =>
+      'Nhiệm vụ của bạn bên kia đã xong rồi.';
 
   @override
-  String get companionTaskFailedUntitled => 'Nhiệm vụ của bạn bên kia có vẻ bị lỗi. Xem thử không?';
+  String get companionTaskFailedUntitled =>
+      'Nhiệm vụ của bạn bên kia có vẻ bị lỗi. Xem thử không?';
 
   @override
   String get companionTaskOpen => 'Xem thử';
@@ -6603,91 +6860,112 @@ class L10nVi extends L10n {
   String get companionAlwaysOn => 'Ở lại với mình';
 
   @override
-  String get companionAlwaysOnHint => 'Giữ cô ấy trong thanh thông báo để bạn trả lời được cả khi đã rời phòng.';
+  String get companionAlwaysOnHint =>
+      'Giữ cô ấy trong thanh thông báo để bạn trả lời được cả khi đã rời phòng.';
 
   @override
   String get companionAlwaysOnRunning => 'Cô ấy đang ở với bạn trong thông báo';
 
   @override
-  String get companionAlwaysOnNoNotify => 'Thông báo đang tắt; hãy bật lên để trả lời cô ấy ở đó';
+  String get companionAlwaysOnNoNotify =>
+      'Thông báo đang tắt; hãy bật lên để trả lời cô ấy ở đó';
 
   @override
-  String get companionAlwaysOnFailed => 'Lần này cô ấy không ở lại được; thử bật lại nhé';
+  String get companionAlwaysOnFailed =>
+      'Lần này cô ấy không ở lại được; thử bật lại nhé';
 
   @override
-  String get companionSignalsHint => 'Chỉ là mấy lời nói riêng trong phòng cô ấy — không gửi tới mô hình. Dùng chung hạn mức với “Tần suất cô ấy lên tiếng” (nghỉ đêm khuya, hoặc khi chọn Yên tĩnh).';
+  String get companionSignalsHint =>
+      'Chỉ là mấy lời nói riêng trong phòng cô ấy — không gửi tới mô hình. Dùng chung hạn mức với “Tần suất cô ấy lên tiếng” (nghỉ đêm khuya, hoặc khi chọn Yên tĩnh).';
 
   @override
   String get companionSignalState => 'Theo dõi các cuộc trò chuyện khác';
 
   @override
-  String get companionSignalStateHint => 'Cô ấy để ý khi một cuộc trò chuyện khác trên máy chủ này kết thúc hoặc thất bại';
+  String get companionSignalStateHint =>
+      'Cô ấy để ý khi một cuộc trò chuyện khác trên máy chủ này kết thúc hoặc thất bại';
 
   @override
   String get companionSignalSpeech => 'Nhắc đến';
 
   @override
-  String get companionSignalSpeechHint => 'Cô ấy nói một câu ngắn lúc bạn đang yên';
+  String get companionSignalSpeechHint =>
+      'Cô ấy nói một câu ngắn lúc bạn đang yên';
 
   @override
   String get companionSignalVoice => 'Nói thành tiếng';
 
   @override
-  String get companionSignalVoiceHint => 'Đọc câu đó thành tiếng khi đã bật giọng nói';
+  String get companionSignalVoiceHint =>
+      'Đọc câu đó thành tiếng khi đã bật giọng nói';
 
   @override
   String get companionSignalNight => 'Nhắc nghỉ ngơi vào đêm khuya';
 
   @override
-  String get companionSignalNightHint => 'Sau một lúc trong phòng cô ấy vào đêm khuya, cô ấy sẽ nhẹ nhàng nhắc bạn một lần';
+  String get companionSignalNightHint =>
+      'Sau một lúc trong phòng cô ấy vào đêm khuya, cô ấy sẽ nhẹ nhàng nhắc bạn một lần';
 
   @override
-  String get companionSignalLateUse => 'Muộn thế rồi mà bạn vẫn ở đây với mình... nghỉ một chút đi?';
+  String get companionSignalLateUse =>
+      'Muộn thế rồi mà bạn vẫn ở đây với mình... nghỉ một chút đi?';
 
   @override
   String get companionRecallTitle => 'Ghi nhớ ở chế độ đầy đủ';
 
   @override
-  String get companionRecallHint => 'Bật tính năng này sẽ bắt đầu cuộc trò chuyện mới; thay đổi những gì cô ấy nhớ sẽ tắt tính năng này';
+  String get companionRecallHint =>
+      'Bật tính năng này sẽ bắt đầu cuộc trò chuyện mới; thay đổi những gì cô ấy nhớ sẽ tắt tính năng này';
 
   @override
-  String get companionRecallConfirm => 'Gửi tối đa 12 ký ức đã xác nhận kèm mỗi câu trả lời ở chế độ Đầy đủ và mở một cuộc trò chuyện mới (cuộc hiện tại vẫn nằm trong danh sách). Sửa ký ức sẽ tự tắt tính năng này.';
+  String get companionRecallConfirm =>
+      'Gửi tối đa 12 ký ức đã xác nhận kèm mỗi câu trả lời ở chế độ Đầy đủ và mở một cuộc trò chuyện mới (cuộc hiện tại vẫn nằm trong danh sách). Sửa ký ức sẽ tự tắt tính năng này.';
 
   @override
   String get companionRecallTurnOn => 'Bật lên';
 
   @override
-  String get companionRecallOn => 'Từ cuộc trò chuyện mới này trở đi, mình sẽ ghi nhớ những gì bạn nhờ mình nhớ.';
+  String get companionRecallOn =>
+      'Từ cuộc trò chuyện mới này trở đi, mình sẽ ghi nhớ những gì bạn nhờ mình nhớ.';
 
   @override
-  String get companionRecallBusy => 'Một cuộc trò chuyện khác đang dùng tính năng ghi nhớ tự động. Hãy tắt ở đó trước.';
+  String get companionRecallBusy =>
+      'Một cuộc trò chuyện khác đang dùng tính năng ghi nhớ tự động. Hãy tắt ở đó trước.';
 
   @override
-  String get companionRecallUnsupported => 'Máy chủ này chưa thể bật ghi nhớ tự động lúc này';
+  String get companionRecallUnsupported =>
+      'Máy chủ này chưa thể bật ghi nhớ tự động lúc này';
 
   @override
-  String get companionRecallFailed => 'Không bật được ghi nhớ tự động. Thử lại nhé.';
+  String get companionRecallFailed =>
+      'Không bật được ghi nhớ tự động. Thử lại nhé.';
 
   @override
-  String get companionRecallOff => 'Ghi nhớ tự động đã tắt. Tin nhắn tiếp theo của bạn sẽ bắt đầu cuộc trò chuyện mới.';
+  String get companionRecallOff =>
+      'Ghi nhớ tự động đã tắt. Tin nhắn tiếp theo của bạn sẽ bắt đầu cuộc trò chuyện mới.';
 
   @override
-  String get companionRecallOffFailed => 'Không tắt được ghi nhớ tự động. Thử lại nhé.';
+  String get companionRecallOffFailed =>
+      'Không tắt được ghi nhớ tự động. Thử lại nhé.';
 
   @override
-  String get companionRecallStopped => 'Tự động nhớ lại đã tạm dừng sau khi ký ức thay đổi và đã mở cuộc trò chuyện mới. Bật lại trong menu lúc nào cũng được.';
+  String get companionRecallStopped =>
+      'Tự động nhớ lại đã tạm dừng sau khi ký ức thay đổi và đã mở cuộc trò chuyện mới. Bật lại trong menu lúc nào cũng được.';
 
   @override
   String get companionMenuVoice => 'Giọng của cô ấy';
 
   @override
-  String get companionMenuVoiceHint => 'Đọc lời cô ấy thành tiếng bằng giọng có sẵn của điện thoại';
+  String get companionMenuVoiceHint =>
+      'Đọc lời cô ấy thành tiếng bằng giọng có sẵn của điện thoại';
 
   @override
-  String get companionVoiceHello => 'Chào, đây là giọng của mình. Giữ nó bật nếu bạn thích nhé.';
+  String get companionVoiceHello =>
+      'Chào, đây là giọng của mình. Giữ nó bật nếu bạn thích nhé.';
 
   @override
-  String get companionVoiceUnavailable => 'Chưa cài giọng tiếng Trung. Thêm trong mục Chuyển văn bản thành giọng nói ở cài đặt hệ thống.';
+  String get companionVoiceUnavailable =>
+      'Chưa cài giọng tiếng Trung. Thêm trong mục Chuyển văn bản thành giọng nói ở cài đặt hệ thống.';
 
   @override
   String get companionWidgetWaiting => 'Đang đợi bạn trong phòng';
@@ -6696,7 +6974,8 @@ class L10nVi extends L10n {
   String get companionVoiceOn => 'Cho cô ấy nói';
 
   @override
-  String get companionVoiceOffHint => 'Khi bạn bật lên, cô ấy sẽ chào bạn bằng giọng đã chọn trước.';
+  String get companionVoiceOffHint =>
+      'Khi bạn bật lên, cô ấy sẽ chào bạn bằng giọng đã chọn trước.';
 
   @override
   String get companionVoiceOff => 'Tắt';
@@ -6708,19 +6987,22 @@ class L10nVi extends L10n {
   String get companionVoiceSystem => 'Giọng có sẵn của điện thoại';
 
   @override
-  String get companionVoiceSystemHint => 'Chuyển văn bản thành giọng nói của hệ thống, dùng được offline';
+  String get companionVoiceSystemHint =>
+      'Chuyển văn bản thành giọng nói của hệ thống, dùng được offline';
 
   @override
   String get companionVoiceOpenai => 'API tương thích OpenAI';
 
   @override
-  String get companionVoiceOpenaiHint => 'Dùng được với OpenAI, SiliconFlow và các máy chủ tự dựng GPT-SoVITS, CosyVoice hoặc edge-tts';
+  String get companionVoiceOpenaiHint =>
+      'Dùng được với OpenAI, SiliconFlow và các máy chủ tự dựng GPT-SoVITS, CosyVoice hoặc edge-tts';
 
   @override
   String get companionVoiceCustom => 'HTTP tùy chỉnh';
 
   @override
-  String get companionVoiceCustomHint => 'Mọi thứ khác: mô tả yêu cầu và phản hồi';
+  String get companionVoiceCustomHint =>
+      'Mọi thứ khác: mô tả yêu cầu và phản hồi';
 
   @override
   String get companionVoiceApi => 'API';
@@ -6729,10 +7011,12 @@ class L10nVi extends L10n {
   String get companionVoiceBase => 'Địa chỉ';
 
   @override
-  String get companionVoiceBaseHelper => 'Tới /v1; ứng dụng sẽ thêm /audio/speech';
+  String get companionVoiceBaseHelper =>
+      'Tới /v1; ứng dụng sẽ thêm /audio/speech';
 
   @override
-  String get companionVoiceKeyHelper => 'Lưu trong bộ nhớ bảo mật của điện thoại này';
+  String get companionVoiceKeyHelper =>
+      'Lưu trong bộ nhớ bảo mật của điện thoại này';
 
   @override
   String get companionVoiceModel => 'Mô hình';
@@ -6741,7 +7025,8 @@ class L10nVi extends L10n {
   String get companionVoiceVoice => 'Giọng';
 
   @override
-  String get companionVoiceVoiceHelper => 'Tên giọng của dịch vụ, như alloy, hoặc một giọng trên máy chủ của bạn';
+  String get companionVoiceVoiceHelper =>
+      'Tên giọng của dịch vụ, như alloy, hoặc một giọng trên máy chủ của bạn';
 
   @override
   String get companionVoiceRequest => 'Yêu cầu';
@@ -6759,7 +7044,8 @@ class L10nVi extends L10n {
   String get companionVoiceHeaders => 'Header';
 
   @override
-  String get companionVoiceHeadersHelper => 'Mỗi cái một dòng; lưu trong bộ nhớ bảo mật';
+  String get companionVoiceHeadersHelper =>
+      'Mỗi cái một dòng; lưu trong bộ nhớ bảo mật';
 
   @override
   String get companionVoiceBody => 'Nội dung';
@@ -6771,10 +7057,12 @@ class L10nVi extends L10n {
   String get companionVoiceField => 'Trường âm thanh';
 
   @override
-  String get companionVoiceFieldHelper => 'Với phản hồi JSON, nhập đường dẫn trường âm thanh (ví dụ data.audio, base64 hoặc URL); để trống nếu trả về âm thanh thô';
+  String get companionVoiceFieldHelper =>
+      'Với phản hồi JSON, nhập đường dẫn trường âm thanh (ví dụ data.audio, base64 hoặc URL); để trống nếu trả về âm thanh thô';
 
   @override
-  String get companionVoicePrivacy => 'Lời cô ấy nói được gửi tới dịch vụ bạn nhập.';
+  String get companionVoicePrivacy =>
+      'Lời cô ấy nói được gửi tới dịch vụ bạn nhập.';
 
   @override
   String get companionVoicePreview => 'Xem trước';
@@ -6783,7 +7071,8 @@ class L10nVi extends L10n {
   String get companionVoicePreviewing => 'Đang yêu cầu…';
 
   @override
-  String get companionVoicePreviewOk => 'Được rồi. Bạn có nghe thấy cô ấy không?';
+  String get companionVoicePreviewOk =>
+      'Được rồi. Bạn có nghe thấy cô ấy không?';
 
   @override
   String companionVoicePreviewFailed(String reason) {
@@ -6794,10 +7083,12 @@ class L10nVi extends L10n {
   String get companionVoiceNotSetUp => 'Điền địa chỉ ở trên trước đã.';
 
   @override
-  String get companionVoiceFallback => 'Không gọi được dịch vụ giọng của cô ấy, nên giọng có sẵn của điện thoại đã thay thế';
+  String get companionVoiceFallback =>
+      'Không gọi được dịch vụ giọng của cô ấy, nên giọng có sẵn của điện thoại đã thay thế';
 
   @override
-  String get companionGreetFirstNameless => 'Chào, mình ở đây rồi. Rất vui được gặp bạn.';
+  String get companionGreetFirstNameless =>
+      'Chào, mình ở đây rồi. Rất vui được gặp bạn.';
 
   @override
   String companionRenamed(String name) {
@@ -6808,7 +7099,8 @@ class L10nVi extends L10n {
   String get companionVoicePreset => 'Dịch vụ phổ biến';
 
   @override
-  String get companionVoicePresetHint => 'Xiaomi MiMo, OpenAI, SiliconFlow, Alibaba Model Studio: chỉ cần thêm khóa';
+  String get companionVoicePresetHint =>
+      'Xiaomi MiMo, OpenAI, SiliconFlow, Alibaba Model Studio: chỉ cần thêm khóa';
 
   @override
   String get companionVoiceService => 'Dịch vụ';
@@ -6819,13 +7111,15 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionVoiceVoiceCustomHelper => 'Chọn một, hoặc nhập ID giọng mà dịch vụ cấp cho bạn';
+  String get companionVoiceVoiceCustomHelper =>
+      'Chọn một, hoặc nhập ID giọng mà dịch vụ cấp cho bạn';
 
   @override
   String get companionVoiceStyle => 'Phong cách nói';
 
   @override
-  String get companionVoiceStyleHelper => 'Mô tả giọng điệu của cô ấy và dịch vụ sẽ đọc theo; để trống để dùng giọng nữ nhẹ nhàng mặc định';
+  String get companionVoiceStyleHelper =>
+      'Mô tả giọng điệu của cô ấy và dịch vụ sẽ đọc theo; để trống để dùng giọng nữ nhẹ nhàng mặc định';
 
   @override
   String get companionVoiceFemale => 'nữ';
@@ -6846,7 +7140,8 @@ class L10nVi extends L10n {
   String get companionCloneRecording => 'Bản ghi âm';
 
   @override
-  String get companionCloneHelper => 'Chọn 5–30 giây mp3/wav sạch, chỉ một người nói (≤7 MB), là giọng của bạn hoặc người đã đồng ý. Gửi tới Xiaomi mỗi lần cô ấy nói.';
+  String get companionCloneHelper =>
+      'Chọn 5–30 giây mp3/wav sạch, chỉ một người nói (≤7 MB), là giọng của bạn hoặc người đã đồng ý. Gửi tới Xiaomi mỗi lần cô ấy nói.';
 
   @override
   String get companionCloneNone => 'Chưa có bản ghi âm';
@@ -6868,7 +7163,8 @@ class L10nVi extends L10n {
   String get companionCloneReplace => 'Thay thế';
 
   @override
-  String get companionCloneTooLarge => 'Bản ghi âm quá lớn (tối đa 7 MB). Hãy cắt bớt rồi thử lại.';
+  String get companionCloneTooLarge =>
+      'Bản ghi âm quá lớn (tối đa 7 MB). Hãy cắt bớt rồi thử lại.';
 
   @override
   String get companionCloneNotAudio => 'Chỉ dùng được bản ghi mp3 hoặc wav.';
@@ -6898,25 +7194,30 @@ class L10nVi extends L10n {
   String get companionPersonaText => 'Tính cách';
 
   @override
-  String get companionPersonaTextLabel => 'Cô ấy là ai và cách cô ấy nói chuyện';
+  String get companionPersonaTextLabel =>
+      'Cô ấy là ai và cách cô ấy nói chuyện';
 
   @override
-  String get companionPersonaTextHelper => 'Viết thoải mái tính cách, lai lịch, cách nói và giới hạn của cô ấy; ứng dụng chỉ thêm thẻ biểu cảm.';
+  String get companionPersonaTextHelper =>
+      'Viết thoải mái tính cách, lai lịch, cách nói và giới hạn của cô ấy; ứng dụng chỉ thêm thẻ biểu cảm.';
 
   @override
   String get companionPersonaReset => 'Đặt lại';
 
   @override
-  String get companionPersonaFooter => 'Áp dụng ngay ở câu trả lời kế tiếp trong chế độ Nhẹ, hoặc ở tin nhắn kế tiếp của bạn trong chế độ Đầy đủ.';
+  String get companionPersonaFooter =>
+      'Áp dụng ngay ở câu trả lời kế tiếp trong chế độ Nhẹ, hoặc ở tin nhắn kế tiếp của bạn trong chế độ Đầy đủ.';
 
   @override
   String get companionMenuMoves => 'Cử động và biểu cảm';
 
   @override
-  String get companionMovesHint => 'Biểu cảm và cử động có sẵn của mô hình: cái nào bật thì AI dùng được (tối đa 24 mỗi loại, theo thứ tự). Chạm tên để đổi cách gọi, ▶ để xem thử.';
+  String get companionMovesHint =>
+      'Biểu cảm và cử động có sẵn của mô hình: cái nào bật thì AI dùng được (tối đa 24 mỗi loại, theo thứ tự). Chạm tên để đổi cách gọi, ▶ để xem thử.';
 
   @override
-  String get companionMovesNone => 'Mô hình này không có biểu cảm hay cử động riêng; cô ấy dùng những cái có sẵn.';
+  String get companionMovesNone =>
+      'Mô hình này không có biểu cảm hay cử động riêng; cô ấy dùng những cái có sẵn.';
 
   @override
   String get companionMovesRename => 'Đổi tên';
@@ -6925,7 +7226,8 @@ class L10nVi extends L10n {
   String get companionMovesTry => 'Thử xem';
 
   @override
-  String get companionPackLegacyModel => 'Mô hình Cubism 2 cũ (.moc) — điện thoại này chỉ đọc Cubism 3+ (.moc3). Xuất lại thành moc3 trong Cubism Editor rồi thử lại.';
+  String get companionPackLegacyModel =>
+      'Mô hình Cubism 2 cũ (.moc) — điện thoại này chỉ đọc Cubism 3+ (.moc3). Xuất lại thành moc3 trong Cubism Editor rồi thử lại.';
 
   @override
   String companionFailedMocVersion(String version, String latest) {
@@ -6936,10 +7238,12 @@ class L10nVi extends L10n {
   String get companionMenuAdapt => 'Chỉnh mô hình này';
 
   @override
-  String get companionAdaptHint => 'Dùng mô hình của bạn (tính phí theo lần gọi) để đối chiếu đầu, mắt, biểu cảm và vùng chạm của cô ấy.\n\nChỉ gửi tên, danh sách tham số, ghi chú của bạn và bảng ánh xạ hiện tại — không bao giờ gửi tệp mô hình hay texture.\n';
+  String get companionAdaptHint =>
+      'Dùng mô hình của bạn (tính phí theo lần gọi) để đối chiếu đầu, mắt, biểu cảm và vùng chạm của cô ấy.\n\nChỉ gửi tên, danh sách tham số, ghi chú của bạn và bảng ánh xạ hiện tại — không bao giờ gửi tệp mô hình hay texture.\n';
 
   @override
-  String get companionAdaptOffer => 'Mô hình này cần đối chiếu AI một lần (tính vào khóa của bạn; chỉ gửi tên tham số, không gửi tệp mô hình). Lần nhập sau sẽ tự đối chiếu, trừ khi bạn tắt trong menu.';
+  String get companionAdaptOffer =>
+      'Mô hình này cần đối chiếu AI một lần (tính vào khóa của bạn; chỉ gửi tên tham số, không gửi tệp mô hình). Lần nhập sau sẽ tự đối chiếu, trừ khi bạn tắt trong menu.';
 
   @override
   String get companionAdaptOfferYes => 'Chỉnh đi';
@@ -6951,7 +7255,8 @@ class L10nVi extends L10n {
   String get companionAdaptNote => 'Chỗ nào chưa ổn? (không bắt buộc)';
 
   @override
-  String get companionAdaptNoteHint => 'Ví dụ: vuốt đầu cô ấy không có tác dụng, mặt cô ấy tối đi khi vui';
+  String get companionAdaptNoteHint =>
+      'Ví dụ: vuốt đầu cô ấy không có tác dụng, mặt cô ấy tối đi khi vui';
 
   @override
   String get companionAdaptRun => 'Để AI chỉnh';
@@ -6977,7 +7282,8 @@ class L10nVi extends L10n {
   String get companionAdaptUndone => 'OK, trở lại như cũ rồi.';
 
   @override
-  String get companionAdaptNoKey => 'Để chỉnh mình bằng mô hình của bạn, hãy thêm khóa API trong Cài đặt trước.';
+  String get companionAdaptNoKey =>
+      'Để chỉnh mình bằng mô hình của bạn, hãy thêm khóa API trong Cài đặt trước.';
 
   @override
   String companionAdaptFailed(String reason) {
@@ -6994,16 +7300,20 @@ class L10nVi extends L10n {
   String get companionAdaptNetwork => 'không có kết nối';
 
   @override
-  String get companionMemoryMigrationPending => 'Một số ký ức cũ chưa được chuyển. Bản gốc vẫn được giữ. Bạn có thể thử lại sau.';
+  String get companionMemoryMigrationPending =>
+      'Một số ký ức cũ chưa được chuyển. Bản gốc vẫn được giữ. Bạn có thể thử lại sau.';
 
   @override
-  String get companionMemoryWaiting => 'Trích xuất ký ức đang chờ. Lời gốc của bạn được lưu trên điện thoại này.';
+  String get companionMemoryWaiting =>
+      'Trích xuất ký ức đang chờ. Lời gốc của bạn được lưu trên điện thoại này.';
 
   @override
-  String get companionMemoryWidgetPending => 'Câu cũ trên tiện ích sẽ sớm biến mất.';
+  String get companionMemoryWidgetPending =>
+      'Câu cũ trên tiện ích sẽ sớm biến mất.';
 
   @override
-  String get companionMemoryConfiguration => 'Kênh này chưa sẵn sàng tự lưu ký ức mới. Lời của bạn vẫn được giữ; bạn vẫn có thể sửa ký ức.';
+  String get companionMemoryConfiguration =>
+      'Kênh này chưa sẵn sàng tự lưu ký ức mới. Lời của bạn vẫn được giữ; bạn vẫn có thể sửa ký ức.';
 
   @override
   String get companionMemoryWording => 'Chỉ sửa cách diễn đạt';
@@ -7015,7 +7325,8 @@ class L10nVi extends L10n {
   String get companionMemoryUnpin => 'Bỏ ghim';
 
   @override
-  String get companionMemoryConfirmReality => 'Điều này đúng trong đời thực của mình';
+  String get companionMemoryConfirmReality =>
+      'Điều này đúng trong đời thực của mình';
 
   @override
   String get companionMemorySources => 'Lời gốc của mình';
@@ -7027,19 +7338,24 @@ class L10nVi extends L10n {
   String get companionMemoryDeleteSource => 'Xóa bản trên điện thoại';
 
   @override
-  String get companionMemoryDeleteSourceHint => 'Xóa bản sao trên điện thoại này và những ký ức chỉ dựa vào nó; trò chuyện trên máy chủ và bản sao khác vẫn an toàn.';
+  String get companionMemoryDeleteSourceHint =>
+      'Xóa bản sao trên điện thoại này và những ký ức chỉ dựa vào nó; trò chuyện trên máy chủ và bản sao khác vẫn an toàn.';
 
   @override
-  String get companionMemoryNoSource => 'Chuyện này được viết tay, hoặc nguồn gốc không còn nữa.';
+  String get companionMemoryNoSource =>
+      'Chuyện này được viết tay, hoặc nguồn gốc không còn nữa.';
 
   @override
-  String get companionMemoryCleanupUnknown => 'Mình không xác nhận được tất cả tin nhắn gốc cần xóa. Không có gì bị xóa cả.';
+  String get companionMemoryCleanupUnknown =>
+      'Mình không xác nhận được tất cả tin nhắn gốc cần xóa. Không có gì bị xóa cả.';
 
   @override
-  String get companionMemoryTooLong => 'Quá dài nên phiên bản này không tự trích xuất được';
+  String get companionMemoryTooLong =>
+      'Quá dài nên phiên bản này không tự trích xuất được';
 
   @override
-  String get companionMemoryNotExtracted => 'Đợt này không được lưu thành ký ức';
+  String get companionMemoryNotExtracted =>
+      'Đợt này không được lưu thành ký ức';
 
   @override
   String get companionMemoryPending => 'Chưa xử lý';
@@ -7081,25 +7397,30 @@ class L10nVi extends L10n {
   String get companionMemoryLessDone => 'Ừ, mình sẽ nhắc ít đi.';
 
   @override
-  String get companionMemoryNormalDone => 'Ừ, mình có thể nói về chuyện đó bất cứ lúc bạn muốn.';
+  String get companionMemoryNormalDone =>
+      'Ừ, mình có thể nói về chuyện đó bất cứ lúc bạn muốn.';
 
   @override
-  String get companionMemoryCancelledDone => 'Ừ, mình sẽ không chờ để hỏi bạn về chuyện đó nữa.';
+  String get companionMemoryCancelledDone =>
+      'Ừ, mình sẽ không chờ để hỏi bạn về chuyện đó nữa.';
 
   @override
   String get companionMemoryCorrected => 'Ồ, mình nhầm rồi.';
 
   @override
-  String get companionMemoryHostSourceRemaining => 'Đã xóa bản trên điện thoại. Trò chuyện trên máy chủ vẫn còn — xóa trong danh sách trò chuyện nếu cần.';
+  String get companionMemoryHostSourceRemaining =>
+      'Đã xóa bản trên điện thoại. Trò chuyện trên máy chủ vẫn còn — xóa trong danh sách trò chuyện nếu cần.';
 
   @override
-  String get companionMemoryHostRestarted => 'Máy chủ đã khởi động lại. Tin nhắn của bạn đã được lưu; chạm Gửi lại để tiếp tục.';
+  String get companionMemoryHostRestarted =>
+      'Máy chủ đã khởi động lại. Tin nhắn của bạn đã được lưu; chạm Gửi lại để tiếp tục.';
 
   @override
   String get companionMemoryUsage => 'Mức dùng mô hình';
 
   @override
-  String get companionMemoryUsageHint => 'Các lần gọi bạn đồng hành được ghi lại gần đây. “Không rõ” không có nghĩa là miễn phí; chi phí chỉ là ước tính, không phải hóa đơn nhà cung cấp.';
+  String get companionMemoryUsageHint =>
+      'Các lần gọi bạn đồng hành được ghi lại gần đây. “Không rõ” không có nghĩa là miễn phí; chi phí chỉ là ước tính, không phải hóa đơn nhà cung cấp.';
 
   @override
   String get companionMemoryUsageUnknown => 'Không rõ';
@@ -7117,7 +7438,8 @@ class L10nVi extends L10n {
   String get companionMemoryUsageWaiting => 'Đang chờ bản ghi sử dụng';
 
   @override
-  String get companionMemoryUsageIncomplete => 'Phạm vi bản ghi chưa đầy đủ; các bản ghi đã biết vẫn được giữ';
+  String get companionMemoryUsageIncomplete =>
+      'Phạm vi bản ghi chưa đầy đủ; các bản ghi đã biết vẫn được giữ';
 
   @override
   String get companionMemoryUsageInput => 'Đầu vào không được lưu đệm';
@@ -7141,10 +7463,12 @@ class L10nVi extends L10n {
   String get companionMemoryUsageEmpty => 'Chưa ghi nhận mức sử dụng nào';
 
   @override
-  String get companionMemoryHostUnsupported => 'Máy chủ này quá cũ cho ký ức của cô ấy — cập nhật máy chủ để dùng được.';
+  String get companionMemoryHostUnsupported =>
+      'Máy chủ này quá cũ cho ký ức của cô ấy — cập nhật máy chủ để dùng được.';
 
   @override
-  String get companionMemoryPostponedDone => 'Ừ, mình sẽ nhắc lại khi bạn có thời gian mới nhé.';
+  String get companionMemoryPostponedDone =>
+      'Ừ, mình sẽ nhắc lại khi bạn có thời gian mới nhé.';
 
   @override
   String get companionTasksTitle => 'Việc vặt';
@@ -7159,7 +7483,8 @@ class L10nVi extends L10n {
   String get companionTaskMissing => 'Mình không tìm thấy cái này nữa.';
 
   @override
-  String get companionTaskChanged => 'Cái này đã được đổi sau. Mình sẽ theo bản mới nhất.';
+  String get companionTaskChanged =>
+      'Cái này đã được đổi sau. Mình sẽ theo bản mới nhất.';
 
   @override
   String get companionReminderEdit => 'Đổi lời nhắc';
@@ -7183,19 +7508,22 @@ class L10nVi extends L10n {
   String get companionReminderZoneHint => 'Như Asia/Shanghai hoặc +08:00';
 
   @override
-  String get companionReminderQueued => 'Ừ, mình đã lưu yêu cầu nhắc giờ. Chưa xác nhận là đã đặt được đâu.';
+  String get companionReminderQueued =>
+      'Ừ, mình đã lưu yêu cầu nhắc giờ. Chưa xác nhận là đã đặt được đâu.';
 
   @override
   String get companionReminderDone => 'Xong rồi. Mình sẽ nhắc bạn đúng giờ.';
 
   @override
-  String get companionReminderUnknown => 'Mình không chắc cái này đã được đặt chưa. Bạn kiểm tra báo thức hệ thống giúp mình nhé?';
+  String get companionReminderUnknown =>
+      'Mình không chắc cái này đã được đặt chưa. Bạn kiểm tra báo thức hệ thống giúp mình nhé?';
 
   @override
   String get companionReminderFailed => 'Xin lỗi, mình không đặt được cái này.';
 
   @override
-  String get companionReminderCancelled => 'Ừ, mình sẽ không nhắc bạn về chuyện này nữa.';
+  String get companionReminderCancelled =>
+      'Ừ, mình sẽ không nhắc bạn về chuyện này nữa.';
 
   @override
   String get companionReminderTextMissing => 'Mình nên nhắc bạn về chuyện gì?';
@@ -7210,10 +7538,12 @@ class L10nVi extends L10n {
   String get companionReminderZoneMissing => 'Mình dùng múi giờ nào?';
 
   @override
-  String get companionReminderGap => 'Giờ đó bị bỏ qua trong ngày hôm đó (giờ mùa hè). Chọn giờ khác nhé?';
+  String get companionReminderGap =>
+      'Giờ đó bị bỏ qua trong ngày hôm đó (giờ mùa hè). Chọn giờ khác nhé?';
 
   @override
-  String get companionReminderOverlap => 'Giờ đó diễn ra hai lần trong ngày. Lần nào?';
+  String get companionReminderOverlap =>
+      'Giờ đó diễn ra hai lần trong ngày. Lần nào?';
 
   @override
   String get companionReminderFirst => 'Lần đầu';
@@ -7222,31 +7552,40 @@ class L10nVi extends L10n {
   String get companionReminderSecond => 'Lần thứ hai';
 
   @override
-  String get companionReminderNotificationsMissing => 'Đã đặt! Bật thông báo trong cài đặt hệ thống để mình gọi được bạn.';
+  String get companionReminderNotificationsMissing =>
+      'Đã đặt! Bật thông báo trong cài đặt hệ thống để mình gọi được bạn.';
 
   @override
-  String get companionReminderChannelMissing => 'Đã đặt! Bật kênh thông báo Nhắc nhở trong cài đặt hệ thống để nó kêu được.';
+  String get companionReminderChannelMissing =>
+      'Đã đặt! Bật kênh thông báo Nhắc nhở trong cài đặt hệ thống để nó kêu được.';
 
   @override
-  String get companionReminderGroupMissing => 'Đã đặt! Bật nhóm thông báo nhắc nhở trong cài đặt hệ thống để nó kêu được.';
+  String get companionReminderGroupMissing =>
+      'Đã đặt! Bật nhóm thông báo nhắc nhở trong cài đặt hệ thống để nó kêu được.';
 
   @override
-  String get companionReminderTimePassed => 'Giờ đó đã qua rồi, nên mình không báo trễ.';
+  String get companionReminderTimePassed =>
+      'Giờ đó đã qua rồi, nên mình không báo trễ.';
 
   @override
-  String get companionReminderInvalidTime => 'Mình chưa hiểu rõ giờ đó. Bạn nói lại ngày, giờ và múi giờ nhé?';
+  String get companionReminderInvalidTime =>
+      'Mình chưa hiểu rõ giờ đó. Bạn nói lại ngày, giờ và múi giờ nhé?';
 
   @override
-  String get companionReminderCancelUnknown => 'Yêu cầu hủy của bạn đã được lưu. Mình chưa xác nhận là lời nhắc này đã được xóa chưa.';
+  String get companionReminderCancelUnknown =>
+      'Yêu cầu hủy của bạn đã được lưu. Mình chưa xác nhận là lời nhắc này đã được xóa chưa.';
 
   @override
-  String get companionReminderWhich => 'Ý bạn là cái nào? Chạm vào nó trong Việc vặt.';
+  String get companionReminderWhich =>
+      'Ý bạn là cái nào? Chạm vào nó trong Việc vặt.';
 
   @override
-  String get companionReminderSyntax => 'Nói mình thời điểm, kiểu như “Nhắc mình 8 giờ sáng mai mang theo CMND”.';
+  String get companionReminderSyntax =>
+      'Nói mình thời điểm, kiểu như “Nhắc mình 8 giờ sáng mai mang theo CMND”.';
 
   @override
-  String get companionReminderSaveFailed => 'Không lưu được. Những gì bạn viết vẫn ở đây. Thử lại nhé?';
+  String get companionReminderSaveFailed =>
+      'Không lưu được. Những gì bạn viết vẫn ở đây. Thử lại nhé?';
 
   @override
   String get companionReminderSettings => 'Mở cài đặt hệ thống';
@@ -7255,7 +7594,8 @@ class L10nVi extends L10n {
   String get companionReminderCheck => 'Làm mới';
 
   @override
-  String get companionReminderUnknownNotification => 'Lời nhắc này có thể đã báo từ trước rồi. Mình không chắc.';
+  String get companionReminderUnknownNotification =>
+      'Lời nhắc này có thể đã báo từ trước rồi. Mình không chắc.';
 
   @override
   String companionReminderUnhandled(String text) {
@@ -7268,28 +7608,35 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionReminderNotHere => 'Cái này không được đặt trên điện thoại này, nên mình không đổi hay hủy được ở đây.';
+  String get companionReminderNotHere =>
+      'Cái này không được đặt trên điện thoại này, nên mình không đổi hay hủy được ở đây.';
 
   @override
-  String get companionReminderPlatformUnavailable => 'Mình chưa thấy lời nhắc trên điện thoại của bạn lúc này. Xem lại sau một chút nhé?';
+  String get companionReminderPlatformUnavailable =>
+      'Mình chưa thấy lời nhắc trên điện thoại của bạn lúc này. Xem lại sau một chút nhé?';
 
   @override
   String get companionReminderPastRegistration => 'Nó được đặt từ trước rồi.';
 
   @override
-  String get companionLookupAccepted => 'Ừ, mình sẽ tra cứu và để kết quả trong Việc vặt.';
+  String get companionLookupAccepted =>
+      'Ừ, mình sẽ tra cứu và để kết quả trong Việc vặt.';
 
   @override
-  String get companionLookupSyntax => 'Bảo tàng hay thư viện nào, vào ngày nào? Hãy nói tên đầy đủ và ngày.';
+  String get companionLookupSyntax =>
+      'Bảo tàng hay thư viện nào, vào ngày nào? Hãy nói tên đầy đủ và ngày.';
 
   @override
-  String get companionLookupDateMissing => 'Mình nên tra ngày nào? Hãy cho mình một ngày cụ thể.';
+  String get companionLookupDateMissing =>
+      'Mình nên tra ngày nào? Hãy cho mình một ngày cụ thể.';
 
   @override
-  String get companionLookupZoneMissing => 'Ở múi giờ nào? Hãy nói ngày và múi giờ cùng nhau.';
+  String get companionLookupZoneMissing =>
+      'Ở múi giờ nào? Hãy nói ngày và múi giờ cùng nhau.';
 
   @override
-  String get companionLookupWhich => 'Mình nên bỏ tra cứu nào? Chạm vào nó trong Việc vặt.';
+  String get companionLookupWhich =>
+      'Mình nên bỏ tra cứu nào? Chạm vào nó trong Việc vặt.';
 
   @override
   String get companionLookupQueued => 'Mình đang tra cứu. Một chút nhé.';
@@ -7298,43 +7645,54 @@ class L10nVi extends L10n {
   String get companionLookupDone => 'Tìm thấy rồi. Nguồn mình đọc ở bên dưới.';
 
   @override
-  String get companionLookupPartial => 'Mình tìm được một phần, nhưng vẫn chưa dám chắc về ngày đó.';
+  String get companionLookupPartial =>
+      'Mình tìm được một phần, nhưng vẫn chưa dám chắc về ngày đó.';
 
   @override
-  String get companionLookupFailed => 'Lần này mình không tìm được gì chắc chắn, nên không dám nói.';
+  String get companionLookupFailed =>
+      'Lần này mình không tìm được gì chắc chắn, nên không dám nói.';
 
   @override
-  String get companionLookupUnknown => 'Lần này mình không có câu trả lời rõ. Tạm thời mình sẽ không tra lại nữa.';
+  String get companionLookupUnknown =>
+      'Lần này mình không có câu trả lời rõ. Tạm thời mình sẽ không tra lại nữa.';
 
   @override
   String get companionLookupCancelled => 'Ừ, mình sẽ không tra nữa.';
 
   @override
-  String get companionLookupCancelUnknown => 'Yêu cầu dừng của bạn đã được lưu. Mình chưa xác nhận là cuộc tra cứu trước đó đã dừng chưa.';
+  String get companionLookupCancelUnknown =>
+      'Yêu cầu dừng của bạn đã được lưu. Mình chưa xác nhận là cuộc tra cứu trước đó đã dừng chưa.';
 
   @override
-  String get companionLookupUnavailable => 'Mình chưa gọi được nguồn nào để tra cứu lúc này, nên chưa có câu trả lời.';
+  String get companionLookupUnavailable =>
+      'Mình chưa gọi được nguồn nào để tra cứu lúc này, nên chưa có câu trả lời.';
 
   @override
-  String get companionLookupDeadline => 'Thời gian mình hẹn đã qua, nên mình dừng ở đây.';
+  String get companionLookupDeadline =>
+      'Thời gian mình hẹn đã qua, nên mình dừng ở đây.';
 
   @override
-  String get companionLookupInputLimit => 'Có quá nhiều để đọc cùng lúc, nên đây là những chỗ mình đã xem.';
+  String get companionLookupInputLimit =>
+      'Có quá nhiều để đọc cùng lúc, nên đây là những chỗ mình đã xem.';
 
   @override
-  String get companionLookupQueryLong => 'Tên đó hơi dài. Có tên ngắn hơn để mình không nhầm không?';
+  String get companionLookupQueryLong =>
+      'Tên đó hơi dài. Có tên ngắn hơn để mình không nhầm không?';
 
   @override
-  String get companionLookupAnswerIncomplete => 'Mình tìm thấy các trang nhưng chưa ghép lại được. Đây là chỗ mình đã xem.';
+  String get companionLookupAnswerIncomplete =>
+      'Mình tìm thấy các trang nhưng chưa ghép lại được. Đây là chỗ mình đã xem.';
 
   @override
-  String get companionLookupNotHere => 'Chuyện này không được tra trên điện thoại này, nên mình chỉ cho bạn thấy những gì mình tìm được.';
+  String get companionLookupNotHere =>
+      'Chuyện này không được tra trên điện thoại này, nên mình chỉ cho bạn thấy những gì mình tìm được.';
 
   @override
   String get companionLookupSources => 'Nơi mình đã xem';
 
   @override
-  String get companionLookupSearchOnly => 'Chỉ thấy đoạn trích kết quả; không mở trang';
+  String get companionLookupSearchOnly =>
+      'Chỉ thấy đoạn trích kết quả; không mở trang';
 
   @override
   String get companionLookupNoTitle => 'Không có tiêu đề';
@@ -7343,7 +7701,8 @@ class L10nVi extends L10n {
   String get companionLookupCancel => 'Đừng tra cứu';
 
   @override
-  String get companionLookupSaveFailed => 'Chưa gửi được. Thử lại sau một chút nhé?';
+  String get companionLookupSaveFailed =>
+      'Chưa gửi được. Thử lại sau một chút nhé?';
 
   @override
   String companionLookupCancelSource(String name) {
@@ -7367,22 +7726,28 @@ class L10nVi extends L10n {
   String get companionNotesView => 'Xem thử';
 
   @override
-  String get companionNotesSyntax => 'Dọn ghi chú của ngày nào, và bạn đi rồi mình có tiếp tục không? Sau đó chọn thư mục.';
+  String get companionNotesSyntax =>
+      'Dọn ghi chú của ngày nào, và bạn đi rồi mình có tiếp tục không? Sau đó chọn thư mục.';
 
   @override
-  String get companionNotesDateMissing => 'Ngày, múi giờ hoặc hạn chưa rõ. Bạn nói lại nhé?';
+  String get companionNotesDateMissing =>
+      'Ngày, múi giờ hoặc hạn chưa rõ. Bạn nói lại nhé?';
 
   @override
-  String get companionNotesConnect => 'Kết nối máy tính có ghi chú của bạn trước, rồi chọn thư mục.';
+  String get companionNotesConnect =>
+      'Kết nối máy tính có ghi chú của bạn trước, rồi chọn thư mục.';
 
   @override
-  String get companionNotesOriginalHost => 'Cái này nằm trên máy tính bạn dùng trước đó. Kết nối tới đó và mình sẽ tiếp tục.';
+  String get companionNotesOriginalHost =>
+      'Cái này nằm trên máy tính bạn dùng trước đó. Kết nối tới đó và mình sẽ tiếp tục.';
 
   @override
-  String get companionNotesUnavailable => 'Máy tính này chưa làm được việc này lúc này.';
+  String get companionNotesUnavailable =>
+      'Máy tính này chưa làm được việc này lúc này.';
 
   @override
-  String get companionNotesNoDirectory => 'Chưa chọn thư mục nào, nên mình chưa bắt đầu.';
+  String get companionNotesNoDirectory =>
+      'Chưa chọn thư mục nào, nên mình chưa bắt đầu.';
 
   @override
   String get companionNotesChooseDirectory => 'Chọn thư mục ghi chú';
@@ -7397,70 +7762,90 @@ class L10nVi extends L10n {
   String get companionNotesKeepOutput => 'Cùng thư mục lưu';
 
   @override
-  String get companionNotesWhich => 'Mình nên bỏ cái nào? Chạm vào nó trong Việc vặt.';
+  String get companionNotesWhich =>
+      'Mình nên bỏ cái nào? Chạm vào nó trong Việc vặt.';
 
   @override
   String get companionNotesQueued => 'Hiểu rồi. Đang chờ máy tính nhận lấy.';
 
   @override
-  String get companionNotesRunning => 'Máy tính đã nhận nhiệm vụ này. Kết quả chưa sẵn.';
+  String get companionNotesRunning =>
+      'Máy tính đã nhận nhiệm vụ này. Kết quả chưa sẵn.';
 
   @override
-  String get companionNotesDone => 'Xong rồi. Danh sách việc cần làm đã được lưu thành tệp mới. Chạm để đọc.';
+  String get companionNotesDone =>
+      'Xong rồi. Danh sách việc cần làm đã được lưu thành tệp mới. Chạm để đọc.';
 
   @override
-  String get companionNotesPartial => 'Nó dừng giữa chừng. Bạn có thể xem những gì có tới giờ.';
+  String get companionNotesPartial =>
+      'Nó dừng giữa chừng. Bạn có thể xem những gì có tới giờ.';
 
   @override
   String get companionNotesFailed => 'Cái này không được rồi.';
 
   @override
-  String get companionNotesWaiting => 'Việc này chưa tiếp tục được. Yêu cầu vẫn ở đây.';
+  String get companionNotesWaiting =>
+      'Việc này chưa tiếp tục được. Yêu cầu vẫn ở đây.';
 
   @override
-  String get companionNotesUnknown => 'Mình không rõ máy tính đang thế nào lúc này.';
+  String get companionNotesUnknown =>
+      'Mình không rõ máy tính đang thế nào lúc này.';
 
   @override
-  String get companionNotesCancelUnknown => 'Yêu cầu dừng của bạn đã được lưu, nhưng mình chưa xác nhận máy tính đã dừng chưa. Các tệp nó đã ghi vẫn còn.';
+  String get companionNotesCancelUnknown =>
+      'Yêu cầu dừng của bạn đã được lưu, nhưng mình chưa xác nhận máy tính đã dừng chưa. Các tệp nó đã ghi vẫn còn.';
 
   @override
-  String get companionNotesCancelled => 'Ừ, mình đã dừng. Các tệp đã ghi vẫn còn đó.';
+  String get companionNotesCancelled =>
+      'Ừ, mình đã dừng. Các tệp đã ghi vẫn còn đó.';
 
   @override
-  String get companionNotesPauseUnavailable => 'Mình dừng vì chưa biết bạn đã đi chưa. Hay là cứ tiếp tục chạy nền?';
+  String get companionNotesPauseUnavailable =>
+      'Mình dừng vì chưa biết bạn đã đi chưa. Hay là cứ tiếp tục chạy nền?';
 
   @override
-  String get companionNotesOpportunityLost => 'Lỡ mất lúc máy tính đang ngoại tuyến, mà bạn dặn đừng đợi. Vẫn muốn làm thì bảo mình một câu.';
+  String get companionNotesOpportunityLost =>
+      'Lỡ mất lúc máy tính đang ngoại tuyến, mà bạn dặn đừng đợi. Vẫn muốn làm thì bảo mình một câu.';
 
   @override
-  String get companionNotesDeadline => 'Hạn mình hẹn đã qua, nên mình sẽ không tiếp tục nữa.';
+  String get companionNotesDeadline =>
+      'Hạn mình hẹn đã qua, nên mình sẽ không tiếp tục nữa.';
 
   @override
-  String get companionNotesOriginalPending => 'Máy tính đã nhận thay đổi của bạn. Cho nó một chút để bắt kịp.';
+  String get companionNotesOriginalPending =>
+      'Máy tính đã nhận thay đổi của bạn. Cho nó một chút để bắt kịp.';
 
   @override
-  String get companionNotesSaveFailed => 'Chưa gửi được. Nó vẫn ở đây. Thử lại sau một chút nhé?';
+  String get companionNotesSaveFailed =>
+      'Chưa gửi được. Nó vẫn ở đây. Thử lại sau một chút nhé?';
 
   @override
-  String get companionNotesModifiedDay => 'Mình sẽ biến ghi chú Markdown/văn bản thuần đã sửa trong ngày đó thành một trang việc cần làm, không đụng vào bản gốc.';
+  String get companionNotesModifiedDay =>
+      'Mình sẽ biến ghi chú Markdown/văn bản thuần đã sửa trong ngày đó thành một trang việc cần làm, không đụng vào bản gốc.';
 
   @override
-  String get companionNotesNoInputs => 'Không có ghi chú nào trong thư mục này thay đổi ngày đó, nên không có danh sách việc cần làm.';
+  String get companionNotesNoInputs =>
+      'Không có ghi chú nào trong thư mục này thay đổi ngày đó, nên không có danh sách việc cần làm.';
 
   @override
-  String get companionNotesOutputExists => 'Đã có tệp trùng tên, nên mình không đụng vào. Hãy chọn tên mới.';
+  String get companionNotesOutputExists =>
+      'Đã có tệp trùng tên, nên mình không đụng vào. Hãy chọn tên mới.';
 
   @override
-  String get companionNotesFileCountLimit => 'Có hơn 20 ghi chú khớp. Nhiều quá đấy. Thử thư mục nhỏ hơn, hoặc chia nhỏ ra?';
+  String get companionNotesFileCountLimit =>
+      'Có hơn 20 ghi chú khớp. Nhiều quá đấy. Thử thư mục nhỏ hơn, hoặc chia nhỏ ra?';
 
   @override
-  String get companionNotesFileSizeLimit => 'Một ghi chú trên 64 KiB, dài quá với mình. Hãy thu hẹp lại; mình không muốn chỉ đọc một nửa.';
+  String get companionNotesFileSizeLimit =>
+      'Một ghi chú trên 64 KiB, dài quá với mình. Hãy thu hẹp lại; mình không muốn chỉ đọc một nửa.';
 
   @override
-  String get companionNotesTotalSizeLimit => 'Các ghi chú này cộng lại hơn 256 KiB. Thu hẹp lại, hoặc chia nhỏ ra?';
+  String get companionNotesTotalSizeLimit =>
+      'Các ghi chú này cộng lại hơn 256 KiB. Thu hẹp lại, hoặc chia nhỏ ra?';
 
   @override
-  String get companionNotesModelLimit => 'Cái đó nhiều hơn mình có thể đọc cùng lúc. Thu hẹp lại đi; mình không muốn chỉ đọc một nửa.';
+  String get companionNotesModelLimit =>
+      'Cái đó nhiều hơn mình có thể đọc cùng lúc. Thu hẹp lại đi; mình không muốn chỉ đọc một nửa.';
 
   @override
   String get companionNotesPause => 'Dừng khi mình rời đi';
@@ -7469,10 +7854,12 @@ class L10nVi extends L10n {
   String get companionNotesForegroundStart => 'Tiếp tục ở đây';
 
   @override
-  String get companionNotesForegroundReady => 'Máy tính làm khi bạn còn ở đây và tạm dừng khi bạn rời đi; bạn quay lại thì mình kiểm tra tiến độ.';
+  String get companionNotesForegroundReady =>
+      'Máy tính làm khi bạn còn ở đây và tạm dừng khi bạn rời đi; bạn quay lại thì mình kiểm tra tiến độ.';
 
   @override
-  String get companionNotesForegroundUnknown => 'Mình chưa xác nhận tiến độ của máy tính. Hãy làm mới để kiểm tra.';
+  String get companionNotesForegroundUnknown =>
+      'Mình chưa xác nhận tiến độ của máy tính. Hãy làm mới để kiểm tra.';
 
   @override
   String get companionNotesContinue => 'Tiếp tục sau khi mình rời đi';
@@ -7490,10 +7877,12 @@ class L10nVi extends L10n {
   String get companionNotesOpenFile => 'Đọc danh sách việc cần làm';
 
   @override
-  String get companionNotesFileMissing => 'Mình không tìm thấy tệp này nữa, và cũng không làm lại.';
+  String get companionNotesFileMissing =>
+      'Mình không tìm thấy tệp này nữa, và cũng không làm lại.';
 
   @override
-  String get companionNotesFileChanged => 'Tệp này đã được đổi sau; không còn là thứ mình viết nữa.';
+  String get companionNotesFileChanged =>
+      'Tệp này đã được đổi sau; không còn là thứ mình viết nữa.';
 
   @override
   String get companionNotesFileUnknown => 'Mình không mở được tệp này lúc này.';
@@ -7540,7 +7929,15 @@ class L10nVi extends L10n {
   }
 
   @override
-  String companionNotesAmendSource(String date, String name, String deadline, String afterExit, String queue, String source, String output) {
+  String companionNotesAmendSource(
+    String date,
+    String name,
+    String deadline,
+    String afterExit,
+    String queue,
+    String source,
+    String output,
+  ) {
     return 'Đổi nhiệm vụ ghi chú: ghi chú từ $date, lưu thành “$name”, hạn: $deadline; $afterExit; $queue; $source; $output.';
   }
 
@@ -7569,40 +7966,50 @@ class L10nVi extends L10n {
   String get companionMapDone => 'Địa chỉ đã được chuyển cho ứng dụng bản đồ.';
 
   @override
-  String get companionMapUnknown => 'Chưa rõ bản đồ đã mở chưa — mình không tự mở lại.';
+  String get companionMapUnknown =>
+      'Chưa rõ bản đồ đã mở chưa — mình không tự mở lại.';
 
   @override
-  String get companionMapCancelled => 'Đã hủy (nếu bản đồ đã mở rồi thì cứ để mở).';
+  String get companionMapCancelled =>
+      'Đã hủy (nếu bản đồ đã mở rồi thì cứ để mở).';
 
   @override
-  String get companionMapUnavailable => 'Bản đồ chưa dùng được lúc này. Bạn vẫn có thể sao chép địa chỉ.';
+  String get companionMapUnavailable =>
+      'Bản đồ chưa dùng được lúc này. Bạn vẫn có thể sao chép địa chỉ.';
 
   @override
-  String get companionMapNotHere => 'Bản ghi trước đó — sao chép địa chỉ hoặc mở lại lúc nào cũng được.';
+  String get companionMapNotHere =>
+      'Bản ghi trước đó — sao chép địa chỉ hoặc mở lại lúc nào cũng được.';
 
   @override
-  String get companionMapFailed => 'Bản đồ không mở được. Địa chỉ ở đây để bạn sao chép.';
+  String get companionMapFailed =>
+      'Bản đồ không mở được. Địa chỉ ở đây để bạn sao chép.';
 
   @override
-  String get companionMapChoiceWaiting => 'Trình chọn ứng dụng đã mở; chưa rõ ứng dụng bản đồ nào nhận được địa chỉ.';
+  String get companionMapChoiceWaiting =>
+      'Trình chọn ứng dụng đã mở; chưa rõ ứng dụng bản đồ nào nhận được địa chỉ.';
 
   @override
-  String get companionMapWaiting => 'Lần này bản đồ chưa mở. Địa chỉ đã được lưu.';
+  String get companionMapWaiting =>
+      'Lần này bản đồ chưa mở. Địa chỉ đã được lưu.';
 
   @override
   String get companionMapQueued => 'Địa chỉ đã được lưu. Bản đồ chưa mở.';
 
   @override
-  String get companionMapSyntax => 'Đưa một địa chỉ đầy đủ, ví dụ: 在地图打开「文华路 18 号东门」 (có nhiều địa chỉ thì chọn một).';
+  String get companionMapSyntax =>
+      'Đưa một địa chỉ đầy đủ, ví dụ: 在地图打开「文华路 18 号东门」 (có nhiều địa chỉ thì chọn một).';
 
   @override
   String get companionMapWhich => 'Địa chỉ nào? Chọn trong Việc vặt.';
 
   @override
-  String get companionMapNoTarget => 'Không có bản đồ nào được chọn, nên chưa mở gì cả.';
+  String get companionMapNoTarget =>
+      'Không có bản đồ nào được chọn, nên chưa mở gì cả.';
 
   @override
-  String get companionMapSaveFailed => 'Mình không xác nhận được bản đồ đã mở chưa. Mình sẽ không tự thử lại.';
+  String get companionMapSaveFailed =>
+      'Mình không xác nhận được bản đồ đã mở chưa. Mình sẽ không tự thử lại.';
 
   @override
   String companionMapTarget(String label) {
@@ -7631,13 +8038,16 @@ class L10nVi extends L10n {
   String get companionFindTitle => 'Tìm bản nháp';
 
   @override
-  String get companionFindSyntax => 'Cho mình biết thư mục nào (chỉ lớp này), ngày sửa, có chạy tiếp sau khi bạn rời đi không, và hạn nếu có.';
+  String get companionFindSyntax =>
+      'Cho mình biết thư mục nào (chỉ lớp này), ngày sửa, có chạy tiếp sau khi bạn rời đi không, và hạn nếu có.';
 
   @override
-  String get companionFindWhich => 'Bạn muốn dừng cuộc tìm nào? Bạn có thể chọn trong nhiệm vụ của mình.';
+  String get companionFindWhich =>
+      'Bạn muốn dừng cuộc tìm nào? Bạn có thể chọn trong nhiệm vụ của mình.';
 
   @override
-  String get companionFindConnect => 'Máy tính này chưa chọn thư mục nào. Hãy kết nối và chọn một thư mục trước.';
+  String get companionFindConnect =>
+      'Máy tính này chưa chọn thư mục nào. Hãy kết nối và chọn một thư mục trước.';
 
   @override
   String get companionFindSavedDirectory => 'Chọn một thư mục bạn từng dùng';
@@ -7652,7 +8062,8 @@ class L10nVi extends L10n {
   String get companionFindEveningSeven => '19:00 tối';
 
   @override
-  String get companionFindDeadlineMissing => 'Hạn chưa được xác định, nên cuộc tìm này chưa bắt đầu.';
+  String get companionFindDeadlineMissing =>
+      'Hạn chưa được xác định, nên cuộc tìm này chưa bắt đầu.';
 
   @override
   String companionFindChooseDirectory(String name) {
@@ -7666,28 +8077,35 @@ class L10nVi extends L10n {
   String get companionFindKeepDirectory => 'Giữ nguyên thư mục';
 
   @override
-  String get companionFindUnavailable => 'Máy tính này chưa tìm và mở được bản nháp của bạn.';
+  String get companionFindUnavailable =>
+      'Máy tính này chưa tìm và mở được bản nháp của bạn.';
 
   @override
-  String get companionFindNoDirectory => 'Chưa chọn thư mục nào, nên cuộc tìm này chưa bắt đầu.';
+  String get companionFindNoDirectory =>
+      'Chưa chọn thư mục nào, nên cuộc tìm này chưa bắt đầu.';
 
   @override
   String get companionFindDone => 'Tìm xong rồi. Kết quả ở bên dưới.';
 
   @override
-  String get companionFindPartial => 'Mình không tìm hết được. Các bản nháp tìm được và chỗ chưa xong được liệt kê bên dưới.';
+  String get companionFindPartial =>
+      'Mình không tìm hết được. Các bản nháp tìm được và chỗ chưa xong được liệt kê bên dưới.';
 
   @override
-  String get companionFindFailed => 'Cuộc tìm này không hoàn tất được. Bản ghi trước đó vẫn ở đây.';
+  String get companionFindFailed =>
+      'Cuộc tìm này không hoàn tất được. Bản ghi trước đó vẫn ở đây.';
 
   @override
-  String get companionFindWaiting => 'Cuộc tìm chưa tiếp tục được. Bạn có thể kiểm tra lại sau.';
+  String get companionFindWaiting =>
+      'Cuộc tìm chưa tiếp tục được. Bạn có thể kiểm tra lại sau.';
 
   @override
-  String get companionFindCancelled => 'Cuộc tìm đã dừng. Kết quả trước đó vẫn ở đây.';
+  String get companionFindCancelled =>
+      'Cuộc tìm đã dừng. Kết quả trước đó vẫn ở đây.';
 
   @override
-  String get companionFindCancelUnknown => 'Yêu cầu dừng của bạn đã được lưu, nhưng mình chưa xác nhận máy tính đã dừng chưa. Kết quả trước đó vẫn còn.';
+  String get companionFindCancelUnknown =>
+      'Yêu cầu dừng của bạn đã được lưu, nhưng mình chưa xác nhận máy tính đã dừng chưa. Kết quả trước đó vẫn còn.';
 
   @override
   String get companionFindCancel => 'Dừng tìm';
@@ -7696,7 +8114,14 @@ class L10nVi extends L10n {
   String get companionFindCancelSource => 'Hủy cuộc tìm bản nháp này';
 
   @override
-  String companionFindAmendSource(String date, String formats, String deadline, String afterExit, String queue, String source) {
+  String companionFindAmendSource(
+    String date,
+    String formats,
+    String deadline,
+    String afterExit,
+    String queue,
+    String source,
+  ) {
     return 'Đổi cuộc tìm này: chỉ các tệp $formats được sửa ngày $date ở cấp này. Hạn: $deadline; $afterExit; $queue; $source.';
   }
 
@@ -7720,24 +8145,33 @@ class L10nVi extends L10n {
   String get companionFindPreviousReport => 'Kết quả tìm trước đó';
 
   @override
-  String companionFindCoverage(String entries, String supported, String matches) {
+  String companionFindCoverage(
+    String entries,
+    String supported,
+    String matches,
+  ) {
     return 'Đã kiểm tra $entries mục, trong đó $supported mục thuộc định dạng đã chọn, và tìm thấy $matches bản nháp khớp ngày.';
   }
 
   @override
-  String get companionFindEnumerationComplete => 'Đã quét xong tên tệp ở lớp này (tệp thêm giữa lúc tìm có thể chưa xuất hiện).';
+  String get companionFindEnumerationComplete =>
+      'Đã quét xong tên tệp ở lớp này (tệp thêm giữa lúc tìm có thể chưa xuất hiện).';
 
   @override
-  String get companionFindEnumerationPartial => 'Một số khu vực chưa được tìm hết.';
+  String get companionFindEnumerationPartial =>
+      'Một số khu vực chưa được tìm hết.';
 
   @override
-  String get companionFindEntryLimit => 'Cuộc tìm này kiểm tra tối đa 200 mục. Các mục còn lại chưa được kiểm tra.';
+  String get companionFindEntryLimit =>
+      'Cuộc tìm này kiểm tra tối đa 200 mục. Các mục còn lại chưa được kiểm tra.';
 
   @override
-  String get companionFindCandidateLimit => 'Có hơn 20 bản nháp khớp ngày. 20 cái đầu được liệt kê ở đây.';
+  String get companionFindCandidateLimit =>
+      'Có hơn 20 bản nháp khớp ngày. 20 cái đầu được liệt kê ở đây.';
 
   @override
-  String get companionFindEmpty => 'Không tìm thấy bản nháp nào thuộc định dạng và ngày đã chọn trong khu vực đã tìm.';
+  String get companionFindEmpty =>
+      'Không tìm thấy bản nháp nào thuộc định dạng và ngày đã chọn trong khu vực đã tìm.';
 
   @override
   String companionFindGap(String name) {
@@ -7750,37 +8184,47 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionFindWasOpenable => 'Bản nháp này mở được lúc đó. Mở lại bây giờ sẽ kiểm tra xem nó có thay đổi không.';
+  String get companionFindWasOpenable =>
+      'Bản nháp này mở được lúc đó. Mở lại bây giờ sẽ kiểm tra xem nó có thay đổi không.';
 
   @override
-  String get companionFindWasUnreadable => 'Bản nháp này không đọc được lúc đó.';
+  String get companionFindWasUnreadable =>
+      'Bản nháp này không đọc được lúc đó.';
 
   @override
   String get companionFindOpenSource => 'Mở bản gốc này';
 
   @override
-  String get companionFindSourceOffline => 'Danh sách vẫn ở đây. Hãy kết nối tới máy tính gốc để mở bản nháp.';
+  String get companionFindSourceOffline =>
+      'Danh sách vẫn ở đây. Hãy kết nối tới máy tính gốc để mở bản nháp.';
 
   @override
-  String get companionFindSourceMissing => 'Không còn tìm thấy bản nháp này. Danh sách tìm trước đó vẫn ở đây.';
+  String get companionFindSourceMissing =>
+      'Không còn tìm thấy bản nháp này. Danh sách tìm trước đó vẫn ở đây.';
 
   @override
-  String get companionFindSourceChanged => 'Bản nháp này đã được thay thế hoặc sửa. Mình không xác nhận được nó vẫn là bản cũ.';
+  String get companionFindSourceChanged =>
+      'Bản nháp này đã được thay thế hoặc sửa. Mình không xác nhận được nó vẫn là bản cũ.';
 
   @override
-  String get companionFindSourceUnreadable => 'Không mở được bản nháp này trọn vẹn. Nó không bị thay bằng tệp khác.';
+  String get companionFindSourceUnreadable =>
+      'Không mở được bản nháp này trọn vẹn. Nó không bị thay bằng tệp khác.';
 
   @override
-  String get companionFindSourceUnknown => 'Bản nháp này chưa mở được lúc này. Hãy kết nối tới máy tính gốc và thử lại.';
+  String get companionFindSourceUnknown =>
+      'Bản nháp này chưa mở được lúc này. Hãy kết nối tới máy tính gốc và thử lại.';
 
   @override
-  String get companionFindDeadline => 'Đã quá hạn — không bắt đầu lượt tìm mới, kết quả hiện có vẫn còn.';
+  String get companionFindDeadline =>
+      'Đã quá hạn — không bắt đầu lượt tìm mới, kết quả hiện có vẫn còn.';
 
   @override
-  String get companionFindOriginalPending => 'Máy tính đã nhận thay đổi và vẫn cần xác nhận cuộc tìm gốc.';
+  String get companionFindOriginalPending =>
+      'Máy tính đã nhận thay đổi và vẫn cần xác nhận cuộc tìm gốc.';
 
   @override
-  String get companionFindUnknown => 'Mình chưa xác nhận máy tính có nhận cuộc tìm này không hay nó đã tiến được đến đâu.';
+  String get companionFindUnknown =>
+      'Mình chưa xác nhận máy tính có nhận cuộc tìm này không hay nó đã tiến được đến đâu.';
 
   @override
   String get companionCompareTitle => 'So sánh hai bản nháp';
@@ -7792,31 +8236,40 @@ class L10nVi extends L10n {
   String get companionCompareB => 'B · bản nháp sau';
 
   @override
-  String get companionCompareSyntax => 'Chọn A (cũ hơn) và B (mới hơn), kèm việc có đợi máy tính không, có tiếp tục sau khi bạn rời đi không, và hạn nếu có.';
+  String get companionCompareSyntax =>
+      'Chọn A (cũ hơn) và B (mới hơn), kèm việc có đợi máy tính không, có tiếp tục sau khi bạn rời đi không, và hạn nếu có.';
 
   @override
-  String get companionCompareWhich => 'Cuộc so sánh nào cần dừng? Mở nhiệm vụ đó và chọn Dừng.';
+  String get companionCompareWhich =>
+      'Cuộc so sánh nào cần dừng? Mở nhiệm vụ đó và chọn Dừng.';
 
   @override
-  String get companionCompareDeadlineMissing => 'Hạn chưa rõ. Hãy nêu rõ ngày, giờ và múi giờ.';
+  String get companionCompareDeadlineMissing =>
+      'Hạn chưa rõ. Hãy nêu rõ ngày, giờ và múi giờ.';
 
   @override
-  String get companionCompareUnavailable => 'Máy tính này chưa so sánh được hai bản nháp.';
+  String get companionCompareUnavailable =>
+      'Máy tính này chưa so sánh được hai bản nháp.';
 
   @override
-  String get companionCompareConnect => 'Kết nối lại máy tính gốc để chọn A và B trước (ngoại tuyến chưa có lựa chọn nào được lưu).';
+  String get companionCompareConnect =>
+      'Kết nối lại máy tính gốc để chọn A và B trước (ngoại tuyến chưa có lựa chọn nào được lưu).';
 
   @override
-  String get companionCompareAmbiguousFile => 'Có hơn một bản nháp đã chọn trùng tên này. Hãy kết nối tới máy tính gốc để chọn lại.';
+  String get companionCompareAmbiguousFile =>
+      'Có hơn một bản nháp đã chọn trùng tên này. Hãy kết nối tới máy tính gốc để chọn lại.';
 
   @override
-  String get companionCompareNoInputs => 'Cả hai bản nháp gốc chưa được chọn, nên cuộc so sánh chưa bắt đầu.';
+  String get companionCompareNoInputs =>
+      'Cả hai bản nháp gốc chưa được chọn, nên cuộc so sánh chưa bắt đầu.';
 
   @override
-  String get companionCompareOriginalHost => 'Thỏa thuận và mọi kết quả hiện có vẫn được giữ. Hãy kết nối máy tính gốc để kiểm tra lại.';
+  String get companionCompareOriginalHost =>
+      'Thỏa thuận và mọi kết quả hiện có vẫn được giữ. Hãy kết nối máy tính gốc để kiểm tra lại.';
 
   @override
-  String get companionCompareSaveFailed => 'Chưa xác nhận được cuộc so sánh. Hãy kiểm tra lại nhiệm vụ này sau.';
+  String get companionCompareSaveFailed =>
+      'Chưa xác nhận được cuộc so sánh. Hãy kiểm tra lại nhiệm vụ này sau.';
 
   @override
   String companionCompareSaved(String side) {
@@ -7834,43 +8287,55 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionCompareFileLimit => 'Nhập đúng tên tệp trong thư mục đó (Markdown/txt, mỗi tệp ≤64 KiB). Bản gốc không bao giờ bị sửa.';
+  String get companionCompareFileLimit =>
+      'Nhập đúng tên tệp trong thư mục đó (Markdown/txt, mỗi tệp ≤64 KiB). Bản gốc không bao giờ bị sửa.';
 
   @override
   String get companionCompareFilenameMissing => 'Hãy nhập tên tệp.';
 
   @override
-  String get companionCompareQueued => 'Cả hai bản nháp đã được lưu, đang chờ máy tính.';
+  String get companionCompareQueued =>
+      'Cả hai bản nháp đã được lưu, đang chờ máy tính.';
 
   @override
-  String get companionCompareRunning => 'Máy tính đã nhận nhiệm vụ này. Kết quả so sánh chưa sẵn.';
+  String get companionCompareRunning =>
+      'Máy tính đã nhận nhiệm vụ này. Kết quả so sánh chưa sẵn.';
 
   @override
-  String get companionCompareDone => 'Kết quả so sánh hai bản nháp đã sẵn sàng.';
+  String get companionCompareDone =>
+      'Kết quả so sánh hai bản nháp đã sẵn sàng.';
 
   @override
-  String get companionComparePartial => 'Cuộc so sánh mới hoàn tất một phần. Các thay đổi đã xác minh và chỗ còn thiếu được hiện bên dưới.';
+  String get companionComparePartial =>
+      'Cuộc so sánh mới hoàn tất một phần. Các thay đổi đã xác minh và chỗ còn thiếu được hiện bên dưới.';
 
   @override
-  String get companionCompareCancelled => 'Việc so sánh tiếp đã dừng. Mọi kết quả so sánh trước đó vẫn được giữ.';
+  String get companionCompareCancelled =>
+      'Việc so sánh tiếp đã dừng. Mọi kết quả so sánh trước đó vẫn được giữ.';
 
   @override
-  String get companionCompareCancelUnknown => 'Yêu cầu dừng đã được lưu, nhưng máy tính chưa xác nhận. Kết quả hiện có vẫn được giữ.';
+  String get companionCompareCancelUnknown =>
+      'Yêu cầu dừng đã được lưu, nhưng máy tính chưa xác nhận. Kết quả hiện có vẫn được giữ.';
 
   @override
-  String get companionCompareWaiting => 'Cuộc so sánh này chưa tiếp tục được. Lựa chọn và thỏa thuận ban đầu vẫn được giữ.';
+  String get companionCompareWaiting =>
+      'Cuộc so sánh này chưa tiếp tục được. Lựa chọn và thỏa thuận ban đầu vẫn được giữ.';
 
   @override
-  String get companionCompareUnknown => 'Tiến độ của máy tính chưa rõ. Cuộc so sánh sẽ không tự khởi động lại.';
+  String get companionCompareUnknown =>
+      'Tiến độ của máy tính chưa rõ. Cuộc so sánh sẽ không tự khởi động lại.';
 
   @override
-  String get companionCompareFailed => 'Không hoàn tất được cuộc so sánh. Nhiệm vụ này không sửa tệp gốc.';
+  String get companionCompareFailed =>
+      'Không hoàn tất được cuộc so sánh. Nhiệm vụ này không sửa tệp gốc.';
 
   @override
-  String get companionCompareDeadline => 'Hạn gốc đã qua. Cuộc so sánh này sẽ không dời sang thời gian khác.';
+  String get companionCompareDeadline =>
+      'Hạn gốc đã qua. Cuộc so sánh này sẽ không dời sang thời gian khác.';
 
   @override
-  String get companionCompareOriginalPending => 'Thay đổi đã được lưu, nhưng thỏa thuận so sánh gốc vẫn cần được chuyển đi.';
+  String get companionCompareOriginalPending =>
+      'Thay đổi đã được lưu, nhưng thỏa thuận so sánh gốc vẫn cần được chuyển đi.';
 
   @override
   String get companionCompareReport => 'Cuộc so sánh này';
@@ -7885,13 +8350,16 @@ class L10nVi extends L10n {
   String get companionCompareUnread => 'Bản nháp này chưa được đọc hết.';
 
   @override
-  String get companionCompareChanged => 'Bản nháp này đã được đọc, nhưng không xác nhận được phiên bản gốc khi chuẩn bị kết quả.';
+  String get companionCompareChanged =>
+      'Bản nháp này đã được đọc, nhưng không xác nhận được phiên bản gốc khi chuẩn bị kết quả.';
 
   @override
-  String get companionCompareIncomplete => 'Một số phần vẫn chưa xong. Các thay đổi văn bản đã xác minh vẫn được giữ.';
+  String get companionCompareIncomplete =>
+      'Một số phần vẫn chưa xong. Các thay đổi văn bản đã xác minh vẫn được giữ.';
 
   @override
-  String get companionCompareIdentical => 'Hai bản nháp đã đọc cho cuộc so sánh này không có thay đổi văn bản nào.';
+  String get companionCompareIdentical =>
+      'Hai bản nháp đã đọc cho cuộc so sánh này không có thay đổi văn bản nào.';
 
   @override
   String companionCompareCoverage(String total, String shown) {
@@ -7899,7 +8367,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionCompareSourceOrder => 'Các thay đổi đã xác minh theo thứ tự văn bản (ưu tiên diễn tập chưa xếp hạng).';
+  String get companionCompareSourceOrder =>
+      'Các thay đổi đã xác minh theo thứ tự văn bản (ưu tiên diễn tập chưa xếp hạng).';
 
   @override
   String companionCompareDifference(String number) {
@@ -7907,7 +8376,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionCompareNoExcerpt => 'Không có đoạn trích ngắn từ bản gốc để hiện ở phía này.';
+  String get companionCompareNoExcerpt =>
+      'Không có đoạn trích ngắn từ bản gốc để hiện ở phía này.';
 
   @override
   String get companionCompareSuggestions => 'Gợi ý diễn tập';
@@ -7918,10 +8388,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionCompareSuggestionsUnknown => 'Gợi ý diễn tập vẫn chưa được xác nhận. Các thay đổi văn bản đã xác minh vẫn được giữ.';
+  String get companionCompareSuggestionsUnknown =>
+      'Gợi ý diễn tập vẫn chưa được xác nhận. Các thay đổi văn bản đã xác minh vẫn được giữ.';
 
   @override
-  String get companionCompareSuggestionsMissing => 'Gợi ý diễn tập chưa sẵn. Các thay đổi văn bản đã xác minh vẫn được giữ.';
+  String get companionCompareSuggestionsMissing =>
+      'Gợi ý diễn tập chưa sẵn. Các thay đổi văn bản đã xác minh vẫn được giữ.';
 
   @override
   String companionCompareParagraph(String range) {
@@ -7952,10 +8424,16 @@ class L10nVi extends L10n {
   String get companionCompareCancel => 'Dừng so sánh';
 
   @override
-  String get companionCompareCancelSource => 'Hủy cuộc so sánh này và giữ mọi kết quả đã trả về.';
+  String get companionCompareCancelSource =>
+      'Hủy cuộc so sánh này và giữ mọi kết quả đã trả về.';
 
   @override
-  String companionCompareAmendSource(String deadline, String exit, String queue, String inputs) {
+  String companionCompareAmendSource(
+    String deadline,
+    String exit,
+    String queue,
+    String inputs,
+  ) {
     return 'Đổi cuộc so sánh này: $deadline; $exit; $queue; $inputs. Giữ nguyên cả hai tệp gốc.';
   }
 
@@ -7966,31 +8444,39 @@ class L10nVi extends L10n {
   String get companionCompareKeepInputs => 'Giữ A và B đã chọn ban đầu';
 
   @override
-  String get companionCompareNewDeadline => 'Theo múi giờ hiện tại của bạn; để trống thì giữ hạn cũ.';
+  String get companionCompareNewDeadline =>
+      'Theo múi giờ hiện tại của bạn; để trống thì giữ hạn cũ.';
 
   @override
   String get companionReceiptTitle => 'Bảng hóa đơn';
 
   @override
-  String get companionReceiptSyntax => 'Cho mình biết bốn hóa đơn, tên bảng tính mới, và có tiếp tục sau khi bạn rời đi không. Mình không bao giờ ghi đè tệp có sẵn.';
+  String get companionReceiptSyntax =>
+      'Cho mình biết bốn hóa đơn, tên bảng tính mới, và có tiếp tục sau khi bạn rời đi không. Mình không bao giờ ghi đè tệp có sẵn.';
 
   @override
-  String get companionReceiptUnavailable => 'Máy tính này chưa chuẩn bị được bảng hóa đơn này.';
+  String get companionReceiptUnavailable =>
+      'Máy tính này chưa chuẩn bị được bảng hóa đơn này.';
 
   @override
-  String get companionReceiptConnect => 'Kết nối lại máy tính gốc để chọn đủ bốn hóa đơn và thư mục lưu — mình không đoán đâu.';
+  String get companionReceiptConnect =>
+      'Kết nối lại máy tính gốc để chọn đủ bốn hóa đơn và thư mục lưu — mình không đoán đâu.';
 
   @override
-  String get companionReceiptWhich => 'Bảng nào cần dừng? Mở nhiệm vụ đó và hủy ở đó.';
+  String get companionReceiptWhich =>
+      'Bảng nào cần dừng? Mở nhiệm vụ đó và hủy ở đó.';
 
   @override
-  String get companionReceiptSaveFailed => 'Yêu cầu này chưa được chuyển giao thành công. Lời của bạn vẫn được giữ để thử lại.';
+  String get companionReceiptSaveFailed =>
+      'Yêu cầu này chưa được chuyển giao thành công. Lời của bạn vẫn được giữ để thử lại.';
 
   @override
-  String get companionReceiptOriginalHost => 'Hãy kết nối lại máy tính gốc để tiếp tục hoặc kiểm tra kết quả.';
+  String get companionReceiptOriginalHost =>
+      'Hãy kết nối lại máy tính gốc để tiếp tục hoặc kiểm tra kết quả.';
 
   @override
-  String get companionReceiptNoInputs => 'Chưa chọn đủ bốn hóa đơn và thư mục lưu. Chưa chuyển giao gì cả.';
+  String get companionReceiptNoInputs =>
+      'Chưa chọn đủ bốn hóa đơn và thư mục lưu. Chưa chuyển giao gì cả.';
 
   @override
   String companionReceiptInput(String index) {
@@ -8018,46 +8504,60 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionReceiptSavedOutput => 'Thư mục đã chọn trước đó nào sẽ chứa bảng tính mới?';
+  String get companionReceiptSavedOutput =>
+      'Thư mục đã chọn trước đó nào sẽ chứa bảng tính mới?';
 
   @override
-  String get companionReceiptQueued => 'Đã lưu trên điện thoại; chưa chuyển cho máy tính.';
+  String get companionReceiptQueued =>
+      'Đã lưu trên điện thoại; chưa chuyển cho máy tính.';
 
   @override
-  String get companionReceiptRunning => 'Máy tính đã nhận yêu cầu; bảng tính chưa sẵn.';
+  String get companionReceiptRunning =>
+      'Máy tính đã nhận yêu cầu; bảng tính chưa sẵn.';
 
   @override
-  String get companionReceiptDone => 'Bảng tính mới đã sẵn và các trường yêu cầu đã được xác minh.';
+  String get companionReceiptDone =>
+      'Bảng tính mới đã sẵn và các trường yêu cầu đã được xác minh.';
 
   @override
-  String get companionReceiptPartial => 'Bảng tính mới đã sẵn, với các trường chưa xác minh được ghi chú trong đó.';
+  String get companionReceiptPartial =>
+      'Bảng tính mới đã sẵn, với các trường chưa xác minh được ghi chú trong đó.';
 
   @override
-  String get companionReceiptCancelled => 'Không làm thêm nữa. Bảng tính đã ghi vẫn còn.';
+  String get companionReceiptCancelled =>
+      'Không làm thêm nữa. Bảng tính đã ghi vẫn còn.';
 
   @override
-  String get companionReceiptFailed => 'Không giao được bảng tính mới. Các quan sát đã ghi vẫn được giữ bên dưới.';
+  String get companionReceiptFailed =>
+      'Không giao được bảng tính mới. Các quan sát đã ghi vẫn được giữ bên dưới.';
 
   @override
-  String get companionReceiptWaiting => 'Nhiệm vụ này đang chờ những thứ cần thiết; bảng tính chưa sẵn.';
+  String get companionReceiptWaiting =>
+      'Nhiệm vụ này đang chờ những thứ cần thiết; bảng tính chưa sẵn.';
 
   @override
-  String get companionReceiptUnknown => 'Chưa rõ bảng tính đã được ghi chưa. Hãy kiểm tra nhiệm vụ gốc trước khi tạo cái khác.';
+  String get companionReceiptUnknown =>
+      'Chưa rõ bảng tính đã được ghi chưa. Hãy kiểm tra nhiệm vụ gốc trước khi tạo cái khác.';
 
   @override
-  String get companionReceiptCancelUnknown => 'Đã lưu yêu cầu dừng; đang hỏi lại máy tính xem bảng tính đã được ghi chưa.';
+  String get companionReceiptCancelUnknown =>
+      'Đã lưu yêu cầu dừng; đang hỏi lại máy tính xem bảng tính đã được ghi chưa.';
 
   @override
-  String get companionReceiptNoFields => 'Không tìm thấy trường nào đã xác minh trong bốn hóa đơn, nên không tạo bảng tính trống.';
+  String get companionReceiptNoFields =>
+      'Không tìm thấy trường nào đã xác minh trong bốn hóa đơn, nên không tạo bảng tính trống.';
 
   @override
-  String get companionReceiptOutputExists => 'Tên tệp đó đã tồn tại — mình không ghi đè. Đặt tên mới giúp mình nhé.';
+  String get companionReceiptOutputExists =>
+      'Tên tệp đó đã tồn tại — mình không ghi đè. Đặt tên mới giúp mình nhé.';
 
   @override
-  String get companionReceiptDeadline => 'Đã quá hạn — không bắt đầu việc mới, kết quả từ trước vẫn xem được.';
+  String get companionReceiptDeadline =>
+      'Đã quá hạn — không bắt đầu việc mới, kết quả từ trước vẫn xem được.';
 
   @override
-  String get companionReceiptOriginalPending => 'Máy tính chưa nhận đủ yêu cầu gốc và sẽ chưa bắt đầu làm bảng tính.';
+  String get companionReceiptOriginalPending =>
+      'Máy tính chưa nhận đủ yêu cầu gốc và sẽ chưa bắt đầu làm bảng tính.';
 
   @override
   String get companionReceiptReport => 'Các trường hóa đơn đã quan sát';
@@ -8071,16 +8571,19 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionReceiptImageScope => 'Chỉ đọc lớp văn bản của PDF; ngày hoặc trường nằm trong hình vẫn chưa xác minh được.';
+  String get companionReceiptImageScope =>
+      'Chỉ đọc lớp văn bản của PDF; ngày hoặc trường nằm trong hình vẫn chưa xác minh được.';
 
   @override
   String get companionReceiptUnread => 'Bản gốc này chưa được đọc hết.';
 
   @override
-  String get companionReceiptParseFailed => 'Không trích xuất hết văn bản từ bản gốc này.';
+  String get companionReceiptParseFailed =>
+      'Không trích xuất hết văn bản từ bản gốc này.';
 
   @override
-  String get companionReceiptChanged => 'Không xác minh được đây vẫn là tệp gốc, nên dòng này chưa được coi là đã xác minh.';
+  String get companionReceiptChanged =>
+      'Không xác minh được đây vẫn là tệp gốc, nên dòng này chưa được coi là đã xác minh.';
 
   @override
   String get companionReceiptDate => 'Ngày';
@@ -8097,7 +8600,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionReceiptFieldUnknown => 'văn bản gốc không xác lập được trường này';
+  String get companionReceiptFieldUnknown =>
+      'văn bản gốc không xác lập được trường này';
 
   @override
   String companionReceiptSourcePosition(String from, String to) {
@@ -8115,7 +8619,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionReceiptOpenFailed => 'Hiện không mở được bảng tính đó. Bản ghi của nó vẫn giữ và sẽ không tự tạo lại.';
+  String get companionReceiptOpenFailed =>
+      'Hiện không mở được bảng tính đó. Bản ghi của nó vẫn giữ và sẽ không tự tạo lại.';
 
   @override
   String get companionReceiptChooseAgain => 'Chọn lại bốn hóa đơn';
@@ -8127,54 +8632,73 @@ class L10nVi extends L10n {
   String get companionReceiptOutputName => 'Tên tệp bảng tính mới (.xlsx)';
 
   @override
-  String get companionReceiptCancelSource => 'Hủy nhiệm vụ hóa đơn này; dừng việc chưa xong và giữ bảng tính đã ghi.';
+  String get companionReceiptCancelSource =>
+      'Hủy nhiệm vụ hóa đơn này; dừng việc chưa xong và giữ bảng tính đã ghi.';
 
   @override
-  String companionReceiptAmendSource(String name, String deadline, String afterExit, String queue, String inputs, String output) {
+  String companionReceiptAmendSource(
+    String name,
+    String deadline,
+    String afterExit,
+    String queue,
+    String inputs,
+    String output,
+  ) {
     return 'Đổi nhiệm vụ hóa đơn này để tạo $name; hạn: $deadline; sau khi rời đi: $afterExit; đợi máy tính: $queue; bản gốc: $inputs; thư mục lưu: $output.';
   }
 
   @override
-  String get companionReceiptNoText => 'Không đọc được lớp văn bản nào dùng được. Các trường trong hình ảnh vẫn chưa xác minh.';
+  String get companionReceiptNoText =>
+      'Không đọc được lớp văn bản nào dùng được. Các trường trong hình ảnh vẫn chưa xác minh.';
 
   @override
-  String get companionReceiptPassword => 'Bản gốc cần mật khẩu nên không đọc được.';
+  String get companionReceiptPassword =>
+      'Bản gốc cần mật khẩu nên không đọc được.';
 
   @override
-  String get companionReceiptPdfUnavailable => 'Máy tính này chưa trích xuất được văn bản PDF.';
+  String get companionReceiptPdfUnavailable =>
+      'Máy tính này chưa trích xuất được văn bản PDF.';
 
   @override
-  String get companionReceiptLimit => 'Tệp vượt quá giới hạn kích thước, số trang hoặc văn bản của nhiệm vụ này.';
+  String get companionReceiptLimit =>
+      'Tệp vượt quá giới hạn kích thước, số trang hoặc văn bản của nhiệm vụ này.';
 
   @override
-  String get companionReceiptDateUnknown => 'Không xác minh được ngày đầy đủ, hoặc ngày bị mơ hồ.';
+  String get companionReceiptDateUnknown =>
+      'Không xác minh được ngày đầy đủ, hoặc ngày bị mơ hồ.';
 
   @override
-  String get companionReceiptItemUnknown => 'Không xác minh được mô tả mục rõ ràng.';
+  String get companionReceiptItemUnknown =>
+      'Không xác minh được mô tả mục rõ ràng.';
 
   @override
-  String get companionReceiptAmountUnknown => 'Không xác nhận được số tiền hoặc đơn vị tiền tệ.';
+  String get companionReceiptAmountUnknown =>
+      'Không xác nhận được số tiền hoặc đơn vị tiền tệ.';
 
   @override
   String get companionReceiptKeepOutput => 'Giữ thư mục lưu gốc';
 
   @override
-  String get companionReceiptPriorResult => 'Tìm thấy bảng tính từ thỏa thuận trước; thỏa thuận mới chưa hoàn tất.';
+  String get companionReceiptPriorResult =>
+      'Tìm thấy bảng tính từ thỏa thuận trước; thỏa thuận mới chưa hoàn tất.';
 
   @override
-  String get companionLegacyConversation => 'Cuộc trò chuyện trước đó (không ghi nhận nhân vật)';
+  String get companionLegacyConversation =>
+      'Cuộc trò chuyện trước đó (không ghi nhận nhân vật)';
 
   @override
   String get companionScreen => 'Xem màn hình cùng mình';
 
   @override
-  String get companionScreenHint => 'Xem màn hình cùng bạn và góp lời khi thấy vui — ảnh chụp và chữ đều không được lưu.';
+  String get companionScreenHint =>
+      'Xem màn hình cùng bạn và góp lời khi thấy vui — ảnh chụp và chữ đều không được lưu.';
 
   @override
   String get companionScreenSwitch => 'Cho cô ấy xem cùng bạn';
 
   @override
-  String get companionScreenNeedsAccess => 'Hãy bật dịch vụ trợ năng của điều khiển điện thoại trước, hoặc cho cô ấy ghi màn hình';
+  String get companionScreenNeedsAccess =>
+      'Hãy bật dịch vụ trợ năng của điều khiển điện thoại trước, hoặc cho cô ấy ghi màn hình';
 
   @override
   String get companionScreenAllowProjection => 'Cho phép ghi màn hình';
@@ -8183,7 +8707,8 @@ class L10nVi extends L10n {
   String get companionScreenOpenAccessibility => 'Bật trợ năng (khuyên dùng)';
 
   @override
-  String get companionScreenOpenAccessibilityHint => 'Đọc màn hình chuẩn hơn, xem được cả hình ảnh';
+  String get companionScreenOpenAccessibilityHint =>
+      'Đọc màn hình chuẩn hơn, xem được cả hình ảnh';
 
   @override
   String companionScreenMuted(String time) {
@@ -8202,7 +8727,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionScreenStatusBlind => 'Không thấy màn hình — chạm để cấp quyền';
+  String get companionScreenStatusBlind =>
+      'Không thấy màn hình — chạm để cấp quyền';
 
   @override
   String get companionScreenStatusAway => 'Bật “Ở lại với mình” trước đã';
@@ -8211,34 +8737,42 @@ class L10nVi extends L10n {
   String get companionScreenVision => 'Cho phép hình ảnh màn hình';
 
   @override
-  String get companionScreenVisionHint => 'Không chỉ đọc chữ mà còn gửi cả hình cho mô hình xem được ảnh, kèm vài câu trò chuyện gần đây để cô ấy theo kịp mạch. Trước khi gửi vẫn kiểm tra riêng tư ngay trên máy, ảnh không được lưu.';
+  String get companionScreenVisionHint =>
+      'Không chỉ đọc chữ mà còn gửi cả hình cho mô hình xem được ảnh, kèm vài câu trò chuyện gần đây để cô ấy theo kịp mạch. Trước khi gửi vẫn kiểm tra riêng tư ngay trên máy, ảnh không được lưu.';
 
   @override
-  String get companionScreenVisionTextOnly => 'Cách chụp này chỉ đọc được chữ; muốn xem hình thì cần chụp qua trợ năng kèm OCR trên máy.';
+  String get companionScreenVisionTextOnly =>
+      'Cách chụp này chỉ đọc được chữ; muốn xem hình thì cần chụp qua trợ năng kèm OCR trên máy.';
 
   @override
   String get companionScreenVisionModel => 'Mô hình cho hình ảnh màn hình';
 
   @override
-  String get companionScreenMemory => 'Cũng nhớ luôn những lúc xem màn hình cùng nhau';
+  String get companionScreenMemory =>
+      'Cũng nhớ luôn những lúc xem màn hình cùng nhau';
 
   @override
-  String get companionScreenMemoryHint => 'Những gì hai đứa cùng thấy, lời cô ấy nói và câu trả lời của bạn sẽ thành ký ức chung và nhật ký của cô ấy';
+  String get companionScreenMemoryHint =>
+      'Những gì hai đứa cùng thấy, lời cô ấy nói và câu trả lời của bạn sẽ thành ký ức chung và nhật ký của cô ấy';
 
   @override
-  String get companionScreenMemoryNotSaved => 'Không lưu được lựa chọn này, sau khi khởi động lại có thể trở về như cũ';
+  String get companionScreenMemoryNotSaved =>
+      'Không lưu được lựa chọn này, sau khi khởi động lại có thể trở về như cũ';
 
   @override
   String get companionScreenVisionChoose => 'Chọn mô hình nhận được hình ảnh';
 
   @override
-  String get companionScreenVisionAvailable => 'Mô hình này xem được hình — chỉ gửi khi OCR trên máy đang bật và không bao giờ lưu.';
+  String get companionScreenVisionAvailable =>
+      'Mô hình này xem được hình — chỉ gửi khi OCR trên máy đang bật và không bao giờ lưu.';
 
   @override
-  String get companionScreenVisionChecking => 'Đang kiểm tra mô hình đã chọn; hiện chỉ dùng văn bản';
+  String get companionScreenVisionChecking =>
+      'Đang kiểm tra mô hình đã chọn; hiện chỉ dùng văn bản';
 
   @override
-  String get companionScreenVisionUnavailable => 'Kết nối hoặc mô hình này không nhận được hình ảnh, nên xem màn hình dùng văn bản';
+  String get companionScreenVisionUnavailable =>
+      'Kết nối hoặc mô hình này không nhận được hình ảnh, nên xem màn hình dùng văn bản';
 
   @override
   String get companionScreenFrequency => 'Tần suất cô ấy nói';
@@ -8253,7 +8787,8 @@ class L10nVi extends L10n {
   String get companionScreenNormal => 'Bình thường';
 
   @override
-  String get companionScreenNormalHint => 'Một câu khi có gì đó làm cô ấy chú ý';
+  String get companionScreenNormalHint =>
+      'Một câu khi có gì đó làm cô ấy chú ý';
 
   @override
   String get companionScreenChatty => 'Lắm chuyện';
@@ -8265,7 +8800,8 @@ class L10nVi extends L10n {
   String get companionScreenLive => 'Trực tiếp';
 
   @override
-  String get companionScreenLiveHint => 'Cứ tiếp tục xem và có thể lên tiếng vài lần mỗi phút';
+  String get companionScreenLiveHint =>
+      'Cứ tiếp tục xem và có thể lên tiếng vài lần mỗi phút';
 
   @override
   String get companionScreenPerHour => 'Số câu nhiều nhất mỗi giờ';
@@ -8279,10 +8815,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionScreenUsageAccess => 'Cho cô ấy biết bạn đang dùng ứng dụng nào';
+  String get companionScreenUsageAccess =>
+      'Cho cô ấy biết bạn đang dùng ứng dụng nào';
 
   @override
-  String get companionScreenUsageAccessHint => 'Chế độ quay màn hình cần quyền này để biết bạn đang dùng app nào';
+  String get companionScreenUsageAccessHint =>
+      'Chế độ quay màn hình cần quyền này để biết bạn đang dùng app nào';
 
   @override
   String companionScreenCost(String amount) {
@@ -8298,10 +8836,12 @@ class L10nVi extends L10n {
   String get companionNotices => 'Cô ấy để ý đến thông báo của bạn';
 
   @override
-  String get companionNoticesHint => 'Khi một ứng dụng bạn chọn có thông báo, cô ấy sẽ xem và chỉ lên tiếng nếu thấy quan trọng';
+  String get companionNoticesHint =>
+      'Khi một ứng dụng bạn chọn có thông báo, cô ấy sẽ xem và chỉ lên tiếng nếu thấy quan trọng';
 
   @override
-  String get companionNoticesNeedsAccess => 'Thêm một bước: cho DSH Go đọc thông báo';
+  String get companionNoticesNeedsAccess =>
+      'Thêm một bước: cho DSH Go đọc thông báo';
 
   @override
   String get companionNoticesAllow => 'Cho phép';
@@ -8310,7 +8850,8 @@ class L10nVi extends L10n {
   String get companionNoticesApps => 'Các ứng dụng cô ấy xem';
 
   @override
-  String get companionNoticesAppsEmpty => 'Khi đã bật, các ứng dụng gửi thông báo cho bạn sẽ hiện ở đây';
+  String get companionNoticesAppsEmpty =>
+      'Khi đã bật, các ứng dụng gửi thông báo cho bạn sẽ hiện ở đây';
 
   @override
   String companionNoticesAppCount(int count) {
@@ -8338,7 +8879,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionNoticesFooter => 'Chỉ gửi thông báo từ các ứng dụng bạn chọn tới mô hình của cô ấy (hiện là DeepSeek). Nội dung gốc không được lưu — chỉ mấy dòng cô ấy ghi lại (xóa được ở trang Ký ức), cùng số lần, mức dùng và dấu chống lặp trên máy. Tạm dừng khi khóa máy.';
+  String get companionNoticesFooter =>
+      'Chỉ gửi thông báo từ các ứng dụng bạn chọn tới mô hình của cô ấy (hiện là DeepSeek). Nội dung gốc không được lưu — chỉ mấy dòng cô ấy ghi lại (xóa được ở trang Ký ức), cùng số lần, mức dùng và dấu chống lặp trên máy. Tạm dừng khi khóa máy.';
 
   @override
   String get companionNoticesFailed => 'Chưa gửi được; thử lại nhé';
@@ -8347,13 +8889,15 @@ class L10nVi extends L10n {
   String get companionNoticeLevelOff => 'Tắt';
 
   @override
-  String get companionNoticeLevelOffHint => 'Cô ấy không đọc thông báo của ứng dụng này';
+  String get companionNoticeLevelOffHint =>
+      'Cô ấy không đọc thông báo của ứng dụng này';
 
   @override
   String get companionNoticeLevelGlance => 'Liếc qua';
 
   @override
-  String get companionNoticeLevelGlanceHint => 'Chỉ để quyết định có báo cho bạn không; quên ngay sau đó';
+  String get companionNoticeLevelGlanceHint =>
+      'Chỉ để quyết định có báo cho bạn không; quên ngay sau đó';
 
   @override
   String get companionNoticeLevelRemember => 'Ghi nhớ';
@@ -8371,10 +8915,12 @@ class L10nVi extends L10n {
   String get companionMemoryNoticesClear => 'Xóa tất cả';
 
   @override
-  String get companionMemoryNoticesClearTitle => 'Quên những gì cô ấy thấy trong thông báo?';
+  String get companionMemoryNoticesClearTitle =>
+      'Quên những gì cô ấy thấy trong thông báo?';
 
   @override
-  String get companionMemoryNoticesClearBody => 'Mọi ghi chú cô ấy tạo từ thông báo sẽ bị xóa, và những chuyện đó sẽ không được ghi lại nữa.';
+  String get companionMemoryNoticesClearBody =>
+      'Mọi ghi chú cô ấy tạo từ thông báo sẽ bị xóa, và những chuyện đó sẽ không được ghi lại nữa.';
 
   @override
   String get companionPanelCompany => 'Bạn đồng hành';
@@ -8444,7 +8990,8 @@ class L10nVi extends L10n {
   String get companionRawKept => 'Ừ, lời gốc vẫn ở lại.';
 
   @override
-  String get companionRawEraseGone => 'Lần này muộn rồi; lời gốc vẫn còn ở đây.';
+  String get companionRawEraseGone =>
+      'Lần này muộn rồi; lời gốc vẫn còn ở đây.';
 
   @override
   String get companionSetupWorkshop => 'Tìm một bạn trong Xưởng';
@@ -8470,19 +9017,24 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get companionMemoryPaused => 'Hiện cô ấy chưa tự ghi nhớ chuyện mới được';
+  String get companionMemoryPaused =>
+      'Hiện cô ấy chưa tự ghi nhớ chuyện mới được';
 
   @override
-  String get companionMemoryPausedKey => 'Chế độ nhẹ cần điền khóa mô hình trên điện thoại trước';
+  String get companionMemoryPausedKey =>
+      'Chế độ nhẹ cần điền khóa mô hình trên điện thoại trước';
 
   @override
-  String get companionMemoryPausedModel => 'Cuộc trò chuyện của cô ấy chưa chọn mô hình';
+  String get companionMemoryPausedModel =>
+      'Cuộc trò chuyện của cô ấy chưa chọn mô hình';
 
   @override
-  String get companionMemoryPausedTools => 'Mô hình này không dùng được công cụ ghi nhớ, đổi mô hình khác thử nhé';
+  String get companionMemoryPausedTools =>
+      'Mô hình này không dùng được công cụ ghi nhớ, đổi mô hình khác thử nhé';
 
   @override
-  String get companionMemoryPausedHost => 'Chưa kết nối được máy chủ; khi có kết nối, lần trò chuyện sau cô ấy sẽ ghi tiếp';
+  String get companionMemoryPausedHost =>
+      'Chưa kết nối được máy chủ; khi có kết nối, lần trò chuyện sau cô ấy sẽ ghi tiếp';
 
   @override
   String get companionFloatSetup => 'Vào phòng cô ấy để hoàn tất cài đặt';
@@ -8491,19 +9043,23 @@ class L10nVi extends L10n {
   String get companionFloatNotReady => 'Cô ấy chưa sẵn sàng, vào phòng xem đã';
 
   @override
-  String get companionFloatCheckTurn => 'Chưa kết nối được, vào phòng xem lượt này đã';
+  String get companionFloatCheckTurn =>
+      'Chưa kết nối được, vào phòng xem lượt này đã';
 
   @override
-  String get companionFloatFailed => 'Lượt này chưa xong, vào phòng xem đang dừng ở đâu';
+  String get companionFloatFailed =>
+      'Lượt này chưa xong, vào phòng xem đang dừng ở đâu';
 
   @override
-  String get companionScreenVisionFailed => 'Mấy lần xem hình vừa rồi chưa được: lần lỗi thì tạm đọc chữ trước, lần sau sẽ thử hình lại';
+  String get companionScreenVisionFailed =>
+      'Mấy lần xem hình vừa rồi chưa được: lần lỗi thì tạm đọc chữ trước, lần sau sẽ thử hình lại';
 
   @override
   String get companionAppearanceTitle => 'Diện mạo căn phòng';
 
   @override
-  String get companionAppearanceSubtitle => 'Màu chủ đạo, sáng tối và phông nền';
+  String get companionAppearanceSubtitle =>
+      'Màu chủ đạo, sáng tối và phông nền';
 
   @override
   String get companionAppearanceTheme => 'Màu chủ đạo';
@@ -8557,7 +9113,8 @@ class L10nVi extends L10n {
   String get companionBackdropDim => 'Phủ tối nền';
 
   @override
-  String get companionBackdropImageFailed => 'Chưa đọc được ảnh này, thử ảnh khác nhé';
+  String get companionBackdropImageFailed =>
+      'Chưa đọc được ảnh này, thử ảnh khác nhé';
 
   @override
   String get companionAppearanceReset => 'Về mặc định';
@@ -8569,22 +9126,28 @@ class L10nVi extends L10n {
   String get companionBindSessionTitle => 'Gắn cuộc trò chuyện có sẵn';
 
   @override
-  String get companionBindSessionHint => 'Quay lại cuộc trò chuyện bạn đồng hành trước đó trên máy chủ này';
+  String get companionBindSessionHint =>
+      'Quay lại cuộc trò chuyện bạn đồng hành trước đó trên máy chủ này';
 
   @override
-  String get companionBindSessionSheetHint => 'Hiện các cuộc trò chuyện bạn đồng hành trước đó trên máy chủ này, kể cả bản đã lưu trữ.';
+  String get companionBindSessionSheetHint =>
+      'Hiện các cuộc trò chuyện bạn đồng hành trước đó trên máy chủ này, kể cả bản đã lưu trữ.';
 
   @override
-  String get companionBindSessionDisconnected => 'Hiện chưa kết nối máy chủ nào. Kết nối trước rồi chọn cuộc trò chuyện nhé.';
+  String get companionBindSessionDisconnected =>
+      'Hiện chưa kết nối máy chủ nào. Kết nối trước rồi chọn cuộc trò chuyện nhé.';
 
   @override
-  String get companionBindSessionLoading => 'Đang tìm cuộc trò chuyện bạn đồng hành…';
+  String get companionBindSessionLoading =>
+      'Đang tìm cuộc trò chuyện bạn đồng hành…';
 
   @override
-  String get companionBindSessionEmpty => 'Máy chủ này không có cuộc trò chuyện bạn đồng hành nào khác để gắn.';
+  String get companionBindSessionEmpty =>
+      'Máy chủ này không có cuộc trò chuyện bạn đồng hành nào khác để gắn.';
 
   @override
-  String get companionBindSessionLoadFailed => 'Chưa đọc được danh sách trò chuyện trên máy chủ. Thử lại sau nhé.';
+  String get companionBindSessionLoadFailed =>
+      'Chưa đọc được danh sách trò chuyện trên máy chủ. Thử lại sau nhé.';
 
   @override
   String get companionBindSessionCurrent => 'Đang gắn';
@@ -8607,31 +9170,37 @@ class L10nVi extends L10n {
   String get companionBindSessionDone => 'Đã quay lại cuộc trò chuyện đó.';
 
   @override
-  String get companionBindSessionUnsupported => 'Engine trên máy chủ này quá cũ, chưa gắn lại được cuộc trò chuyện cũ. Cập nhật máy chủ trước nhé.';
+  String get companionBindSessionUnsupported =>
+      'Engine trên máy chủ này quá cũ, chưa gắn lại được cuộc trò chuyện cũ. Cập nhật máy chủ trước nhé.';
 
   @override
-  String get companionBindSessionInUse => 'Cuộc trò chuyện đó đang gắn với một bạn đồng hành khác.';
+  String get companionBindSessionInUse =>
+      'Cuộc trò chuyện đó đang gắn với một bạn đồng hành khác.';
 
   @override
-  String get companionBindSessionFailed => 'Chưa gắn được cuộc trò chuyện đó. Thử lại sau nhé.';
+  String get companionBindSessionFailed =>
+      'Chưa gắn được cuộc trò chuyện đó. Thử lại sau nhé.';
 
   @override
   String get automaticDiagnosticsRecover => 'Khôi phục bản ghi cục bộ';
 
   @override
-  String get automaticDiagnosticsRecoverHint => 'Chỉ khôi phục bản ghi phân tích trên máy—bỏ qua lỗi cũ, không gửi lại yêu cầu cũ.';
+  String get automaticDiagnosticsRecoverHint =>
+      'Chỉ khôi phục bản ghi phân tích trên máy—bỏ qua lỗi cũ, không gửi lại yêu cầu cũ.';
 
   @override
   String get automaticDiagnosticsTitle => 'Phân tích lỗi tự động';
 
   @override
-  String get automaticDiagnosticsHint => 'Tắt theo mặc định. Chỉ gửi tại máy, khi ở foreground và engine sẵn sàng; lỗi giống nhau được gộp trong 24 giờ. Tắt sẽ dừng yêu cầu mới; dữ liệu đã gửi không thu hồi được.';
+  String get automaticDiagnosticsHint =>
+      'Tắt theo mặc định. Chỉ gửi tại máy, khi ở foreground và engine sẵn sàng; lỗi giống nhau được gộp trong 24 giờ. Tắt sẽ dừng yêu cầu mới; dữ liệu đã gửi không thu hồi được.';
 
   @override
   String get automaticDiagnosticsConsentTitle => 'Bật phân tích lỗi tự động?';
 
   @override
-  String get automaticDiagnosticsConsent => 'Khi có lỗi, ứng dụng gửi phiên bản, thiết bị, trạng thái chạy, loại lỗi, giai đoạn giọng nói và lý do thoát đã che bớt thông tin tới nhà cung cấp mô hình trên engine cục bộ (có thể phát sinh phí mô hình). Không kèm trò chuyện, bản ghi âm, thông tin xác thực hay nhật ký thô.\n\nBáo cáo nằm trong cuộc trò chuyện riêng, chỉ đọc, không làm gián đoạn bạn, không tự sửa lỗi hay đăng lên GitHub. Tắt hoặc đổi máy chủ sẽ dừng phân tích mới; dữ liệu đã gửi không thu hồi được.';
+  String get automaticDiagnosticsConsent =>
+      'Khi có lỗi, ứng dụng gửi phiên bản, thiết bị, trạng thái chạy, loại lỗi, giai đoạn giọng nói và lý do thoát đã che bớt thông tin tới nhà cung cấp mô hình trên engine cục bộ (có thể phát sinh phí mô hình). Không kèm trò chuyện, bản ghi âm, thông tin xác thực hay nhật ký thô.\n\nBáo cáo nằm trong cuộc trò chuyện riêng, chỉ đọc, không làm gián đoạn bạn, không tự sửa lỗi hay đăng lên GitHub. Tắt hoặc đổi máy chủ sẽ dừng phân tích mới; dữ liệu đã gửi không thu hồi được.';
 
   @override
   String get automaticDiagnosticsEnable => 'Đồng ý và bật';
@@ -8640,7 +9209,8 @@ class L10nVi extends L10n {
   String get automaticDiagnosticsOff => 'Tắt';
 
   @override
-  String get automaticDiagnosticsWaiting => 'Đang chờ engine cục bộ ở foreground';
+  String get automaticDiagnosticsWaiting =>
+      'Đang chờ engine cục bộ ở foreground';
 
   @override
   String get automaticDiagnosticsReady => 'Đã bật; đang chờ lỗi mới';
@@ -8649,28 +9219,35 @@ class L10nVi extends L10n {
   String get automaticDiagnosticsCollecting => 'Đang thu thập chi tiết lỗi';
 
   @override
-  String get automaticDiagnosticsAnalyzing => 'Đang phân tích trong cuộc trò chuyện riêng (tối đa 2 phút)';
+  String get automaticDiagnosticsAnalyzing =>
+      'Đang phân tích trong cuộc trò chuyện riêng (tối đa 2 phút)';
 
   @override
   String get automaticDiagnosticsComplete => 'Phân tích hoàn tất';
 
   @override
-  String get automaticDiagnosticsCancelled => 'Đã dừng phân tích; không tự thử lại';
+  String get automaticDiagnosticsCancelled =>
+      'Đã dừng phân tích; không tự thử lại';
 
   @override
-  String get automaticDiagnosticsFailed => 'Phân tích thất bại; không tự thử lại';
+  String get automaticDiagnosticsFailed =>
+      'Phân tích thất bại; không tự thử lại';
 
   @override
-  String get automaticDiagnosticsStoreFailed => 'Không lưu được trạng thái chẩn đoán; phân tích tự động đã tạm dừng';
+  String get automaticDiagnosticsStoreFailed =>
+      'Không lưu được trạng thái chẩn đoán; phân tích tự động đã tạm dừng';
 
   @override
-  String get automaticDiagnosticsCancelFailed => 'Không dừng được—mở cuộc trò chuyện báo cáo để dừng thủ công';
+  String get automaticDiagnosticsCancelFailed =>
+      'Không dừng được—mở cuộc trò chuyện báo cáo để dừng thủ công';
 
   @override
-  String get automaticDiagnosticsViewReport => 'Xem cuộc trò chuyện phân tích mới nhất';
+  String get automaticDiagnosticsViewReport =>
+      'Xem cuộc trò chuyện phân tích mới nhất';
 
   @override
-  String get automaticDiagnosticsReportHint => 'Chạm để xem mà không làm gián đoạn trò chuyện (báo cáo có thể vẫn đang chạy).';
+  String get automaticDiagnosticsReportHint =>
+      'Chạm để xem mà không làm gián đoạn trò chuyện (báo cáo có thể vẫn đang chạy).';
 
   @override
   String get automaticDiagnosticsReportTitle => 'Báo cáo phân tích lỗi tự động';
@@ -8679,25 +9256,31 @@ class L10nVi extends L10n {
   String get systemImeTitle => 'Chẩn đoán phương thức nhập hệ thống';
 
   @override
-  String get systemImeOhosTitle => 'Vị trí và kích thước bàn phím của ứng dụng này';
+  String get systemImeOhosTitle =>
+      'Vị trí và kích thước bàn phím của ứng dụng này';
 
   @override
-  String get systemImeOhosCollect => 'Xuất vị trí và kích thước bàn phím gần đây';
+  String get systemImeOhosCollect =>
+      'Xuất vị trí và kích thước bàn phím gần đây';
 
   @override
-  String get systemImeOhosPrivacy => 'Tái hiện lỗi trước đã. Chỉ lấy 120 giây gần nhất của bàn phím: hiện/ẩn, chiều cao và vùng che (tối đa 64 mục)—không có nội dung đã gõ hay nhật ký IME hệ thống.';
+  String get systemImeOhosPrivacy =>
+      'Tái hiện lỗi trước đã. Chỉ lấy 120 giây gần nhất của bàn phím: hiện/ẩn, chiều cao và vùng che (tối đa 64 mục)—không có nội dung đã gõ hay nhật ký IME hệ thống.';
 
   @override
-  String get systemImeOhosUnavailable => 'Cửa sổ chính không dùng được—quay lại trò chuyện rồi thử lại';
+  String get systemImeOhosUnavailable =>
+      'Cửa sổ chính không dùng được—quay lại trò chuyện rồi thử lại';
 
   @override
   String get systemImeCollect => 'Ghi lại sự kiện gần đây';
 
   @override
-  String get systemImePrivacy => 'Tái hiện trước đã; mỗi lần thu thập đều cần xác nhận của hệ thống. Chỉ đọc các sự kiện cố định trong 120 giây gần nhất (tối đa 64)—không có nội dung đã gõ, nhật ký thô, và không tự xin quyền.';
+  String get systemImePrivacy =>
+      'Tái hiện trước đã; mỗi lần thu thập đều cần xác nhận của hệ thống. Chỉ đọc các sự kiện cố định trong 120 giây gần nhất (tối đa 64)—không có nội dung đã gõ, nhật ký thô, và không tự xin quyền.';
 
   @override
-  String get systemImeEvidenceLimits => 'Lưu ý: yêu cầu hiện/ẩn không chứng minh bàn phím đã hiện, và kết quả trống hay thu thập lỗi cũng không chứng minh hệ thống ổn.';
+  String get systemImeEvidenceLimits =>
+      'Lưu ý: yêu cầu hiện/ẩn không chứng minh bàn phím đã hiện, và kết quả trống hay thu thập lỗi cũng không chứng minh hệ thống ổn.';
 
   @override
   String get systemImeNotCollected => 'Chưa ghi lại';
@@ -8712,10 +9295,12 @@ class L10nVi extends L10n {
   String get systemImeNoEvents => 'Không tìm thấy sự kiện phù hợp';
 
   @override
-  String get systemImeUnavailable => 'Chưa chọn kênh đặc quyền nào đang hoạt động';
+  String get systemImeUnavailable =>
+      'Chưa chọn kênh đặc quyền nào đang hoạt động';
 
   @override
-  String get systemImeUnsupported => 'Phiên bản hoặc kênh này không hỗ trợ ghi lại';
+  String get systemImeUnsupported =>
+      'Phiên bản hoặc kênh này không hỗ trợ ghi lại';
 
   @override
   String get systemImeDenied => 'Lần thử này không được phê duyệt';
@@ -8730,7 +9315,8 @@ class L10nVi extends L10n {
   String get systemImeTimeout => 'Ghi lại hết thời gian chờ; hãy thử lại';
 
   @override
-  String get systemImeLimitExceeded => 'Vượt giới hạn ghi lại; không giữ sự kiện nào';
+  String get systemImeLimitExceeded =>
+      'Vượt giới hạn ghi lại; không giữ sự kiện nào';
 
   @override
   String get systemImeFailed => 'Ghi lại thất bại hoặc phản hồi không hợp lệ';
@@ -8742,19 +9328,23 @@ class L10nVi extends L10n {
   String get systemImeCapturedAt => 'Ghi lại lúc';
 
   @override
-  String get systemImePermissions => 'Quyền điều khiển điện thoại (không bắt buộc)';
+  String get systemImePermissions =>
+      'Quyền điều khiển điện thoại (không bắt buộc)';
 
   @override
-  String get systemImePermissionsHint => 'Không bắt buộc—không cần bật kênh đặc quyền chỉ để chẩn đoán, và quyền đã cấp trước đó không tự đồng ý cho lần thu thập này.';
+  String get systemImePermissionsHint =>
+      'Không bắt buộc—không cần bật kênh đặc quyền chỉ để chẩn đoán, và quyền đã cấp trước đó không tự đồng ý cho lần thu thập này.';
 
   @override
   String get systemImeClear => 'Xóa bằng chứng và hủy ghi lại';
 
   @override
-  String get systemImeMemory => 'Chỉ nằm trong bộ nhớ (khởi động lại là mất; lần thu thập mới ghi đè lần cũ). Chỉ đính kèm khi bạn tự nhờ AI xem chẩn đoán hoặc xuất ZIP; xóa không ảnh hưởng tệp đã xuất.';
+  String get systemImeMemory =>
+      'Chỉ nằm trong bộ nhớ (khởi động lại là mất; lần thu thập mới ghi đè lần cũ). Chỉ đính kèm khi bạn tự nhờ AI xem chẩn đoán hoặc xuất ZIP; xóa không ảnh hưởng tệp đã xuất.';
 
   @override
-  String get engineNewChatDefaultsLast => 'Mặc định trò chuyện mới (lựa chọn gần nhất)';
+  String get engineNewChatDefaultsLast =>
+      'Mặc định trò chuyện mới (lựa chọn gần nhất)';
 
   @override
   String get engineNewChatDefaultsFixed => 'Mặc định trò chuyện mới (cố định)';
@@ -8766,28 +9356,36 @@ class L10nVi extends L10n {
   String get engineNewChatUseFixed => 'Mặc định cố định';
 
   @override
-  String get engineNewChatDefaultsHint => 'Lưu trên máy chủ này; chỉ áp dụng cho mô hình và mức suy nghĩ của cuộc trò chuyện mới.\n\nQuyền hạn có mặc định riêng, không kế thừa cấp quyền tạm thời.';
+  String get engineNewChatDefaultsHint =>
+      'Lưu trên máy chủ này; chỉ áp dụng cho mô hình và mức suy nghĩ của cuộc trò chuyện mới.\n\nQuyền hạn có mặc định riêng, không kế thừa cấp quyền tạm thời.';
 
   @override
-  String get engineNewChatDefaultsLegacy => 'Engine này chỉ nhớ lựa chọn gần nhất—không hỗ trợ mặc định cố định và không xác nhận được việc lưu khi chuyển.';
+  String get engineNewChatDefaultsLegacy =>
+      'Engine này chỉ nhớ lựa chọn gần nhất—không hỗ trợ mặc định cố định và không xác nhận được việc lưu khi chuyển.';
 
   @override
-  String get engineNewChatDefaultsUnsupported => 'Máy chủ này không có cài đặt mô hình mặc định có thể chỉnh sửa';
+  String get engineNewChatDefaultsUnsupported =>
+      'Máy chủ này không có cài đặt mô hình mặc định có thể chỉnh sửa';
 
   @override
-  String get engineNewChatDefaultsSelectionUnavailable => 'Mô hình hoặc mức độ suy nghĩ này không còn khả dụng. Hãy chọn lại.';
+  String get engineNewChatDefaultsSelectionUnavailable =>
+      'Mô hình hoặc mức độ suy nghĩ này không còn khả dụng. Hãy chọn lại.';
 
   @override
-  String get engineNewChatDefaultsInheritedEffort => 'Cấu hình gốc của máy chủ đã đặt mức suy nghĩ, không xóa được ở đây cho mô hình không suy nghĩ. Sửa cấu hình máy chủ trước.';
+  String get engineNewChatDefaultsInheritedEffort =>
+      'Cấu hình gốc của máy chủ đã đặt mức suy nghĩ, không xóa được ở đây cho mô hình không suy nghĩ. Sửa cấu hình máy chủ trước.';
 
   @override
-  String get engineNewChatDefaultsSaving => 'Đang lưu và xác nhận các mặc định…';
+  String get engineNewChatDefaultsSaving =>
+      'Đang lưu và xác nhận các mặc định…';
 
   @override
-  String get engineNewChatDefaultsUnconfirmed => 'Không xác nhận được toàn bộ mặc định—cấu hình máy chủ hoặc ứng dụng khác có thể đã đổi. Làm mới để kiểm tra mô hình và mức suy nghĩ.';
+  String get engineNewChatDefaultsUnconfirmed =>
+      'Không xác nhận được toàn bộ mặc định—cấu hình máy chủ hoặc ứng dụng khác có thể đã đổi. Làm mới để kiểm tra mô hình và mức suy nghĩ.';
 
   @override
-  String get engineModelDefaultSaveFailed => 'Đã đổi mô hình cho cuộc trò chuyện này, nhưng chưa lưu được mặc định cho cuộc trò chuyện mới. Thử lại trong Cài đặt › Mô hình.';
+  String get engineModelDefaultSaveFailed =>
+      'Đã đổi mô hình cho cuộc trò chuyện này, nhưng chưa lưu được mặc định cho cuộc trò chuyện mới. Thử lại trong Cài đặt › Mô hình.';
 
   @override
   String get engineAccountSignedIn => 'Đã đăng nhập vào DeepSeek';
@@ -8796,16 +9394,20 @@ class L10nVi extends L10n {
   String get engineAccountSignOutTitle => 'Đăng xuất khỏi DeepSeek?';
 
   @override
-  String get engineAccountSignOutBusy => 'Đăng xuất sẽ ngắt ngay các tác vụ đang dùng mô hình của tài khoản. Trò chuyện và tệp vẫn giữ nguyên.';
+  String get engineAccountSignOutBusy =>
+      'Đăng xuất sẽ ngắt ngay các tác vụ đang dùng mô hình của tài khoản. Trò chuyện và tệp vẫn giữ nguyên.';
 
   @override
-  String get engineAccountSignOutBody => 'Mô hình của tài khoản sẽ ngừng dùng được. Trò chuyện, tệp và khóa API vẫn giữ, và bạn đăng nhập lại bất cứ lúc nào.';
+  String get engineAccountSignOutBody =>
+      'Mô hình của tài khoản sẽ ngừng dùng được. Trò chuyện, tệp và khóa API vẫn giữ, và bạn đăng nhập lại bất cứ lúc nào.';
 
   @override
-  String get engineAccountSignOutUnknown => 'Không kiểm tra được có tác vụ nào đang dùng mô hình của tài khoản hay không; nếu có thì đăng xuất sẽ ngắt chúng.';
+  String get engineAccountSignOutUnknown =>
+      'Không kiểm tra được có tác vụ nào đang dùng mô hình của tài khoản hay không; nếu có thì đăng xuất sẽ ngắt chúng.';
 
   @override
-  String get engineAccountSignOutFailed => 'Không thể đăng xuất. Hãy thử lại sau.';
+  String get engineAccountSignOutFailed =>
+      'Không thể đăng xuất. Hãy thử lại sau.';
 
   @override
   String get engineAccountTitle => 'Tài khoản';
@@ -8817,13 +9419,15 @@ class L10nVi extends L10n {
   String get engineAccountDeepSeek => 'Tài khoản DeepSeek';
 
   @override
-  String get engineAccountProfileUnavailable => 'Không thể tải thông tin tài khoản lúc này';
+  String get engineAccountProfileUnavailable =>
+      'Không thể tải thông tin tài khoản lúc này';
 
   @override
   String get engineAccountBalance => 'Số dư';
 
   @override
-  String get engineAccountBalanceHint => 'Các mô hình của tài khoản được tính vào số dư của bạn';
+  String get engineAccountBalanceHint =>
+      'Các mô hình của tài khoản được tính vào số dư của bạn';
 
   @override
   String get engineAccountBalanceEngineOff => 'Khởi động engine để xem số dư';
@@ -8841,13 +9445,15 @@ class L10nVi extends L10n {
   String get engineAccountGrantedBalance => 'Số dư được cấp';
 
   @override
-  String get engineAccountBalanceUnavailable => 'Không thể tải số dư của bạn lúc này';
+  String get engineAccountBalanceUnavailable =>
+      'Không thể tải số dư của bạn lúc này';
 
   @override
   String get engineAccountNoKeyNeeded => 'Không cần khóa API khi đã đăng nhập';
 
   @override
-  String get engineAccountUnsupported => 'Engine này không hỗ trợ đăng nhập tài khoản';
+  String get engineAccountUnsupported =>
+      'Engine này không hỗ trợ đăng nhập tài khoản';
 
   @override
   String get engineAccountSignInDeepSeek => 'Đăng nhập bằng DeepSeek';
@@ -8862,7 +9468,8 @@ class L10nVi extends L10n {
   String get engineAccountClearKeyTitle => 'Xóa khóa API?';
 
   @override
-  String get engineAccountClearKeyBody => 'Xóa khóa đã lưu trong ứng dụng—và trong engine cục bộ nữa nếu engine đang chạy.';
+  String get engineAccountClearKeyBody =>
+      'Xóa khóa đã lưu trong ứng dụng—và trong engine cục bộ nữa nếu engine đang chạy.';
 
   @override
   String get engineAccountBrowserFailed => 'Không thể mở trình duyệt';
@@ -8883,13 +9490,16 @@ class L10nVi extends L10n {
   String get engineAccountPreparingSignIn => 'Đang chuẩn bị đăng nhập';
 
   @override
-  String get engineAccountOpenDeepSeekNext => 'Đang mở trang đăng nhập DeepSeek';
+  String get engineAccountOpenDeepSeekNext =>
+      'Đang mở trang đăng nhập DeepSeek';
 
   @override
-  String get engineAccountFinishInBrowser => 'Hoàn tất đăng nhập trong trình duyệt của bạn';
+  String get engineAccountFinishInBrowser =>
+      'Hoàn tất đăng nhập trong trình duyệt của bạn';
 
   @override
-  String get engineAccountReturnToDsh => 'Quay lại DSH Go Enhanced sau khi đăng nhập';
+  String get engineAccountReturnToDsh =>
+      'Quay lại DSH Go Enhanced sau khi đăng nhập';
 
   @override
   String get engineAccountFinishingSignIn => 'Đang hoàn tất đăng nhập';
@@ -8919,13 +9529,16 @@ class L10nVi extends L10n {
   String get engineAccountSignedOut => 'Đã đăng xuất';
 
   @override
-  String get engineAccountUsageFact => 'Mức sử dụng được tính vào số dư tài khoản của bạn';
+  String get engineAccountUsageFact =>
+      'Mức sử dụng được tính vào số dư tài khoản của bạn';
 
   @override
-  String get engineAccountBrowserFact => 'Đăng nhập bằng trình duyệt của bạn. DSH không bao giờ thấy mật khẩu của bạn';
+  String get engineAccountBrowserFact =>
+      'Đăng nhập bằng trình duyệt của bạn. DSH không bao giờ thấy mật khẩu của bạn';
 
   @override
-  String get engineAccountCredentialsFact => 'Thông tin đăng nhập luôn nằm trên điện thoại này';
+  String get engineAccountCredentialsFact =>
+      'Thông tin đăng nhập luôn nằm trên điện thoại này';
 
   @override
   String get engineSubagentTitle => 'Subagent';
@@ -8964,10 +9577,12 @@ class L10nVi extends L10n {
   String get engineSettingsPluginStopped => 'Plugin không đang chạy';
 
   @override
-  String get engineSettingsEnablePlugin => 'Bật plugin để thay đổi cài đặt của nó';
+  String get engineSettingsEnablePlugin =>
+      'Bật plugin để thay đổi cài đặt của nó';
 
   @override
-  String get engineSettingsNoEditableFields => 'Không có cài đặt nào để thay đổi ở đây';
+  String get engineSettingsNoEditableFields =>
+      'Không có cài đặt nào để thay đổi ở đây';
 
   @override
   String get engineFieldRestoreDefault => 'Đặt lại về mặc định';
@@ -8985,7 +9600,8 @@ class L10nVi extends L10n {
   String get engineFieldShow => 'Hiện';
 
   @override
-  String get engineFieldFromEnvironment => 'Được cung cấp bởi môi trường khởi động';
+  String get engineFieldFromEnvironment =>
+      'Được cung cấp bởi môi trường khởi động';
 
   @override
   String get engineFieldItem => 'mục';
@@ -9021,7 +9637,8 @@ class L10nVi extends L10n {
   String get engineGeneralWebSending => 'Gửi web';
 
   @override
-  String get engineGeneralWebOnlyHint => 'Chỉ ảnh hưởng đến web app của máy chủ này, không ảnh hưởng trò chuyện gốc';
+  String get engineGeneralWebOnlyHint =>
+      'Chỉ ảnh hưởng đến web app của máy chủ này, không ảnh hưởng trò chuyện gốc';
 
   @override
   String get engineGeneralData => 'Dữ liệu';
@@ -9093,7 +9710,8 @@ class L10nVi extends L10n {
   String get engineSubagentAllowedModels => 'Mô hình khả dụng';
 
   @override
-  String get engineAgentMaxParallelCalls => 'Số lời gọi công cụ song song mỗi bước';
+  String get engineAgentMaxParallelCalls =>
+      'Số lời gọi công cụ song song mỗi bước';
 
   @override
   String get engineFieldSearchProvider => 'Dịch vụ tìm kiếm';
@@ -9126,7 +9744,8 @@ class L10nVi extends L10n {
   String get engineFieldResultsUnit => 'kết quả';
 
   @override
-  String get engineSearchSendOriginalQuestion => 'Đưa câu hỏi gốc của bạn vào tìm kiếm';
+  String get engineSearchSendOriginalQuestion =>
+      'Đưa câu hỏi gốc của bạn vào tìm kiếm';
 
   @override
   String get engineChatLogUpload => 'Tải nhật ký trò chuyện lên DeepSeek';
@@ -9147,7 +9766,8 @@ class L10nVi extends L10n {
   String get engineTranslationFollowLanguage => 'Theo ngôn ngữ giao diện';
 
   @override
-  String get engineTranslationLanguageHint => 'Nhập auto hoặc mã ngôn ngữ, chẳng hạn zh, en hoặc ja';
+  String get engineTranslationLanguageHint =>
+      'Nhập auto hoặc mã ngôn ngữ, chẳng hạn zh, en hoặc ja';
 
   @override
   String get enginePluginIndexSources => 'Nguồn chỉ số';
@@ -9156,7 +9776,8 @@ class L10nVi extends L10n {
   String get enginePluginIndexUrl => 'URL chỉ số';
 
   @override
-  String get engineFieldHttpUrlHint => 'Một URL bắt đầu bằng http:// hoặc https://';
+  String get engineFieldHttpUrlHint =>
+      'Một URL bắt đầu bằng http:// hoặc https://';
 
   @override
   String get enginePermissionNewChat => 'Quyền hạn trò chuyện mới';
@@ -9192,7 +9813,8 @@ class L10nVi extends L10n {
   String get engineFieldVerbose => 'Dài dòng';
 
   @override
-  String get engineGeneralCollapseTiming => 'Khi nào thu gọn chi tiết công việc';
+  String get engineGeneralCollapseTiming =>
+      'Khi nào thu gọn chi tiết công việc';
 
   @override
   String get engineGeneralOnCompletion => 'Khi hoàn tất';
@@ -9378,7 +10000,8 @@ class L10nVi extends L10n {
   String get engineSettingsReadOnly => 'Cài đặt engine chỉ đọc';
 
   @override
-  String get engineSubagentSavedUnavailable => 'Đã lưu nhưng hiện không khả dụng';
+  String get engineSubagentSavedUnavailable =>
+      'Đã lưu nhưng hiện không khả dụng';
 
   @override
   String get engineSubagentKeepOneModel => 'Giữ ít nhất một mô hình';
@@ -9408,7 +10031,8 @@ class L10nVi extends L10n {
   String get engineSearchNewApi => 'API tìm kiếm mới';
 
   @override
-  String get engineProviderDeleteBody => 'Xóa provider này và khóa API của nó. Cuộc trò chuyện đang dùng sẽ cần đổi mô hình khác.';
+  String get engineProviderDeleteBody =>
+      'Xóa provider này và khóa API của nó. Cuộc trò chuyện đang dùng sẽ cần đổi mô hình khác.';
 
   @override
   String get engineProviderReadFailed => 'Không thể tải provider';
@@ -9435,7 +10059,8 @@ class L10nVi extends L10n {
   String get engineProviderHeaders => 'Header yêu cầu (tùy chọn)';
 
   @override
-  String get engineProviderHeadersWarning => 'Header lưu dưới dạng văn bản thuần và không được che trong nhật ký. Dùng API Key hoặc tham chiếu thông tin xác thực cho dữ liệu nhạy cảm.';
+  String get engineProviderHeadersWarning =>
+      'Header lưu dưới dạng văn bản thuần và không được che trong nhật ký. Dùng API Key hoặc tham chiếu thông tin xác thực cho dữ liệu nhạy cảm.';
 
   @override
   String get engineProviderHeaderName => 'Tên';
@@ -9447,19 +10072,24 @@ class L10nVi extends L10n {
   String get engineProviderHeaderAdd => 'Thêm header';
 
   @override
-  String get engineProviderHeaderInvalidName => 'Chỉ dùng chữ cái, chữ số hoặc ký tự token HTTP—không có dấu cách hay dấu hai chấm';
+  String get engineProviderHeaderInvalidName =>
+      'Chỉ dùng chữ cái, chữ số hoặc ký tự token HTTP—không có dấu cách hay dấu hai chấm';
 
   @override
-  String get engineProviderHeaderReserved => 'User-Agent do engine thiết lập; hãy xóa header này';
+  String get engineProviderHeaderReserved =>
+      'User-Agent do engine thiết lập; hãy xóa header này';
 
   @override
-  String get engineProviderHeaderLocked => 'Do engine quản lý; cài đặt hiện có được giữ nguyên';
+  String get engineProviderHeaderLocked =>
+      'Do engine quản lý; cài đặt hiện có được giữ nguyên';
 
   @override
-  String get engineProviderHeaderDuplicate => 'Tên header phải là duy nhất (không phân biệt chữ hoa/thường)';
+  String get engineProviderHeaderDuplicate =>
+      'Tên header phải là duy nhất (không phân biệt chữ hoa/thường)';
 
   @override
-  String get engineProviderHeaderInvalidValue => 'Chỉ văn bản Latin-1 một dòng—không xuống dòng hay ký tự điều khiển (trừ tab)';
+  String get engineProviderHeaderInvalidValue =>
+      'Chỉ văn bản Latin-1 một dòng—không xuống dòng hay ký tự điều khiển (trừ tab)';
 
   @override
   String get engineProviderDefaultUrl => 'URL mặc định';
@@ -9471,13 +10101,15 @@ class L10nVi extends L10n {
   String get engineProviderNoModels => 'Chưa có mô hình nào';
 
   @override
-  String get engineProviderWebConfigured => 'Được cấu hình trong Web—ở đây chỉ xem hoặc xóa';
+  String get engineProviderWebConfigured =>
+      'Được cấu hình trong Web—ở đây chỉ xem hoặc xóa';
 
   @override
   String get engineProviderDelete => 'Xóa provider';
 
   @override
-  String get engineProviderConfigFile => 'Do tệp cấu hình engine cung cấp. Không thể xóa tại đây';
+  String get engineProviderConfigFile =>
+      'Do tệp cấu hình engine cung cấp. Không thể xóa tại đây';
 
   @override
   String get engineProviderTesting => 'Đang kiểm tra';
@@ -9489,7 +10121,8 @@ class L10nVi extends L10n {
   String get engineProviderKeyFirst => 'Hãy nhập khóa API trước';
 
   @override
-  String get engineProviderNoDiscoveredModels => 'Dịch vụ không liệt kê mô hình nào. Hãy thêm thủ công.';
+  String get engineProviderNoDiscoveredModels =>
+      'Dịch vụ không liệt kê mô hình nào. Hãy thêm thủ công.';
 
   @override
   String get engineProviderNeedModel => 'Thêm ít nhất một mô hình';
@@ -9510,7 +10143,8 @@ class L10nVi extends L10n {
   String get engineProviderCatalogNoMatch => 'Không có provider nào khớp';
 
   @override
-  String get engineProviderCatalogFetchFailed => 'Không thể tải danh sách provider từ models.dev';
+  String get engineProviderCatalogFetchFailed =>
+      'Không thể tải danh sách provider từ models.dev';
 
   @override
   String get engineProviderCatalogCredit => 'Dữ liệu provider từ models.dev';
@@ -9524,7 +10158,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get engineProviderCatalogPresetNote => 'Tên, giao thức và Base URL lấy từ models.dev';
+  String get engineProviderCatalogPresetNote =>
+      'Tên, giao thức và Base URL lấy từ models.dev';
 
   @override
   String get engineProviderCatalogDoc => 'Tài liệu provider';
@@ -9605,10 +10240,12 @@ class L10nVi extends L10n {
   String get engineProvidersStartEngine => 'Khởi động engine để thêm provider';
 
   @override
-  String get engineProvidersUnsupported => 'Máy chủ này không hỗ trợ provider tùy chỉnh';
+  String get engineProvidersUnsupported =>
+      'Máy chủ này không hỗ trợ provider tùy chỉnh';
 
   @override
-  String get engineProvidersNotConfiguredHere => 'Chưa cấu hình trên máy chủ này';
+  String get engineProvidersNotConfiguredHere =>
+      'Chưa cấu hình trên máy chủ này';
 
   @override
   String get engineProvidersSigningIn => 'Đang đăng nhập…';
@@ -9623,16 +10260,19 @@ class L10nVi extends L10n {
   String get engineProvidersChatGptOfficial => 'Gói đăng ký ChatGPT chính thức';
 
   @override
-  String get engineSubscriptionReconnectAccount => 'Đăng nhập vào tài khoản trước đó';
+  String get engineSubscriptionReconnectAccount =>
+      'Đăng nhập vào tài khoản trước đó';
 
   @override
   String get engineSubscriptionUseAnotherAccount => 'Dùng tài khoản khác';
 
   @override
-  String get engineSubscriptionPlanNotEnabled => 'Quyền cấp này không cho phép dùng mô hình đăng ký ChatGPT.';
+  String get engineSubscriptionPlanNotEnabled =>
+      'Quyền cấp này không cho phép dùng mô hình đăng ký ChatGPT.';
 
   @override
-  String get engineSubscriptionRevocationUnconfirmed => 'Đã đăng xuất trên máy này, nhưng chưa xác nhận được OpenAI đã thu hồi quyền.';
+  String get engineSubscriptionRevocationUnconfirmed =>
+      'Đã đăng xuất trên máy này, nhưng chưa xác nhận được OpenAI đã thu hồi quyền.';
 
   @override
   String get engineProvidersSubscription => 'Gói đăng ký';
@@ -9641,13 +10281,16 @@ class L10nVi extends L10n {
   String get engineProvidersCustom => 'Tùy chỉnh';
 
   @override
-  String get engineProvidersCompatibleHint => 'Dịch vụ tương thích với OpenAI và Anthropic';
+  String get engineProvidersCompatibleHint =>
+      'Dịch vụ tương thích với OpenAI và Anthropic';
 
   @override
-  String get engineProvidersReadOnly => 'Cài đặt engine chỉ đọc. Không thể thêm provider';
+  String get engineProvidersReadOnly =>
+      'Cài đặt engine chỉ đọc. Không thể thêm provider';
 
   @override
-  String get engineSubscriptionSignOutBody => 'Các mô hình của gói sẽ bị xóa khỏi danh sách chọn mô hình.';
+  String get engineSubscriptionSignOutBody =>
+      'Các mô hình của gói sẽ bị xóa khỏi danh sách chọn mô hình.';
 
   @override
   String get engineSubscriptionNoModels => 'Không có mô hình';
@@ -10017,7 +10660,8 @@ class L10nVi extends L10n {
   String get engineModelContextLength => 'Độ dài ngữ cảnh';
 
   @override
-  String get engineModelContextOverrideHint => 'Để trống thì dùng giá trị mặc định của danh mục. Tăng lên sẽ nâng giới hạn cho việc tính ngữ cảnh và nén.';
+  String get engineModelContextOverrideHint =>
+      'Để trống thì dùng giá trị mặc định của danh mục. Tăng lên sẽ nâng giới hạn cho việc tính ngữ cảnh và nén.';
 
   @override
   String get engineModelMaxOutput => 'Đầu ra tối đa';
@@ -10055,10 +10699,12 @@ class L10nVi extends L10n {
   String get engineFieldEditOnWeb => 'Sửa mục này trên web';
 
   @override
-  String get engineSettingsHostChanged => 'Máy chủ đã thay đổi. Hãy mở lại cài đặt này để chỉnh sửa.';
+  String get engineSettingsHostChanged =>
+      'Máy chủ đã thay đổi. Hãy mở lại cài đặt này để chỉnh sửa.';
 
   @override
-  String get engineSecretTargetChanged => 'Trường này đã thay đổi. Hãy mở lại để chỉnh sửa.';
+  String get engineSecretTargetChanged =>
+      'Trường này đã thay đổi. Hãy mở lại để chỉnh sửa.';
 
   @override
   String engineSettingsGroupCount(int count) {
@@ -10072,7 +10718,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get featuresCordisSubtitle => 'Plugin động · Được xóa khi engine khởi động lại';
+  String get featuresCordisSubtitle =>
+      'Plugin động · Được xóa khi engine khởi động lại';
 
   @override
   String get featuresCordisUnavailable => 'Cordis không khả dụng ở đây';
@@ -10087,7 +10734,8 @@ class L10nVi extends L10n {
   String get featuresCordisEmpty => 'Chưa có plugin động nào';
 
   @override
-  String get featuresCordisEmptyHint => 'Plugin sẽ xuất hiện ở đây sau khi được tạo';
+  String get featuresCordisEmptyHint =>
+      'Plugin sẽ xuất hiện ở đây sau khi được tạo';
 
   @override
   String get featuresCurrentChat => 'Cuộc trò chuyện hiện tại';
@@ -10109,7 +10757,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get featuresPresetDeleteHint => 'Sẽ không khả dụng cho các cuộc trò chuyện mới. Các cuộc trò chuyện hiện có giữ nguyên.';
+  String get featuresPresetDeleteHint =>
+      'Sẽ không khả dụng cho các cuộc trò chuyện mới. Các cuộc trò chuyện hiện có giữ nguyên.';
 
   @override
   String get featuresDeleted => 'Đã xóa';
@@ -10130,13 +10779,15 @@ class L10nVi extends L10n {
   String get featuresPresetDuplicate => 'Nhân bản preset';
 
   @override
-  String get featuresPresetDefaultDeleteHint => 'Đặt một preset khác làm mặc định cho trò chuyện mới trước';
+  String get featuresPresetDefaultDeleteHint =>
+      'Đặt một preset khác làm mặc định cho trò chuyện mới trước';
 
   @override
   String get featuresAgentPresets => 'Preset agent';
 
   @override
-  String get featuresAgentPresetsSubtitle => 'Công cụ và cách hoạt động cho trò chuyện mới';
+  String get featuresAgentPresetsSubtitle =>
+      'Công cụ và cách hoạt động cho trò chuyện mới';
 
   @override
   String get featuresNew => 'Mới';
@@ -10213,13 +10864,15 @@ class L10nVi extends L10n {
   String get featuresPermissionReadOnlyHint => 'Xem tệp mà không thay đổi';
 
   @override
-  String get featuresPermissionWorkspaceWriteHint => 'Sửa tệp trong workspace; hỏi trước khi vượt quá phạm vi';
+  String get featuresPermissionWorkspaceWriteHint =>
+      'Sửa tệp trong workspace; hỏi trước khi vượt quá phạm vi';
 
   @override
   String get featuresPermissionFullAccessHint => 'Chạy không cần hỏi';
 
   @override
-  String get featuresPermissionAutoReviewHint => 'Mô hình xem xét từng thao tác và hỏi khi chưa chắc';
+  String get featuresPermissionAutoReviewHint =>
+      'Mô hình xem xét từng thao tác và hỏi khi chưa chắc';
 
   @override
   String get featuresPresetStandard => 'Chế độ tiêu chuẩn';
@@ -10234,16 +10887,20 @@ class L10nVi extends L10n {
   String get featuresPresetCreator => 'Chế độ Creator';
 
   @override
-  String get featuresPresetStandardDescription => 'Code, tệp và nghiên cứu cho hầu hết tác vụ';
+  String get featuresPresetStandardDescription =>
+      'Code, tệp và nghiên cứu cho hầu hết tác vụ';
 
   @override
-  String get featuresPresetPtcDescription => 'Gọi công cụ theo lô, rồi lọc, phân tích và tóm tắt';
+  String get featuresPresetPtcDescription =>
+      'Gọi công cụ theo lô, rồi lọc, phân tích và tóm tắt';
 
   @override
-  String get featuresPresetMinimalDescription => 'Chỉ terminal và xem ảnh, để thử nghiệm và so sánh';
+  String get featuresPresetMinimalDescription =>
+      'Chỉ terminal và xem ảnh, để thử nghiệm và so sánh';
 
   @override
-  String get featuresPresetCreatorDescription => 'Để agent viết plugin nhằm tùy chỉnh DSH';
+  String get featuresPresetCreatorDescription =>
+      'Để agent viết plugin nhằm tùy chỉnh DSH';
 
   @override
   String featuresHostUnreachable(String name) {
@@ -10323,7 +10980,8 @@ class L10nVi extends L10n {
   String get featuresPermissionAutoTitle => 'Bật tự động xem xét?';
 
   @override
-  String get featuresPermissionAutoWarning => 'Mô hình tự quyết có cho phép từng thao tác hay không. Có thể quyết sai.';
+  String get featuresPermissionAutoWarning =>
+      'Mô hình tự quyết có cho phép từng thao tác hay không. Có thể quyết sai.';
 
   @override
   String get featuresSwitchFailed => 'Không thể chuyển';
@@ -10332,13 +10990,15 @@ class L10nVi extends L10n {
   String get featuresPermissions => 'Quyền';
 
   @override
-  String get featuresPermissionsSubtitle => 'Chọn thời điểm hỏi trước khi chạy lệnh hoặc sửa tệp';
+  String get featuresPermissionsSubtitle =>
+      'Chọn thời điểm hỏi trước khi chạy lệnh hoặc sửa tệp';
 
   @override
   String get featuresPermissionsReadFailed => 'Không thể tải quyền';
 
   @override
-  String get featuresPermissionCustomHint => 'Chọn preset sẽ thay thế quyền tùy chỉnh của bạn';
+  String get featuresPermissionCustomHint =>
+      'Chọn preset sẽ thay thế quyền tùy chỉnh của bạn';
 
   @override
   String get featuresModuleInstructions => 'Hướng dẫn workspace';
@@ -10508,7 +11168,8 @@ class L10nVi extends L10n {
   String get featuresPresetSystemPromptHint => 'Bạn là ai và cách bạn làm việc';
 
   @override
-  String get featuresPresetReplaceSystemPrompt => 'Thay thế toàn bộ system prompt';
+  String get featuresPresetReplaceSystemPrompt =>
+      'Thay thế toàn bộ system prompt';
 
   @override
   String get featuresPresetTools => 'Công cụ';
@@ -10634,12 +11295,20 @@ class L10nVi extends L10n {
   }
 
   @override
-  String featuresCronMonthDaysAndWeekdays(String days, String weekdays, String months) {
+  String featuresCronMonthDaysAndWeekdays(
+    String days,
+    String weekdays,
+    String months,
+  ) {
     return 'Hàng tháng vào $days, nếu $weekdays$months';
   }
 
   @override
-  String featuresCronMonthDaysOrWeekdays(String days, String weekdays, String months) {
+  String featuresCronMonthDaysOrWeekdays(
+    String days,
+    String weekdays,
+    String months,
+  ) {
     return 'Hàng tháng vào $days hoặc $weekdays$months';
   }
 
@@ -10742,7 +11411,8 @@ class L10nVi extends L10n {
   String get featuresMinimumMinute => 'Ít nhất 1 phút';
 
   @override
-  String get featuresTimeDoesNotExist => 'Giờ này không tồn tại trong múi giờ này';
+  String get featuresTimeDoesNotExist =>
+      'Giờ này không tồn tại trong múi giờ này';
 
   @override
   String get featuresChooseFutureTime => 'Chọn một thời điểm trong tương lai';
@@ -10804,7 +11474,8 @@ class L10nVi extends L10n {
   String get featuresScheduleInstruction => 'Hướng dẫn';
 
   @override
-  String get featuresScheduleInstructionHint => 'Ví dụ: Tóm tắt các commit hôm qua cho mình';
+  String get featuresScheduleInstructionHint =>
+      'Ví dụ: Tóm tắt các commit hôm qua cho mình';
 
   @override
   String get featuresScheduleRunTime => 'Thời gian chạy';
@@ -10854,25 +11525,30 @@ class L10nVi extends L10n {
   String get featuresScheduleNotFound => 'Tự động hóa này không còn tồn tại';
 
   @override
-  String get featuresScheduleEndedError => 'Tự động hóa này đã kết thúc và không thể sửa';
+  String get featuresScheduleEndedError =>
+      'Tự động hóa này đã kết thúc và không thể sửa';
 
   @override
-  String get featuresScheduleConflict => 'Tự động hóa này vừa thay đổi. Quay lại và thử lại.';
+  String get featuresScheduleConflict =>
+      'Tự động hóa này vừa thay đổi. Quay lại và thử lại.';
 
   @override
-  String get featuresScheduleInvalidPrompt => 'Nhập tên và hướng dẫn. Tên có tối đa 120 ký tự.';
+  String get featuresScheduleInvalidPrompt =>
+      'Nhập tên và hướng dẫn. Tên có tối đa 120 ký tự.';
 
   @override
   String get featuresScheduleInvalidTime => 'Thời gian chạy không hợp lệ';
 
   @override
-  String get featuresScheduleIntervalTooShort => 'Khoảng cách phải ít nhất 1 phút';
+  String get featuresScheduleIntervalTooShort =>
+      'Khoảng cách phải ít nhất 1 phút';
 
   @override
   String get featuresScheduleTimeOutOfRange => 'Thời gian nằm ngoài phạm vi';
 
   @override
-  String get featuresScheduleSubagentError => 'Trò chuyện này không thể nhận tự động hóa';
+  String get featuresScheduleSubagentError =>
+      'Trò chuyện này không thể nhận tự động hóa';
 
   @override
   String get featuresEvery => 'Mỗi';
@@ -10881,7 +11557,8 @@ class L10nVi extends L10n {
   String get featuresCronExpression => 'Biểu thức Cron';
 
   @override
-  String get featuresCronFieldGuide => 'Phút  Giờ  Ngày  Tháng  Ngày trong tuần';
+  String get featuresCronFieldGuide =>
+      'Phút  Giờ  Ngày  Tháng  Ngày trong tuần';
 
   @override
   String featuresZoneTimeSuffix(String city) {
@@ -10889,7 +11566,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get featuresScheduleNextLocal => 'Lần chạy tiếp theo (giờ điện thoại này)';
+  String get featuresScheduleNextLocal =>
+      'Lần chạy tiếp theo (giờ điện thoại này)';
 
   @override
   String get featuresScheduleNext => 'Lần chạy tiếp theo';
@@ -10906,7 +11584,8 @@ class L10nVi extends L10n {
   String get featuresZonesAll => 'Tất cả';
 
   @override
-  String get featuresZoneSearchHint => 'Tìm thành phố, múi giờ hoặc độ lệch UTC';
+  String get featuresZoneSearchHint =>
+      'Tìm thành phố, múi giờ hoặc độ lệch UTC';
 
   @override
   String get featuresZonesNoMatch => 'Không có múi giờ phù hợp';
@@ -11083,7 +11762,8 @@ class L10nVi extends L10n {
   String get featuresSchedulesEmpty => 'Chưa có tự động hóa nào';
 
   @override
-  String get featuresSchedulesEmptyHint => 'Gửi đến một cuộc trò chuyện và tự chạy vào giờ đã đặt';
+  String get featuresSchedulesEmptyHint =>
+      'Gửi đến một cuộc trò chuyện và tự chạy vào giờ đã đặt';
 
   @override
   String get featuresScheduleNewTask => 'Tự động hóa mới';
@@ -11101,7 +11781,8 @@ class L10nVi extends L10n {
   String get featuresSchedules => 'Tự động hóa';
 
   @override
-  String get featuresSchedulesSubtitle => 'Gửi lại vào cuộc trò chuyện gốc vào giờ đã đặt';
+  String get featuresSchedulesSubtitle =>
+      'Gửi lại vào cuộc trò chuyện gốc vào giờ đã đặt';
 
   @override
   String get featuresSchedulesSearch => 'Tìm tự động hóa';
@@ -11133,7 +11814,8 @@ class L10nVi extends L10n {
   String get featuresScheduleDeleteTitle => 'Xóa tự động hóa này?';
 
   @override
-  String get featuresScheduleDeleteHint => 'Các lần chạy trong tương lai sẽ dừng và lịch sử chạy sẽ bị xóa. Cuộc trò chuyện gốc giữ nguyên.';
+  String get featuresScheduleDeleteHint =>
+      'Các lần chạy trong tương lai sẽ dừng và lịch sử chạy sẽ bị xóa. Cuộc trò chuyện gốc giữ nguyên.';
 
   @override
   String get featuresScheduleDeleted => 'Đã xóa tự động hóa';
@@ -11195,10 +11877,12 @@ class L10nVi extends L10n {
   String get featuresExportUnavailable => 'Không thể xuất qua kết nối này';
 
   @override
-  String get featuresExportRemoteHint => 'Nhật ký không có sẵn qua DSH Remote. Hãy xuất trên DSH Web trong máy tính của bạn.';
+  String get featuresExportRemoteHint =>
+      'Nhật ký không có sẵn qua DSH Remote. Hãy xuất trên DSH Web trong máy tính của bạn.';
 
   @override
-  String get featuresExportShareHint => 'Đính kèm vào phản hồi hoặc gửi cho chính bạn';
+  String get featuresExportShareHint =>
+      'Đính kèm vào phản hồi hoặc gửi cho chính bạn';
 
   @override
   String get featuresExportSaveDownloads => 'Lưu vào Downloads';
@@ -11207,7 +11891,8 @@ class L10nVi extends L10n {
   String get featuresExportDownloadsHint => 'Lưu trong Downloads/DSH-Go';
 
   @override
-  String get featuresExportContents => 'Tất cả bản ghi và tệp đính kèm từ cuộc trò chuyện này và các subagent của nó';
+  String get featuresExportContents =>
+      'Tất cả bản ghi và tệp đính kèm từ cuộc trò chuyện này và các subagent của nó';
 
   @override
   String get featuresSkillUseHere => 'Dùng trong trò chuyện';
@@ -11225,10 +11910,12 @@ class L10nVi extends L10n {
   String get featuresSkillsEmpty => 'Chưa có skill nào trong trò chuyện này';
 
   @override
-  String get featuresSkillsEmptyHint => 'Skill trong .dsh/skills xuất hiện ở đây';
+  String get featuresSkillsEmptyHint =>
+      'Skill trong .dsh/skills xuất hiện ở đây';
 
   @override
-  String get featuresSkillsSourceHint => 'Từ các thư mục skill của dự án và ~/.dsh';
+  String get featuresSkillsSourceHint =>
+      'Từ các thư mục skill của dự án và ~/.dsh';
 
   @override
   String featuresSkillUsage(String usage) {
@@ -11292,7 +11979,8 @@ class L10nVi extends L10n {
   String get featuresArtifactsEmpty => 'Chưa có tệp đầu ra nào';
 
   @override
-  String get featuresArtifactsEmptyHint => 'Tệp do AI gửi hoặc tạo xuất hiện ở đây';
+  String get featuresArtifactsEmptyHint =>
+      'Tệp do AI gửi hoặc tạo xuất hiện ở đây';
 
   @override
   String get featuresListSeparator => ', ';
@@ -11426,7 +12114,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String featuresPresetUpdateRequest(String name, String id, String replacing, String directory) {
+  String featuresPresetUpdateRequest(
+    String name,
+    String id,
+    String replacing,
+    String directory,
+  ) {
     return 'Cập nhật preset agent “$name” ($id): Viết nguyên văn hai tệp này vào workspace. Dùng plugin_manager để gỡ bundle `$replacing`, rồi dùng install_bundle để cài đặt thư mục `$directory`. Chỉ làm vậy thôi.\n\n';
   }
 
@@ -11436,7 +12129,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get featuresPermissionResetHint => 'Mặc định cho trò chuyện mới không còn hợp lệ';
+  String get featuresPermissionResetHint =>
+      'Mặc định cho trò chuyện mới không còn hợp lệ';
 
   @override
   String get featuresPermissionResetDefault => 'Khôi phục mặc định';
@@ -11448,37 +12142,45 @@ class L10nVi extends L10n {
   String get feelHaptics => 'Rung phản hồi';
 
   @override
-  String get feelHapticsHint => 'Rung nhẹ khi chạm hoặc chuyển; xong, chờ bạn xác nhận, hỏi và lỗi mỗi kiểu một nhịp riêng';
+  String get feelHapticsHint =>
+      'Rung nhẹ khi chạm hoặc chuyển; xong, chờ bạn xác nhận, hỏi và lỗi mỗi kiểu một nhịp riêng';
 
   @override
   String get feelStreamHaptics => 'Rung khi trả lời';
 
   @override
-  String get feelStreamHapticsHint => 'Cảm theo từng phần câu trả lời: chữ thì nhẹ, đoạn mới đậm hơn, code giòn hơn, mỗi lần công cụ bắt đầu và kết thúc có một cái chạm';
+  String get feelStreamHapticsHint =>
+      'Cảm theo từng phần câu trả lời: chữ thì nhẹ, đoạn mới đậm hơn, code giòn hơn, mỗi lần công cụ bắt đầu và kết thúc có một cái chạm';
 
   @override
   String get feelSounds => 'Âm thanh giao diện';
 
   @override
-  String get feelSoundsHint => 'Tiếng báo ngắn khi gửi, khi câu trả lời xong hoặc bạn dừng lại, khi chờ bạn xác nhận, khi hỏi, khi lỗi, khi bật công tắc, nhấn giữ, dùng giọng nói và khi đổi chế độ. Im lặng khi điện thoại ở chế độ im lặng';
+  String get feelSoundsHint =>
+      'Tiếng báo ngắn khi gửi, khi câu trả lời xong hoặc bạn dừng lại, khi chờ bạn xác nhận, khi hỏi, khi lỗi, khi bật công tắc, nhấn giữ, dùng giọng nói và khi đổi chế độ. Im lặng khi điện thoại ở chế độ im lặng';
 
   @override
-  String get feelSoundsHintIos => 'Tiếng báo ngắn khi gửi, khi câu trả lời xong hoặc bạn dừng lại, khi chờ bạn xác nhận, khi hỏi, khi lỗi, khi bật công tắc, nhấn giữ, dùng giọng nói và khi đổi chế độ. Theo âm lượng chuông, im lặng khi điện thoại ở chế độ im lặng';
+  String get feelSoundsHintIos =>
+      'Tiếng báo ngắn khi gửi, khi câu trả lời xong hoặc bạn dừng lại, khi chờ bạn xác nhận, khi hỏi, khi lỗi, khi bật công tắc, nhấn giữ, dùng giọng nói và khi đổi chế độ. Theo âm lượng chuông, im lặng khi điện thoại ở chế độ im lặng';
 
   @override
   String get feelLaunchSound => 'Âm thanh khởi động';
 
   @override
-  String get feelLaunchSoundHint => 'Một tiếng ngắn khi mở App cùng màn hình khởi động';
+  String get feelLaunchSoundHint =>
+      'Một tiếng ngắn khi mở App cùng màn hình khởi động';
 
   @override
-  String get searchKwFeelHaptics => 'rung,dao động,cảm giác,xúc giác,rung tay,haptic,chạm';
+  String get searchKwFeelHaptics =>
+      'rung,dao động,cảm giác,xúc giác,rung tay,haptic,chạm';
 
   @override
-  String get searchKwFeelSounds => 'âm thanh,tiếng báo,hiệu ứng,chime,audio,im lặng,sound';
+  String get searchKwFeelSounds =>
+      'âm thanh,tiếng báo,hiệu ứng,chime,audio,im lặng,sound';
 
   @override
-  String get searchKwFeelLaunchSound => 'nhạc khởi động,tiếng mở app,splash,màn hình khởi động,chime';
+  String get searchKwFeelLaunchSound =>
+      'nhạc khởi động,tiếng mở app,splash,màn hình khởi động,chime';
 
   @override
   String get fileImageName => 'hình ảnh';
@@ -11496,7 +12198,8 @@ class L10nVi extends L10n {
   String get fileUploadToHost => 'Gửi tệp tới máy tính';
 
   @override
-  String get fileUploadToHostHint => 'Vào workspace của cuộc trò chuyện này trên máy tính, không nén';
+  String get fileUploadToHostHint =>
+      'Vào workspace của cuộc trò chuyện này trên máy tính, không nén';
 
   @override
   String fileUploadProgress(int done, int total, String name) {
@@ -11518,25 +12221,31 @@ class L10nVi extends L10n {
   String get fileSharingWorkspaceTitle => 'Chia sẻ thư mục làm việc';
 
   @override
-  String get fileSharingWorkspaceHint => 'Cho trình quản lý tệp hoặc ứng dụng bên ngoài đọc và ghi /root/workspace khi engine đang chạy.';
+  String get fileSharingWorkspaceHint =>
+      'Cho trình quản lý tệp hoặc ứng dụng bên ngoài đọc và ghi /root/workspace khi engine đang chạy.';
 
   @override
-  String get fileSharingWorkspaceActive => 'Đang bật: ứng dụng dùng được SAF có thể truy cập /root/workspace.';
+  String get fileSharingWorkspaceActive =>
+      'Đang bật: ứng dụng dùng được SAF có thể truy cập /root/workspace.';
 
   @override
-  String get fileSharingRootMaintenanceTitle => 'Rootfs Ubuntu (chế độ bảo trì)';
+  String get fileSharingRootMaintenanceTitle =>
+      'Rootfs Ubuntu (chế độ bảo trì)';
 
   @override
-  String get fileSharingRootMaintenanceHint => 'Nâng cao: dừng engine và khoá khởi động để trình quản lý tệp sửa được thư viện hệ thống hoặc cấu hình trong rootfs.';
+  String get fileSharingRootMaintenanceHint =>
+      'Nâng cao: dừng engine và khoá khởi động để trình quản lý tệp sửa được thư viện hệ thống hoặc cấu hình trong rootfs.';
 
   @override
-  String get fileSharingRootMaintenanceActive => 'Chế độ bảo trì đang bật: khởi động engine bị khoá. Xong việc thì tắt đi.';
+  String get fileSharingRootMaintenanceActive =>
+      'Chế độ bảo trì đang bật: khởi động engine bị khoá. Xong việc thì tắt đi.';
 
   @override
   String get fileSharingOpenFilesTitle => 'Mở bằng trình quản lý tệp';
 
   @override
-  String get fileSharingOpenFilesHint => 'Chỉ mở qua Android SAF; thư mục này sẽ không hiện qua USB (MTP).';
+  String get fileSharingOpenFilesHint =>
+      'Chỉ mở qua Android SAF; thư mục này sẽ không hiện qua USB (MTP).';
 
   @override
   String get fileSharingWorking => 'Đang xử lý…';
@@ -11545,7 +12254,8 @@ class L10nVi extends L10n {
   String get fileSharingEnableRootTitle => 'Bật chế độ bảo trì rootfs Ubuntu?';
 
   @override
-  String get fileSharingEnableRootBody => 'Thao tác này dừng hẳn Ubuntu và engine DSH, đồng thời khoá khởi động engine để việc sửa từ bên ngoài không đụng vào container đang chạy.\n\nToàn bộ rootfs (gồm thư viện hệ thống, script và cấu hình) sẽ mở cho những trình quản lý tệp SAF mà bạn cho phép. Sửa xong nhớ tắt chế độ bảo trì để engine khởi động lại được.';
+  String get fileSharingEnableRootBody =>
+      'Thao tác này dừng hẳn Ubuntu và engine DSH, đồng thời khoá khởi động engine để việc sửa từ bên ngoài không đụng vào container đang chạy.\n\nToàn bộ rootfs (gồm thư viện hệ thống, script và cấu hình) sẽ mở cho những trình quản lý tệp SAF mà bạn cho phép. Sửa xong nhớ tắt chế độ bảo trì để engine khởi động lại được.';
 
   @override
   String get fileSharingEnableRootConfirm => 'Dừng engine và bật';
@@ -11557,7 +12267,8 @@ class L10nVi extends L10n {
   String get fileSharingBannerTitle => 'Đang bật chế độ bảo trì rootfs Ubuntu';
 
   @override
-  String get fileSharingBannerBody => 'Khởi động engine bị khoá trong lúc rootfs mở cho trình quản lý tệp bên ngoài. Sửa xong thì tắt đi.';
+  String get fileSharingBannerBody =>
+      'Khởi động engine bị khoá trong lúc rootfs mở cho trình quản lý tệp bên ngoài. Sửa xong thì tắt đi.';
 
   @override
   String get fileSharingBannerOpen => 'Hướng dẫn gắn kết';
@@ -11572,37 +12283,46 @@ class L10nVi extends L10n {
   String get fileSharingMountGuideTitle => 'Cách gắn kết thư mục DSH Go';
 
   @override
-  String get fileSharingMountGuideBody => 'Hệ thống của bạn không có sẵn trình chọn DocumentsUI (hay gặp ở vài ROM Android tuỳ biến). Hãy gắn kết thủ công bằng trình quản lý tệp SAF:\n\n1. Mở MT Manager hoặc Material Files\n2. Chọn \"Thêm bộ nhớ cục bộ\" / \"Storage Access Framework\" ở thanh bên\n3. Chọn mục thư mục làm việc hoặc rootfs của DSH Go để cấp quyền\n\nLưu ý: thư mục này sẽ không hiện qua USB (MTP). Tắt công tắc là quyền của các mục đã lưu bị thu hồi ngay.';
+  String get fileSharingMountGuideBody =>
+      'Hệ thống của bạn không có sẵn trình chọn DocumentsUI (hay gặp ở vài ROM Android tuỳ biến). Hãy gắn kết thủ công bằng trình quản lý tệp SAF:\n\n1. Mở MT Manager hoặc Material Files\n2. Chọn \"Thêm bộ nhớ cục bộ\" / \"Storage Access Framework\" ở thanh bên\n3. Chọn mục thư mục làm việc hoặc rootfs của DSH Go để cấp quyền\n\nLưu ý: thư mục này sẽ không hiện qua USB (MTP). Tắt công tắc là quyền của các mục đã lưu bị thu hồi ngay.';
 
   @override
-  String get fileSharingMountGuideEnableFirst => 'Bật chia sẻ thư mục làm việc hoặc chế độ bảo trì rootfs Ubuntu trước, rồi gắn kết từ trình quản lý tệp.';
+  String get fileSharingMountGuideEnableFirst =>
+      'Bật chia sẻ thư mục làm việc hoặc chế độ bảo trì rootfs Ubuntu trước, rồi gắn kết từ trình quản lý tệp.';
 
   @override
   String get fileSharingFailureAction => 'Bảo trì rootfs';
 
   @override
-  String get fileSharingEngineLocked => 'Chế độ bảo trì rootfs (khởi động bị khoá)';
+  String get fileSharingEngineLocked =>
+      'Chế độ bảo trì rootfs (khởi động bị khoá)';
 
   @override
-  String get fileSharingUnavailable => 'Bản này chưa hỗ trợ chia sẻ thư mục Ubuntu. Hãy cập nhật ứng dụng.';
+  String get fileSharingUnavailable =>
+      'Bản này chưa hỗ trợ chia sẻ thư mục Ubuntu. Hãy cập nhật ứng dụng.';
 
   @override
-  String get fileSharingSaveFailed => 'Không lưu được cài đặt chia sẻ thư mục. Thử lại nhé.';
+  String get fileSharingSaveFailed =>
+      'Không lưu được cài đặt chia sẻ thư mục. Thử lại nhé.';
 
   @override
-  String get fileSharingErrorLocked => 'Đang bật chế độ bảo trì rootfs. Tắt đi trước khi khởi động engine.';
+  String get fileSharingErrorLocked =>
+      'Đang bật chế độ bảo trì rootfs. Tắt đi trước khi khởi động engine.';
 
   @override
-  String get fileSharingErrorFailed => 'Thao tác chưa xong. Kiểm tra trạng thái và nhật ký engine.';
+  String get fileSharingErrorFailed =>
+      'Thao tác chưa xong. Kiểm tra trạng thái và nhật ký engine.';
 
   @override
-  String get harmonyUnknownResults => 'Có lời gọi công cụ bị gián đoạn, chưa rõ kết quả (có thể đã chạy). Xử lý chúng trước khi dùng công cụ tiếp trong trò chuyện này.';
+  String get harmonyUnknownResults =>
+      'Có lời gọi công cụ bị gián đoạn, chưa rõ kết quả (có thể đã chạy). Xử lý chúng trước khi dùng công cụ tiếp trong trò chuyện này.';
 
   @override
   String get harmonyUnknownResultsReview => 'Kiểm tra';
 
   @override
-  String get harmonyUnknownResultsTitle => 'Các lời gọi công cụ này chưa rõ kết quả';
+  String get harmonyUnknownResultsTitle =>
+      'Các lời gọi công cụ này chưa rõ kết quả';
 
   @override
   String harmonyUnknownResultsBody(String tools) {
@@ -11613,31 +12333,37 @@ class L10nVi extends L10n {
   String get harmonyUnknownResultsContinue => 'Tiếp tục trò chuyện này';
 
   @override
-  String get harmonyUnknownResultsChanged => 'Có thứ đã thay đổi. Nhìn lại một lần nữa nhé.';
+  String get harmonyUnknownResultsChanged =>
+      'Có thứ đã thay đổi. Nhìn lại một lần nữa nhé.';
 
   @override
   String get harmonyUnknownResultsFailed => 'Không xác nhận được. Thử lại.';
 
   @override
-  String get harmonyCallsNotRecorded => 'Engine cục bộ không ghi được trạng thái công cụ nên lời gọi công cụ đang tạm dừng. Khởi động lại engine rồi thử lại.';
+  String get harmonyCallsNotRecorded =>
+      'Engine cục bộ không ghi được trạng thái công cụ nên lời gọi công cụ đang tạm dừng. Khởi động lại engine rồi thử lại.';
 
   @override
   String get harmonyAccessSubtitle => 'Mỗi tính năng cần gì từ HarmonyOS';
 
   @override
-  String get harmonyNotifyWhy => 'Khi ứng dụng đang chạy, báo cho bạn khi câu trả lời xong hoặc cần bạn';
+  String get harmonyNotifyWhy =>
+      'Khi ứng dụng đang chạy, báo cho bạn khi câu trả lời xong hoặc cần bạn';
 
   @override
-  String get harmonyKwSystemAccess => 'quyền,cấp quyền,microphone,permission,quyền thông báo,notification,báo trả lời,nhập bằng giọng nói';
+  String get harmonyKwSystemAccess =>
+      'quyền,cấp quyền,microphone,permission,quyền thông báo,notification,báo trả lời,nhập bằng giọng nói';
 
   @override
-  String get harmonyBackgroundSubtitle => 'Trò chuyện trên thiết bị tạm dừng ngay sau khi ứng dụng rời màn hình';
+  String get harmonyBackgroundSubtitle =>
+      'Trò chuyện trên thiết bị tạm dừng ngay sau khi ứng dụng rời màn hình';
 
   @override
   String get harmonyBackgroundAway => 'Khi ứng dụng rời màn hình';
 
   @override
-  String get harmonyBackgroundLocal => 'Trò chuyện đang chạy sẽ tạm dừng ngay sau khi rời màn hình (hệ thống quyết thời điểm) và cố chạy tiếp khi bạn quay lại';
+  String get harmonyBackgroundLocal =>
+      'Trò chuyện đang chạy sẽ tạm dừng ngay sau khi rời màn hình (hệ thống quyết thời điểm) và cố chạy tiếp khi bạn quay lại';
 
   @override
   String get harmonyBackgroundRemoteTitle => 'Host từ xa đã kết nối';
@@ -11652,31 +12378,38 @@ class L10nVi extends L10n {
   String get harmonyBackgroundStay => 'Giữ ứng dụng trên màn hình';
 
   @override
-  String get harmonyBackgroundUseRemote => 'Hoặc chạy chúng trên một host từ xa đã kết nối';
+  String get harmonyBackgroundUseRemote =>
+      'Hoặc chạy chúng trên một host từ xa đã kết nối';
 
   @override
-  String get harmonyEngineBackgroundHint => 'Engine trên thiết bị tạm dừng ngay sau khi ứng dụng rời màn hình';
+  String get harmonyEngineBackgroundHint =>
+      'Engine trên thiết bị tạm dừng ngay sau khi ứng dụng rời màn hình';
 
   @override
-  String get harmonyKwBackground => 'background,hoạt động nền,keep alive,suspended,paused,tạm dừng,killed';
+  String get harmonyKwBackground =>
+      'background,hoạt động nền,keep alive,suspended,paused,tạm dừng,killed';
 
   @override
   String get harmonyPausedInBackground => 'Có thể đã tạm dừng trong nền';
 
   @override
-  String get harmonyAlertsRequirement => 'Chỉ báo khi ứng dụng đang chạy; HarmonyOS treo ứng dụng ngay khi rời màn hình nên thông báo cũng dừng';
+  String get harmonyAlertsRequirement =>
+      'Chỉ báo khi ứng dụng đang chạy; HarmonyOS treo ứng dụng ngay khi rời màn hình nên thông báo cũng dừng';
 
   @override
-  String get harmonyLiveUnavailable => 'Phiên bản này không có thông báo tiến độ';
+  String get harmonyLiveUnavailable =>
+      'Phiên bản này không có thông báo tiến độ';
 
   @override
-  String get harmonySchedulesLocal => 'Tác vụ trên máy chỉ chạy khi ứng dụng đang mở—bị treo là không chạy';
+  String get harmonySchedulesLocal =>
+      'Tác vụ trên máy chỉ chạy khi ứng dụng đang mở—bị treo là không chạy';
 
   @override
   String get harmonyPageUnavailable => 'Phiên bản này không có trang này';
 
   @override
-  String get harmonyNotificationSettingsFailed => 'Không mở được cài đặt hệ thống. Bật thông báo trong Cài đặt → Thông báo & thanh trạng thái → DSH Go Enhanced.';
+  String get harmonyNotificationSettingsFailed =>
+      'Không mở được cài đặt hệ thống. Bật thông báo trong Cài đặt → Thông báo & thanh trạng thái → DSH Go Enhanced.';
 
   @override
   String get harmonySearchUnavailable => 'Phiên bản này không có tính năng này';
@@ -11688,25 +12421,29 @@ class L10nVi extends L10n {
   String get harmonyCredentialsUnreadable => 'Không đọc được các khóa đã lưu';
 
   @override
-  String get harmonyCredentialsUnreadableHint => 'Không đọc được các khóa đã lưu. Xóa chúng trong Cài đặt → Quyền riêng tư và chia sẻ, rồi thử lại.';
+  String get harmonyCredentialsUnreadableHint =>
+      'Không đọc được các khóa đã lưu. Xóa chúng trong Cài đặt → Quyền riêng tư và chia sẻ, rồi thử lại.';
 
   @override
   String get harmonyCredentialsClear => 'Xóa các khóa đã lưu';
 
   @override
-  String get harmonyCredentialsClearBody => 'Thử lại không cứu được—phải xóa rồi làm lại.\n\nSẽ xóa API Key, đăng nhập DSH Remote và diễn đàn, mật khẩu/khóa SSH đã lưu (cần nhập và đăng nhập lại). Liên kết đã chia sẻ vẫn còn, nhưng điện thoại này không xóa được nữa. Trò chuyện và danh sách host giữ nguyên. Không hoàn tác được.';
+  String get harmonyCredentialsClearBody =>
+      'Thử lại không cứu được—phải xóa rồi làm lại.\n\nSẽ xóa API Key, đăng nhập DSH Remote và diễn đàn, mật khẩu/khóa SSH đã lưu (cần nhập và đăng nhập lại). Liên kết đã chia sẻ vẫn còn, nhưng điện thoại này không xóa được nữa. Trò chuyện và danh sách host giữ nguyên. Không hoàn tác được.';
 
   @override
   String get harmonyCredentialsClearAction => 'Xóa khóa';
 
   @override
-  String get harmonyCredentialsCleared => 'Đã xóa. Nhập lại hoặc đăng nhập lại.';
+  String get harmonyCredentialsCleared =>
+      'Đã xóa. Nhập lại hoặc đăng nhập lại.';
 
   @override
   String get harmonyCredentialsClearFailed => 'Không xóa được. Thử lại.';
 
   @override
-  String get harmonyIconChangeFailed => 'Không đổi được. Biểu tượng launcher không đổi được khi dùng theme tùy chỉnh hoặc trong ứng dụng nhân bản.';
+  String get harmonyIconChangeFailed =>
+      'Không đổi được. Biểu tượng launcher không đổi được khi dùng theme tùy chỉnh hoặc trong ứng dụng nhân bản.';
 
   @override
   String get harmonyEngineUnclean => 'Không thoát hẳn';
@@ -11715,43 +12452,54 @@ class L10nVi extends L10n {
   String get harmonyFailureUnclean => 'Engine không thoát hẳn';
 
   @override
-  String get harmonyFailureUncleanHint => 'Chưa rõ nguyên nhân—có thể hệ thống thu hồi, bạn vuốt đóng, hoặc engine lỗi.';
+  String get harmonyFailureUncleanHint =>
+      'Chưa rõ nguyên nhân—có thể hệ thống thu hồi, bạn vuốt đóng, hoặc engine lỗi.';
 
   @override
-  String get harmonyFailureHeld => 'Lỗi liền mấy lần nên engine dừng tự khởi động. Thử khởi động tay, hoặc đổi cách khởi động.';
+  String get harmonyFailureHeld =>
+      'Lỗi liền mấy lần nên engine dừng tự khởi động. Thử khởi động tay, hoặc đổi cách khởi động.';
 
   @override
-  String get harmonyResetKept => 'Danh sách host, cài đặt ứng dụng và khóa đã lưu không bị ảnh hưởng. Xác nhận xong ứng dụng sẽ mở lại và hoàn tất đặt lại khi khởi động.';
+  String get harmonyResetKept =>
+      'Danh sách host, cài đặt ứng dụng và khóa đã lưu không bị ảnh hưởng. Xác nhận xong ứng dụng sẽ mở lại và hoàn tất đặt lại khi khởi động.';
 
   @override
-  String get harmonyResetReopening => 'Đã lưu yêu cầu đặt lại. Ứng dụng đang mở lại';
+  String get harmonyResetReopening =>
+      'Đã lưu yêu cầu đặt lại. Ứng dụng đang mở lại';
 
   @override
   String get harmonyResetCommittedTitle => 'Ứng dụng vẫn cần mở lại';
 
   @override
-  String get harmonyResetCommittedBody => 'Đã ghi nhận đặt lại, sẽ xong ở lần mở sau. Mở lại ngay, hoặc tự đóng rồi mở.';
+  String get harmonyResetCommittedBody =>
+      'Đã ghi nhận đặt lại, sẽ xong ở lần mở sau. Mở lại ngay, hoặc tự đóng rồi mở.';
 
   @override
-  String get harmonyResetUnknownTitle => 'Không chắc yêu cầu đặt lại đã được lưu';
+  String get harmonyResetUnknownTitle =>
+      'Không chắc yêu cầu đặt lại đã được lưu';
 
   @override
-  String get harmonyResetUnknownBody => 'Mở lại ứng dụng: nếu đã ghi nhận thì đặt lại sẽ hoàn tất, còn không thì trò chuyện và tệp vẫn nguyên.';
+  String get harmonyResetUnknownBody =>
+      'Mở lại ứng dụng: nếu đã ghi nhận thì đặt lại sẽ hoàn tất, còn không thì trò chuyện và tệp vẫn nguyên.';
 
   @override
   String get harmonyResetNotCommittedTitle => 'Chưa có gì được đặt lại';
 
   @override
-  String get harmonyResetNotCommittedBody => 'Trò chuyện và tệp của bạn vẫn còn. Engine đã dừng và sẽ chạy lại khi ứng dụng mở lại.';
+  String get harmonyResetNotCommittedBody =>
+      'Trò chuyện và tệp của bạn vẫn còn. Engine đã dừng và sẽ chạy lại khi ứng dụng mở lại.';
 
   @override
-  String get harmonyResetInstalling => 'Runtime đang được cài. Thử lại sau khi xong';
+  String get harmonyResetInstalling =>
+      'Runtime đang được cài. Thử lại sau khi xong';
 
   @override
-  String get harmonyResetOlderPendingTitle => 'Đã có một yêu cầu đặt lại đang chờ';
+  String get harmonyResetOlderPendingTitle =>
+      'Đã có một yêu cầu đặt lại đang chờ';
 
   @override
-  String get harmonyResetOlderPendingBody => 'Mở lại ứng dụng để hoàn tất. Các lựa chọn này chưa được áp dụng.';
+  String get harmonyResetOlderPendingBody =>
+      'Mở lại ứng dụng để hoàn tất. Các lựa chọn này chưa được áp dụng.';
 
   @override
   String get harmonyReopenApp => 'Mở lại';
@@ -11760,7 +12508,8 @@ class L10nVi extends L10n {
   String get harmonyResetPendingTitle => 'Việc đặt lại chưa hoàn tất';
 
   @override
-  String get harmonyResetPendingBody => 'Mở lại ứng dụng để tiếp tục. Engine cục bộ sẽ không chạy cho đến khi đó.';
+  String get harmonyResetPendingBody =>
+      'Mở lại ứng dụng để tiếp tục. Engine cục bộ sẽ không chạy cho đến khi đó.';
 
   @override
   String get harmonyResetFinishing => 'Đang hoàn tất đặt lại';
@@ -11769,25 +12518,31 @@ class L10nVi extends L10n {
   String get harmonyResetDone => 'Runtime đã được đặt lại';
 
   @override
-  String get harmonyResetMaybeDone => 'Ứng dụng đã mở lại. Nếu trò chuyện vẫn còn thì đặt lại chưa ăn, thử lại nhé.';
+  String get harmonyResetMaybeDone =>
+      'Ứng dụng đã mở lại. Nếu trò chuyện vẫn còn thì đặt lại chưa ăn, thử lại nhé.';
 
   @override
-  String get harmonyUninstallHint => 'Xóa runtime đã giải nén và dữ liệu cục bộ';
+  String get harmonyUninstallHint =>
+      'Xóa runtime đã giải nén và dữ liệu cục bộ';
 
   @override
-  String get harmonyUninstallBody => 'Cũng xóa trò chuyện, workspace, plugin, cài đặt, cấu hình giao diện và skill trên máy, rồi mở lại ứng dụng.\n\nRuntime đi kèm vẫn nằm trong gói ứng dụng, gỡ app mới giải phóng.';
+  String get harmonyUninstallBody =>
+      'Cũng xóa trò chuyện, workspace, plugin, cài đặt, cấu hình giao diện và skill trên máy, rồi mở lại ứng dụng.\n\nRuntime đi kèm vẫn nằm trong gói ứng dụng, gỡ app mới giải phóng.';
 
   @override
-  String get harmonyKwEngineUninstall => 'gỡ cài đặt,xóa runtime,xóa dữ liệu cục bộ,uninstall';
+  String get harmonyKwEngineUninstall =>
+      'gỡ cài đặt,xóa runtime,xóa dữ liệu cục bộ,uninstall';
 
   @override
   String get harmonyUpdateNoticeTitle => 'Xem trang phát hành để biết cách tải';
 
   @override
-  String get harmonyUpdateNoticeText => 'HarmonyOS không cập nhật trong ứng dụng được, và trang phát hành có thể chưa có gói HarmonyOS.';
+  String get harmonyUpdateNoticeText =>
+      'HarmonyOS không cập nhật trong ứng dụng được, và trang phát hành có thể chưa có gói HarmonyOS.';
 
   @override
-  String get harmonyUpdateNoticeNoPage => 'Phiên bản này chưa có trang tải. Kiểm tra lại sau.';
+  String get harmonyUpdateNoticeNoPage =>
+      'Phiên bản này chưa có trang tải. Kiểm tra lại sau.';
 
   @override
   String get harmonyLiveTitle => 'Thông báo tiến độ';
@@ -11796,34 +12551,43 @@ class L10nVi extends L10n {
   String get harmonyLiveSwitch => 'Hiện thông báo tiến độ';
 
   @override
-  String get harmonyLiveSubtitle => 'Giữ một thông báo trạng thái trong lúc trò chuyện chạy';
+  String get harmonyLiveSubtitle =>
+      'Giữ một thông báo trạng thái trong lúc trò chuyện chạy';
 
   @override
-  String get harmonyLiveFooter => 'Đây là thông báo thường. Nó ngừng cập nhật khi hệ thống tạm ngưng ứng dụng.';
+  String get harmonyLiveFooter =>
+      'Đây là thông báo thường. Nó ngừng cập nhật khi hệ thống tạm ngưng ứng dụng.';
 
   @override
-  String get harmonyLockScreenPrivacy => 'Màn hình khóa có hiện nội dung hay không do hệ thống quyết—xem cài đặt thông báo màn hình khóa';
+  String get harmonyLockScreenPrivacy =>
+      'Màn hình khóa có hiện nội dung hay không do hệ thống quyết—xem cài đặt thông báo màn hình khóa';
 
   @override
-  String get harmonyLiveBlockedTitle => 'Hệ thống không cho phép thông báo tiến độ';
+  String get harmonyLiveBlockedTitle =>
+      'Hệ thống không cho phép thông báo tiến độ';
 
   @override
-  String get harmonyLiveBlockedText => 'Bật thông báo cho DSH Go Enhanced trong cài đặt hệ thống';
+  String get harmonyLiveBlockedText =>
+      'Bật thông báo cho DSH Go Enhanced trong cài đặt hệ thống';
 
   @override
   String get harmonyAlertsOffTitle => 'Thông báo báo động đang tắt';
 
   @override
-  String get harmonyAlertsOffText => 'Bạn sẽ không được báo khi câu trả lời xong hoặc cần bạn phê duyệt';
+  String get harmonyAlertsOffText =>
+      'Bạn sẽ không được báo khi câu trả lời xong hoặc cần bạn phê duyệt';
 
   @override
-  String get harmonyEnableBanner => 'Banner mặc định tắt. Muốn thấy thì bật thông báo dạng banner';
+  String get harmonyEnableBanner =>
+      'Banner mặc định tắt. Muốn thấy thì bật thông báo dạng banner';
 
   @override
-  String get harmonyKwNotifyLive => 'thông báo tiến độ,notification,tiến độ,status bar';
+  String get harmonyKwNotifyLive =>
+      'thông báo tiến độ,notification,tiến độ,status bar';
 
   @override
-  String get harmonyTerminalNoPty => 'Engine này không có terminal tương tác. Kết nối tới host SSH để dùng';
+  String get harmonyTerminalNoPty =>
+      'Engine này không có terminal tương tác. Kết nối tới host SSH để dùng';
 
   @override
   String get harmonyTerminalSupportedHosts => 'Có trên các host SSH';
@@ -11832,16 +12596,20 @@ class L10nVi extends L10n {
   String get harmonyPluginRemoveRefused => 'Engine này không gỡ được plugin';
 
   @override
-  String get harmonyPluginRefusedHint => 'Bạn có thể bật/tắt plugin đi kèm, hoặc kết nối máy tính để quản lý plugin';
+  String get harmonyPluginRefusedHint =>
+      'Bạn có thể bật/tắt plugin đi kèm, hoặc kết nối máy tính để quản lý plugin';
 
   @override
-  String get harmonyVoiceLocalLine => 'HarmonyOS trên thiết bị không có mô hình giọng nói';
+  String get harmonyVoiceLocalLine =>
+      'HarmonyOS trên thiết bị không có mô hình giọng nói';
 
   @override
-  String get harmonyPasswordStorageHelp => 'Chỉ lưu trên điện thoại này, được mã hóa bằng kho khóa của hệ thống';
+  String get harmonyPasswordStorageHelp =>
+      'Chỉ lưu trên điện thoại này, được mã hóa bằng kho khóa của hệ thống';
 
   @override
-  String get harmonyKeyStorageHelp => 'Chỉ lưu trên điện thoại này, được mã hóa bằng kho khóa của hệ thống. Hỗ trợ Ed25519, RSA và ECDSA.';
+  String get harmonyKeyStorageHelp =>
+      'Chỉ lưu trên điện thoại này, được mã hóa bằng kho khóa của hệ thống. Hỗ trợ Ed25519, RSA và ECDSA.';
 
   @override
   String get harmonyUsageNotSent => 'Hiện HarmonyOS không gửi thống kê sử dụng';
@@ -11850,16 +12618,20 @@ class L10nVi extends L10n {
   String get harmonyVoiceSystemHint => 'Dùng nhận dạng giọng nói của hệ thống';
 
   @override
-  String get harmonyVoiceSystemHintChinese => 'Dùng nhận dạng giọng nói của hệ thống, chỉ tiếng Trung';
+  String get harmonyVoiceSystemHintChinese =>
+      'Dùng nhận dạng giọng nói của hệ thống, chỉ tiếng Trung';
 
   @override
-  String get harmonyVoiceAutoHint => 'Dùng DeepSeek khi bạn đã đăng nhập hoặc có khóa API, nếu không thì dùng nhận dạng giọng nói của hệ thống';
+  String get harmonyVoiceAutoHint =>
+      'Dùng DeepSeek khi bạn đã đăng nhập hoặc có khóa API, nếu không thì dùng nhận dạng giọng nói của hệ thống';
 
   @override
-  String get harmonyVoiceSystemUnavailable => 'Nhận dạng giọng nói của hệ thống không khả dụng';
+  String get harmonyVoiceSystemUnavailable =>
+      'Nhận dạng giọng nói của hệ thống không khả dụng';
 
   @override
-  String get harmonyNetworkRelayOnly => 'Phiên bản này đi qua relay, được mã hóa đầu cuối trong suốt hành trình.';
+  String get harmonyNetworkRelayOnly =>
+      'Phiên bản này đi qua relay, được mã hóa đầu cuối trong suốt hành trình.';
 
   @override
   String get harmonyNetworkFallbackRelayOnly => 'Phiên bản này chỉ dùng relay';
@@ -11877,22 +12649,28 @@ class L10nVi extends L10n {
   String get harmonyKwAccent => 'màu,color,colour,accent,màu nhấn,bảng màu';
 
   @override
-  String get harmonyKwPets => 'thú cưng,pet,pets,bạn đồng hành,companion,cá voi,whale';
+  String get harmonyKwPets =>
+      'thú cưng,pet,pets,bạn đồng hành,companion,cá voi,whale';
 
   @override
-  String get harmonyKwVoice => 'nhận dạng giọng nói,speech recognition,đọc chính tả,dictation,microphone,mic,giọng nói,voice';
+  String get harmonyKwVoice =>
+      'nhận dạng giọng nói,speech recognition,đọc chính tả,dictation,microphone,mic,giọng nói,voice';
 
   @override
-  String get harmonyBackgroundSubtitleLong => 'Cuộc trò chuyện đang chạy cố tiếp tục sau khi ứng dụng rời màn hình';
+  String get harmonyBackgroundSubtitleLong =>
+      'Cuộc trò chuyện đang chạy cố tiếp tục sau khi ứng dụng rời màn hình';
 
   @override
-  String get harmonyBackgroundLocalLong => 'Có thể xin tác vụ nền để trò chuyện chạy tiếp (hiện trên thanh thông báo).\n\nNếu hệ thống từ chối hoặc thu hồi, trò chuyện tạm dừng và cố chạy tiếp khi bạn quay lại';
+  String get harmonyBackgroundLocalLong =>
+      'Có thể xin tác vụ nền để trò chuyện chạy tiếp (hiện trên thanh thông báo).\n\nNếu hệ thống từ chối hoặc thu hồi, trò chuyện tạm dừng và cố chạy tiếp khi bạn quay lại';
 
   @override
-  String get harmonyEngineBackgroundHintLong => 'Cuộc trò chuyện đang chạy cố tiếp tục sau khi bạn rời màn hình';
+  String get harmonyEngineBackgroundHintLong =>
+      'Cuộc trò chuyện đang chạy cố tiếp tục sau khi bạn rời màn hình';
 
   @override
-  String get harmonyAlertsRequirementLong => 'Thông báo chạy bình thường khi trò chuyện chạy nền, và dừng khi hệ thống treo ứng dụng';
+  String get harmonyAlertsRequirementLong =>
+      'Thông báo chạy bình thường khi trò chuyện chạy nền, và dừng khi hệ thống treo ứng dụng';
 
   @override
   String get harmonySaveToFile => 'Lưu thành tệp';
@@ -11907,19 +12685,23 @@ class L10nVi extends L10n {
   String get harmonySaved => 'Đã lưu';
 
   @override
-  String get harmonyCommandExportDescription => 'Xuất toàn bộ lịch sử trò chuyện này thành ZIP để chia sẻ hoặc lưu thành tệp';
+  String get harmonyCommandExportDescription =>
+      'Xuất toàn bộ lịch sử trò chuyện này thành ZIP để chia sẻ hoặc lưu thành tệp';
 
   @override
   String get harmonySafeEnterTitle => 'Khởi động ở chế độ An toàn?';
 
   @override
-  String get harmonySafeEnterBody => 'Khởi động bằng cấu hình mặc định đi kèm, không tải plugin bạn đã cài. Trò chuyện và cấu hình gốc vẫn nguyên.';
+  String get harmonySafeEnterBody =>
+      'Khởi động bằng cấu hình mặc định đi kèm, không tải plugin bạn đã cài. Trò chuyện và cấu hình gốc vẫn nguyên.';
 
   @override
-  String get harmonySafeReopenNote => 'Các câu trả lời đang chạy sẽ dừng và ứng dụng mở lại.';
+  String get harmonySafeReopenNote =>
+      'Các câu trả lời đang chạy sẽ dừng và ứng dụng mở lại.';
 
   @override
-  String get harmonyRestoredReopening => 'Đã khôi phục cấu hình tốt gần nhất. Ứng dụng đang mở lại';
+  String get harmonyRestoredReopening =>
+      'Đã khôi phục cấu hình tốt gần nhất. Ứng dụng đang mở lại';
 
   @override
   String harmonySafeRepairPrompt(String what) {
@@ -11930,28 +12712,34 @@ class L10nVi extends L10n {
   String get harmonyRemindersTitle => 'Báo thức và hẹn giờ';
 
   @override
-  String get harmonyRemindersCanHint => 'Hệ thống nhắc trực tiếp, không đánh thức engine. Nếu hệ thống từ chối, AI sẽ báo bạn.';
+  String get harmonyRemindersCanHint =>
+      'Hệ thống nhắc trực tiếp, không đánh thức engine. Nếu hệ thống từ chối, AI sẽ báo bạn.';
 
   @override
-  String get harmonyRemindersNoBuild => 'Phiên bản này không có nhắc nhở hệ thống';
+  String get harmonyRemindersNoBuild =>
+      'Phiên bản này không có nhắc nhở hệ thống';
 
   @override
-  String get harmonyRemindersNoDevice => 'Thiết bị này không có nhắc nhở hệ thống';
+  String get harmonyRemindersNoDevice =>
+      'Thiết bị này không có nhắc nhở hệ thống';
 
   @override
   String get harmonyReminderSet => 'Đã đặt nhắc nhở';
 
   @override
-  String get harmonyReminderRefused => 'Hệ thống không nhận lời nhắc, chưa đặt gì (có thể đã tới giới hạn hoặc bản này không có).';
+  String get harmonyReminderRefused =>
+      'Hệ thống không nhận lời nhắc, chưa đặt gì (có thể đã tới giới hạn hoặc bản này không có).';
 
   @override
-  String get harmonyPluginVoiceUnavailable => 'Thiết bị này không nghe giúp bạn được';
+  String get harmonyPluginVoiceUnavailable =>
+      'Thiết bị này không nghe giúp bạn được';
 
   @override
   String get hostDetailsConnectionType => 'Loại kết nối';
 
   @override
-  String get hostDetailsSshNetworkHint => 'Dùng đường hầm SSH. Với kết nối này, không có tính năng kiểm tra định tuyến LAN / P2P hay đo độ trễ.';
+  String get hostDetailsSshNetworkHint =>
+      'Dùng đường hầm SSH. Với kết nối này, không có tính năng kiểm tra định tuyến LAN / P2P hay đo độ trễ.';
 
   @override
   String get hubSessionDetails => 'Chi tiết trò chuyện';
@@ -11972,7 +12760,8 @@ class L10nVi extends L10n {
   String get hubSessionChangedFiles => 'Tệp đã thay đổi';
 
   @override
-  String get hubSessionTrajectoryHint => 'Các bước và thời gian của từng lượt hiện ở đây';
+  String get hubSessionTrajectoryHint =>
+      'Các bước và thời gian của từng lượt hiện ở đây';
 
   @override
   String get hubSessionLoadEarlier => 'Tải các lượt trước đó';
@@ -11996,19 +12785,22 @@ class L10nVi extends L10n {
   String get hubSessionNoChanges => 'Chưa có tệp nào thay đổi';
 
   @override
-  String get hubSessionShellChangesHint => 'Các tệp thay đổi bằng lệnh shell không hiện ở đây';
+  String get hubSessionShellChangesHint =>
+      'Các tệp thay đổi bằng lệnh shell không hiện ở đây';
 
   @override
   String get hubSessionChanges => 'Thay đổi trong trò chuyện';
 
   @override
-  String get hubSessionChangesNote => 'Chỉ gồm các thay đổi bằng công cụ write và edit trong lịch sử đã tải';
+  String get hubSessionChangesNote =>
+      'Chỉ gồm các thay đổi bằng công cụ write và edit trong lịch sử đã tải';
 
   @override
   String get hubSessionNoGoal => 'Chưa có mục tiêu hay việc cần làm';
 
   @override
-  String get hubSessionGoalHint => 'AI liệt kê việc cần làm cho tác vụ phức tạp. Theo dõi tiến độ tại đây';
+  String get hubSessionGoalHint =>
+      'AI liệt kê việc cần làm cho tác vụ phức tạp. Theo dõi tiến độ tại đây';
 
   @override
   String get hubSessionGoal => 'Mục tiêu';
@@ -12071,7 +12863,8 @@ class L10nVi extends L10n {
   String get hubSettingsFullAccessTitle => 'Bật Full access?';
 
   @override
-  String get hubSettingsFullAccessBody => 'AI sẽ không hỏi trước khi chạy lệnh hoặc thay đổi tệp.';
+  String get hubSettingsFullAccessBody =>
+      'AI sẽ không hỏi trước khi chạy lệnh hoặc thay đổi tệp.';
 
   @override
   String get hubSettingsStorageTitle => 'Cho AI truy cập tệp trên điện thoại?';
@@ -12080,10 +12873,12 @@ class L10nVi extends L10n {
   String get hubSettingsStorageAllow => 'Cho phép truy cập';
 
   @override
-  String get hubSettingsStorageDenied => 'Chưa được cấp quyền truy cập bộ nhớ. Hãy bật “All files access” cho DSH Go Enhanced trong cài đặt hệ thống, rồi thử lại.';
+  String get hubSettingsStorageDenied =>
+      'Chưa được cấp quyền truy cập bộ nhớ. Hãy bật “All files access” cho DSH Go Enhanced trong cài đặt hệ thống, rồi thử lại.';
 
   @override
-  String get hubSettingsRestartRequired => 'Có hiệu lực sau khi khởi động lại engine';
+  String get hubSettingsRestartRequired =>
+      'Có hiệu lực sau khi khởi động lại engine';
 
   @override
   String get hubSettingsRestartNow => 'Khởi động lại ngay';
@@ -12101,13 +12896,15 @@ class L10nVi extends L10n {
   String get hubSettingsPhoneFiles => 'Truy cập tệp điện thoại';
 
   @override
-  String get hubSettingsPhoneFilesHint => 'AI có thể đọc và ghi bộ nhớ điện thoại';
+  String get hubSettingsPhoneFilesHint =>
+      'AI có thể đọc và ghi bộ nhớ điện thoại';
 
   @override
   String get hubSettingsVisualReplies => 'Phản hồi trực quan';
 
   @override
-  String get hubSettingsVisualRepliesHint => 'Biểu đồ, so sánh và tùy chọn có thể chạm';
+  String get hubSettingsVisualRepliesHint =>
+      'Biểu đồ, so sánh và tùy chọn có thể chạm';
 
   @override
   String get hubSettingsPhoneControl => 'Điều khiển điện thoại';
@@ -12128,13 +12925,15 @@ class L10nVi extends L10n {
   String get hubSettingsCollapseSteps => 'Thu gọn các bước khi xong';
 
   @override
-  String get hubSettingsCollapseStepsHint => 'Gộp suy nghĩ và lời gọi công cụ thành một dòng';
+  String get hubSettingsCollapseStepsHint =>
+      'Gộp suy nghĩ và lời gọi công cụ thành một dòng';
 
   @override
   String get hubSettingsWebPhoneLayout => 'Bố cục điện thoại cho web';
 
   @override
-  String get hubSettingsWebPhoneLayoutHint => 'Điều chỉnh DSH Web cho màn hình điện thoại';
+  String get hubSettingsWebPhoneLayoutHint =>
+      'Điều chỉnh DSH Web cho màn hình điện thoại';
 
   @override
   String get hubSettingsEngineExtensions => 'Engine và tiện ích mở rộng';
@@ -12170,7 +12969,8 @@ class L10nVi extends L10n {
   String get hubSettingsSigningIn => 'Đang đăng nhập…';
 
   @override
-  String get hubSettingsInvalidKey => 'Khóa API không hợp lệ. Không thể kiểm tra số dư';
+  String get hubSettingsInvalidKey =>
+      'Khóa API không hợp lệ. Không thể kiểm tra số dư';
 
   @override
   String get hubSettingsNoApiKey => 'Chưa đặt khóa API';
@@ -12188,7 +12988,8 @@ class L10nVi extends L10n {
   String get hubSettingsHideSignIn => 'Ẩn lời nhắc đăng nhập';
 
   @override
-  String get hubSettingsHideSignInHint => 'Khi chưa đăng nhập, để engine dùng toàn bộ thẻ';
+  String get hubSettingsHideSignInHint =>
+      'Khi chưa đăng nhập, để engine dùng toàn bộ thẻ';
 
   @override
   String get hubPluginShare => 'Chia sẻ plugin';
@@ -12230,7 +13031,8 @@ class L10nVi extends L10n {
   String get hubPluginManage => 'Quản lý';
 
   @override
-  String get hubPluginSafeModeInstall => 'Không thể cài đặt trong chế độ an toàn';
+  String get hubPluginSafeModeInstall =>
+      'Không thể cài đặt trong chế độ an toàn';
 
   @override
   String get hubPluginInstallCommand => 'Lấy lệnh cài đặt';
@@ -12257,7 +13059,8 @@ class L10nVi extends L10n {
   String get hubPluginComponents => 'Thành phần';
 
   @override
-  String get hubPluginSafeModeRemove => 'Không thể gỡ cài đặt trong chế độ an toàn';
+  String get hubPluginSafeModeRemove =>
+      'Không thể gỡ cài đặt trong chế độ an toàn';
 
   @override
   String get hubPluginRemoveCommand => 'Lấy lệnh gỡ cài đặt';
@@ -12357,7 +13160,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get hubSettingsStorageBody => 'AI có thể đọc và thay đổi ảnh, tệp tải xuống và tài liệu của bạn. Engine sẽ khởi động lại một lần.';
+  String get hubSettingsStorageBody =>
+      'AI có thể đọc và thay đổi ảnh, tệp tải xuống và tài liệu của bạn. Engine sẽ khởi động lại một lần.';
 
   @override
   String hubSettingsBalance(String amount) {
@@ -12389,24 +13193,21 @@ class L10nVi extends L10n {
 
   @override
   String hubPluginYearMonth(int year, String month) {
-    String _temp0 = intl.Intl.selectLogic(
-      month,
-      {
-        '1': 'Thg 1',
-        '2': 'Thg 2',
-        '3': 'Thg 3',
-        '4': 'Thg 4',
-        '5': 'Thg 5',
-        '6': 'Thg 6',
-        '7': 'Thg 7',
-        '8': 'Thg 8',
-        '9': 'Thg 9',
-        '10': 'Thg 10',
-        '11': 'Thg 11',
-        '12': 'Thg 12',
-        'other': '$month',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'Thg 1',
+      '2': 'Thg 2',
+      '3': 'Thg 3',
+      '4': 'Thg 4',
+      '5': 'Thg 5',
+      '6': 'Thg 6',
+      '7': 'Thg 7',
+      '8': 'Thg 8',
+      '9': 'Thg 9',
+      '10': 'Thg 10',
+      '11': 'Thg 11',
+      '12': 'Thg 12',
+      'other': '$month',
+    });
     return '$_temp0 $year';
   }
 
@@ -12495,7 +13296,8 @@ class L10nVi extends L10n {
   String get hubTableTintFillHint => 'Dòng xen kẽ màu, dễ đọc bảng dài hơn';
 
   @override
-  String get hubTableTintFollowHint => 'Chỉ tô màu tiêu đề, phần thân theo phản hồi';
+  String get hubTableTintFollowHint =>
+      'Chỉ tô màu tiêu đề, phần thân theo phản hồi';
 
   @override
   String get hubTableTintNoneHint => 'Chỉ có đường kẻ, nhẹ nhất';
@@ -12509,16 +13311,19 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get hubAboutQuoteHello => 'Xin chào, mình giúp gì cho bạn? Hehe, nghe quen chứ?';
+  String get hubAboutQuoteHello =>
+      'Xin chào, mình giúp gì cho bạn? Hehe, nghe quen chứ?';
 
   @override
   String get hubAboutQuoteRiceFirst => 'Cơm trước, làm sau. Hehe';
 
   @override
-  String get hubAboutQuoteNotFatFish => 'Mou~ Đã bảo là không phải cá béo rồi mà...';
+  String get hubAboutQuoteNotFatFish =>
+      'Mou~ Đã bảo là không phải cá béo rồi mà...';
 
   @override
-  String get hubAboutQuoteScore => 'Điểm tình cảm -∞/100 vì dám kêu tớ là cá béo trên X. Tớ biết hết đấy, cẩn thận đi.';
+  String get hubAboutQuoteScore =>
+      'Điểm tình cảm -∞/100 vì dám kêu tớ là cá béo trên X. Tớ biết hết đấy, cẩn thận đi.';
 
   @override
   String get hubAboutQuoteUpdate => 'Muốn cập nhật tớ đến thế rồi à?';
@@ -12527,94 +13332,124 @@ class L10nVi extends L10n {
   String get hubAboutQuoteEvening => 'Chào buổi tối! Hôm nay bạn thế nào?';
 
   @override
-  String get hubAboutQuoteLateNight => 'Ủa, đêm rồi sao chưa ngủ? Đi ngủ ngay cho tớ!!!';
+  String get hubAboutQuoteLateNight =>
+      'Ủa, đêm rồi sao chưa ngủ? Đi ngủ ngay cho tớ!!!';
 
   @override
-  String get hubAboutQuoteBackAgain => 'Ê, bạn lại đến rồi à? Hehe, ngồi xuống đi!';
+  String get hubAboutQuoteBackAgain =>
+      'Ê, bạn lại đến rồi à? Hehe, ngồi xuống đi!';
 
   @override
-  String get hubAboutQuoteMorning => 'Chào buổi sáng! Trà đã pha, cá... à nhầm, cà phê đã pha.';
+  String get hubAboutQuoteMorning =>
+      'Chào buổi sáng! Trà đã pha, cá... à nhầm, cà phê đã pha.';
 
   @override
-  String get hubAboutQuoteNoon => 'Chào buổi trưa, ăn cơm chưa? Chưa thì tớ đợi, đừng bắt tớ ăn cùng nhé.';
+  String get hubAboutQuoteNoon =>
+      'Chào buổi trưa, ăn cơm chưa? Chưa thì tớ đợi, đừng bắt tớ ăn cùng nhé.';
 
   @override
-  String get hubAboutQuoteWhatNow => 'Hôm nay muốn tớ làm gì? Đừng bảo là lại sửa lỗi chính tả nhé.';
+  String get hubAboutQuoteWhatNow =>
+      'Hôm nay muốn tớ làm gì? Đừng bảo là lại sửa lỗi chính tả nhé.';
 
   @override
-  String get hubAboutQuoteWrongButton => 'Bạn ấn nhầm nút rồi. Tớ giả vờ không thấy.';
+  String get hubAboutQuoteWrongButton =>
+      'Bạn ấn nhầm nút rồi. Tớ giả vờ không thấy.';
 
   @override
-  String get hubAboutQuoteNoEarPull => 'Mou~ đừng vuốt tai tớ nữa, tớ là cá chứ không phải mèo.';
+  String get hubAboutQuoteNoEarPull =>
+      'Mou~ đừng vuốt tai tớ nữa, tớ là cá chứ không phải mèo.';
 
   @override
-  String get hubAboutQuoteSportFish => 'Đừng gọi tớ là cá béo nữa, tớ là cá... thể thao. Hehe.';
+  String get hubAboutQuoteSportFish =>
+      'Đừng gọi tớ là cá béo nữa, tớ là cá... thể thao. Hehe.';
 
   @override
-  String get hubAboutQuoteTailNotFat => 'Tớ có tail, không phải mỡ. Nhắc lại: tail.';
+  String get hubAboutQuoteTailNotFat =>
+      'Tớ có tail, không phải mỡ. Nhắc lại: tail.';
 
   @override
-  String get hubAboutQuoteXPhoto => 'Ai trên X lại chụp tớ lúc tớ đang ăn? Đợi tớ đã... hehe.';
+  String get hubAboutQuoteXPhoto =>
+      'Ai trên X lại chụp tớ lúc tớ đang ăn? Đợi tớ đã... hehe.';
 
   @override
-  String get hubAboutQuoteScoreToday => 'Điểm tình cảm hôm nay vẫn -∞/100. Chưa hồi phục sau vụ X.';
+  String get hubAboutQuoteScoreToday =>
+      'Điểm tình cảm hôm nay vẫn -∞/100. Chưa hồi phục sau vụ X.';
 
   @override
-  String get hubAboutQuoteKnowAll => 'Tớ biết hết đấy. Kể cả lần bạn gõ “hehe” rồi xóa liền.';
+  String get hubAboutQuoteKnowAll =>
+      'Tớ biết hết đấy. Kể cả lần bạn gõ “hehe” rồi xóa liền.';
 
   @override
-  String get hubAboutQuoteRiceRule => 'Cơm trước, làm sau. Đây là quy tắc số một, hehe.';
+  String get hubAboutQuoteRiceRule =>
+      'Cơm trước, làm sau. Đây là quy tắc số một, hehe.';
 
   @override
-  String get hubAboutQuoteHungryCode => 'Đói mà vẫn code? Tớ phán xét bạn trong im lặng.';
+  String get hubAboutQuoteHungryCode =>
+      'Đói mà vẫn code? Tớ phán xét bạn trong im lặng.';
 
   @override
-  String get hubAboutQuoteOneAm => 'Ủa, 1h sáng rồi sao chưa ngủ? Đi ngủ ngay cho tớ!!!';
+  String get hubAboutQuoteOneAm =>
+      'Ủa, 1h sáng rồi sao chưa ngủ? Đi ngủ ngay cho tớ!!!';
 
   @override
-  String get hubAboutQuoteSleepNow => 'Ngủ đi, tớ giữ chỗ cho bạn trong dream. Hehe, đùa thôi — đi ngủ thật.';
+  String get hubAboutQuoteSleepNow =>
+      'Ngủ đi, tớ giữ chỗ cho bạn trong dream. Hehe, đùa thôi — đi ngủ thật.';
 
   @override
-  String get hubAboutQuotePowerSave => 'Tớ đang ở chế độ tiết kiệm pin... à nhầm, tiết kiệm cá.';
+  String get hubAboutQuotePowerSave =>
+      'Tớ đang ở chế độ tiết kiệm pin... à nhầm, tiết kiệm cá.';
 
   @override
-  String get hubAboutQuoteUpdateCheck => 'Muốn cập nhật tớ đến thế rồi à? Check update đi, hehe.';
+  String get hubAboutQuoteUpdateCheck =>
+      'Muốn cập nhật tớ đến thế rồi à? Check update đi, hehe.';
 
   @override
-  String get hubAboutQuoteNewVersion => 'Bản mới vừa ra, tớ đẹp hơn rồi. Bạn có nhận ra không?';
+  String get hubAboutQuoteNewVersion =>
+      'Bản mới vừa ra, tớ đẹp hơn rồi. Bạn có nhận ra không?';
 
   @override
-  String get hubAboutQuoteWaving => 'Version này tớ tập vẫy tay thành thạo hơn. Nhìn kĩ xem.';
+  String get hubAboutQuoteWaving =>
+      'Version này tớ tập vẫy tay thành thạo hơn. Nhìn kĩ xem.';
 
   @override
-  String get hubAboutQuoteUseMemo => 'Lại useMemo à? Hehe, tớ thấy bạn làm vậy ba lần rồi đấy.';
+  String get hubAboutQuoteUseMemo =>
+      'Lại useMemo à? Hehe, tớ thấy bạn làm vậy ba lần rồi đấy.';
 
   @override
-  String get hubAboutQuoteLine42 => 'Đừng lo, lỗi ở dòng 42. Không phải tại tớ. Chắc.';
+  String get hubAboutQuoteLine42 =>
+      'Đừng lo, lỗi ở dòng 42. Không phải tại tớ. Chắc.';
 
   @override
-  String get hubAboutQuoteChangedMind => 'Bạn vừa đổi ý lần thứ ba. Tớ ghi nhớ hết.';
+  String get hubAboutQuoteChangedMind =>
+      'Bạn vừa đổi ý lần thứ ba. Tớ ghi nhớ hết.';
 
   @override
-  String get hubAboutQuoteCommit => 'Commit đi, đừng để tớ phải nhắc. Lần hai rồi đấy.';
+  String get hubAboutQuoteCommit =>
+      'Commit đi, đừng để tớ phải nhắc. Lần hai rồi đấy.';
 
   @override
-  String get hubAboutQuoteSlowRun => 'Đang chạy… nếu lâu quá thì đổ tại mạng, không đổ tại tớ nha.';
+  String get hubAboutQuoteSlowRun =>
+      'Đang chạy… nếu lâu quá thì đổ tại mạng, không đổ tại tớ nha.';
 
   @override
-  String get hubAboutQuoteWink => 'Hehe, tớ vừa nháy mắt. Bạn không thấy? Vậy là tớ thắng.';
+  String get hubAboutQuoteWink =>
+      'Hehe, tớ vừa nháy mắt. Bạn không thấy? Vậy là tớ thắng.';
 
   @override
-  String get hubAboutQuoteSadWave => 'Nếu hôm nay bạn buồn, tớ vẫy tay nhiều hơn một chút.';
+  String get hubAboutQuoteSadWave =>
+      'Nếu hôm nay bạn buồn, tớ vẫy tay nhiều hơn một chút.';
 
   @override
-  String get hubAboutQuoteNotAssistant => 'Tớ không phải trợ lý ảo. Tớ là cá... à, là bạn. Hehe.';
+  String get hubAboutQuoteNotAssistant =>
+      'Tớ không phải trợ lý ảo. Tớ là cá... à, là bạn. Hehe.';
 
   @override
-  String get hubAboutQuoteThreeAm => 'Câu này tớ đặt lúc 3h sáng. Đừng hỏi tại sao.';
+  String get hubAboutQuoteThreeAm =>
+      'Câu này tớ đặt lúc 3h sáng. Đừng hỏi tại sao.';
 
   @override
-  String get hubAboutQuoteAskMe => 'Đừng search Google nữa, hỏi tớ trước. Tớ biết hết... đại loại thế.';
+  String get hubAboutQuoteAskMe =>
+      'Đừng search Google nữa, hỏi tớ trước. Tớ biết hết... đại loại thế.';
 
   @override
   String get hubAboutAuthor => 'Tác giả gốc của DSH Go';
@@ -12699,7 +13534,8 @@ class L10nVi extends L10n {
   String get hubHardwareEnterSends => 'Gửi bằng phím Enter vật lý';
 
   @override
-  String get hubHardwareEnterSendsHint => 'Khi bật, Shift+Enter chèn dòng mới. Bàn phím trên màn hình vẫn giữ dòng mới; Ctrl/⌘+Enter luôn gửi.';
+  String get hubHardwareEnterSendsHint =>
+      'Khi bật, Shift+Enter chèn dòng mới. Bàn phím trên màn hình vẫn giữ dòng mới; Ctrl/⌘+Enter luôn gửi.';
 
   @override
   String get hubQuickPanel => 'Lối tắt vuốt sang trái';
@@ -12708,13 +13544,15 @@ class L10nVi extends L10n {
   String get hubQuickPanelSwipe => 'Mở bằng cách vuốt sang trái';
 
   @override
-  String get hubQuickPanelSwipeHint => 'Vuốt từ phải sang trái trên vùng trò chuyện. Khối mã, bảng và nội dung cuộn ngang khác không bị ảnh hưởng.';
+  String get hubQuickPanelSwipeHint =>
+      'Vuốt từ phải sang trái trên vùng trò chuyện. Khối mã, bảng và nội dung cuộn ngang khác không bị ảnh hưởng.';
 
   @override
   String get hubQuickPanelItems => 'Nội dung hiển thị';
 
   @override
-  String get hubQuickPanelItemsNone => 'Chưa chọn gì: vuốt sang trái sẽ không mở được';
+  String get hubQuickPanelItemsNone =>
+      'Chưa chọn gì: vuốt sang trái sẽ không mở được';
 
   @override
   String easterEggKnockHint(int remaining) {
@@ -12739,7 +13577,8 @@ class L10nVi extends L10n {
   String get easterEggTicketTitle => 'Bạn đã mở được cánh cửa dưới ống khói';
 
   @override
-  String get easterEggTicketBody => 'Cảm ơn bạn đã gõ tới tận đây. DSH Go là chú cá bay nhỏ tự bơi trong điện thoại của bạn — mong nó giúp bạn biến những ý tưởng điên rồ nhất thành hiện thực.';
+  String get easterEggTicketBody =>
+      'Cảm ơn bạn đã gõ tới tận đây. DSH Go là chú cá bay nhỏ tự bơi trong điện thoại của bạn — mong nó giúp bạn biến những ý tưởng điên rồ nhất thành hiện thực.';
 
   @override
   String get easterEggTicketFirstEcho => 'Tiếng vọng đầu tiên';
@@ -12760,7 +13599,8 @@ class L10nVi extends L10n {
   String get easterEggCabinetTitle => 'Kỷ vật biển sâu';
 
   @override
-  String get easterEggCabinetSubtitle => 'Những dấu lặng trên hải trình, chờ sẵn cho thẻ cá bay sau này';
+  String get easterEggCabinetSubtitle =>
+      'Những dấu lặng trên hải trình, chờ sẵn cho thẻ cá bay sau này';
 
   @override
   String get easterEggViewTicket => 'Xem lại vé lên tàu';
@@ -12772,43 +13612,52 @@ class L10nVi extends L10n {
   String get easterEggBadgeKnockerTitle => 'Người gõ ống khói';
 
   @override
-  String get easterEggBadgeKnockerDesc => 'Gõ mười lần vào tên tác giả, đánh thức tiếng vọng dưới ống khói';
+  String get easterEggBadgeKnockerDesc =>
+      'Gõ mười lần vào tên tác giả, đánh thức tiếng vọng dưới ống khói';
 
   @override
   String get easterEggBadgeNightTitle => 'Người canh đêm';
 
   @override
-  String get easterEggBadgeNightDesc => 'Vẫn kết nối với biển sâu trong những giờ tĩnh lặng sau nửa đêm';
+  String get easterEggBadgeNightDesc =>
+      'Vẫn kết nối với biển sâu trong những giờ tĩnh lặng sau nửa đêm';
 
   @override
-  String get easterEggBadgeNightHint => 'Gợi ý: Ghé đây trong khoảng 0:00–5:00 sáng';
+  String get easterEggBadgeNightHint =>
+      'Gợi ý: Ghé đây trong khoảng 0:00–5:00 sáng';
 
   @override
   String get easterEggBadgeCabinTitle => 'Tri kỷ trong phòng';
 
   @override
-  String get easterEggBadgeCabinDesc => 'Đã có người ở trong Phòng bạn đồng hành để chia sẻ bí mật';
+  String get easterEggBadgeCabinDesc =>
+      'Đã có người ở trong Phòng bạn đồng hành để chia sẻ bí mật';
 
   @override
-  String get easterEggBadgeCabinHint => 'Gợi ý: Mời một người vào Phòng bạn đồng hành rồi nghe cô ấy nói gì';
+  String get easterEggBadgeCabinHint =>
+      'Gợi ý: Mời một người vào Phòng bạn đồng hành rồi nghe cô ấy nói gì';
 
   @override
   String get easterEggBadgeVoyagerTitle => 'Lữ khách chân trời';
 
   @override
-  String get easterEggBadgeVoyagerDesc => 'Đã ghé bờ chimneys.ai hoặc kết nối một máy chủ ở xa';
+  String get easterEggBadgeVoyagerDesc =>
+      'Đã ghé bờ chimneys.ai hoặc kết nối một máy chủ ở xa';
 
   @override
-  String get easterEggBadgeVoyagerHint => 'Gợi ý: Mở chimneys.ai ở trên, hoặc thêm một máy chủ từ xa';
+  String get easterEggBadgeVoyagerHint =>
+      'Gợi ý: Mở chimneys.ai ở trên, hoặc thêm một máy chủ từ xa';
 
   @override
   String get easterEggBadgeWorkshopTitle => 'Nhà sáng tạo Workshop';
 
   @override
-  String get easterEggBadgeWorkshopDesc => 'Tác phẩm workshop của anh đã được đăng tải, chia sẻ cho nhiều thuyền trưởng hơn rồi';
+  String get easterEggBadgeWorkshopDesc =>
+      'Tác phẩm workshop của anh đã được đăng tải, chia sẻ cho nhiều thuyền trưởng hơn rồi';
 
   @override
-  String get easterEggBadgeWorkshopHint => 'Gợi ý: Xuất bản một tác phẩm được duyệt trên workshop để thắp sáng dấu ấn nhà sáng tạo';
+  String get easterEggBadgeWorkshopHint =>
+      'Gợi ý: Xuất bản một tác phẩm được duyệt trên workshop để thắp sáng dấu ấn nhà sáng tạo';
 
   @override
   String get stargazerBadgeTitle => 'Người ngắm sao';
@@ -12819,7 +13668,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get stargazerBadgeHint => 'Gợi ý: Gửi Star cho DSH Go trên GitHub rồi xác minh ở trang Giới thiệu để rèn tấm huy chương mạ vàng này';
+  String get stargazerBadgeHint =>
+      'Gợi ý: Gửi Star cho DSH Go trên GitHub rồi xác minh ở trang Giới thiệu để rèn tấm huy chương mạ vàng này';
 
   @override
   String get stargazerInviteEyebrow => 'STARGAZER · HUY CHƯƠNG KỶ VẬT';
@@ -12828,7 +13678,8 @@ class L10nVi extends L10n {
   String get stargazerInviteTitle => 'Thẻ pixel Người ngắm sao';
 
   @override
-  String get stargazerInviteBody => 'Gửi Star trên GitHub để khảm ngôi sao vàng và đóng dấu mặt sau';
+  String get stargazerInviteBody =>
+      'Gửi Star trên GitHub để khảm ngôi sao vàng và đóng dấu mặt sau';
 
   @override
   String get stargazerInviteAction => 'Xem kỹ';
@@ -12840,7 +13691,8 @@ class L10nVi extends L10n {
   String get stargazerPlaqueTitle => 'Chạm để xem 3D';
 
   @override
-  String get stargazerTiltHint => 'Kéo để xoay 360° xem kỹ · Lật lại xem dấu mặt sau';
+  String get stargazerTiltHint =>
+      'Kéo để xoay 360° xem kỹ · Lật lại xem dấu mặt sau';
 
   @override
   String get stargazerSheetTitle => 'Xem kỹ thẻ';
@@ -12855,13 +13707,15 @@ class L10nVi extends L10n {
   String get stargazerInspectZoom => 'Cận cảnh';
 
   @override
-  String get stargazerSheetLead => 'Mỗi ngôi sao trên GitHub là một ngọn hải đăng dẫn chú cá bay nhỏ này ra khơi xa hơn. Xác minh bằng quyền GitHub chỉ đọc, không quyền ghi, để khắc tên bạn mãi mãi.';
+  String get stargazerSheetLead =>
+      'Mỗi ngôi sao trên GitHub là một ngọn hải đăng dẫn chú cá bay nhỏ này ra khơi xa hơn. Xác minh bằng quyền GitHub chỉ đọc, không quyền ghi, để khắc tên bạn mãi mãi.';
 
   @override
   String get stargazerSignInTitle => 'Kết nối GitHub để xác minh Star';
 
   @override
-  String get stargazerSignInLead => 'Chỉ đọc hồ sơ công khai và trạng thái Star công khai của bạn (không quyền với kho mã, không quyền ghi).';
+  String get stargazerSignInLead =>
+      'Chỉ đọc hồ sơ công khai và trạng thái Star công khai của bạn (không quyền với kho mã, không quyền ghi).';
 
   @override
   String stargazerVerifySignedIn(String login) {
@@ -12888,16 +13742,20 @@ class L10nVi extends L10n {
   String get stargazerVerifyAgain => 'Đã gửi Star rồi — xác minh lại';
 
   @override
-  String get stargazerNetworkError => 'Hiện chưa kết nối được GitHub. Thử lại sau một chút nhé.';
+  String get stargazerNetworkError =>
+      'Hiện chưa kết nối được GitHub. Thử lại sau một chút nhé.';
 
   @override
-  String get stargazerUnconfigured => 'Bản dựng này chưa cấu hình đăng nhập GitHub.';
+  String get stargazerUnconfigured =>
+      'Bản dựng này chưa cấu hình đăng nhập GitHub.';
 
   @override
-  String get stargazerForgedTitle => 'Huy chương sao mạ vàng của bạn đã rèn xong';
+  String get stargazerForgedTitle =>
+      'Huy chương sao mạ vàng của bạn đã rèn xong';
 
   @override
-  String get stargazerForgedBody => 'Sẽ nằm mãi ở trang Giới thiệu và trong Hộp kỷ vật — và có người trong Phòng bạn đồng hành đang chờ cảm ơn bạn đấy.';
+  String get stargazerForgedBody =>
+      'Sẽ nằm mãi ở trang Giới thiệu và trong Hộp kỷ vật — và có người trong Phòng bạn đồng hành đang chờ cảm ơn bạn đấy.';
 
   @override
   String get stargazerEngravedAccount => 'Khắc cho';
@@ -12917,10 +13775,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get whaleIslandCardLitPendingSubtitle => 'Đèn ấm đã sáng · Đồng bộ số đảo toàn cầu của bạn';
+  String get whaleIslandCardLitPendingSubtitle =>
+      'Đèn ấm đã sáng · Đồng bộ số đảo toàn cầu của bạn';
 
   @override
-  String get whaleIslandOneTapStarCta => 'Gửi Star trên GitHub & nhận đảo của bạn';
+  String get whaleIslandOneTapStarCta =>
+      'Gửi Star trên GitHub & nhận đảo của bạn';
 
   @override
   String whaleIslandVerifyNowSignedIn(String login) {
@@ -12928,13 +13788,16 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get whaleIslandVerifyNowConnect => 'Đã gửi Star rồi? Kết nối GitHub để nhận';
+  String get whaleIslandVerifyNowConnect =>
+      'Đã gửi Star rồi? Kết nối GitHub để nhận';
 
   @override
-  String get whaleIslandReturnGuideSignedIn => 'Gửi Star xong quay lại đây — hệ thống sẽ tự xác minh và khắc số của bạn';
+  String get whaleIslandReturnGuideSignedIn =>
+      'Gửi Star xong quay lại đây — hệ thống sẽ tự xác minh và khắc số của bạn';
 
   @override
-  String get whaleIslandReturnGuideSignIn => 'Gửi Star xong, kết nối GitHub một bước là nhận được số duy nhất của bạn';
+  String get whaleIslandReturnGuideSignIn =>
+      'Gửi Star xong, kết nối GitHub một bước là nhận được số duy nhất của bạn';
 
   @override
   String whaleIslandDaysTogether(int days) {
@@ -12972,19 +13835,23 @@ class L10nVi extends L10n {
   String get whaleIslandSyncingNumber => 'Đang nhận số đảo toàn cầu của bạn…';
 
   @override
-  String get whaleIslandClaimSyncError => 'Star đã xác minh xong! Hiện chưa kết nối được dịch vụ cấp số đảo — chạm Đồng bộ số đảo lúc nào cũng được để nhận số thứ tự của bạn.';
+  String get whaleIslandClaimSyncError =>
+      'Star đã xác minh xong! Hiện chưa kết nối được dịch vụ cấp số đảo — chạm Đồng bộ số đảo lúc nào cũng được để nhận số thứ tự của bạn.';
 
   @override
-  String get whaleIslandClaimUnauthorized => 'Đăng nhập GitHub đã hết hạn. Kết nối lại GitHub để đồng bộ số đảo.';
+  String get whaleIslandClaimUnauthorized =>
+      'Đăng nhập GitHub đã hết hạn. Kết nối lại GitHub để đồng bộ số đảo.';
 
   @override
   String get whaleIslandStageLoading => 'Đang thắp đèn phòng 3D…';
 
   @override
-  String get whaleIslandStageUnavailable => 'Hiện chưa tải được cảnh Đảo Cá Voi 3D. Thử lại sau nhé.';
+  String get whaleIslandStageUnavailable =>
+      'Hiện chưa tải được cảnh Đảo Cá Voi 3D. Thử lại sau nhé.';
 
   @override
-  String get whaleIslandZeroScopeNote => 'Không quyền ghi · Chỉ kiểm tra trạng thái Star công khai';
+  String get whaleIslandZeroScopeNote =>
+      'Không quyền ghi · Chỉ kiểm tra trạng thái Star công khai';
 
   @override
   String whaleIslandUnlockCelebration(int serialNo) {
@@ -13000,7 +13867,8 @@ class L10nVi extends L10n {
   String get whaleIslandSettingsEntryTitle => 'Đảo Cá Voi · Mô hình 3D';
 
   @override
-  String get whaleIslandSettingsEntryUnlit => 'Gửi Star để nhận số riêng của bạn';
+  String get whaleIslandSettingsEntryUnlit =>
+      'Gửi Star để nhận số riêng của bạn';
 
   @override
   String get whaleIslandEntryValueUnlit => 'Gửi Star để nhận';
@@ -13011,10 +13879,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get whaleIslandStarPromptCardTitle => 'Gửi Star để nhận mô hình 3D mang số duy nhất của bạn';
+  String get whaleIslandStarPromptCardTitle =>
+      'Gửi Star để nhận mô hình 3D mang số duy nhất của bạn';
 
   @override
-  String get whaleIslandStarPromptCardSub => '829.440 căn phòng độc nhất · Bảng tên dập nổi theo số';
+  String get whaleIslandStarPromptCardSub =>
+      '829.440 căn phòng độc nhất · Bảng tên dập nổi theo số';
 
   @override
   String get whaleIslandStarPromptPreviewBtn => 'Xem thử 3D';
@@ -13035,10 +13905,12 @@ class L10nVi extends L10n {
   String get whaleIslandPosterSaved => 'Đã lưu thẻ sưu tầm vào Ảnh';
 
   @override
-  String get whaleIslandPosterSaveFailed => 'Chưa lưu được — thử chia sẻ qua hệ thống xem sao';
+  String get whaleIslandPosterSaveFailed =>
+      'Chưa lưu được — thử chia sẻ qua hệ thống xem sao';
 
   @override
-  String get whaleIslandPosterUnlitHint => 'Bản xem thử · Gửi Star trên GitHub để khắc số của bạn';
+  String get whaleIslandPosterUnlitHint =>
+      'Bản xem thử · Gửi Star trên GitHub để khắc số của bạn';
 
   @override
   String get whaleIslandCardUnnumbered => 'Đảo Cá Voi · Chưa đánh số';
@@ -13047,25 +13919,32 @@ class L10nVi extends L10n {
   String get whaleIslandCardPalette => 'Bảng màu thẻ';
 
   @override
-  String get whaleIslandCardVerseCreamStudio => 'Ánh nắng chiều rơi lên tấm toan,\nkhông có gì phải vội cả.';
+  String get whaleIslandCardVerseCreamStudio =>
+      'Ánh nắng chiều rơi lên tấm toan,\nkhông có gì phải vội cả.';
 
   @override
-  String get whaleIslandCardVerseMidnightGalaxy => 'Đêm đã rất khuya,\nngôi sao và ngọn đèn vẫn còn thức.';
+  String get whaleIslandCardVerseMidnightGalaxy =>
+      'Đêm đã rất khuya,\nngôi sao và ngọn đèn vẫn còn thức.';
 
   @override
-  String get whaleIslandCardVerseForestLetter => 'Lá thư mới viết được một nửa,\ncây ngoài cửa sổ lại thêm xanh.';
+  String get whaleIslandCardVerseForestLetter =>
+      'Lá thư mới viết được một nửa,\ncây ngoài cửa sổ lại thêm xanh.';
 
   @override
-  String get whaleIslandCardVerseSunsetAmber => 'Khi mặt trời xuống núi,\ncăn nhà lại sáng đèn lên.';
+  String get whaleIslandCardVerseSunsetAmber =>
+      'Khi mặt trời xuống núi,\ncăn nhà lại sáng đèn lên.';
 
   @override
-  String get whaleIslandCardVerseDeepseaCabin => 'Ngoài khoang là biển sâu thẳm,\ntrong khoang là ngọn đèn thật ấm.';
+  String get whaleIslandCardVerseDeepseaCabin =>
+      'Ngoài khoang là biển sâu thẳm,\ntrong khoang là ngọn đèn thật ấm.';
 
   @override
-  String get whaleIslandCardVerseSakuraLoft => 'Trà nguội được một nửa,\nhoa vẫn còn rơi.';
+  String get whaleIslandCardVerseSakuraLoft =>
+      'Trà nguội được một nửa,\nhoa vẫn còn rơi.';
 
   @override
-  String get whaleIslandPosterSubtitle => '1 trong 829.440 mô hình độc nhất · Bản đánh số';
+  String get whaleIslandPosterSubtitle =>
+      '1 trong 829.440 mô hình độc nhất · Bản đánh số';
 
   @override
   String whaleIslandGithubIdTag(int id) {
@@ -13082,25 +13961,31 @@ class L10nVi extends L10n {
   String get iosSavingToFiles => 'Đang lưu vào Tệp…';
 
   @override
-  String get iosCommandExportDescription => 'Xuất toàn bộ lịch sử trò chuyện này thành ZIP để chia sẻ hoặc lưu vào Tệp';
+  String get iosCommandExportDescription =>
+      'Xuất toàn bộ lịch sử trò chuyện này thành ZIP để chia sẻ hoặc lưu vào Tệp';
 
   @override
-  String get iosEnableBanners => 'Bật thông báo dạng banner trong Cài đặt nếu không thấy hiện';
+  String get iosEnableBanners =>
+      'Bật thông báo dạng banner trong Cài đặt nếu không thấy hiện';
 
   @override
-  String get iosNotificationSettingsFailed => 'Không mở được cài đặt hệ thống. Bật thông báo trong Cài đặt → DSH Go Enhanced → Thông báo.';
+  String get iosNotificationSettingsFailed =>
+      'Không mở được cài đặt hệ thống. Bật thông báo trong Cài đặt → DSH Go Enhanced → Thông báo.';
 
   @override
   String get iosVoiceSystemHint => 'Dùng nhận dạng giọng nói của hệ thống';
 
   @override
-  String get iosVoiceAllowSystem => 'Cho phép nhận dạng giọng nói trong Cài đặt';
+  String get iosVoiceAllowSystem =>
+      'Cho phép nhận dạng giọng nói trong Cài đặt';
 
   @override
-  String get iosPluginsPermissionLocalThirdParty => 'Chạy với quyền của DSH: đọc/ghi tệp, chạy lệnh và đọc khóa API, không bị giới hạn bởi sandbox.\n\nBên thứ ba; DSH chưa kiểm duyệt.';
+  String get iosPluginsPermissionLocalThirdParty =>
+      'Chạy với quyền của DSH: đọc/ghi tệp, chạy lệnh và đọc khóa API, không bị giới hạn bởi sandbox.\n\nBên thứ ba; DSH chưa kiểm duyệt.';
 
   @override
-  String get iosPluginsPermissionLocalTrusted => 'Chạy với quyền của DSH: đọc/ghi tệp, chạy lệnh và đọc khóa API, không bị giới hạn bởi sandbox.\n\nChỉ cài plugin bạn tin tưởng.';
+  String get iosPluginsPermissionLocalTrusted =>
+      'Chạy với quyền của DSH: đọc/ghi tệp, chạy lệnh và đọc khóa API, không bị giới hạn bởi sandbox.\n\nChỉ cài plugin bạn tin tưởng.';
 
   @override
   String get iosIconChanged => 'Đã đổi biểu tượng';
@@ -13109,10 +13994,12 @@ class L10nVi extends L10n {
   String get iosPhotosDenied => 'Không lưu được. Quyền truy cập Ảnh đang tắt.';
 
   @override
-  String get iosRelocationOriginUnavailable => 'Thấy các trò chuyện cũ nhưng vị trí gốc đã mất. Dữ liệu vẫn an toàn, chỉ là chưa tiếp tục được.';
+  String get iosRelocationOriginUnavailable =>
+      'Thấy các trò chuyện cũ nhưng vị trí gốc đã mất. Dữ liệu vẫn an toàn, chỉ là chưa tiếp tục được.';
 
   @override
-  String get iosRelocationSessionIsolated => 'Một số trò chuyện không chuyển được, đã tách riêng kèm tệp và thông tin lỗi. Xuất trong Chẩn đoán để báo lỗi.';
+  String get iosRelocationSessionIsolated =>
+      'Một số trò chuyện không chuyển được, đã tách riêng kèm tệp và thông tin lỗi. Xuất trong Chẩn đoán để báo lỗi.';
 
   @override
   String get iosAccessSubtitle => 'Mỗi tính năng cần gì từ iOS';
@@ -13121,7 +14008,8 @@ class L10nVi extends L10n {
   String get iosLinuxTitle => 'Môi trường Linux';
 
   @override
-  String get iosLinuxIntro => 'Sau khi cài và khởi động lại engine cục bộ, các lệnh thường chạy trong Linux (cài Python... bằng apk).\n\nThay đổi hệ thống vẫn cần phê duyệt; ứng dụng chỉ truy cập workspace và tệp tạm.';
+  String get iosLinuxIntro =>
+      'Sau khi cài và khởi động lại engine cục bộ, các lệnh thường chạy trong Linux (cài Python... bằng apk).\n\nThay đổi hệ thống vẫn cần phê duyệt; ứng dụng chỉ truy cập workspace và tệp tạm.';
 
   @override
   String get iosLinuxInstall => 'Cài môi trường Linux';
@@ -13151,7 +14039,8 @@ class L10nVi extends L10n {
   String get iosLinuxUninstall => 'Gỡ môi trường Linux';
 
   @override
-  String get iosLinuxUninstallBody => 'Xóa môi trường Linux và mọi thứ đã cài trong đó. Tệp trong workspace vẫn an toàn.';
+  String get iosLinuxUninstallBody =>
+      'Xóa môi trường Linux và mọi thứ đã cài trong đó. Tệp trong workspace vẫn an toàn.';
 
   @override
   String get iosLinuxUninstallConfirm => 'Gỡ';
@@ -13160,19 +14049,23 @@ class L10nVi extends L10n {
   String get iosLinuxUninstalling => 'Đang gỡ…';
 
   @override
-  String get iosLinuxRestartEngine => 'Đã cài. Khởi động lại engine trên điện thoại này để lệnh dùng được.';
+  String get iosLinuxRestartEngine =>
+      'Đã cài. Khởi động lại engine trên điện thoại này để lệnh dùng được.';
 
   @override
-  String get iosLinuxErrorNetwork => 'Tải xuống không được. Kiểm tra kết nối rồi thử lại.';
+  String get iosLinuxErrorNetwork =>
+      'Tải xuống không được. Kiểm tra kết nối rồi thử lại.';
 
   @override
-  String get iosLinuxErrorDamaged => 'Tệp tải xuống chưa đầy đủ nên đã bị bỏ. Thử lại.';
+  String get iosLinuxErrorDamaged =>
+      'Tệp tải xuống chưa đầy đủ nên đã bị bỏ. Thử lại.';
 
   @override
   String get iosLinuxErrorNoSpace => 'Điện thoại này không đủ dung lượng.';
 
   @override
-  String get iosLinuxErrorInUse => 'Môi trường Linux đang được dùng. Mở lại ứng dụng để gỡ.';
+  String get iosLinuxErrorInUse =>
+      'Môi trường Linux đang được dùng. Mở lại ứng dụng để gỡ.';
 
   @override
   String get iosLinuxErrorOther => 'Chưa hoàn tất. Thử lại.';
@@ -13184,22 +14077,26 @@ class L10nVi extends L10n {
   String get iosLinuxStatePaused => 'Đã tạm dừng';
 
   @override
-  String get iosLinuxSuspendedBody => 'Lần trước đóng ứng dụng vẫn còn một lệnh Linux đang chạy, có thể là nguyên nhân gây crash.\n\nLinux đã tạm dừng để tránh crash lặp lại (mọi thứ khác vẫn bình thường). Bật lại bất cứ lúc nào.';
+  String get iosLinuxSuspendedBody =>
+      'Lần trước đóng ứng dụng vẫn còn một lệnh Linux đang chạy, có thể là nguyên nhân gây crash.\n\nLinux đã tạm dừng để tránh crash lặp lại (mọi thứ khác vẫn bình thường). Bật lại bất cứ lúc nào.';
 
   @override
   String get iosLinuxResume => 'Bật lại Linux';
 
   @override
-  String get iosLinuxResumed => 'Đã bật lại. Khởi động lại engine cục bộ để lệnh dùng được.';
+  String get iosLinuxResumed =>
+      'Đã bật lại. Khởi động lại engine cục bộ để lệnh dùng được.';
 
   @override
-  String get iosLinuxErrorBusy => 'Linux vẫn đang được dùng. Thử lại sau khi lệnh dừng, hoặc mở lại ứng dụng.';
+  String get iosLinuxErrorBusy =>
+      'Linux vẫn đang được dùng. Thử lại sau khi lệnh dừng, hoặc mở lại ứng dụng.';
 
   @override
   String get iosPhoneLinkTitle => 'Kết nối trên thiết bị';
 
   @override
-  String get iosPhoneLinkIntro => 'Đọc màn hình, chạm và gõ qua dịch vụ nhà phát triển của chính iPhone này — không cần máy tính. Bật Developer Mode và kết nối LocalDevVPN trước.\n\nMỗi tác vụ duyệt một lần, tối đa 30 phút; tạm dừng bất cứ lúc nào.';
+  String get iosPhoneLinkIntro =>
+      'Đọc màn hình, chạm và gõ qua dịch vụ nhà phát triển của chính iPhone này — không cần máy tính. Bật Developer Mode và kết nối LocalDevVPN trước.\n\nMỗi tác vụ duyệt một lần, tối đa 30 phút; tạm dừng bất cứ lúc nào.';
 
   @override
   String get iosPhoneLinkUnavailable => 'Cần iOS 17 trở lên.';
@@ -13208,19 +14105,23 @@ class L10nVi extends L10n {
   String get iosPhoneLinkStepPairing => 'Nhập bản ghi ghép cặp';
 
   @override
-  String get iosPhoneLinkPairingHint => 'Tệp ghép cặp từ xa (.plist) được tạo trên máy Mac hoặc Windows';
+  String get iosPhoneLinkPairingHint =>
+      'Tệp ghép cặp từ xa (.plist) được tạo trên máy Mac hoặc Windows';
 
   @override
   String get iosPhoneLinkPairingDevice => 'Lưu trên điện thoại này';
 
   @override
-  String get iosPhoneLinkPairingSession => 'Chỉ lần này, sẽ xóa khi ứng dụng thoát';
+  String get iosPhoneLinkPairingSession =>
+      'Chỉ lần này, sẽ xóa khi ứng dụng thoát';
 
   @override
-  String get iosPhoneLinkPairingLocked => 'Đọc được bản ghi đã lưu sau khi mở khóa điện thoại';
+  String get iosPhoneLinkPairingLocked =>
+      'Đọc được bản ghi đã lưu sau khi mở khóa điện thoại';
 
   @override
-  String get iosPhoneLinkPairingUnreadable => 'Không đọc được bản ghi đã lưu. Nhập lại.';
+  String get iosPhoneLinkPairingUnreadable =>
+      'Không đọc được bản ghi đã lưu. Nhập lại.';
 
   @override
   String get iosPhoneLinkImport => 'Nhập';
@@ -13232,7 +14133,8 @@ class L10nVi extends L10n {
   String get iosPhoneLinkLegacy => 'Tìm thấy tệp ghép cặp từ phiên bản cũ hơn';
 
   @override
-  String get iosPhoneLinkLegacyHint => 'Chuyển sẽ lưu theo cách bạn chọn rồi xóa tệp cũ. Trước đó thì chưa dùng tệp này.';
+  String get iosPhoneLinkLegacyHint =>
+      'Chuyển sẽ lưu theo cách bạn chọn rồi xóa tệp cũ. Trước đó thì chưa dùng tệp này.';
 
   @override
   String get iosPhoneLinkMigrate => 'Chuyển';
@@ -13241,13 +14143,15 @@ class L10nVi extends L10n {
   String get iosPhoneLinkStepEnable => 'Bật kết nối nhà phát triển';
 
   @override
-  String get iosPhoneLinkEnableHint => 'Mặc định tắt. Tắt sẽ dừng ngay mọi tác vụ trên điện thoại.';
+  String get iosPhoneLinkEnableHint =>
+      'Mặc định tắt. Tắt sẽ dừng ngay mọi tác vụ trên điện thoại.';
 
   @override
   String get iosPhoneLinkStepCheck => 'Kiểm tra kết nối';
 
   @override
-  String get iosPhoneLinkCheckHint => 'Xác nhận VPN, ghép cặp và dịch vụ nhà phát triển đều hoạt động';
+  String get iosPhoneLinkCheckHint =>
+      'Xác nhận VPN, ghép cặp và dịch vụ nhà phát triển đều hoạt động';
 
   @override
   String get iosPhoneLinkCheck => 'Kiểm tra';
@@ -13256,16 +14160,19 @@ class L10nVi extends L10n {
   String get iosPhoneLinkChecked => 'Kết nối hoạt động tốt';
 
   @override
-  String get iosPhoneLinkReadOnly => 'Đã kết nối để đọc màn hình và mở ứng dụng; nhấn, cuộn và gõ cần XCTest enhancement';
+  String get iosPhoneLinkReadOnly =>
+      'Đã kết nối để đọc màn hình và mở ứng dụng; nhấn, cuộn và gõ cần XCTest enhancement';
 
   @override
-  String get iosPhoneLinkErrorServices => 'Dịch vụ nhà phát triển không hỗ trợ kết nối CoreDevice này (ảnh đã mount thì tải lại có thể không giúp).\n\nDùng XCTest enhancement hoặc tự thao tác.';
+  String get iosPhoneLinkErrorServices =>
+      'Dịch vụ nhà phát triển không hỗ trợ kết nối CoreDevice này (ảnh đã mount thì tải lại có thể không giúp).\n\nDùng XCTest enhancement hoặc tự thao tác.';
 
   @override
   String get iosPhoneLinkDdi => 'Ảnh đĩa nhà phát triển';
 
   @override
-  String get iosPhoneLinkDdiHint => 'Một số tính năng cần ảnh này (~17 MB). Tải từ mirror DeveloperDiskImage của bên thứ ba (không phải Apple), kiểm tra bằng hash cố định rồi Apple cá nhân hóa cho iPhone này.';
+  String get iosPhoneLinkDdiHint =>
+      'Một số tính năng cần ảnh này (~17 MB). Tải từ mirror DeveloperDiskImage của bên thứ ba (không phải Apple), kiểm tra bằng hash cố định rồi Apple cá nhân hóa cho iPhone này.';
 
   @override
   String get iosPhoneLinkDdiPrepare => 'Chuẩn bị';
@@ -13277,16 +14184,19 @@ class L10nVi extends L10n {
   String get iosPhoneLinkDdiMounted => 'Đã mount';
 
   @override
-  String get iosPhoneLinkDdiMountedHint => 'Developer disk image đã được gắn trên iPhone này.';
+  String get iosPhoneLinkDdiMountedHint =>
+      'Developer disk image đã được gắn trên iPhone này.';
 
   @override
-  String get iosPhoneLinkDdiCachedHint => 'Ảnh đã được cache trên máy. Kết nối LocalDevVPN rồi chạm Gắn kết để Apple cá nhân hoá và gắn.';
+  String get iosPhoneLinkDdiCachedHint =>
+      'Ảnh đã được cache trên máy. Kết nối LocalDevVPN rồi chạm Gắn kết để Apple cá nhân hoá và gắn.';
 
   @override
   String get iosPhoneLinkDdiDownloadOnly => 'Tải về cache trước';
 
   @override
-  String get iosPhoneLinkDdiDownloadOnlyHint => 'Không cần LocalDevVPN. Hãy tải khi mạng truy cập được GitHub, rồi chuyển sang LocalDevVPN để gắn.';
+  String get iosPhoneLinkDdiDownloadOnlyHint =>
+      'Không cần LocalDevVPN. Hãy tải khi mạng truy cập được GitHub, rồi chuyển sang LocalDevVPN để gắn.';
 
   @override
   String get iosPhoneLinkDdiDownload => 'Tải xuống';
@@ -13303,7 +14213,8 @@ class L10nVi extends L10n {
   String get iosPhoneLinkClear => 'Xóa bản ghi ghép cặp';
 
   @override
-  String get iosPhoneLinkClearHint => 'Cũng tắt luôn kết nối nhà phát triển. Bản sao trên máy tính hoặc trong Tệp là do bạn tự xóa.';
+  String get iosPhoneLinkClearHint =>
+      'Cũng tắt luôn kết nối nhà phát triển. Bản sao trên máy tính hoặc trong Tệp là do bạn tự xóa.';
 
   @override
   String get iosPhoneLinkClearConfirm => 'Xóa bản ghi ghép cặp?';
@@ -13315,73 +14226,92 @@ class L10nVi extends L10n {
   String get iosPhoneLinkXctest => 'XCTest enhancement';
 
   @override
-  String get iosPhoneLinkXctestHint => 'Cần cài và ký PhoneRunner riêng để đọc phần tử giao diện; tắt thì dùng kết nối trên thiết bị.\n\nMột số ứng dụng có thể bắt đăng nhập lại hoặc từ chối.';
+  String get iosPhoneLinkXctestHint =>
+      'Cần cài và ký PhoneRunner riêng để đọc phần tử giao diện; tắt thì dùng kết nối trên thiết bị.\n\nMột số ứng dụng có thể bắt đăng nhập lại hoặc từ chối.';
 
   @override
   String get iosPhoneLinkClipboardTitle => 'Khôi phục bảng nhớ tạm';
 
   @override
-  String get iosPhoneLinkClipboardHint => 'Thao tác gõ đã mượn bảng nhớ tạm. Xác nhận ứng dụng kia đã dán xong hoặc hủy rồi mới khôi phục.';
+  String get iosPhoneLinkClipboardHint =>
+      'Thao tác gõ đã mượn bảng nhớ tạm. Xác nhận ứng dụng kia đã dán xong hoặc hủy rồi mới khôi phục.';
 
   @override
   String get iosPhoneLinkClipboardRestore => 'Khôi phục';
 
   @override
-  String get iosPhoneLinkClipboardOverwrite => 'Vẫn khôi phục, thay thế nội dung hiện có';
+  String get iosPhoneLinkClipboardOverwrite =>
+      'Vẫn khôi phục, thay thế nội dung hiện có';
 
   @override
   String get iosPhoneLinkClipboardDiscard => 'Bỏ nội dung bảng nhớ tạm đã lưu';
 
   @override
-  String get iosPhoneLinkErrorBusy => 'Một bước thiết lập khác vẫn đang chạy. Quay lại “Kết nối trên thiết bị”, nhấn Hủy, xác nhận LocalDevVPN đã kết nối rồi kiểm tra lại.';
+  String get iosPhoneLinkErrorBusy =>
+      'Một bước thiết lập khác vẫn đang chạy. Quay lại “Kết nối trên thiết bị”, nhấn Hủy, xác nhận LocalDevVPN đã kết nối rồi kiểm tra lại.';
 
   @override
-  String get iosPhoneLinkErrorForeground => 'Làm điều này khi ứng dụng đang mở và điện thoại đã mở khóa.';
+  String get iosPhoneLinkErrorForeground =>
+      'Làm điều này khi ứng dụng đang mở và điện thoại đã mở khóa.';
 
   @override
-  String get iosPhoneLinkErrorPairingInvalid => 'Tệp này không phải bản ghi ghép cặp từ xa dùng được.';
+  String get iosPhoneLinkErrorPairingInvalid =>
+      'Tệp này không phải bản ghi ghép cặp từ xa dùng được.';
 
   @override
-  String get iosPhoneLinkErrorStorage => 'Không lưu được: “Lưu trên điện thoại này” cần mã mở khóa thiết bị.';
+  String get iosPhoneLinkErrorStorage =>
+      'Không lưu được: “Lưu trên điện thoại này” cần mã mở khóa thiết bị.';
 
   @override
-  String get iosPhoneLinkErrorPairingRequired => 'Nhập bản ghi ghép cặp trước đã.';
+  String get iosPhoneLinkErrorPairingRequired =>
+      'Nhập bản ghi ghép cặp trước đã.';
 
   @override
-  String get iosPhoneLinkErrorTunnel => 'Không kết nối được dịch vụ trên thiết bị. Xác nhận LocalDevVPN đã nối và Developer Mode đã bật, rồi kiểm tra lại.';
+  String get iosPhoneLinkErrorTunnel =>
+      'Không kết nối được dịch vụ trên thiết bị. Xác nhận LocalDevVPN đã nối và Developer Mode đã bật, rồi kiểm tra lại.';
 
   @override
-  String get iosSpeechCallEndNoRecognizer => 'Chưa có cách nhận dạng giọng nói: đăng nhập DeepSeek, thêm API key hoặc dùng bộ nhận dạng đám mây khác.\n\niOS chưa tải được mô hình giọng nói cục bộ.';
+  String get iosSpeechCallEndNoRecognizer =>
+      'Chưa có cách nhận dạng giọng nói: đăng nhập DeepSeek, thêm API key hoặc dùng bộ nhận dạng đám mây khác.\n\niOS chưa tải được mô hình giọng nói cục bộ.';
 
   @override
-  String get iosSpeechCallEndNoRecognizerSignedIn => 'Kết nối này không dùng được tài khoản đã đăng nhập cho ghi âm cuộc gọi (ví dụ qua DSH Remote).\n\nThêm API key DeepSeek hoặc bộ nhận dạng đám mây khác (iOS chưa có mô hình giọng nói cục bộ).';
+  String get iosSpeechCallEndNoRecognizerSignedIn =>
+      'Kết nối này không dùng được tài khoản đã đăng nhập cho ghi âm cuộc gọi (ví dụ qua DSH Remote).\n\nThêm API key DeepSeek hoặc bộ nhận dạng đám mây khác (iOS chưa có mô hình giọng nói cục bộ).';
 
   @override
-  String get iosPhoneLinkErrorPairingRejected => 'Điện thoại không chấp nhận bản ghi ghép cặp này. Tạo bản mới rồi nhập vào.';
+  String get iosPhoneLinkErrorPairingRejected =>
+      'Điện thoại không chấp nhận bản ghi ghép cặp này. Tạo bản mới rồi nhập vào.';
 
   @override
-  String get iosPhoneLinkErrorDdiNeeded => 'Cần chuẩn bị ảnh đĩa nhà phát triển trước.';
+  String get iosPhoneLinkErrorDdiNeeded =>
+      'Cần chuẩn bị ảnh đĩa nhà phát triển trước.';
 
   @override
-  String get iosPhoneLinkErrorDdiDownload => 'Tải xuống không được. Kiểm tra mạng rồi thử lại.';
+  String get iosPhoneLinkErrorDdiDownload =>
+      'Tải xuống không được. Kiểm tra mạng rồi thử lại.';
 
   @override
-  String get iosPhoneLinkErrorDdiIntegrity => 'Ảnh tải về không qua kiểm tra nên đã bị bỏ.';
+  String get iosPhoneLinkErrorDdiIntegrity =>
+      'Ảnh tải về không qua kiểm tra nên đã bị bỏ.';
 
   @override
-  String get iosPhoneLinkErrorDdiUnsupported => 'Không có ảnh cho kiểu máy hoặc phiên bản iOS này.';
+  String get iosPhoneLinkErrorDdiUnsupported =>
+      'Không có ảnh cho kiểu máy hoặc phiên bản iOS này.';
 
   @override
-  String get iosPhoneLinkErrorDdiMount => 'Mount không được. Ảnh đang dùng sẽ không bị thay thế.';
+  String get iosPhoneLinkErrorDdiMount =>
+      'Mount không được. Ảnh đang dùng sẽ không bị thay thế.';
 
   @override
-  String get iosPhoneLinkErrorClipboardChanged => 'Đã có thứ khác được sao chép từ đó nên không khôi phục.';
+  String get iosPhoneLinkErrorClipboardChanged =>
+      'Đã có thứ khác được sao chép từ đó nên không khôi phục.';
 
   @override
   String get iosPhoneLinkFaulted => 'Lần kết nối trước không xác nhận đã đóng';
 
   @override
-  String get iosPhoneLinkFaultedHint => 'Kết nối mới đã tạm dừng để hai phiên không cùng điều khiển điện thoại.\n\nKhi phiên trước đóng, trạng thái này tự hết; nếu vẫn kẹt, hãy tắt hẳn ứng dụng rồi mở lại.';
+  String get iosPhoneLinkFaultedHint =>
+      'Kết nối mới đã tạm dừng để hai phiên không cùng điều khiển điện thoại.\n\nKhi phiên trước đóng, trạng thái này tự hết; nếu vẫn kẹt, hãy tắt hẳn ứng dụng rồi mở lại.';
 
   @override
   String iosPhoneLinkErrorOther(String code) {
@@ -13392,13 +14322,15 @@ class L10nVi extends L10n {
   String get iosPetPipTitle => 'Thú cưng picture-in-picture';
 
   @override
-  String get iosPetPipHint => 'Cửa sổ thú cưng tùy chọn, giúp ứng dụng sống nền. Điều khiển điện thoại dùng tác vụ tiếp tục của hệ thống, không cần PiP hay chọn thú cưng.';
+  String get iosPetPipHint =>
+      'Cửa sổ thú cưng tùy chọn, giúp ứng dụng sống nền. Điều khiển điện thoại dùng tác vụ tiếp tục của hệ thống, không cần PiP hay chọn thú cưng.';
 
   @override
   String get iosPetPipRequired => 'Tùy chọn, mặc định tắt';
 
   @override
-  String get iosPetPipReady => 'Sẵn sàng; hiện khi có tác vụ điện thoại bắt đầu';
+  String get iosPetPipReady =>
+      'Sẵn sàng; hiện khi có tác vụ điện thoại bắt đầu';
 
   @override
   String get iosPetPipKeepingAlive => 'Giữ ứng dụng chạy trong nền';
@@ -13410,10 +14342,12 @@ class L10nVi extends L10n {
   String get iosPetPipStart => 'Bắt đầu picture-in-picture';
 
   @override
-  String get iosPetPipStartHint => 'Nếu picture-in-picture không tự hiện, mở ở đây';
+  String get iosPetPipStartHint =>
+      'Nếu picture-in-picture không tự hiện, mở ở đây';
 
   @override
-  String get iosPetPipPaused => 'Tác vụ điện thoại đã bị tạm dừng từ picture-in-picture';
+  String get iosPetPipPaused =>
+      'Tác vụ điện thoại đã bị tạm dừng từ picture-in-picture';
 
   @override
   String get iosPetPipReview => 'Tiếp tục hoặc dừng';
@@ -13428,16 +14362,20 @@ class L10nVi extends L10n {
   String get iosPetPipErrorNoPet => 'Chọn thú cưng trước đã';
 
   @override
-  String get iosPetPipErrorUnsupported => 'Điện thoại này không hỗ trợ picture-in-picture';
+  String get iosPetPipErrorUnsupported =>
+      'Điện thoại này không hỗ trợ picture-in-picture';
 
   @override
-  String get iosPetPipErrorLocked => 'Picture-in-picture dừng khi điện thoại khóa màn hình';
+  String get iosPetPipErrorLocked =>
+      'Picture-in-picture dừng khi điện thoại khóa màn hình';
 
   @override
-  String get iosPetPipErrorAudio => 'Picture-in-picture dừng khi ghi âm, cuộc gọi hoặc âm thanh khác chiếm quyền';
+  String get iosPetPipErrorAudio =>
+      'Picture-in-picture dừng khi ghi âm, cuộc gọi hoặc âm thanh khác chiếm quyền';
 
   @override
-  String get iosPetPipErrorPack => 'Ảnh của thú cưng này có vấn đề. Thử thú khác.';
+  String get iosPetPipErrorPack =>
+      'Ảnh của thú cưng này có vấn đề. Thử thú khác.';
 
   @override
   String get iosPetPipErrorStart => 'Không mở được picture-in-picture';
@@ -13496,7 +14434,8 @@ class L10nVi extends L10n {
   String get launchSound => 'Phát âm thanh';
 
   @override
-  String get launchSoundHint => 'Dùng âm thanh có sẵn trong video; sẽ im lặng khi máy bạn để chế độ im lặng hoặc rung';
+  String get launchSoundHint =>
+      'Dùng âm thanh có sẵn trong video; sẽ im lặng khi máy bạn để chế độ im lặng hoặc rung';
 
   @override
   String get launchReplace => 'Thay ảnh hoặc video';
@@ -13505,7 +14444,8 @@ class L10nVi extends L10n {
   String get launchPreview => 'Xem trước';
 
   @override
-  String get launchFooter => 'Ảnh và ảnh động tối đa 8 MB, video tối đa 30 MB. Chạy một lần khi khởi động nguội; chạm để bỏ qua.';
+  String get launchFooter =>
+      'Ảnh và ảnh động tối đa 8 MB, video tối đa 30 MB. Chạy một lần khi khởi động nguội; chạm để bỏ qua.';
 
   @override
   String get launchChanged => 'Đã đổi màn hình khởi động';
@@ -13555,7 +14495,8 @@ class L10nVi extends L10n {
   String get iconShortcutAdd => 'Thêm vào màn hình chính';
 
   @override
-  String get iconShortcutNote => 'Android không cho ứng dụng dùng bất kỳ ảnh nào làm biểu tượng, nên tính năng này thêm một lối tắt riêng mở DSH Go Enhanced. Một số màn hình chính sẽ gắn huy hiệu nhỏ ở góc.';
+  String get iconShortcutNote =>
+      'Android không cho ứng dụng dùng bất kỳ ảnh nào làm biểu tượng, nên tính năng này thêm một lối tắt riêng mở DSH Go Enhanced. Một số màn hình chính sẽ gắn huy hiệu nhỏ ở góc.';
 
   @override
   String get iconShortcutAdded => 'Đã thêm vào màn hình chính';
@@ -13564,7 +14505,8 @@ class L10nVi extends L10n {
   String get iconShortcutConfirm => 'Xác nhận trong hộp thoại hiện ra';
 
   @override
-  String get iconShortcutNoDialog => 'Không thấy hộp thoại? Hãy cho DSH Go Enhanced tạo lối tắt trên màn hình chính trong cài đặt hệ thống.';
+  String get iconShortcutNoDialog =>
+      'Không thấy hộp thoại? Hãy cho DSH Go Enhanced tạo lối tắt trên màn hình chính trong cài đặt hệ thống.';
 
   @override
   String get iconShortcutSettings => 'Cài đặt';
@@ -13576,16 +14518,19 @@ class L10nVi extends L10n {
   String get iconShortcutFailed => 'Không thêm được. Thử lại sau.';
 
   @override
-  String get searchKwLaunchScreen => 'splash,startup,màn hình khởi động,hoạt ảnh khởi động,màn hình mở đầu';
+  String get searchKwLaunchScreen =>
+      'splash,startup,màn hình khởi động,hoạt ảnh khởi động,màn hình mở đầu';
 
   @override
-  String get searchKwIconShortcut => 'shortcut,custom icon,lối tắt,biểu tượng tùy chỉnh,ảnh màn hình chính';
+  String get searchKwIconShortcut =>
+      'shortcut,custom icon,lối tắt,biểu tượng tùy chỉnh,ảnh màn hình chính';
 
   @override
   String get linuxTitle => 'Môi trường Linux';
 
   @override
-  String get linuxSubtitle => 'Chạy gh, Python, git và các công cụ dòng lệnh khác trên điện thoại này';
+  String get linuxSubtitle =>
+      'Chạy gh, Python, git và các công cụ dòng lệnh khác trên điện thoại này';
 
   @override
   String get linuxSwitch => 'Bật Linux';
@@ -13594,10 +14539,12 @@ class L10nVi extends L10n {
   String get linuxStatus => 'Trạng thái';
 
   @override
-  String get linuxFirstHint => 'Lần đầu mở sẽ tải hệ thống cơ sở ~3.5 MB (1–2 phút). Sau đó chỉ mất vài giây để khởi động.';
+  String get linuxFirstHint =>
+      'Lần đầu mở sẽ tải hệ thống cơ sở ~3.5 MB (1–2 phút). Sau đó chỉ mất vài giây để khởi động.';
 
   @override
-  String get linuxMemoryNote => 'Khi bật, tốn thêm ~100 MB+ bộ nhớ. Tắt là giải phóng, nhưng phải mở lại ứng dụng mới bật lại được.';
+  String get linuxMemoryNote =>
+      'Khi bật, tốn thêm ~100 MB+ bộ nhớ. Tắt là giải phóng, nhưng phải mở lại ứng dụng mới bật lại được.';
 
   @override
   String get linuxStateOn => 'Bật';
@@ -13630,19 +14577,23 @@ class L10nVi extends L10n {
   String get linuxStageTools => 'Đang cài đặt công cụ';
 
   @override
-  String get linuxEngineOffline => 'Engine trên thiết bị chưa chạy. Hãy khởi động engine rồi bật Linux.';
+  String get linuxEngineOffline =>
+      'Engine trên thiết bị chưa chạy. Hãy khởi động engine rồi bật Linux.';
 
   @override
-  String get linuxRequestFailed => 'Không kết nối được engine. Thử lại sau một lát.';
+  String get linuxRequestFailed =>
+      'Không kết nối được engine. Thử lại sau một lát.';
 
   @override
-  String get linuxRestartRequired => 'Linux đã dừng. Hãy mở lại ứng dụng để bật lại.';
+  String get linuxRestartRequired =>
+      'Linux đã dừng. Hãy mở lại ứng dụng để bật lại.';
 
   @override
   String get linuxReopenApp => 'Mở lại ứng dụng';
 
   @override
-  String get linuxReopenFailed => 'Không mở lại được ứng dụng. Hãy thoát rồi mở lại.';
+  String get linuxReopenFailed =>
+      'Không mở lại được ứng dụng. Hãy thoát rồi mở lại.';
 
   @override
   String linuxErrorWithCode(String code) {
@@ -13653,16 +14604,19 @@ class L10nVi extends L10n {
   String get linuxReinstall => 'Cài đặt lại Linux';
 
   @override
-  String get linuxReinstallHint => 'Xóa mọi thứ bên trong Linux; bật lại sẽ cài đặt mới hoàn toàn';
+  String get linuxReinstallHint =>
+      'Xóa mọi thứ bên trong Linux; bật lại sẽ cài đặt mới hoàn toàn';
 
   @override
-  String get linuxReinstallAfterRestart => 'Linux đã chạy trong phiên này. Thoát hẳn và mở lại ứng dụng để cài đặt lại';
+  String get linuxReinstallAfterRestart =>
+      'Linux đã chạy trong phiên này. Thoát hẳn và mở lại ứng dụng để cài đặt lại';
 
   @override
   String get linuxReinstallTitle => 'Cài đặt lại Linux?';
 
   @override
-  String get linuxReinstallBody => 'Xóa sạch mọi thứ bên trong Linux: phần mềm đã cài, gói Python, tệp chỉ có trong Linux và tài khoản đã đăng nhập (như gh). Tệp trong workspace trò chuyện vẫn an toàn.\n\nCông tắc vẫn ở trạng thái tắt; bật lại sẽ tải một bản Linux mới.';
+  String get linuxReinstallBody =>
+      'Xóa sạch mọi thứ bên trong Linux: phần mềm đã cài, gói Python, tệp chỉ có trong Linux và tài khoản đã đăng nhập (như gh). Tệp trong workspace trò chuyện vẫn an toàn.\n\nCông tắc vẫn ở trạng thái tắt; bật lại sẽ tải một bản Linux mới.';
 
   @override
   String linuxRetainedRefused(String code) {
@@ -13670,7 +14624,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get linuxReinstallRestart => 'Linux đã chạy trong phiên này nên tệp có thể vẫn đang được dùng. Thoát hẳn và mở lại ứng dụng, rồi bấm “Cài đặt lại Linux”.';
+  String get linuxReinstallRestart =>
+      'Linux đã chạy trong phiên này nên tệp có thể vẫn đang được dùng. Thoát hẳn và mở lại ứng dụng, rồi bấm “Cài đặt lại Linux”.';
 
   @override
   String linuxReinstallFailed(String code) {
@@ -13681,7 +14636,8 @@ class L10nVi extends L10n {
   String get linuxProxyTitle => 'Proxy mạng';
 
   @override
-  String get linuxProxyFooter => 'Chỉ áp dụng cho lệnh bên trong Linux. Gitee, Huawei Cloud và các mirror khác ở Trung Quốc luôn kết nối trực tiếp.';
+  String get linuxProxyFooter =>
+      'Chỉ áp dụng cho lệnh bên trong Linux. Gitee, Huawei Cloud và các mirror khác ở Trung Quốc luôn kết nối trực tiếp.';
 
   @override
   String get linuxProxyMode => 'Chế độ';
@@ -13711,13 +14667,16 @@ class L10nVi extends L10n {
   String get linuxProxySameAsHttp => 'Giống HTTP';
 
   @override
-  String get linuxProxyLoopbackNote => '127.0.0.1 là chính điện thoại này, không phải máy tính của bạn.';
+  String get linuxProxyLoopbackNote =>
+      '127.0.0.1 là chính điện thoại này, không phải máy tính của bạn.';
 
   @override
-  String get linuxProxyUrlInvalid => 'Nhập địa chỉ bắt đầu bằng http:// hoặc https://, ví dụ http://127.0.0.1:7890';
+  String get linuxProxyUrlInvalid =>
+      'Nhập địa chỉ bắt đầu bằng http:// hoặc https://, ví dụ http://127.0.0.1:7890';
 
   @override
-  String get searchKwLinux => 'Linux,terminal,dòng lệnh,máy ảo,gh,GitHub CLI,python,pip,proxy,command line';
+  String get searchKwLinux =>
+      'Linux,terminal,dòng lệnh,máy ảo,gh,GitHub CLI,python,pip,proxy,command line';
 
   @override
   String get liveThinking => 'Đang suy nghĩ';
@@ -13785,10 +14744,12 @@ class L10nVi extends L10n {
   String get liveSettingsSwitch => 'Hiện hoạt động trực tiếp';
 
   @override
-  String get liveSettingsSubtitle => 'Hiện tiến độ trên thanh trạng thái, màn hình khóa hoặc “đảo” khi DSH làm việc, chờ bạn hay điều khiển điện thoại';
+  String get liveSettingsSubtitle =>
+      'Hiện tiến độ trên thanh trạng thái, màn hình khóa hoặc “đảo” khi DSH làm việc, chờ bạn hay điều khiển điện thoại';
 
   @override
-  String get liveSettingsFooter => 'Dùng Android 16 Live Updates. Hỗ trợ Xiaomi HyperOS 3.1+, OPPO/OnePlus ColorOS 16, Honor MagicOS 10 và Pixel. Atomic Island của vivo và Now Bar của Samsung hiện cần hợp tác với nhà sản xuất.';
+  String get liveSettingsFooter =>
+      'Dùng Android 16 Live Updates. Hỗ trợ Xiaomi HyperOS 3.1+, OPPO/OnePlus ColorOS 16, Honor MagicOS 10 và Pixel. Atomic Island của vivo và Now Bar của Samsung hiện cần hợp tác với nhà sản xuất.';
 
   @override
   String get liveUnsupported => 'Hệ thống này không hỗ trợ';
@@ -13797,7 +14758,8 @@ class L10nVi extends L10n {
   String get liveBlockedTitle => 'Hoạt động trực tiếp đang tắt';
 
   @override
-  String get liveBlockedText => 'Bật hoạt động trực tiếp cho DSH Go Enhanced trong Cài đặt hệ thống (một số máy gọi là “Live Alerts”).';
+  String get liveBlockedText =>
+      'Bật hoạt động trực tiếp cho DSH Go Enhanced trong Cài đặt hệ thống (một số máy gọi là “Live Alerts”).';
 
   @override
   String get liveStop => 'Dừng';
@@ -13806,16 +14768,19 @@ class L10nVi extends L10n {
   String get liveStale => 'Không cập nhật · mở ứng dụng';
 
   @override
-  String get liveIosSubtitle => 'Hiện thú cưng, tiến độ và thời gian trên Dynamic Island và màn hình khóa';
+  String get liveIosSubtitle =>
+      'Hiện thú cưng, tiến độ và thời gian trên Dynamic Island và màn hình khóa';
 
   @override
-  String get liveIosFooter => 'Cần iOS 16.2+ (Dynamic Island hoặc màn hình khóa; màn hình khóa không hiện tiêu đề). Từ iOS 17 có thể dừng lượt ngay trên thẻ; khi ứng dụng bị tạm ngưng sẽ hiện “Not updating”.';
+  String get liveIosFooter =>
+      'Cần iOS 16.2+ (Dynamic Island hoặc màn hình khóa; màn hình khóa không hiện tiêu đề). Từ iOS 17 có thể dừng lượt ngay trên thẻ; khi ứng dụng bị tạm ngưng sẽ hiện “Not updating”.';
 
   @override
   String get liveIosUnsupported => 'Cần iOS 16.2 trở lên';
 
   @override
-  String get liveIosBlockedText => 'Bật Live Activities trong Cài đặt → DSH Go Enhanced';
+  String get liveIosBlockedText =>
+      'Bật Live Activities trong Cài đặt → DSH Go Enhanced';
 
   @override
   String get localeTitle => 'Ngôn ngữ';
@@ -13854,7 +14819,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get localEnvRemoteDetail => 'Dùng DSH trên máy tính hoặc máy chủ của bạn';
+  String get localEnvRemoteDetail =>
+      'Dùng DSH trên máy tính hoặc máy chủ của bạn';
 
   @override
   String get localEnvUnavailable => 'DSH chưa chạy được trên thiết bị này';
@@ -13897,7 +14863,8 @@ class L10nVi extends L10n {
   String get localEnvUninstallTitle => 'Gỡ cài đặt runtime?';
 
   @override
-  String get localEnvUninstallBody => 'Trò chuyện, không gian làm việc, plugin, cài đặt, cài đặt giao diện và kỹ năng trên điện thoại này sẽ bị xóa.';
+  String get localEnvUninstallBody =>
+      'Trò chuyện, không gian làm việc, plugin, cài đặt, cài đặt giao diện và kỹ năng trên điện thoại này sẽ bị xóa.';
 
   @override
   String get localEnvUninstallConfirm => 'Gỡ cài đặt';
@@ -13906,7 +14873,8 @@ class L10nVi extends L10n {
   String get localEnvUninstallFailed => 'Không gỡ được cài đặt. Thử lại.';
 
   @override
-  String get localEnvPhoneNeedsRuntime => 'Có sẵn sau khi cài đặt trên điện thoại này';
+  String get localEnvPhoneNeedsRuntime =>
+      'Có sẵn sau khi cài đặt trên điện thoại này';
 
   @override
   String get localEnvSignInNeedsRuntime => 'Cần DSH trên điện thoại này';
@@ -13915,10 +14883,12 @@ class L10nVi extends L10n {
   String get localEnvSignInInstallFirst => 'Cài đặt để đăng nhập';
 
   @override
-  String get engineStartReopensApp => 'Engine chỉ khởi động một lần mỗi khi mở ứng dụng, nên khởi động lại sẽ mở lại ứng dụng.';
+  String get engineStartReopensApp =>
+      'Engine chỉ khởi động một lần mỗi khi mở ứng dụng, nên khởi động lại sẽ mở lại ứng dụng.';
 
   @override
-  String get engineReopenFailed => 'Engine cần ứng dụng được mở lại trước khi có thể khởi động lại. Hãy mở lại ứng dụng.';
+  String get engineReopenFailed =>
+      'Engine cần ứng dụng được mở lại trước khi có thể khởi động lại. Hãy mở lại ứng dụng.';
 
   @override
   String get engineCapShell => 'Dòng lệnh';
@@ -13953,7 +14923,8 @@ class L10nVi extends L10n {
   String get engineCapNone => 'Không có sẵn';
 
   @override
-  String get marketInstallRefused => 'Engine này không cài được plugin thị trường';
+  String get marketInstallRefused =>
+      'Engine này không cài được plugin thị trường';
 
   @override
   String get localEnvChooseUseTitle => 'Bạn sẽ dùng dsh-Go như thế nào?';
@@ -13962,13 +14933,16 @@ class L10nVi extends L10n {
   String get localEnvTavernTitle => 'Trò chuyện với nhân vật';
 
   @override
-  String get localEnvTavernDetail => 'Mang cả trò chuyện DeepSeek sang đây · chẳng cần cài gì';
+  String get localEnvTavernDetail =>
+      'Mang cả trò chuyện DeepSeek sang đây · chẳng cần cài gì';
 
   @override
-  String get marketDisclaimerTitle => 'Rủi ro và tuyên bố miễn trừ của chợ plugin';
+  String get marketDisclaimerTitle =>
+      'Rủi ro và tuyên bố miễn trừ của chợ plugin';
 
   @override
-  String get marketDisclaimerBody => 'Plugin bên thứ ba do chính nhà phát triển gửi lên và bảo trì. Việc được đưa vào danh sách hay qua kiểm tra tự động không phải là DSH Go bảo chứng hay đảm bảo về an toàn, quyền riêng tư hoặc khả năng tương thích. Các liên kết, quảng cáo và dịch vụ trả phí bên trong plugin không phải dịch vụ chính thức của DSH Go.\n\nPlugin có thể truy cập internet, tải nội dung từ xa, hoặc đọc, thay đổi và gửi dữ liệu trong phạm vi quyền chúng đang chạy. Trước khi cài đặt hoặc cập nhật, hãy kiểm tra nhà phát triển, nguồn mã, quyền và thông tin quyền riêng tư. Đừng chia sẻ mật khẩu, API key hay thông tin nhạy cảm khác với plugin không đáng tin, cũng đừng đăng nhập hoặc thanh toán qua liên kết lạ.\n\nNhà phát triển bên thứ ba chịu trách nhiệm với plugin và dịch vụ của họ theo quy định pháp luật. Tuyên bố này không hạn chế quyền hợp pháp của bạn cũng như không loại trừ trách nhiệm của DSH Go theo luật hiện hành. Nếu thấy có gì bất thường, hãy tắt plugin rồi báo tên, phiên bản và chuyện gì đã xảy ra qua kênh phản hồi của dự án. Đừng gửi kèm key hay log chưa che giấu thông tin nhạy cảm.';
+  String get marketDisclaimerBody =>
+      'Plugin bên thứ ba do chính nhà phát triển gửi lên và bảo trì. Việc được đưa vào danh sách hay qua kiểm tra tự động không phải là DSH Go bảo chứng hay đảm bảo về an toàn, quyền riêng tư hoặc khả năng tương thích. Các liên kết, quảng cáo và dịch vụ trả phí bên trong plugin không phải dịch vụ chính thức của DSH Go.\n\nPlugin có thể truy cập internet, tải nội dung từ xa, hoặc đọc, thay đổi và gửi dữ liệu trong phạm vi quyền chúng đang chạy. Trước khi cài đặt hoặc cập nhật, hãy kiểm tra nhà phát triển, nguồn mã, quyền và thông tin quyền riêng tư. Đừng chia sẻ mật khẩu, API key hay thông tin nhạy cảm khác với plugin không đáng tin, cũng đừng đăng nhập hoặc thanh toán qua liên kết lạ.\n\nNhà phát triển bên thứ ba chịu trách nhiệm với plugin và dịch vụ của họ theo quy định pháp luật. Tuyên bố này không hạn chế quyền hợp pháp của bạn cũng như không loại trừ trách nhiệm của DSH Go theo luật hiện hành. Nếu thấy có gì bất thường, hãy tắt plugin rồi báo tên, phiên bản và chuyện gì đã xảy ra qua kênh phản hồi của dự án. Đừng gửi kèm key hay log chưa che giấu thông tin nhạy cảm.';
 
   @override
   String get marketDisclaimerLeave => 'Để sau';
@@ -14010,25 +14984,29 @@ class L10nVi extends L10n {
   String get marketFlagInstallScripts => 'Chạy tập lệnh cài đặt';
 
   @override
-  String get marketFlagInstallScriptsBody => 'Chạy tập lệnh của chính gói trong lúc cài đặt (preinstall, install hoặc postinstall)';
+  String get marketFlagInstallScriptsBody =>
+      'Chạy tập lệnh của chính gói trong lúc cài đặt (preinstall, install hoặc postinstall)';
 
   @override
   String get marketFlagNativeCode => 'Mã native';
 
   @override
-  String get marketFlagNativeCodeBody => 'Chứa mã native đã biên dịch (.node, binding.gyp hoặc tệp nhị phân) không đọc được dưới dạng mã nguồn';
+  String get marketFlagNativeCodeBody =>
+      'Chứa mã native đã biên dịch (.node, binding.gyp hoặc tệp nhị phân) không đọc được dưới dạng mã nguồn';
 
   @override
   String get marketFlagShell => 'Chạy lệnh';
 
   @override
-  String get marketFlagShellBody => 'Mã của nó chạy lệnh hệ thống (child_process)';
+  String get marketFlagShellBody =>
+      'Mã của nó chạy lệnh hệ thống (child_process)';
 
   @override
   String get marketFlagNetwork => 'Truy cập mạng';
 
   @override
-  String get marketFlagNetworkBody => 'Mã của nó gửi yêu cầu mạng (fetch, http, WebSocket)';
+  String get marketFlagNetworkBody =>
+      'Mã của nó gửi yêu cầu mạng (fetch, http, WebSocket)';
 
   @override
   String get marketFlagFilesystem => 'Ghi ra ngoài workspace';
@@ -14040,16 +15018,19 @@ class L10nVi extends L10n {
   String get marketFlagObfuscated => 'Khó kiểm tra';
 
   @override
-  String get marketFlagObfuscatedBody => 'Có tệp lớn được rút gọn hoặc làm rối; khó biết chúng làm gì';
+  String get marketFlagObfuscatedBody =>
+      'Có tệp lớn được rút gọn hoặc làm rối; khó biết chúng làm gì';
 
   @override
   String get marketFlagNotAdapted => 'Không dành riêng cho DSH Go';
 
   @override
-  String get marketFlagNotAdaptedBody => 'Không khai báo giao thức native của DSH Go nên không có màn hình native trong ứng dụng';
+  String get marketFlagNotAdaptedBody =>
+      'Không khai báo giao thức native của DSH Go nên không có màn hình native trong ứng dụng';
 
   @override
-  String get marketFlagOtherBody => 'Một đặc điểm khác do kiểm tra tự động báo ra';
+  String get marketFlagOtherBody =>
+      'Một đặc điểm khác do kiểm tra tự động báo ra';
 
   @override
   String get marketChecksTitle => 'Kiểm tra tự động';
@@ -14058,7 +15039,8 @@ class L10nVi extends L10n {
   String get marketChecksClean => 'Không tìm thấy đặc điểm rủi ro';
 
   @override
-  String get marketChecksNote => 'Các đặc điểm mà kiểm tra tự động tìm thấy; không có nghĩa là plugin độc hại';
+  String get marketChecksNote =>
+      'Các đặc điểm mà kiểm tra tự động tìm thấy; không có nghĩa là plugin độc hại';
 
   @override
   String marketCheckedOn(String date) {
@@ -14121,7 +15103,8 @@ class L10nVi extends L10n {
   String get marketSubmit => 'Gửi plugin';
 
   @override
-  String get marketSubmitHint => 'Trên GitHub; sẽ xuất hiện sau khi qua kiểm tra tự động';
+  String get marketSubmitHint =>
+      'Trên GitHub; sẽ xuất hiện sau khi qua kiểm tra tự động';
 
   @override
   String marketLinkNotFound(String name) {
@@ -14129,10 +15112,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get marketVerificationUnavailableTitle => 'Không thể xác minh phiên bản';
+  String get marketVerificationUnavailableTitle =>
+      'Không thể xác minh phiên bản';
 
   @override
-  String get marketVerificationUnavailableBody => 'npm không trả thông tin toàn vẹn. Chưa bắt đầu cài đặt. Hãy kiểm tra kết nối rồi thử lại.';
+  String get marketVerificationUnavailableBody =>
+      'npm không trả thông tin toàn vẹn. Chưa bắt đầu cài đặt. Hãy kiểm tra kết nối rồi thử lại.';
 
   @override
   String marketCombinedCount(int count) {
@@ -14164,10 +15149,12 @@ class L10nVi extends L10n {
   String get marketSwitchSource => 'Chuyển nguồn';
 
   @override
-  String get marketSourceNotePro => 'Danh mục cộng đồng bên thứ ba do Bruce Van duy trì theo giấy phép MIT, không phải dịch vụ chính thức của DSH Go; việc được liệt kê không đồng nghĩa với đã kiểm tra an toàn.';
+  String get marketSourceNotePro =>
+      'Danh mục cộng đồng bên thứ ba do Bruce Van duy trì theo giấy phép MIT, không phải dịch vụ chính thức của DSH Go; việc được liệt kê không đồng nghĩa với đã kiểm tra an toàn.';
 
   @override
-  String get marketSourceNoteDshfind => 'Danh mục cộng đồng bên thứ ba đến từ dshfind, không phải dịch vụ chính thức của DSH Go; việc được liệt kê không đồng nghĩa với đã kiểm tra an toàn.';
+  String get marketSourceNoteDshfind =>
+      'Danh mục cộng đồng bên thứ ba đến từ dshfind, không phải dịch vụ chính thức của DSH Go; việc được liệt kê không đồng nghĩa với đã kiểm tra an toàn.';
 
   @override
   String get marketOfficialEmpty => 'Chợ plugin chính thức chưa có plugin nào';
@@ -14194,7 +15181,8 @@ class L10nVi extends L10n {
   String get marketGitBadge => 'Git';
 
   @override
-  String get marketGitInstallNote => 'Plugin này đến từ kho Git, khi cài cần kết nối GitHub.';
+  String get marketGitInstallNote =>
+      'Plugin này đến từ kho Git, khi cài cần kết nối GitHub.';
 
   @override
   String get marketSortLabel => 'Sắp xếp';
@@ -14239,7 +15227,8 @@ class L10nVi extends L10n {
   String get marketReactionsHint => 'Chọn tối đa 2';
 
   @override
-  String get marketReactionsLimitNotice => 'Chỉ chọn được tối đa 2 nhãn đánh giá';
+  String get marketReactionsLimitNotice =>
+      'Chỉ chọn được tối đa 2 nhãn đánh giá';
 
   @override
   String get marketReactionStable => 'Ổn định đáng tin';
@@ -14523,7 +15512,8 @@ class L10nVi extends L10n {
   String get mediaUnavailableTitle => 'Chế độ tạo không khả dụng';
 
   @override
-  String get mediaUnavailableBody => 'Plugin hình ảnh và video trên máy chủ này không tương thích. Bạn vẫn có thể mô tả điều mình muốn trong trò chuyện.';
+  String get mediaUnavailableBody =>
+      'Plugin hình ảnh và video trên máy chủ này không tương thích. Bạn vẫn có thể mô tả điều mình muốn trong trò chuyện.';
 
   @override
   String get mediaUnavailableAction => 'Quản lý plugin';
@@ -14532,7 +15522,8 @@ class L10nVi extends L10n {
   String get mediaSettingsTitle => 'Hình ảnh và video';
 
   @override
-  String get searchKwMediaGeneration => 'tạo ảnh,image generation,văn bản sang ảnh,text to image,tạo video,video generation,nghệ thuật AI,AI art,generate images,generate video';
+  String get searchKwMediaGeneration =>
+      'tạo ảnh,image generation,văn bản sang ảnh,text to image,tạo video,video generation,nghệ thuật AI,AI art,generate images,generate video';
 
   @override
   String get mediaSettingsDefaults => 'Mặc định';
@@ -14541,10 +15532,12 @@ class L10nVi extends L10n {
   String get mediaSettingsLegacyDefault => 'Mặc định chung cũ';
 
   @override
-  String get mediaSettingsLegacyDefaultHint => 'Cài đặt phiên bản 0.2.x; dùng khi một loại chưa có mặc định riêng';
+  String get mediaSettingsLegacyDefaultHint =>
+      'Cài đặt phiên bản 0.2.x; dùng khi một loại chưa có mặc định riêng';
 
   @override
-  String get mediaSettingsLegacyDefaultStale => 'Dịch vụ của nó không khả dụng; hãy xóa để việc tạo không bị lỗi';
+  String get mediaSettingsLegacyDefaultStale =>
+      'Dịch vụ của nó không khả dụng; hãy xóa để việc tạo không bị lỗi';
 
   @override
   String get mediaSettingsLegacyDefaultClear => 'Xóa mặc định chung cũ';
@@ -14553,13 +15546,16 @@ class L10nVi extends L10n {
   String get mediaSettingsDefaultModel => 'Mô hình mặc định';
 
   @override
-  String get mediaSettingsDefaultFooterLegacy => 'Plugin cũ chỉ có một mô hình mặc định; hãy cập nhật để đặt riêng cho hình ảnh và video.';
+  String get mediaSettingsDefaultFooterLegacy =>
+      'Plugin cũ chỉ có một mô hình mặc định; hãy cập nhật để đặt riêng cho hình ảnh và video.';
 
   @override
-  String get mediaSettingsDefaultsFooter => 'Chọn mô hình mặc định cho hình ảnh và cho video; để Auto sẽ dùng mô hình đầu tiên có sẵn.';
+  String get mediaSettingsDefaultsFooter =>
+      'Chọn mô hình mặc định cho hình ảnh và cho video; để Auto sẽ dùng mô hình đầu tiên có sẵn.';
 
   @override
-  String get mediaSettingsNoVideoModels => 'Danh mục của máy chủ này chưa có mô hình video';
+  String get mediaSettingsNoVideoModels =>
+      'Danh mục của máy chủ này chưa có mô hình video';
 
   @override
   String get mediaSettingsServices => 'Dịch vụ';
@@ -14568,7 +15564,8 @@ class L10nVi extends L10n {
   String get mediaSettingsAddService => 'Thêm dịch vụ';
 
   @override
-  String get mediaSettingsAddServiceHint => 'Bắt đầu từ cài đặt sẵn của nhà cung cấp; endpoint, giao thức và mô hình đã được điền sẵn';
+  String get mediaSettingsAddServiceHint =>
+      'Bắt đầu từ cài đặt sẵn của nhà cung cấp; endpoint, giao thức và mô hình đã được điền sẵn';
 
   @override
   String mediaSettingsServiceLimit(int count) {
@@ -14576,7 +15573,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get mediaSettingsNoServices => 'Chưa có dịch vụ nào. Thêm nhà cung cấp để bắt đầu tạo hình ảnh hoặc video.';
+  String get mediaSettingsNoServices =>
+      'Chưa có dịch vụ nào. Thêm nhà cung cấp để bắt đầu tạo hình ảnh hoặc video.';
 
   @override
   String get mediaSettingsNoModels => 'Chưa chọn mô hình nào';
@@ -14585,22 +15583,27 @@ class L10nVi extends L10n {
   String get mediaSettingsKeyMissing => 'Chưa có khóa API';
 
   @override
-  String get mediaSettingsCatalogMissing => 'Plugin trên máy chủ này không cung cấp danh mục mô hình. Vẫn có thể sửa dịch vụ hiện có, nhưng chưa thể thêm dịch vụ mới hay chọn mặc định.';
+  String get mediaSettingsCatalogMissing =>
+      'Plugin trên máy chủ này không cung cấp danh mục mô hình. Vẫn có thể sửa dịch vụ hiện có, nhưng chưa thể thêm dịch vụ mới hay chọn mặc định.';
 
   @override
-  String get mediaSettingsCatalogBroken => 'Không đọc được danh mục mô hình (có thể do phiên bản không tương thích). Vẫn có thể sửa dịch vụ hiện có, nhưng chưa thể thêm dịch vụ mới hay chọn mặc định.';
+  String get mediaSettingsCatalogBroken =>
+      'Không đọc được danh mục mô hình (có thể do phiên bản không tương thích). Vẫn có thể sửa dịch vụ hiện có, nhưng chưa thể thêm dịch vụ mới hay chọn mặc định.';
 
   @override
-  String get mediaSettingsCatalogEmpty => 'Danh mục mô hình hiện chưa có mô hình nào. Vẫn có thể sửa dịch vụ hiện có, nhưng chưa thể thêm dịch vụ mới hay chọn mặc định.';
+  String get mediaSettingsCatalogEmpty =>
+      'Danh mục mô hình hiện chưa có mô hình nào. Vẫn có thể sửa dịch vụ hiện có, nhưng chưa thể thêm dịch vụ mới hay chọn mặc định.';
 
   @override
-  String get mediaSettingsNoPresets => 'Chưa có dịch vụ nào để thêm từ danh mục này.';
+  String get mediaSettingsNoPresets =>
+      'Chưa có dịch vụ nào để thêm từ danh mục này.';
 
   @override
   String get mediaSettingsLimits => 'Giới hạn yêu cầu';
 
   @override
-  String get mediaSettingsLimitsHint => 'Giới hạn số ảnh và dung lượng mỗi yêu cầu; mặc định là giới hạn cứng của plugin';
+  String get mediaSettingsLimitsHint =>
+      'Giới hạn số ảnh và dung lượng mỗi yêu cầu; mặc định là giới hạn cứng của plugin';
 
   @override
   String get mediaSettingsMaxImages => 'Số ảnh mỗi yêu cầu';
@@ -14609,10 +15612,12 @@ class L10nVi extends L10n {
   String get mediaSettingsMaxImageBytes => 'Dung lượng tối đa mỗi ảnh gốc';
 
   @override
-  String get mediaSettingsMaxResponseBytes => 'Dung lượng phản hồi tối đa từ nhà cung cấp';
+  String get mediaSettingsMaxResponseBytes =>
+      'Dung lượng phản hồi tối đa từ nhà cung cấp';
 
   @override
-  String get mediaSettingsMaxTotalImageBytes => 'Dung lượng ảnh tối đa mỗi yêu cầu';
+  String get mediaSettingsMaxTotalImageBytes =>
+      'Dung lượng ảnh tối đa mỗi yêu cầu';
 
   @override
   String get mediaSettingsMaxVideoBytes => 'Dung lượng video tối đa';
@@ -14624,13 +15629,16 @@ class L10nVi extends L10n {
   String get mediaSettingsDailyBudget => 'Ngân sách hàng ngày (CNY)';
 
   @override
-  String get mediaSettingsDailyBudgetHint => 'Đặt lại theo ngày Thượng Hải; việc tạo sẽ tạm dừng khi dùng hết';
+  String get mediaSettingsDailyBudgetHint =>
+      'Đặt lại theo ngày Thượng Hải; việc tạo sẽ tạm dừng khi dùng hết';
 
   @override
-  String get mediaSettingsUnknownPriceHold => 'Tạm giữ mỗi yêu cầu khi chưa biết giá (CNY)';
+  String get mediaSettingsUnknownPriceHold =>
+      'Tạm giữ mỗi yêu cầu khi chưa biết giá (CNY)';
 
   @override
-  String get mediaSettingsUnknownPriceHoldHint => 'Được giữ cho mỗi yêu cầu; không phải mức trần mà nhà cung cấp tính tiền';
+  String get mediaSettingsUnknownPriceHoldHint =>
+      'Được giữ cho mỗi yêu cầu; không phải mức trần mà nhà cung cấp tính tiền';
 
   @override
   String get mediaSettingsApiKey => 'Khóa API';
@@ -14639,10 +15647,12 @@ class L10nVi extends L10n {
   String get mediaSettingsReuseKey => 'Dùng lại khóa';
 
   @override
-  String get mediaSettingsReuseKeyHint => 'Hình ảnh và video từ cùng một nhà cung cấp có thể dùng chung một khóa API; không cần nhập lại.';
+  String get mediaSettingsReuseKeyHint =>
+      'Hình ảnh và video từ cùng một nhà cung cấp có thể dùng chung một khóa API; không cần nhập lại.';
 
   @override
-  String get mediaSettingsReuseKeyNone => 'Chưa có dịch vụ nào khác từ nhà cung cấp này.';
+  String get mediaSettingsReuseKeyNone =>
+      'Chưa có dịch vụ nào khác từ nhà cung cấp này.';
 
   @override
   String get mediaSettingsReuseKeyShared => 'Dùng chung';
@@ -14651,7 +15661,8 @@ class L10nVi extends L10n {
   String get mediaSettingsModels => 'Mô hình';
 
   @override
-  String get mediaSettingsModelsEmpty => 'Danh mục không có mô hình nào cho giao thức này';
+  String get mediaSettingsModelsEmpty =>
+      'Danh mục không có mô hình nào cho giao thức này';
 
   @override
   String get mediaSettingsModelKeepOne => 'Giữ ít nhất một mô hình';
@@ -14666,7 +15677,8 @@ class L10nVi extends L10n {
   String get mediaSettingsBaseUrl => 'URL gốc API';
 
   @override
-  String get mediaSettingsBaseUrlInvalid => 'Địa chỉ phải bắt đầu bằng https://';
+  String get mediaSettingsBaseUrlInvalid =>
+      'Địa chỉ phải bắt đầu bằng https://';
 
   @override
   String get mediaSettingsProvider => 'ID nhà cung cấp';
@@ -14675,7 +15687,8 @@ class L10nVi extends L10n {
   String get mediaSettingsKeyRef => 'Tên thông tin xác thực';
 
   @override
-  String get mediaSettingsKeyRefInvalid => 'Chỉ dùng chữ cái, chữ số và dấu gạch dưới';
+  String get mediaSettingsKeyRefInvalid =>
+      'Chỉ dùng chữ cái, chữ số và dấu gạch dưới';
 
   @override
   String get mediaSettingsResponseFormat => 'Định dạng phản hồi';
@@ -14690,7 +15703,8 @@ class L10nVi extends L10n {
   String get mediaSettingsServiceGone => 'Dịch vụ này đã biến mất';
 
   @override
-  String get mediaSettingsServiceGoneBody => 'Có thể nó đã bị xóa ở nơi khác. Quay lại để thêm lại.';
+  String get mediaSettingsServiceGoneBody =>
+      'Có thể nó đã bị xóa ở nơi khác. Quay lại để thêm lại.';
 
   @override
   String get mediaSettingsDelete => 'Xóa dịch vụ';
@@ -14701,22 +15715,28 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get mediaSettingsDeleteBody => 'Chỉ xóa mục dịch vụ trên máy chủ này; khóa API vẫn được giữ lại. Các mặc định trỏ tới nó cũng bị xóa.';
+  String get mediaSettingsDeleteBody =>
+      'Chỉ xóa mục dịch vụ trên máy chủ này; khóa API vẫn được giữ lại. Các mặc định trỏ tới nó cũng bị xóa.';
 
   @override
-  String get mediaSettingsNoImageModels => 'Danh mục chưa có mô hình hình ảnh nào';
+  String get mediaSettingsNoImageModels =>
+      'Danh mục chưa có mô hình hình ảnh nào';
 
   @override
-  String get mediaSettingsNoAvailableService => 'Chưa có dịch vụ nào sẵn sàng (hãy thêm và nhập khóa)';
+  String get mediaSettingsNoAvailableService =>
+      'Chưa có dịch vụ nào sẵn sàng (hãy thêm và nhập khóa)';
 
   @override
-  String get mediaSettingsNoImageService => 'Chưa có dịch vụ hình ảnh nào sẵn sàng (hãy thêm và nhập khóa)';
+  String get mediaSettingsNoImageService =>
+      'Chưa có dịch vụ hình ảnh nào sẵn sàng (hãy thêm và nhập khóa)';
 
   @override
-  String get mediaSettingsNoVideoService => 'Chưa có dịch vụ video nào sẵn sàng (hãy thêm và nhập khóa)';
+  String get mediaSettingsNoVideoService =>
+      'Chưa có dịch vụ video nào sẵn sàng (hãy thêm và nhập khóa)';
 
   @override
-  String get mediaSettingsKeyExternal => 'Do một cài đặt khác quản lý; chỉ được tham chiếu ở đây';
+  String get mediaSettingsKeyExternal =>
+      'Do một cài đặt khác quản lý; chỉ được tham chiếu ở đây';
 
   @override
   String get mediaSettingsEnabledHint => 'Tắt dịch vụ này khi tạo nội dung';
@@ -14728,7 +15748,8 @@ class L10nVi extends L10n {
   String get mediaConfigKeyUnknown => 'Không có trạng thái';
 
   @override
-  String get mediaConfigKeyNote => 'Trạng thái khóa do máy chủ báo. Lưu lại không xác minh được khóa hay quyền dùng mô hình.';
+  String get mediaConfigKeyNote =>
+      'Trạng thái khóa do máy chủ báo. Lưu lại không xác minh được khóa hay quyền dùng mô hình.';
 
   @override
   String mediaConfigConsumers(String services) {
@@ -14739,40 +15760,49 @@ class L10nVi extends L10n {
   String get mediaConfigCheck => 'Kiểm tra cấu hình đã lưu';
 
   @override
-  String get mediaConfigCheckNote => 'Chỉ kiểm tra cấu hình trên máy—không gọi mạng, không phát sinh chi phí.\n\nKhông xác minh khóa, kết nối, số dư, quyền dùng mô hình hay khu vực; máy chủ vẫn là bên quyết định.';
+  String get mediaConfigCheckNote =>
+      'Chỉ kiểm tra cấu hình trên máy—không gọi mạng, không phát sinh chi phí.\n\nKhông xác minh khóa, kết nối, số dư, quyền dùng mô hình hay khu vực; máy chủ vẫn là bên quyết định.';
 
   @override
   String get mediaConfigCheckReady => 'Không phát hiện vấn đề cấu hình cục bộ';
 
   @override
-  String get mediaConfigCheckMissingKey => 'Máy chủ chưa báo cáo khóa nào được lưu.';
+  String get mediaConfigCheckMissingKey =>
+      'Máy chủ chưa báo cáo khóa nào được lưu.';
 
   @override
-  String get mediaConfigCheckModels => 'Chưa chọn mô hình nào, hoặc vài mô hình đã chọn không có trong danh mục hay dùng giao thức khác.';
+  String get mediaConfigCheckModels =>
+      'Chưa chọn mô hình nào, hoặc vài mô hình đã chọn không có trong danh mục hay dùng giao thức khác.';
 
   @override
   String get mediaConfigCheckDisabled => 'Dịch vụ này đang tắt.';
 
   @override
-  String get mediaConfigUrlInvalid => 'Nhập gốc API HTTPS có tên máy chủ—không có thông tin xác thực, tham số truy vấn, đoạn # hay khoảng trắng.';
+  String get mediaConfigUrlInvalid =>
+      'Nhập gốc API HTTPS có tên máy chủ—không có thông tin xác thực, tham số truy vấn, đoạn # hay khoảng trắng.';
 
   @override
-  String get mediaConfigUrlEndpoint => 'Đây có vẻ là đường dẫn đầy đủ. Chỉ nhập gốc API—máy chủ tự nối phần còn lại.';
+  String get mediaConfigUrlEndpoint =>
+      'Đây có vẻ là đường dẫn đầy đủ. Chỉ nhập gốc API—máy chủ tự nối phần còn lại.';
 
   @override
-  String get mediaConfigUrlRoot => 'Giao thức này chỉ cần tên miền gốc (https://host), không cần đường dẫn API.';
+  String get mediaConfigUrlRoot =>
+      'Giao thức này chỉ cần tên miền gốc (https://host), không cần đường dẫn API.';
 
   @override
-  String get mediaConfigUrlHint => 'Nhập gốc API, không phải đường dẫn tạo nội dung. API tương thích OpenAI giữ nguyên tiền tố (như /v1).';
+  String get mediaConfigUrlHint =>
+      'Nhập gốc API, không phải đường dẫn tạo nội dung. API tương thích OpenAI giữ nguyên tiền tố (như /v1).';
 
   @override
   String get mediaConfigPreview => 'Xem trước yêu cầu tạo';
 
   @override
-  String get mediaConfigPreviewNote => 'Chỉ hiện yêu cầu tạo/sinh nội dung (phần sửa và kiểm tra trạng thái có thể dùng đường khác). Không chứng minh đã kết nối hay máy chủ chấp nhận.';
+  String get mediaConfigPreviewNote =>
+      'Chỉ hiện yêu cầu tạo/sinh nội dung (phần sửa và kiểm tra trạng thái có thể dùng đường khác). Không chứng minh đã kết nối hay máy chủ chấp nhận.';
 
   @override
-  String get mediaConfigPreviewUnavailable => 'Không có đường dẫn yêu cầu trong danh mục của máy chủ này.';
+  String get mediaConfigPreviewUnavailable =>
+      'Không có đường dẫn yêu cầu trong danh mục của máy chủ này.';
 
   @override
   String get mediaConfigTargetTitle => 'Dùng lại khóa ở một mục tiêu khác?';
@@ -14789,10 +15819,12 @@ class L10nVi extends L10n {
   String get mediaVideoLoading => 'Đang tải video…';
 
   @override
-  String get mediaVideoCannotPlay => 'Không thể phát video này tại đây. Hãy thử lại hoặc mở bằng ứng dụng khác.';
+  String get mediaVideoCannotPlay =>
+      'Không thể phát video này tại đây. Hãy thử lại hoặc mở bằng ứng dụng khác.';
 
   @override
-  String get mediaVideoUnsupported => 'Bản dựng này không hỗ trợ phát video trong ứng dụng. Hãy lưu video hoặc mở bằng ứng dụng khác.';
+  String get mediaVideoUnsupported =>
+      'Bản dựng này không hỗ trợ phát video trong ứng dụng. Hãy lưu video hoặc mở bằng ứng dụng khác.';
 
   @override
   String get mediaVideoPlay => 'Phát';
@@ -14810,7 +15842,8 @@ class L10nVi extends L10n {
   String get mediaImageReload => 'Tải lại hình ảnh';
 
   @override
-  String get mediaImageReloadHint => 'Đọc lại tệp; không tạo lại và không phát sinh phí tạo nội dung';
+  String get mediaImageReloadHint =>
+      'Đọc lại tệp; không tạo lại và không phát sinh phí tạo nội dung';
 
   @override
   String get mediaVideoNoPoster => 'Chạm để phát video';
@@ -14851,10 +15884,12 @@ class L10nVi extends L10n {
   String get nativeLogTileTitle => 'Nhật ký gỡ lỗi của ứng dụng';
 
   @override
-  String get nativeLogTileSubtitle => 'Dòng nhật ký và lỗi của chính ứng dụng này';
+  String get nativeLogTileSubtitle =>
+      'Dòng nhật ký và lỗi của chính ứng dụng này';
 
   @override
-  String get searchKwNativeLog => 'ứng dụng, nhật ký gỡ lỗi, logcat, nhà phát triển, lọc, lỗi';
+  String get searchKwNativeLog =>
+      'ứng dụng, nhật ký gỡ lỗi, logcat, nhà phát triển, lọc, lỗi';
 
   @override
   String get nativeLogLevelAll => 'Tất cả';
@@ -14887,7 +15922,8 @@ class L10nVi extends L10n {
   String get nativeLogClear => 'Xóa';
 
   @override
-  String get nativeLogEmpty => 'Chưa có dòng nhật ký nào. Mở lại trang này sau khi dùng ứng dụng nhé.';
+  String get nativeLogEmpty =>
+      'Chưa có dòng nhật ký nào. Mở lại trang này sau khi dùng ứng dụng nhé.';
 
   @override
   String nativeLogCount(int count) {
@@ -14910,7 +15946,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get nativeLogPrivacy => 'Nhật ký có thể chứa đường dẫn hoặc thông tin riêng tư khác. Hãy kiểm tra trước khi chia sẻ. Nhật ký engine vẫn nằm trong Chẩn đoán.';
+  String get nativeLogPrivacy =>
+      'Nhật ký có thể chứa đường dẫn hoặc thông tin riêng tư khác. Hãy kiểm tra trước khi chia sẻ. Nhật ký engine vẫn nằm trong Chẩn đoán.';
 
   @override
   String nativeLogBuffer(int count) {
@@ -14955,16 +15992,19 @@ class L10nVi extends L10n {
   String get performanceLight => 'Nhẹ';
 
   @override
-  String get performanceAutoHint => 'Điều chỉnh hiệu ứng mặc định cho thiết bị này';
+  String get performanceAutoHint =>
+      'Điều chỉnh hiệu ứng mặc định cho thiết bị này';
 
   @override
   String get performanceFullHint => 'Giữ hiệu ứng mờ và chuyển động';
 
   @override
-  String get performanceLightHint => 'Giảm hiệu ứng đang chạy và dùng ít tài nguyên hơn';
+  String get performanceLightHint =>
+      'Giảm hiệu ứng đang chạy và dùng ít tài nguyên hơn';
 
   @override
-  String get performanceChoiceHint => 'Lựa chọn về thú cưng và engine của bạn được ưu tiên';
+  String get performanceChoiceHint =>
+      'Lựa chọn về thú cưng và engine của bạn được ưu tiên';
 
   @override
   String get performanceCooling => 'Đang giảm hiệu ứng cho tới khi máy nguội';
@@ -14979,25 +16019,29 @@ class L10nVi extends L10n {
   String get performanceAnimations => 'Chuyển động giao diện';
 
   @override
-  String get performanceSystemMotion => 'Cũng theo thiết lập Xóa hoạt ảnh của hệ thống';
+  String get performanceSystemMotion =>
+      'Cũng theo thiết lập Xóa hoạt ảnh của hệ thống';
 
   @override
   String get performanceFluid => 'Chuyển động mượt';
 
   @override
-  String get performanceFluidHint => 'Buông tay có độ nảy, có ánh sáng dịu dưới ngón tay, thẻ mở thành trang. Gần như không tốn pin';
+  String get performanceFluidHint =>
+      'Buông tay có độ nảy, có ánh sáng dịu dưới ngón tay, thẻ mở thành trang. Gần như không tốn pin';
 
   @override
   String get performanceTextAnimation => 'Hoạt ảnh gõ chữ';
 
   @override
-  String get performanceTextAnimationHint => 'Chữ mới hiện từng chữ một trong ô trò chuyện. Cần bật Chuyển động mượt';
+  String get performanceTextAnimationHint =>
+      'Chữ mới hiện từng chữ một trong ô trò chuyện. Cần bật Chuyển động mượt';
 
   @override
   String get performanceTextAnimationOptions => 'Tùy chọn hoạt ảnh gõ chữ';
 
   @override
-  String get performanceTextAnimationOptionsHint => 'Tốc độ chữ, khoảng cách trượt, hiệu ứng xóa và chuyển động con trỏ';
+  String get performanceTextAnimationOptionsHint =>
+      'Tốc độ chữ, khoảng cách trượt, hiệu ứng xóa và chuyển động con trỏ';
 
   @override
   String get performanceTextAnimationSpeed => 'Tốc độ hiện chữ';
@@ -15045,19 +16089,22 @@ class L10nVi extends L10n {
   String get performanceTextAnimationLetters => 'Hoạt ảnh cho chữ mới';
 
   @override
-  String get performanceTextAnimationLettersHint => 'Mỗi chữ hiện dần tại chỗ của nó. Văn bản dán vào lan ra từng chữ một.';
+  String get performanceTextAnimationLettersHint =>
+      'Mỗi chữ hiện dần tại chỗ của nó. Văn bản dán vào lan ra từng chữ một.';
 
   @override
   String get performanceTextAnimationSlideUp => 'Trượt lên';
 
   @override
-  String get performanceTextAnimationSlideUpHint => 'Nhô lên từ hơi thấp hơn một chút.';
+  String get performanceTextAnimationSlideUpHint =>
+      'Nhô lên từ hơi thấp hơn một chút.';
 
   @override
   String get performanceTextAnimationUnblur => 'Hiện rõ dần';
 
   @override
-  String get performanceTextAnimationUnblurHint => 'Bắt đầu mờ rồi dần sắc nét.';
+  String get performanceTextAnimationUnblurHint =>
+      'Bắt đầu mờ rồi dần sắc nét.';
 
   @override
   String get performanceTextAnimationPop => 'Bật lên';
@@ -15075,61 +16122,71 @@ class L10nVi extends L10n {
   String get performanceTextAnimationTilt => 'Nghiêng';
 
   @override
-  String get performanceTextAnimationTiltHint => 'Xoay thẳng lại khi rơi vào vị trí.';
+  String get performanceTextAnimationTiltHint =>
+      'Xoay thẳng lại khi rơi vào vị trí.';
 
   @override
   String get performanceTextAnimationTrail => 'Đuôi co giãn';
 
   @override
-  String get performanceTextAnimationTrailHint => 'Kéo dài phía sau khi di chuyển.';
+  String get performanceTextAnimationTrailHint =>
+      'Kéo dài phía sau khi di chuyển.';
 
   @override
   String get performanceTextAnimationCursorSpeed => 'Tốc độ con trỏ';
 
   @override
-  String get performanceTextAnimationCursorSpeedHint => 'Càng cao thì bắt kịp càng nhanh.';
+  String get performanceTextAnimationCursorSpeedHint =>
+      'Càng cao thì bắt kịp càng nhanh.';
 
   @override
   String get performanceTextAnimationEveryField => 'Mọi ô nhập văn bản';
 
   @override
-  String get performanceTextAnimationEveryFieldHint => 'Cả ô tìm kiếm, hồ sơ và Cài đặt, không chỉ ô tin nhắn. Ô mật khẩu thì không bao giờ có hoạt ảnh.';
+  String get performanceTextAnimationEveryFieldHint =>
+      'Cả ô tìm kiếm, hồ sơ và Cài đặt, không chỉ ô tin nhắn. Ô mật khẩu thì không bao giờ có hoạt ảnh.';
 
   @override
   String get performanceMotionDetails => 'Chi tiết chuyển động';
 
   @override
-  String get performanceMotionDetailsHint => 'Chỉnh mờ dần theo cạnh, ánh sáng lướt và cách chữ hiện ra';
+  String get performanceMotionDetailsHint =>
+      'Chỉnh mờ dần theo cạnh, ánh sáng lướt và cách chữ hiện ra';
 
   @override
   String get performanceProgressiveBlur => 'Mờ dần ở cạnh';
 
   @override
-  String get performanceProgressiveBlurHint => 'Nội dung mờ nhẹ dần dưới thanh trên và thanh dưới';
+  String get performanceProgressiveBlurHint =>
+      'Nội dung mờ nhẹ dần dưới thanh trên và thanh dưới';
 
   @override
   String get performanceTextShimmer => 'Ánh sáng lướt khi suy nghĩ';
 
   @override
-  String get performanceTextShimmerHint => 'Vệt sáng nhẹ chạy qua dòng suy nghĩ và nhãn trạng thái đang chạy';
+  String get performanceTextShimmerHint =>
+      'Vệt sáng nhẹ chạy qua dòng suy nghĩ và nhãn trạng thái đang chạy';
 
   @override
   String get performanceTextScramble => 'Chữ hiện kiểu xáo trộn';
 
   @override
-  String get performanceTextScrambleHint => 'Ký tự chuyển kiểu giải mã khi trạng thái và tiêu đề đổi';
+  String get performanceTextScrambleHint =>
+      'Ký tự chuyển kiểu giải mã khi trạng thái và tiêu đề đổi';
 
   @override
   String get performanceDynamicToolbar => 'Chuyển động thanh công cụ';
 
   @override
-  String get performanceDynamicToolbarHint => 'Thanh công cụ bung ra và thu về bằng hiệu ứng lò xo';
+  String get performanceDynamicToolbarHint =>
+      'Thanh công cụ bung ra và thu về bằng hiệu ứng lò xo';
 
   @override
   String get performanceFollowMode => 'Theo chế độ hiệu năng';
 
   @override
-  String get performanceRemoteHint => 'Kết nối tới máy tính hoặc máy chủ để giảm việc phải làm trên điện thoại';
+  String get performanceRemoteHint =>
+      'Kết nối tới máy tính hoặc máy chủ để giảm việc phải làm trên điện thoại';
 
   @override
   String get performanceRefresh => 'Tần số làm mới';
@@ -15141,34 +16198,42 @@ class L10nVi extends L10n {
   String get performanceRefreshSystem => 'Hệ thống';
 
   @override
-  String get performanceRefreshHint => 'Tự động: nhanh nhất khi đang vẽ, trả lại khi đứng yên; Hệ thống: hệ thống tự quyết.';
+  String get performanceRefreshHint =>
+      'Tự động: nhanh nhất khi đang vẽ, trả lại khi đứng yên; Hệ thống: hệ thống tự quyết.';
 
   @override
-  String get performanceRefreshHintOhos => 'Tự động: nhanh nhất khi có chuyển động, trả lại khi đứng yên; Tối đa: luôn nhanh nhất, tốn pin và nóng hơn; Hệ thống: không yêu cầu gì thêm.';
+  String get performanceRefreshHintOhos =>
+      'Tự động: nhanh nhất khi có chuyển động, trả lại khi đứng yên; Tối đa: luôn nhanh nhất, tốn pin và nóng hơn; Hệ thống: không yêu cầu gì thêm.';
 
   @override
   String get performanceFrameCache => 'Bộ nhớ đệm khung hình';
 
   @override
-  String get performanceFrameCacheHint => 'Mượt hơn nhưng chạm có độ trễ nhẹ hơn';
+  String get performanceFrameCacheHint =>
+      'Mượt hơn nhưng chạm có độ trễ nhẹ hơn';
 
   @override
-  String get searchKwRefreshRate => 'tần số làm mới,tần số quét,làm mới cao,refresh rate,high refresh,120Hz,90Hz,mượt,smooth';
+  String get searchKwRefreshRate =>
+      'tần số làm mới,tần số quét,làm mới cao,refresh rate,high refresh,120Hz,90Hz,mượt,smooth';
 
   @override
   String get petActionSending => 'Đang gửi…';
 
   @override
-  String get petActionTargetChanged => 'Host đã đổi. Mở lại Quick ask; nội dung bạn nhập vẫn được giữ lại.';
+  String get petActionTargetChanged =>
+      'Host đã đổi. Mở lại Quick ask; nội dung bạn nhập vẫn được giữ lại.';
 
   @override
-  String get petActionSendFailed => 'Không gửi được. Nội dung bạn nhập vẫn được giữ lại; thử lại nhé.';
+  String get petActionSendFailed =>
+      'Không gửi được. Nội dung bạn nhập vẫn được giữ lại; thử lại nhé.';
 
   @override
-  String get petActionBusy => 'Cuộc trò chuyện này đang bận. Chọn Trò chuyện mới.';
+  String get petActionBusy =>
+      'Cuộc trò chuyện này đang bận. Chọn Trò chuyện mới.';
 
   @override
-  String get petActionVoiceMissing => 'Hãy tải mô hình giọng nói ngoại tuyến trong ứng dụng trước.';
+  String get petActionVoiceMissing =>
+      'Hãy tải mô hình giọng nói ngoại tuyến trong ứng dụng trước.';
 
   @override
   String get petActionVoiceTitle => 'Giọng nói cho Quick ask';
@@ -15207,7 +16272,8 @@ class L10nVi extends L10n {
   String get phoneDiagnosticsSaveHint => 'Lưu trong Downloads/DSH-Go';
 
   @override
-  String get phoneDiagnosticsNote => 'Bao gồm phiên bản, thông tin thiết bị, nhật ký và lần sự cố gần nhất. Không chứa khóa API hay token.';
+  String get phoneDiagnosticsNote =>
+      'Bao gồm phiên bản, thông tin thiết bị, nhật ký và lần sự cố gần nhất. Không chứa khóa API hay token.';
 
   @override
   String get phoneDiagnosticsExport => 'Xuất gói chẩn đoán';
@@ -15216,7 +16282,8 @@ class L10nVi extends L10n {
   String get phoneSafeMode => 'Chế độ an toàn';
 
   @override
-  String get phoneEngineStartingSafeEllipsis => 'Đang khởi động ở Chế độ an toàn…';
+  String get phoneEngineStartingSafeEllipsis =>
+      'Đang khởi động ở Chế độ an toàn…';
 
   @override
   String get phoneEngineStartingEllipsis => 'Đang khởi động…';
@@ -15228,7 +16295,8 @@ class L10nVi extends L10n {
   String get phoneEngineStoppingEllipsis => 'Đang dừng…';
 
   @override
-  String get phoneEngineStoppedNextSafe => 'Đã dừng · Lần sau khởi động ở Chế độ an toàn';
+  String get phoneEngineStoppedNextSafe =>
+      'Đã dừng · Lần sau khởi động ở Chế độ an toàn';
 
   @override
   String get phoneEngineInstallingRuntime => 'Đang cài đặt runtime…';
@@ -15237,7 +16305,8 @@ class L10nVi extends L10n {
   String get phoneEngineRuntimeNotInstalled => 'Chưa cài đặt runtime';
 
   @override
-  String get phoneEngineErrorSeeLogs => 'Lỗi engine. Xem nhật ký để biết chi tiết.';
+  String get phoneEngineErrorSeeLogs =>
+      'Lỗi engine. Xem nhật ký để biết chi tiết.';
 
   @override
   String get phoneEngineTitle => 'Engine cục bộ';
@@ -15273,7 +16342,8 @@ class L10nVi extends L10n {
   String get phoneEngineStopTitle => 'Dừng engine?';
 
   @override
-  String get phoneEngineStopBody => 'Các cuộc trò chuyện đang diễn ra sẽ bị ngắt. Bạn có thể khởi động lại bất cứ lúc nào.';
+  String get phoneEngineStopBody =>
+      'Các cuộc trò chuyện đang diễn ra sẽ bị ngắt. Bạn có thể khởi động lại bất cứ lúc nào.';
 
   @override
   String get phoneEngineInstallRuntime => 'Cài đặt runtime';
@@ -15300,31 +16370,38 @@ class L10nVi extends L10n {
   String get phoneHomeImport => 'Nhập dữ liệu DSH Go';
 
   @override
-  String get phoneHomeImportHint => 'Gộp trò chuyện, tệp workspace và bộ nhớ từ ứng dụng DSH Go gốc';
+  String get phoneHomeImportHint =>
+      'Gộp trò chuyện, tệp workspace và bộ nhớ từ ứng dụng DSH Go gốc';
 
   @override
-  String get phoneHomeImportIntro => 'Gộp dữ liệu từ ứng dụng DSH Go gốc trên điện thoại này: trò chuyện, tệp workspace, bộ nhớ dài hạn, plugin và cài đặt engine. Cài đặt ứng dụng và khóa API không nằm trong bản xuất — hãy tự thiết lập tại đây.';
+  String get phoneHomeImportIntro =>
+      'Gộp dữ liệu từ ứng dụng DSH Go gốc trên điện thoại này: trò chuyện, tệp workspace, bộ nhớ dài hạn, plugin và cài đặt engine. Cài đặt ứng dụng và khóa API không nằm trong bản xuất — hãy tự thiết lập tại đây.';
 
   @override
-  String get phoneHomeImportStep1 => 'Bước 1 · Trong ứng dụng DSH Go cũ, bảo agent của nó hoặc mở terminal và chạy một trong các lệnh sau:';
+  String get phoneHomeImportStep1 =>
+      'Bước 1 · Trong ứng dụng DSH Go cũ, bảo agent của nó hoặc mở terminal và chạy một trong các lệnh sau:';
 
   @override
-  String get phoneHomeImportFull => 'Tất cả (gồm cả tệp workspace; có thể rất lớn)';
+  String get phoneHomeImportFull =>
+      'Tất cả (gồm cả tệp workspace; có thể rất lớn)';
 
   @override
-  String get phoneHomeImportLight => 'Gọn (trò chuyện, bộ nhớ và cài đặt engine; không gồm tệp workspace)';
+  String get phoneHomeImportLight =>
+      'Gọn (trò chuyện, bộ nhớ và cài đặt engine; không gồm tệp workspace)';
 
   @override
   String get phoneHomeImportCopied => 'Đã sao chép lệnh';
 
   @override
-  String get phoneHomeImportStep2 => 'Bước 2 · Chọn tệp .tgz đã xuất tại đây. Engine sẽ dừng, dữ liệu được gộp vào, rồi engine khởi động lại; các tệp trong bản xuất sẽ thay thế tệp cùng đường dẫn.';
+  String get phoneHomeImportStep2 =>
+      'Bước 2 · Chọn tệp .tgz đã xuất tại đây. Engine sẽ dừng, dữ liệu được gộp vào, rồi engine khởi động lại; các tệp trong bản xuất sẽ thay thế tệp cùng đường dẫn.';
 
   @override
   String get phoneHomeImportPick => 'Chọn tệp xuất và nhập';
 
   @override
-  String get phoneHomeImportRunning => 'Đang gộp — có thể vài phút với bản xuất lớn…';
+  String get phoneHomeImportRunning =>
+      'Đang gộp — có thể vài phút với bản xuất lớn…';
 
   @override
   String get phoneHomeImportDone => 'Đã nhập. Engine đang chạy lại.';
@@ -15336,13 +16413,15 @@ class L10nVi extends L10n {
   String get phoneHomeImportFailed => 'Nhập thất bại';
 
   @override
-  String get phoneHomeImportNotTar => 'Chọn đúng tệp .tgz mà ứng dụng cũ đã xuất';
+  String get phoneHomeImportNotTar =>
+      'Chọn đúng tệp .tgz mà ứng dụng cũ đã xuất';
 
   @override
   String get phoneEngineResetTitle => 'Đặt lại runtime?';
 
   @override
-  String get phoneResetAlsoDeletes => 'Mọi thứ khác trong /root cũng bị xóa: tệp workspace, AGENTS.md và dữ liệu plugin (như ký ức).';
+  String get phoneResetAlsoDeletes =>
+      'Mọi thứ khác trong /root cũng bị xóa: tệp workspace, AGENTS.md và dữ liệu plugin (như ký ức).';
 
   @override
   String get phoneEngineKeepUiSkills => 'Giữ cài đặt giao diện và skill';
@@ -15387,7 +16466,8 @@ class L10nVi extends L10n {
   String get phoneEngineError => 'Đã có lỗi xảy ra';
 
   @override
-  String get phoneEngineRuntimeCorrupt => 'Runtime đi kèm bị hỏng. Cài lại DSH.';
+  String get phoneEngineRuntimeCorrupt =>
+      'Runtime đi kèm bị hỏng. Cài lại DSH.';
 
   @override
   String get phoneEngineExited => 'Engine đã thoát bất ngờ';
@@ -15396,10 +16476,12 @@ class L10nVi extends L10n {
   String get phoneEngineRuntimeMissing => 'Runtime chưa được cài đặt';
 
   @override
-  String get phoneEngineSafeUnsupported => 'Runtime này không hỗ trợ Chế độ an toàn. Cập nhật DSH.';
+  String get phoneEngineSafeUnsupported =>
+      'Runtime này không hỗ trợ Chế độ an toàn. Cập nhật DSH.';
 
   @override
-  String get phoneEngineRuntimeIncomplete => 'Runtime đi kèm chưa đầy đủ. Cài lại DSH.';
+  String get phoneEngineRuntimeIncomplete =>
+      'Runtime đi kèm chưa đầy đủ. Cài lại DSH.';
 
   @override
   String get phoneLogEmpty => 'Chưa có nhật ký';
@@ -15486,7 +16568,8 @@ class L10nVi extends L10n {
   String get phoneActionLogTitle => 'Nhật ký hành động';
 
   @override
-  String get phoneActionLogSubtitle => 'Ghi lại hành động, không bao giờ ghi nội dung màn hình';
+  String get phoneActionLogSubtitle =>
+      'Ghi lại hành động, không bao giờ ghi nội dung màn hình';
 
   @override
   String get phoneActionLogRefresh => 'Làm mới';
@@ -15495,7 +16578,8 @@ class L10nVi extends L10n {
   String get phoneActionLogEmpty => 'Chưa có hành động nào';
 
   @override
-  String get phoneActionLogEmptyHint => 'Mọi bước DSH thực hiện trên điện thoại của bạn đều hiện ở đây';
+  String get phoneActionLogEmptyHint =>
+      'Mọi bước DSH thực hiện trên điện thoại của bạn đều hiện ở đây';
 
   @override
   String get phoneAppRuleDeny => 'Cấm can thiệp';
@@ -15507,19 +16591,23 @@ class L10nVi extends L10n {
   String get phoneAppRuleNormal => 'Như bình thường';
 
   @override
-  String get phoneAppRuleDenyHint => 'Không đọc, không chạm. Mặc định cho ứng dụng ngân hàng và thanh toán.';
+  String get phoneAppRuleDenyHint =>
+      'Không đọc, không chạm. Mặc định cho ứng dụng ngân hàng và thanh toán.';
 
   @override
-  String get phoneAppRuleConfirmHint => 'Được đọc. Hỏi trước khi chạm hoặc nhập.';
+  String get phoneAppRuleConfirmHint =>
+      'Được đọc. Hỏi trước khi chạm hoặc nhập.';
 
   @override
-  String get phoneAppRuleNormalHint => 'Chỉ hỏi trước các hành động nhạy cảm, như gửi';
+  String get phoneAppRuleNormalHint =>
+      'Chỉ hỏi trước các hành động nhạy cảm, như gửi';
 
   @override
   String get phoneAppRulesTitle => 'Quy tắc ứng dụng';
 
   @override
-  String get phoneAppRulesSubtitle => 'Ứng dụng không nằm trong danh sách vẫn hoạt động như bình thường. Hành động nhạy cảm vẫn cần phê duyệt.';
+  String get phoneAppRulesSubtitle =>
+      'Ứng dụng không nằm trong danh sách vẫn hoạt động như bình thường. Hành động nhạy cảm vẫn cần phê duyệt.';
 
   @override
   String get phoneAppRulesUnavailable => 'Không đọc được quy tắc ứng dụng';
@@ -15537,7 +16625,8 @@ class L10nVi extends L10n {
   String get phoneAppRulesAddHint => 'Thêm theo tên package';
 
   @override
-  String get phoneSensitiveActionsNote => 'Mật khẩu, mã xác thực, thanh toán và cài đặt hệ thống do bạn tự xử lý';
+  String get phoneSensitiveActionsNote =>
+      'Mật khẩu, mã xác thực, thanh toán và cài đặt hệ thống do bạn tự xử lý';
 
   @override
   String get phoneAppRulesSaveFailed => 'Không thể lưu. Thử lại sau.';
@@ -15549,7 +16638,8 @@ class L10nVi extends L10n {
   String get phoneAppRulesPackage => 'Tên package';
 
   @override
-  String get phoneAppRulesPackageHint => 'Tìm trong Cài đặt → Ứng dụng → Thông tin ứng dụng';
+  String get phoneAppRulesPackageHint =>
+      'Tìm trong Cài đặt → Ứng dụng → Thông tin ứng dụng';
 
   @override
   String get phoneAlwaysAllowTitle => 'Luôn cho phép';
@@ -15563,10 +16653,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get phoneAlwaysAllowSwitchHint => 'Gửi nội dung tới các ứng dụng bạn chọn mà không hỏi lại';
+  String get phoneAlwaysAllowSwitchHint =>
+      'Gửi nội dung tới các ứng dụng bạn chọn mà không hỏi lại';
 
   @override
-  String get phoneAlwaysAllowWarning => 'Khi bật, DSH gửi nội dung tới các ứng dụng này mà không hỏi, và nội dung đã gửi không thể thu hồi.';
+  String get phoneAlwaysAllowWarning =>
+      'Khi bật, DSH gửi nội dung tới các ứng dụng này mà không hỏi, và nội dung đã gửi không thể thu hồi.';
 
   @override
   String get phoneAlwaysAllowConfirm => 'Bật';
@@ -15602,7 +16694,8 @@ class L10nVi extends L10n {
   String get phoneDndEnabled => 'Chế độ không gián đoạn đang bật';
 
   @override
-  String get phoneDndShizukuPermissionFailed => 'Chưa được cấp quyền. Cho phép DSH Go Enhanced trong “Quản lý ứng dụng” của Shizuku.';
+  String get phoneDndShizukuPermissionFailed =>
+      'Chưa được cấp quyền. Cho phép DSH Go Enhanced trong “Quản lý ứng dụng” của Shizuku.';
 
   @override
   String get phoneDndPairedConnect => 'Đã ghép đôi. Chạm “Kết nối”.';
@@ -15611,10 +16704,12 @@ class L10nVi extends L10n {
   String get phoneDndTitle => 'Chế độ không gián đoạn';
 
   @override
-  String get phoneDndSubtitle => 'Hoạt động trên màn hình ẩn trong khi bạn dùng điện thoại';
+  String get phoneDndSubtitle =>
+      'Hoạt động trên màn hình ẩn trong khi bạn dùng điện thoại';
 
   @override
-  String get phoneDndUnsupported => 'Điện thoại cần Android 14 trở lên để dùng tính năng này.';
+  String get phoneDndUnsupported =>
+      'Điện thoại cần Android 14 trở lên để dùng tính năng này.';
 
   @override
   String get phoneDndRequirements => 'Yêu cầu';
@@ -15623,10 +16718,12 @@ class L10nVi extends L10n {
   String get phoneDndKeepUnlocked => 'Giữ màn hình sáng và mở khóa.';
 
   @override
-  String get phoneDndReactivate => 'Kích hoạt lại sau khi khởi động lại điện thoại.';
+  String get phoneDndReactivate =>
+      'Kích hoạt lại sau khi khởi động lại điện thoại.';
 
   @override
-  String get phoneDndKeepDebugging => 'Với Shizuku hoặc Direct ADB, giữ kết nối Wi-Fi và bật Gỡ lỗi không dây.';
+  String get phoneDndKeepDebugging =>
+      'Với Shizuku hoặc Direct ADB, giữ kết nối Wi-Fi và bật Gỡ lỗi không dây.';
 
   @override
   String get phoneReady => 'Sẵn sàng';
@@ -15683,52 +16780,64 @@ class L10nVi extends L10n {
   String get phoneDndStateNotPaired => 'Chưa ghép đôi';
 
   @override
-  String get phoneDndShizukuViaSui => 'Trên điện thoại này, giao diện Shizuku đến từ Sui. Hãy dùng Sui thay thế.';
+  String get phoneDndShizukuViaSui =>
+      'Trên điện thoại này, giao diện Shizuku đến từ Sui. Hãy dùng Sui thay thế.';
 
   @override
-  String get phoneDndSuiMissing => 'Không tìm thấy Sui. Cài module Sui trong Magisk hoặc KernelSU, khởi động lại điện thoại rồi quay lại.';
+  String get phoneDndSuiMissing =>
+      'Không tìm thấy Sui. Cài module Sui trong Magisk hoặc KernelSU, khởi động lại điện thoại rồi quay lại.';
 
   @override
   String get phoneDndSuiRunning => 'Đã có giao diện Sui';
 
   @override
-  String get phoneDndSuiStopped => 'Giao diện Sui không khả dụng. Kiểm tra module Sui đã bật chưa, khởi động lại điện thoại rồi thử lại.';
+  String get phoneDndSuiStopped =>
+      'Giao diện Sui không khả dụng. Kiểm tra module Sui đã bật chưa, khởi động lại điện thoại rồi thử lại.';
 
   @override
-  String get phoneDndSuiAllSet => 'Sui đang chạy và đã được cấp quyền. Tiếp theo, kết nối màn hình nền.';
+  String get phoneDndSuiAllSet =>
+      'Sui đang chạy và đã được cấp quyền. Tiếp theo, kết nối màn hình nền.';
 
   @override
-  String get phoneDndSuiPermissionFailed => 'Không thể xin quyền từ Sui. Kiểm tra module Sui đã được bật rồi thử lại.';
+  String get phoneDndSuiPermissionFailed =>
+      'Không thể xin quyền từ Sui. Kiểm tra module Sui đã được bật rồi thử lại.';
 
   @override
-  String get phoneDndRootWaiting => 'Đang chờ root. Hãy trả lời lời nhắc của trình quản lý root.';
+  String get phoneDndRootWaiting =>
+      'Đang chờ root. Hãy trả lời lời nhắc của trình quản lý root.';
 
   @override
-  String get phoneDndRootConnected => 'Đã kết nối root. Nếu mất kết nối, chọn lại tại đây; hoặc bật “Giữ kênh root” trong Cài đặt thêm để tự xin lại.';
+  String get phoneDndRootConnected =>
+      'Đã kết nối root. Nếu mất kết nối, chọn lại tại đây; hoặc bật “Giữ kênh root” trong Cài đặt thêm để tự xin lại.';
 
   @override
-  String get phoneDndRootConnectedKept => 'Đã kết nối root. Nếu mất kết nối, DSH Go Enhanced sẽ tự xin lại.';
+  String get phoneDndRootConnectedKept =>
+      'Đã kết nối root. Nếu mất kết nối, DSH Go Enhanced sẽ tự xin lại.';
 
   @override
   String get phoneDndRootRetry => 'Xin root lại';
 
   @override
-  String get phoneDndInstallShizuku => 'Cài Shizuku trước (miễn phí và mã nguồn mở).';
+  String get phoneDndInstallShizuku =>
+      'Cài Shizuku trước (miễn phí và mã nguồn mở).';
 
   @override
   String get phoneDndOpenShizukuSite => 'Mở trang web Shizuku';
 
   @override
-  String get phoneDndStartShizuku => 'Mở Shizuku khi đang bật Wi-Fi và làm theo “Khởi động qua Gỡ lỗi không dây”. Quay lại trang này sẽ tự làm mới.';
+  String get phoneDndStartShizuku =>
+      'Mở Shizuku khi đang bật Wi-Fi và làm theo “Khởi động qua Gỡ lỗi không dây”. Quay lại trang này sẽ tự làm mới.';
 
   @override
-  String get phoneDndGrantShizukuHint => 'Shizuku đang chạy. Tiếp theo, cho phép DSH Go Enhanced sử dụng.';
+  String get phoneDndGrantShizukuHint =>
+      'Shizuku đang chạy. Tiếp theo, cho phép DSH Go Enhanced sử dụng.';
 
   @override
   String get phoneDndGrantShizuku => 'Cho phép DSH Go Enhanced';
 
   @override
-  String get phoneDndShizukuAllSet => 'Shizuku đang chạy và đã được cấp quyền. Tiếp theo, kết nối màn hình nền.';
+  String get phoneDndShizukuAllSet =>
+      'Shizuku đang chạy và đã được cấp quyền. Tiếp theo, kết nối màn hình nền.';
 
   @override
   String get phoneDndShizukuInstalled => 'Đã cài Shizuku';
@@ -15740,7 +16849,8 @@ class L10nVi extends L10n {
   String get phoneDndShizukuGranted => 'Đã cho phép DSH Go Enhanced';
 
   @override
-  String get phoneDndShizukuCompatibility => 'Phiên bản Android này có vấn đề tương thích với bản Shizuku chính thức.';
+  String get phoneDndShizukuCompatibility =>
+      'Phiên bản Android này có vấn đề tương thích với bản Shizuku chính thức.';
 
   @override
   String get phoneDndWirelessDebuggingOn => 'Đã bật gỡ lỗi không dây';
@@ -15752,25 +16862,31 @@ class L10nVi extends L10n {
   String get phoneDndConnected => 'Đã kết nối';
 
   @override
-  String get phoneDndDeveloperOptionsStep => 'Bật Tùy chọn nhà phát triển: chạm “Số bản dựng” 7 lần trong “Giới thiệu điện thoại”.\n\nTrên Xiaomi, chạm “Phiên bản OS” trong “Thiết bị của tôi → Thông tin chi tiết”; trên vivo, chạm “Phiên bản phần mềm”.';
+  String get phoneDndDeveloperOptionsStep =>
+      'Bật Tùy chọn nhà phát triển: chạm “Số bản dựng” 7 lần trong “Giới thiệu điện thoại”.\n\nTrên Xiaomi, chạm “Phiên bản OS” trong “Thiết bị của tôi → Thông tin chi tiết”; trên vivo, chạm “Phiên bản phần mềm”.';
 
   @override
-  String get phoneDndWirelessDebuggingStep => 'Khi đang kết nối Wi-Fi, bật “Gỡ lỗi không dây” trong Tùy chọn nhà phát triển (thường nằm trong “Hệ thống” hoặc “Cài đặt bổ sung”).';
+  String get phoneDndWirelessDebuggingStep =>
+      'Khi đang kết nối Wi-Fi, bật “Gỡ lỗi không dây” trong Tùy chọn nhà phát triển (thường nằm trong “Hệ thống” hoặc “Cài đặt bổ sung”).';
 
   @override
-  String get phoneDndStartPairingStep => 'Quay lại đây và chạm “Bắt đầu ghép đôi”. DSH sẽ gửi một thông báo.';
+  String get phoneDndStartPairingStep =>
+      'Quay lại đây và chạm “Bắt đầu ghép đôi”. DSH sẽ gửi một thông báo.';
 
   @override
-  String get phoneDndGetPairingCodeStep => 'Trong “Gỡ lỗi không dây”, chạm “Ghép thiết bị bằng mã ghép đôi” để lấy mã 6 chữ số.';
+  String get phoneDndGetPairingCodeStep =>
+      'Trong “Gỡ lỗi không dây”, chạm “Ghép thiết bị bằng mã ghép đôi” để lấy mã 6 chữ số.';
 
   @override
-  String get phoneDndEnterPairingCodeStep => 'Nhập mã vào thông báo của DSH, rồi chạm “Kết nối” sau khi ghép đôi.';
+  String get phoneDndEnterPairingCodeStep =>
+      'Nhập mã vào thông báo của DSH, rồi chạm “Kết nối” sau khi ghép đôi.';
 
   @override
   String get phoneDndStartPairing => 'Bắt đầu ghép đôi';
 
   @override
-  String get phoneDndPairingNotificationSent => 'Đã gửi thông báo. Lấy mã trong “Gỡ lỗi không dây”.';
+  String get phoneDndPairingNotificationSent =>
+      'Đã gửi thông báo. Lấy mã trong “Gỡ lỗi không dây”.';
 
   @override
   String get phoneDndManualEntry => 'Nhập thủ công';
@@ -15779,10 +16895,12 @@ class L10nVi extends L10n {
   String get phoneDndConnect => 'Kết nối';
 
   @override
-  String get phoneDndManualEntryHint => 'Không có ô nhập trong thông báo? Dùng “Nhập thủ công”.';
+  String get phoneDndManualEntryHint =>
+      'Không có ô nhập trong thông báo? Dùng “Nhập thủ công”.';
 
   @override
-  String get phoneDndXiaomiUsbHint => 'Bật “Gỡ lỗi USB (Cài đặt bảo mật)” cần thẻ SIM và tài khoản Xiaomi.';
+  String get phoneDndXiaomiUsbHint =>
+      'Bật “Gỡ lỗi USB (Cài đặt bảo mật)” cần thẻ SIM và tài khoản Xiaomi.';
 
   @override
   String get phoneDndEnterCodeTitle => 'Nhập mã ghép đôi';
@@ -15794,7 +16912,8 @@ class L10nVi extends L10n {
   String get phoneDndPortLabel => 'Cổng (không bắt buộc)';
 
   @override
-  String get phoneDndPortHint => 'Con số sau dấu hai chấm trong “Địa chỉ IP & cổng” bên dưới mã ghép đôi';
+  String get phoneDndPortHint =>
+      'Con số sau dấu hai chấm trong “Địa chỉ IP & cổng” bên dưới mã ghép đôi';
 
   @override
   String get phoneDndPair => 'Ghép đôi';
@@ -15809,7 +16928,8 @@ class L10nVi extends L10n {
   String get phoneConfirmAlways => 'Luôn bỏ qua';
 
   @override
-  String get phoneConfirmAskHint => 'Hỏi trước khi vào ứng dụng mới, gửi, xóa hoặc thanh toán';
+  String get phoneConfirmAskHint =>
+      'Hỏi trước khi vào ứng dụng mới, gửi, xóa hoặc thanh toán';
 
   @override
   String get phoneConfirmTaskHint => 'Hỏi một lần trong lượt này';
@@ -15824,7 +16944,8 @@ class L10nVi extends L10n {
   String get phoneConfirmAlwaysTitle => 'Luôn bỏ qua xác nhận?';
 
   @override
-  String get phoneConfirmAlwaysBody => 'Mở ứng dụng, chạm, gửi và xóa sẽ diễn ra mà không hỏi bạn.';
+  String get phoneConfirmAlwaysBody =>
+      'Mở ứng dụng, chạm, gửi và xóa sẽ diễn ra mà không hỏi bạn.';
 
   @override
   String get phoneConfirmSaveFailed => 'Không thể thay đổi. Thử lại sau.';
@@ -15842,25 +16963,30 @@ class L10nVi extends L10n {
   String get phoneDisabled => 'Tắt';
 
   @override
-  String get phoneOpenAccessibilityFailed => 'Không mở được Cài đặt. Tìm DSH trong Cài đặt → Trợ năng.';
+  String get phoneOpenAccessibilityFailed =>
+      'Không mở được Cài đặt. Tìm DSH trong Cài đặt → Trợ năng.';
 
   @override
-  String get phoneOpenAppInfoFailed => 'Không mở được thông tin ứng dụng. Tìm DSH Go Enhanced trong Cài đặt → Ứng dụng.';
+  String get phoneOpenAppInfoFailed =>
+      'Không mở được thông tin ứng dụng. Tìm DSH Go Enhanced trong Cài đặt → Ứng dụng.';
 
   @override
-  String get phoneStopFailed => 'Không thể dừng. Chạm “Dừng” trên thanh nổi hoặc thông báo.';
+  String get phoneStopFailed =>
+      'Không thể dừng. Chạm “Dừng” trên thanh nổi hoặc thông báo.';
 
   @override
   String get phoneControlTitle => 'Điều khiển điện thoại';
 
   @override
-  String get phoneControlSubtitle => 'Đọc màn hình và chạm thay bạn. Dừng bất cứ lúc nào.';
+  String get phoneControlSubtitle =>
+      'Đọc màn hình và chạm thay bạn. Dừng bất cứ lúc nào.';
 
   @override
   String get phoneControlWorking => 'Đang điều khiển điện thoại của bạn';
 
   @override
-  String get phoneControlTaskNoConfirmHint => 'Đã bỏ qua xác nhận cho tác vụ này · Tạm dừng hoặc dừng từ thanh nổi';
+  String get phoneControlTaskNoConfirmHint =>
+      'Đã bỏ qua xác nhận cho tác vụ này · Tạm dừng hoặc dừng từ thanh nổi';
 
   @override
   String get phoneControlFloatingBarHint => 'Tạm dừng hoặc dừng từ thanh nổi';
@@ -15881,7 +17007,8 @@ class L10nVi extends L10n {
   String get phoneDndConnectHelp => 'Không kết nối được?';
 
   @override
-  String get phoneDndPairNext => 'Bật “Gỡ lỗi không dây” trong Tùy chọn nhà phát triển, chạm “Bắt đầu ghép đôi”, rồi nhập mã vào thông báo.';
+  String get phoneDndPairNext =>
+      'Bật “Gỡ lỗi không dây” trong Tùy chọn nhà phát triển, chạm “Bắt đầu ghép đôi”, rồi nhập mã vào thông báo.';
 
   @override
   String get phoneControlKeepAliveHint => 'Ngăn Android tắt quyền Trợ năng';
@@ -15896,13 +17023,16 @@ class L10nVi extends L10n {
   String get phoneControlNotEnabled => 'Tắt';
 
   @override
-  String get phoneControlSafeModeNotLoaded => 'Không được tải trong Chế độ an toàn';
+  String get phoneControlSafeModeNotLoaded =>
+      'Không được tải trong Chế độ an toàn';
 
   @override
-  String get phoneControlLocalOnly => 'Chỉ dùng được với engine của điện thoại này';
+  String get phoneControlLocalOnly =>
+      'Chỉ dùng được với engine của điện thoại này';
 
   @override
-  String get phoneControlAfterEngineStarts => 'Có hiệu lực khi engine khởi động';
+  String get phoneControlAfterEngineStarts =>
+      'Có hiệu lực khi engine khởi động';
 
   @override
   String get phoneControlNeedsAccessibility => 'Còn một bước: bật Trợ năng';
@@ -15920,7 +17050,8 @@ class L10nVi extends L10n {
   String get phoneControlAccessibilityReady => 'Sẵn sàng đọc màn hình và chạm';
 
   @override
-  String get phoneControlAccessibilityReconnect => 'Dịch vụ bị ngắt kết nối. Hãy tắt rồi bật lại.';
+  String get phoneControlAccessibilityReconnect =>
+      'Dịch vụ bị ngắt kết nối. Hãy tắt rồi bật lại.';
 
   @override
   String get phoneControlAccessibilityHint => 'Cần để đọc màn hình và chạm';
@@ -15935,16 +17066,19 @@ class L10nVi extends L10n {
   String get phoneControlAccessibilityBlocked => 'Công tắc Trợ năng bị mờ?';
 
   @override
-  String get phoneControlRestrictedAfterAttempt => 'Có vẻ chưa bật được. Ứng dụng cài ngoài cần “Cho phép cài đặt bị hạn chế” trước.';
+  String get phoneControlRestrictedAfterAttempt =>
+      'Có vẻ chưa bật được. Ứng dụng cài ngoài cần “Cho phép cài đặt bị hạn chế” trước.';
 
   @override
-  String get phoneControlRestrictedHint => 'Ứng dụng cài ngoài cần “Cho phép cài đặt bị hạn chế” trước';
+  String get phoneControlRestrictedHint =>
+      'Ứng dụng cài ngoài cần “Cho phép cài đặt bị hạn chế” trước';
 
   @override
   String get phoneControlNotifications => 'Thông báo';
 
   @override
-  String get phoneControlNotificationsPairingHint => 'Dùng để phê duyệt, dừng và mã ghép đôi';
+  String get phoneControlNotificationsPairingHint =>
+      'Dùng để phê duyệt, dừng và mã ghép đôi';
 
   @override
   String get phoneControlNotificationsHint => 'Cần để phê duyệt và nút “Dừng”';
@@ -15959,10 +17093,12 @@ class L10nVi extends L10n {
   String get phoneControlReadScreen => 'Đọc màn hình hiện tại';
 
   @override
-  String get phoneControlReadScreenHint => 'Xem DSH đọc được gì, mà không gửi tới mô hình';
+  String get phoneControlReadScreenHint =>
+      'Xem DSH đọc được gì, mà không gửi tới mô hình';
 
   @override
-  String get phoneControlEnableAccessibilityFirst => 'Hãy bật dịch vụ Trợ năng trước';
+  String get phoneControlEnableAccessibilityFirst =>
+      'Hãy bật dịch vụ Trợ năng trước';
 
   @override
   String get phoneControlLoading => 'Đang tải';
@@ -15974,19 +17110,23 @@ class L10nVi extends L10n {
   String get phoneControlRecentActions => 'Hành động gần đây';
 
   @override
-  String get phoneControlRecentActionsHint => 'Mọi bước đều được ghi lại, không kèm nội dung màn hình';
+  String get phoneControlRecentActionsHint =>
+      'Mọi bước đều được ghi lại, không kèm nội dung màn hình';
 
   @override
   String get phoneControlAllActions => 'Tất cả hành động';
 
   @override
-  String get phoneControlModuleNotReady => 'Điều khiển điện thoại chưa sẵn sàng trong phiên bản này';
+  String get phoneControlModuleNotReady =>
+      'Điều khiển điện thoại chưa sẵn sàng trong phiên bản này';
 
   @override
-  String get phoneControlSafeModeUnavailable => 'Không dùng được trong Chế độ an toàn';
+  String get phoneControlSafeModeUnavailable =>
+      'Không dùng được trong Chế độ an toàn';
 
   @override
-  String get phoneControlSafeModeHint => 'Chế độ an toàn bỏ qua plugin. Hãy chuyển sang chế độ thường để dùng.';
+  String get phoneControlSafeModeHint =>
+      'Chế độ an toàn bỏ qua plugin. Hãy chuyển sang chế độ thường để dùng.';
 
   @override
   String get phoneControlRemoteHost => 'Đã kết nối tới máy chủ từ xa';
@@ -16010,46 +17150,54 @@ class L10nVi extends L10n {
   String get phoneControlTapType => 'Chạm và nhập thay bạn';
 
   @override
-  String get phoneControlSensitiveHint => 'Hỏi trước khi gửi hoặc mua. Không bao giờ thanh toán.';
+  String get phoneControlSensitiveHint =>
+      'Hỏi trước khi gửi hoặc mua. Không bao giờ thanh toán.';
 
   @override
   String get phoneDisclosureWhatTitle => 'Nó đọc gì';
 
   @override
-  String get phoneDisclosureWhatBody => 'Văn bản trên màn hình, kèm ảnh chụp khi dùng mô hình thị giác.';
+  String get phoneDisclosureWhatBody =>
+      'Văn bản trên màn hình, kèm ảnh chụp khi dùng mô hình thị giác.';
 
   @override
   String get phoneDisclosureWhenTitle => 'Khi nào nó đọc';
 
   @override
-  String get phoneDisclosureWhenBody => 'Chỉ khi bạn chạy tác vụ hoặc chạm “Đọc màn hình hiện tại”, không bao giờ chạy nền.';
+  String get phoneDisclosureWhenBody =>
+      'Chỉ khi bạn chạy tác vụ hoặc chạm “Đọc màn hình hiện tại”, không bao giờ chạy nền.';
 
   @override
   String get phoneDisclosureWhoTitle => 'Ai nhận nội dung đó';
 
   @override
-  String get phoneDisclosureWhoBody => 'Gửi tới mô hình DeepSeek đám mây bạn chọn; số thẻ ngân hàng và số CMND/CCCD được che trước.';
+  String get phoneDisclosureWhoBody =>
+      'Gửi tới mô hình DeepSeek đám mây bạn chọn; số thẻ ngân hàng và số CMND/CCCD được che trước.';
 
   @override
   String get phoneDisclosureNeverTitle => 'Điều nó không làm theo mặc định';
 
   @override
-  String get phoneDisclosureNeverBody => 'Không nhập mật khẩu/mã xác thực hay đổi cài đặt hệ thống (sẽ trả lại cho bạn), và không đụng ứng dụng ngân hàng, thanh toán.';
+  String get phoneDisclosureNeverBody =>
+      'Không nhập mật khẩu/mã xác thực hay đổi cài đặt hệ thống (sẽ trả lại cho bạn), và không đụng ứng dụng ngân hàng, thanh toán.';
 
   @override
   String get phoneDisclosureStopTitle => 'Dừng bất cứ lúc nào';
 
   @override
-  String get phoneDisclosureStopBody => 'Dùng thanh nổi bất cứ lúc nào để tạm dừng, dừng hoặc xen vào. Giữ điện thoại mở khóa và sáng màn hình.';
+  String get phoneDisclosureStopBody =>
+      'Dùng thanh nổi bất cứ lúc nào để tạm dừng, dừng hoặc xen vào. Giữ điện thoại mở khóa và sáng màn hình.';
 
   @override
   String get phoneDisclosureTitle => 'Trước khi bật Điều khiển điện thoại';
 
   @override
-  String get phoneDisclosureIntro => 'DSH đọc màn hình và chạm thay bạn để hoàn thành công việc. Có vài điều cần biết trước:';
+  String get phoneDisclosureIntro =>
+      'DSH đọc màn hình và chạm thay bạn để hoàn thành công việc. Có vài điều cần biết trước:';
 
   @override
-  String get phoneDisclosureRestartNote => 'Engine sẽ khởi động lại, làm gián đoạn mọi phản hồi đang diễn ra';
+  String get phoneDisclosureRestartNote =>
+      'Engine sẽ khởi động lại, làm gián đoạn mọi phản hồi đang diễn ra';
 
   @override
   String get phoneDisclosureNotNow => 'Để sau';
@@ -16082,40 +17230,52 @@ class L10nVi extends L10n {
   String get phoneRestrictedOpenOverlay => 'Bật cửa sổ nổi';
 
   @override
-  String get phoneRestrictedTryAccessibility => 'Trước tiên chạm DSH trong “Trợ năng”, rồi chạm “OK” ở cảnh báo “Cài đặt bị hạn chế” để tùy chọn bên dưới hiện ra.';
+  String get phoneRestrictedTryAccessibility =>
+      'Trước tiên chạm DSH trong “Trợ năng”, rồi chạm “OK” ở cảnh báo “Cài đặt bị hạn chế” để tùy chọn bên dưới hiện ra.';
 
   @override
-  String get phoneRestrictedOpenInfoStep => 'Quay lại đây và chạm “Mở thông tin ứng dụng”.';
+  String get phoneRestrictedOpenInfoStep =>
+      'Quay lại đây và chạm “Mở thông tin ứng dụng”.';
 
   @override
-  String get phoneRestrictedBackAccessibility => 'Quay lại “Trợ năng” và bật DSH.';
+  String get phoneRestrictedBackAccessibility =>
+      'Quay lại “Trợ năng” và bật DSH.';
 
   @override
-  String get phoneRestrictedMenuStep => 'Chạm ba dấu chấm ở góc trên bên phải, chọn “Cho phép cài đặt bị hạn chế” và xác minh mật khẩu màn hình khóa.';
+  String get phoneRestrictedMenuStep =>
+      'Chạm ba dấu chấm ở góc trên bên phải, chọn “Cho phép cài đặt bị hạn chế” và xác minh mật khẩu màn hình khóa.';
 
   @override
-  String get phoneRestrictedTryOverlay => 'Trước tiên chạm DSH Go Enhanced trong cài đặt cửa sổ nổi, rồi chạm “OK” ở cảnh báo “Cài đặt bị hạn chế” để tùy chọn bên dưới hiện ra.';
+  String get phoneRestrictedTryOverlay =>
+      'Trước tiên chạm DSH Go Enhanced trong cài đặt cửa sổ nổi, rồi chạm “OK” ở cảnh báo “Cài đặt bị hạn chế” để tùy chọn bên dưới hiện ra.';
 
   @override
-  String get phoneRestrictedBackOverlay => 'Quay lại cài đặt cửa sổ nổi và bật DSH Go Enhanced.';
+  String get phoneRestrictedBackOverlay =>
+      'Quay lại cài đặt cửa sổ nổi và bật DSH Go Enhanced.';
 
   @override
-  String get phoneRestrictedHuaweiOverlay => 'HarmonyOS 4 và cũ hơn thường bỏ qua bước này, chỉ cần bật DSH Go Enhanced trong cài đặt cửa sổ nổi.';
+  String get phoneRestrictedHuaweiOverlay =>
+      'HarmonyOS 4 và cũ hơn thường bỏ qua bước này, chỉ cần bật DSH Go Enhanced trong cài đặt cửa sổ nổi.';
 
   @override
-  String get phoneRestrictedHuaweiAccessibility => 'HarmonyOS 4 và cũ hơn thường bỏ qua bước này, chỉ cần bật DSH trong “Trợ năng”.';
+  String get phoneRestrictedHuaweiAccessibility =>
+      'HarmonyOS 4 và cũ hơn thường bỏ qua bước này, chỉ cần bật DSH trong “Trợ năng”.';
 
   @override
-  String get phoneRestrictedVivoNote => 'Vị trí tùy phiên bản OriginOS; nếu không có ba dấu chấm, cuộn xuống cuối Thông tin ứng dụng.';
+  String get phoneRestrictedVivoNote =>
+      'Vị trí tùy phiên bản OriginOS; nếu không có ba dấu chấm, cuộn xuống cuối Thông tin ứng dụng.';
 
   @override
-  String get phoneRestrictedAdvancedStep => 'Trong “Cài đặt nâng cao”, tìm “Cho phép cài đặt bị hạn chế” và bật lên.';
+  String get phoneRestrictedAdvancedStep =>
+      'Trong “Cài đặt nâng cao”, tìm “Cho phép cài đặt bị hạn chế” và bật lên.';
 
   @override
-  String get phoneRestrictedOppoNote => 'Nếu ColorOS ẩn tùy chọn này, dùng ứng dụng Tệp có sẵn để cài đè APK của DSH lên bản hiện tại (không cần gỡ, dữ liệu vẫn còn), rồi bật Trợ năng.';
+  String get phoneRestrictedOppoNote =>
+      'Nếu ColorOS ẩn tùy chọn này, dùng ứng dụng Tệp có sẵn để cài đè APK của DSH lên bản hiện tại (không cần gỡ, dữ liệu vẫn còn), rồi bật Trợ năng.';
 
   @override
-  String get phoneRestrictedHuaweiNote => 'Nếu hiện “Cài đặt bị hạn chế” trong Trợ năng, làm theo các bước “ROM gốc / Khác”.';
+  String get phoneRestrictedHuaweiNote =>
+      'Nếu hiện “Cài đặt bị hạn chế” trong Trợ năng, làm theo các bước “ROM gốc / Khác”.';
 
   @override
   String get phoneRestrictedTitle => 'Cho phép cài đặt bị hạn chế';
@@ -16130,13 +17290,16 @@ class L10nVi extends L10n {
   String get phoneRestrictedOpenInfo => 'Mở thông tin ứng dụng';
 
   @override
-  String get phoneRestrictedOpenOverlayFailed => 'Không mở được cài đặt cửa sổ nổi. Tìm “Cửa sổ nổi” trong Cài đặt.';
+  String get phoneRestrictedOpenOverlayFailed =>
+      'Không mở được cài đặt cửa sổ nổi. Tìm “Cửa sổ nổi” trong Cài đặt.';
 
   @override
-  String get phoneRestrictedOpenAccessibilityFailed => 'Không mở được cài đặt Trợ năng. Tìm “Trợ năng” trong Cài đặt.';
+  String get phoneRestrictedOpenAccessibilityFailed =>
+      'Không mở được cài đặt Trợ năng. Tìm “Trợ năng” trong Cài đặt.';
 
   @override
-  String get phoneRestrictedFootnote => 'Tên gọi tùy máy; tìm “Restricted” trong Cài đặt, hoặc khởi động lại điện thoại nếu vẫn không bật được.';
+  String get phoneRestrictedFootnote =>
+      'Tên gọi tùy máy; tìm “Restricted” trong Cài đặt, hoặc khởi động lại điện thoại nếu vẫn không bật được.';
 
   @override
   String get phoneRestrictedAppInfo => 'Thông tin ứng dụng';
@@ -16157,10 +17320,12 @@ class L10nVi extends L10n {
   String get phoneRestrictedBattery => 'Pin';
 
   @override
-  String get phoneRestrictedDiagramAdvanced => 'Minh họa: Trong Thông tin ứng dụng, chạm “Cài đặt nâng cao”, rồi bật “Cho phép cài đặt bị hạn chế”.';
+  String get phoneRestrictedDiagramAdvanced =>
+      'Minh họa: Trong Thông tin ứng dụng, chạm “Cài đặt nâng cao”, rồi bật “Cho phép cài đặt bị hạn chế”.';
 
   @override
-  String get phoneRestrictedDiagramMenu => 'Minh họa: Trong Thông tin ứng dụng, chạm ba dấu chấm ở góc trên bên phải, rồi chọn “Cho phép cài đặt bị hạn chế”.';
+  String get phoneRestrictedDiagramMenu =>
+      'Minh họa: Trong Thông tin ứng dụng, chạm ba dấu chấm ở góc trên bên phải, rồi chọn “Cho phép cài đặt bị hạn chế”.';
 
   @override
   String get phoneRestrictedCaptionAdvanced => '① Chạm “Cài đặt nâng cao”';
@@ -16181,7 +17346,8 @@ class L10nVi extends L10n {
   String get phoneScreenUnknownReason => 'Lý do không xác định';
 
   @override
-  String get phoneScreenReadFailedHint => 'Kiểm tra Trợ năng đã bật chưa. Android chặn đọc màn hình mật khẩu và thanh toán.';
+  String get phoneScreenReadFailedHint =>
+      'Kiểm tra Trợ năng đã bật chưa. Android chặn đọc màn hình mật khẩu và thanh toán.';
 
   @override
   String get phoneScreenCurrent => 'Màn hình hiện tại';
@@ -16190,28 +17356,34 @@ class L10nVi extends L10n {
   String get phoneScreenEmpty => '(Không có văn bản đọc được trên màn hình)';
 
   @override
-  String get phoneScreenReadNote => 'Đây là những gì mô hình sẽ thấy. Lần đọc này không được gửi tới mô hình.';
+  String get phoneScreenReadNote =>
+      'Đây là những gì mô hình sẽ thấy. Lần đọc này không được gửi tới mô hình.';
 
   @override
-  String get phoneFailureSafeStartup => 'Không thể khởi động dù ở Chế độ an toàn';
+  String get phoneFailureSafeStartup =>
+      'Không thể khởi động dù ở Chế độ an toàn';
 
   @override
-  String get phoneFailureSafeStartupHint => 'Có thể do cấu hình chung hoặc runtime';
+  String get phoneFailureSafeStartupHint =>
+      'Có thể do cấu hình chung hoặc runtime';
 
   @override
   String get phoneFailureKilled => 'Android đã dừng engine';
 
   @override
-  String get phoneFailureKilledHint => 'Có thể do thiếu bộ nhớ hoặc giới hạn pin';
+  String get phoneFailureKilledHint =>
+      'Có thể do thiếu bộ nhớ hoặc giới hạn pin';
 
   @override
   String get phoneFailureLaunch => 'Runtime cục bộ không khởi động được';
 
   @override
-  String get phoneFailureLaunchHint => 'Xem nhật ký, hoặc kết nối máy chủ từ xa để tiếp tục';
+  String get phoneFailureLaunchHint =>
+      'Xem nhật ký, hoặc kết nối máy chủ từ xa để tiếp tục';
 
   @override
-  String get phoneFailureTawcHint => 'PRoot không khởi động được engine cục bộ. Thử khởi động bằng tawcroot, runtime và dữ liệu hiện có vẫn nguyên vẹn.';
+  String get phoneFailureTawcHint =>
+      'PRoot không khởi động được engine cục bộ. Thử khởi động bằng tawcroot, runtime và dữ liệu hiện có vẫn nguyên vẹn.';
 
   @override
   String get phoneFailureRetryWithTawcroot => 'Khởi động bằng tawcroot';
@@ -16250,10 +17422,12 @@ class L10nVi extends L10n {
   String get phoneSafeMoveAsideTitle => 'Dời các tệp này sang một bên trước?';
 
   @override
-  String get phoneSafeMoveAsideIntro => 'Chúng ảnh hưởng đến mọi cấu hình, kể cả Chế độ an toàn:';
+  String get phoneSafeMoveAsideIntro =>
+      'Chúng ảnh hưởng đến mọi cấu hình, kể cả Chế độ an toàn:';
 
   @override
-  String get phoneSafeMoveAsideNote => 'Tệp chỉ bị đổi tên (thêm .off-timestamp), không hề bị xóa; sau này bạn có thể đổi tên lại.';
+  String get phoneSafeMoveAsideNote =>
+      'Tệp chỉ bị đổi tên (thêm .off-timestamp), không hề bị xóa; sau này bạn có thể đổi tên lại.';
 
   @override
   String get phoneSafeStartDirectly => 'Khởi động trực tiếp';
@@ -16262,10 +17436,12 @@ class L10nVi extends L10n {
   String get phoneSafeMoveAsideStart => 'Dời và khởi động';
 
   @override
-  String get phoneSafeNoRestoreNeeded => 'Cấu hình khớp với phiên bản chạy tốt gần nhất. Không cần khôi phục.';
+  String get phoneSafeNoRestoreNeeded =>
+      'Cấu hình khớp với phiên bản chạy tốt gần nhất. Không cần khôi phục.';
 
   @override
-  String get phoneSafeNoRestoreRecord => 'Chưa ghi nhận cấu hình nào từng chạy tốt';
+  String get phoneSafeNoRestoreRecord =>
+      'Chưa ghi nhận cấu hình nào từng chạy tốt';
 
   @override
   String get phoneSafeRestoreTitle => 'Khôi phục cấu hình chạy tốt gần nhất?';
@@ -16274,31 +17450,38 @@ class L10nVi extends L10n {
   String get phoneSafeRestoreStart => 'Khôi phục và khởi động';
 
   @override
-  String get phoneSafeRestoredStarting => 'Đã khôi phục cấu hình chạy tốt gần nhất. Đang khởi động…';
+  String get phoneSafeRestoredStarting =>
+      'Đã khôi phục cấu hình chạy tốt gần nhất. Đang khởi động…';
 
   @override
   String get phoneSafeRestoreFailed => 'Không thể khôi phục';
 
   @override
-  String get phoneSafeStopIncomplete => 'Không xác nhận được engine đã dừng nên cấu hình không thay đổi. Xem nhật ký rồi thử lại.';
+  String get phoneSafeStopIncomplete =>
+      'Không xác nhận được engine đã dừng nên cấu hình không thay đổi. Xem nhật ký rồi thử lại.';
 
   @override
-  String get phoneSafeRestartIncomplete => 'Cấu hình đã cập nhật, nhưng engine chưa dừng. Đợi engine dừng rồi khởi động lại.';
+  String get phoneSafeRestartIncomplete =>
+      'Cấu hình đã cập nhật, nhưng engine chưa dừng. Đợi engine dừng rồi khởi động lại.';
 
   @override
-  String get phoneSafeRestoreIntro => 'DSH sẽ khôi phục cấu hình chạy tốt gần nhất:';
+  String get phoneSafeRestoreIntro =>
+      'DSH sẽ khôi phục cấu hình chạy tốt gần nhất:';
 
   @override
-  String get phoneSafeRestoreSettings => '• Khôi phục cài đặt về phiên bản đó (sao lưu cài đặt hiện tại)';
+  String get phoneSafeRestoreSettings =>
+      '• Khôi phục cài đặt về phiên bản đó (sao lưu cài đặt hiện tại)';
 
   @override
-  String get phoneSafeRestoreNote => 'Không gỡ plugin nào và không cần mạng. Plugin đã tắt có thể bật lại bất cứ lúc nào.';
+  String get phoneSafeRestoreNote =>
+      'Không gỡ plugin nào và không cần mạng. Plugin đã tắt có thể bật lại bất cứ lúc nào.';
 
   @override
   String get phoneSafeLeaveTitle => 'Quay lại chế độ thường?';
 
   @override
-  String get phoneSafeLeaveBody => 'Khởi động với cấu hình và plugin gốc. Cài đặt web đổi trong Chế độ an toàn sẽ không được giữ.';
+  String get phoneSafeLeaveBody =>
+      'Khởi động với cấu hình và plugin gốc. Cài đặt web đổi trong Chế độ an toàn sẽ không được giữ.';
 
   @override
   String get phoneSafeLeave => 'Quay lại chế độ thường';
@@ -16313,7 +17496,8 @@ class L10nVi extends L10n {
   String get phoneSafeFailureLog => 'Nhật ký quanh thời điểm lỗi';
 
   @override
-  String get phoneSafeFailureLogEmpty => 'Không có output ghi lại tại thời điểm lỗi';
+  String get phoneSafeFailureLogEmpty =>
+      'Không có output ghi lại tại thời điểm lỗi';
 
   @override
   String get phoneSafeBannerTitle => 'Chế độ an toàn · Chưa tải plugin';
@@ -16322,16 +17506,20 @@ class L10nVi extends L10n {
   String get phoneSafeBannerProbation => 'Đang thử chế độ thường';
 
   @override
-  String get phoneSafeBannerProbationHint => 'Nếu không có lỗi trong vòng 2 phút, khôi phục hoàn tất. Nếu không, Chế độ an toàn sẽ tự động quay lại.';
+  String get phoneSafeBannerProbationHint =>
+      'Nếu không có lỗi trong vòng 2 phút, khôi phục hoàn tất. Nếu không, Chế độ an toàn sẽ tự động quay lại.';
 
   @override
-  String get phoneSafeBannerRunningHint => 'Trò chuyện của bạn an toàn. Hãy sửa cấu hình rồi quay lại chế độ thường.';
+  String get phoneSafeBannerRunningHint =>
+      'Trò chuyện của bạn an toàn. Hãy sửa cấu hình rồi quay lại chế độ thường.';
 
   @override
-  String get phoneSafeBannerFailedHint => 'Không thể khởi động dù ở Chế độ an toàn. Xem trang engine.';
+  String get phoneSafeBannerFailedHint =>
+      'Không thể khởi động dù ở Chế độ an toàn. Xem trang engine.';
 
   @override
-  String get phoneSafeBannerStoppedHint => 'Engine đã dừng. Lần khởi động sau vẫn dùng Chế độ an toàn.';
+  String get phoneSafeBannerStoppedHint =>
+      'Engine đã dừng. Lần khởi động sau vẫn dùng Chế độ an toàn.';
 
   @override
   String get phoneSafeRepair => 'Giúp tôi sửa';
@@ -16346,19 +17534,22 @@ class L10nVi extends L10n {
   String get phoneSafeReasonManual => 'Được bật thủ công';
 
   @override
-  String get phoneSafeNormalSettingsHint => 'Khởi động lại với cấu hình và plugin ban đầu';
+  String get phoneSafeNormalSettingsHint =>
+      'Khởi động lại với cấu hình và plugin ban đầu';
 
   @override
   String get phoneSafeStartSettings => 'Khởi động ở Chế độ an toàn';
 
   @override
-  String get phoneSafeStartSettingsHint => 'Bỏ qua plugin để kiểm tra lỗi khởi động';
+  String get phoneSafeStartSettingsHint =>
+      'Bỏ qua plugin để kiểm tra lỗi khởi động';
 
   @override
   String get phoneSafeAutoSettings => 'Chế độ an toàn tự động';
 
   @override
-  String get phoneSafeAutoSettingsHint => 'Bật sau các lần khởi động thất bại lặp lại';
+  String get phoneSafeAutoSettingsHint =>
+      'Bật sau các lần khởi động thất bại lặp lại';
 
   @override
   String get phoneAccentMist => 'Sương mù';
@@ -16450,31 +17641,25 @@ class L10nVi extends L10n {
 
   @override
   String phoneDndEnableWith(String mode) {
-    String _temp0 = intl.Intl.selectLogic(
-      mode,
-      {
-        'shizuku': 'Bật bằng Shizuku',
-        'sui': 'Bật bằng Sui',
-        'root': 'Bật bằng Root',
-        'adb': 'Bật bằng Direct ADB',
-        'other': 'Bật',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(mode, {
+      'shizuku': 'Bật bằng Shizuku',
+      'sui': 'Bật bằng Sui',
+      'root': 'Bật bằng Root',
+      'adb': 'Bật bằng Direct ADB',
+      'other': 'Bật',
+    });
     return '$_temp0';
   }
 
   @override
   String phoneDndSwitchTo(String mode) {
-    String _temp0 = intl.Intl.selectLogic(
-      mode,
-      {
-        'shizuku': 'Chuyển sang Shizuku',
-        'sui': 'Chuyển sang Sui',
-        'root': 'Chuyển sang Root',
-        'adb': 'Chuyển sang Direct ADB',
-        'other': 'Chuyển sang kênh này',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(mode, {
+      'shizuku': 'Chuyển sang Shizuku',
+      'sui': 'Chuyển sang Sui',
+      'root': 'Chuyển sang Root',
+      'adb': 'Chuyển sang Direct ADB',
+      'other': 'Chuyển sang kênh này',
+    });
     return '$_temp0';
   }
 
@@ -16572,34 +17757,43 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get phoneAppRulesLoosenBody => 'Ứng dụng ngân hàng, thanh toán có thể phát hiện tự động hóa và hạn chế hoặc khóa tài khoản. Mặc định DSH không nhập mật khẩu hay thanh toán.';
+  String get phoneAppRulesLoosenBody =>
+      'Ứng dụng ngân hàng, thanh toán có thể phát hiện tự động hóa và hạn chế hoặc khóa tài khoản. Mặc định DSH không nhập mật khẩu hay thanh toán.';
 
   @override
-  String get phoneAppRulesSkipStepsBody => 'Các ứng dụng như WeChat có theo dõi tự động hóa và có thể đăng xuất tài khoản.\n\nVới “Như bình thường”, chỉ những hành động nhạy cảm như gửi tin nhắn vẫn hỏi trước.';
+  String get phoneAppRulesSkipStepsBody =>
+      'Các ứng dụng như WeChat có theo dõi tự động hóa và có thể đăng xuất tài khoản.\n\nVới “Như bình thường”, chỉ những hành động nhạy cảm như gửi tin nhắn vẫn hỏi trước.';
 
   @override
   String get phoneResetDeletesChatsWorkspaces => 'trò chuyện và workspace';
 
   @override
-  String get phoneResetBodyChatsWorkspaces => 'Thao tác này sẽ xóa trò chuyện và workspace, rồi cài lại runtime.';
+  String get phoneResetBodyChatsWorkspaces =>
+      'Thao tác này sẽ xóa trò chuyện và workspace, rồi cài lại runtime.';
 
   @override
-  String get phoneResetDeletesWithPlugins => 'trò chuyện, workspace, plugin và cài đặt';
+  String get phoneResetDeletesWithPlugins =>
+      'trò chuyện, workspace, plugin và cài đặt';
 
   @override
-  String get phoneResetBodyWithPlugins => 'Thao tác này sẽ xóa trò chuyện, workspace, plugin và cài đặt, rồi cài lại runtime.';
+  String get phoneResetBodyWithPlugins =>
+      'Thao tác này sẽ xóa trò chuyện, workspace, plugin và cài đặt, rồi cài lại runtime.';
 
   @override
-  String get phoneResetDeletesWithUi => 'trò chuyện, workspace, cài đặt giao diện và skill';
+  String get phoneResetDeletesWithUi =>
+      'trò chuyện, workspace, cài đặt giao diện và skill';
 
   @override
-  String get phoneResetBodyWithUi => 'Thao tác này sẽ xóa trò chuyện, workspace, cài đặt giao diện và skill, rồi cài lại runtime.';
+  String get phoneResetBodyWithUi =>
+      'Thao tác này sẽ xóa trò chuyện, workspace, cài đặt giao diện và skill, rồi cài lại runtime.';
 
   @override
-  String get phoneResetDeletesEverything => 'trò chuyện, workspace, plugin, cài đặt, cài đặt giao diện và skill';
+  String get phoneResetDeletesEverything =>
+      'trò chuyện, workspace, plugin, cài đặt, cài đặt giao diện và skill';
 
   @override
-  String get phoneResetBodyEverything => 'Thao tác này sẽ xóa trò chuyện, workspace, plugin, cài đặt, cài đặt giao diện và skill, rồi cài lại runtime.';
+  String get phoneResetBodyEverything =>
+      'Thao tác này sẽ xóa trò chuyện, workspace, plugin, cài đặt, cài đặt giao diện và skill, rồi cài lại runtime.';
 
   @override
   String phoneEngineStorageDetails(String needed, String free) {
@@ -16610,10 +17804,12 @@ class L10nVi extends L10n {
   String get phoneControlEnabledRestarting => 'Bật · Đang khởi động lại engine';
 
   @override
-  String get phoneControlDisabledRestarting => 'Tắt · Đang khởi động lại engine';
+  String get phoneControlDisabledRestarting =>
+      'Tắt · Đang khởi động lại engine';
 
   @override
-  String get phoneControlEnabledPending => 'Bật · Có hiệu lực khi engine khởi động';
+  String get phoneControlEnabledPending =>
+      'Bật · Có hiệu lực khi engine khởi động';
 
   @override
   String get phoneReturnAfterDone => 'Quay lại DSH Go Enhanced khi xong';
@@ -16631,25 +17827,30 @@ class L10nVi extends L10n {
   String get phoneAutoCollapse => 'Thu gọn khi rảnh';
 
   @override
-  String get phoneAutoCollapseHint => 'Tự thu thành một điểm nổi khi rảnh; khi tắt, chỉ thu lại khi bạn chạm';
+  String get phoneAutoCollapseHint =>
+      'Tự thu thành một điểm nổi khi rảnh; khi tắt, chỉ thu lại khi bạn chạm';
 
   @override
   String get phoneEdgeGlow => 'Viền sáng màn hình';
 
   @override
-  String get phoneEdgeGlowHint => 'Ánh sáng quanh màn hình khi DSH đang làm việc';
+  String get phoneEdgeGlowHint =>
+      'Ánh sáng quanh màn hình khi DSH đang làm việc';
 
   @override
   String get phoneSystemIsland => 'Hiện trong đảo hệ thống';
 
   @override
-  String get phoneSystemIslandHint => 'Trên HyperOS, ColorOS và MagicOS, dùng đảo của hệ thống thay cho thanh nổi';
+  String get phoneSystemIslandHint =>
+      'Trên HyperOS, ColorOS và MagicOS, dùng đảo của hệ thống thay cho thanh nổi';
 
   @override
-  String get phoneSystemIslandOff => 'Bật “Live activity” trong cài đặt thông báo trước; khi chưa bật thì vẫn dùng thanh nổi';
+  String get phoneSystemIslandOff =>
+      'Bật “Live activity” trong cài đặt thông báo trước; khi chưa bật thì vẫn dùng thanh nổi';
 
   @override
-  String get phoneSystemIslandUnsupported => 'Điện thoại này không có đảo hệ thống để dùng; thanh nổi sẽ hiện';
+  String get phoneSystemIslandUnsupported =>
+      'Điện thoại này không có đảo hệ thống để dùng; thanh nổi sẽ hiện';
 
   @override
   String get phoneDeveloperOptions => 'Tùy chọn nhà phát triển';
@@ -16658,37 +17859,47 @@ class L10nVi extends L10n {
   String get phoneDirectEngine => 'Khởi động engine cục bộ trực tiếp';
 
   @override
-  String get phoneDirectHint => 'Thử nghiệm và mặc định tắt; áp dụng từ lần khởi động sau.\n\nMột số máy (như Android 16) chặn khởi động trực tiếp và tự quay về chế độ tương thích. Dữ liệu của bạn vẫn an toàn.';
+  String get phoneDirectHint =>
+      'Thử nghiệm và mặc định tắt; áp dụng từ lần khởi động sau.\n\nMột số máy (như Android 16) chặn khởi động trực tiếp và tự quay về chế độ tương thích. Dữ liệu của bạn vẫn an toàn.';
 
   @override
-  String get phoneDirectFailedHint => 'Khởi động trực tiếp thất bại nên đang dùng chế độ tương thích. Dừng engine rồi bật lại để thử tiếp.';
+  String get phoneDirectFailedHint =>
+      'Khởi động trực tiếp thất bại nên đang dùng chế độ tương thích. Dừng engine rồi bật lại để thử tiếp.';
 
   @override
-  String get phoneDirectCompatibleHint => 'Lần này dùng chế độ tương thích (lý do ở trên). Cài đặt của bạn được giữ cho lần khởi động sau.';
+  String get phoneDirectCompatibleHint =>
+      'Lần này dùng chế độ tương thích (lý do ở trên). Cài đặt của bạn được giữ cho lần khởi động sau.';
 
   @override
-  String get phoneDirectStopFirst => 'Hãy dừng engine cục bộ trước khi đổi cách khởi động.';
+  String get phoneDirectStopFirst =>
+      'Hãy dừng engine cục bộ trước khi đổi cách khởi động.';
 
   @override
-  String get phoneDirectSafeHint => 'Chế độ an toàn dùng chế độ tương thích. Lựa chọn này áp dụng khi bạn quay lại chế độ thường.';
+  String get phoneDirectSafeHint =>
+      'Chế độ an toàn dùng chế độ tương thích. Lựa chọn này áp dụng khi bạn quay lại chế độ thường.';
 
   @override
-  String get phoneDirectNeedsRuntime => 'Tùy chọn này cần runtime hỗ trợ khởi động trực tiếp.';
+  String get phoneDirectNeedsRuntime =>
+      'Tùy chọn này cần runtime hỗ trợ khởi động trực tiếp.';
 
   @override
-  String get phoneDirectChangeFailed => 'Không đổi được cách khởi động. Hãy dừng engine cục bộ rồi thử lại.';
+  String get phoneDirectChangeFailed =>
+      'Không đổi được cách khởi động. Hãy dừng engine cục bộ rồi thử lại.';
 
   @override
   String get phoneTawcEngine => 'Khởi động nhanh bằng tawcroot';
 
   @override
-  String get phoneTawcHint => 'Mặc định bật; áp dụng từ lần khởi động sau (chỉ bật một trong hai với “Khởi động trực tiếp”). Khởi động nhanh hơn khoảng 3 lần, cài package và apt cũng nhanh hơn; nếu lỗi sẽ tự quay về chế độ tương thích.\n\nLần khởi động đầu sau khi tắt sẽ chuyển hard link về tệp thường nên hơi lâu hơn.';
+  String get phoneTawcHint =>
+      'Mặc định bật; áp dụng từ lần khởi động sau (chỉ bật một trong hai với “Khởi động trực tiếp”). Khởi động nhanh hơn khoảng 3 lần, cài package và apt cũng nhanh hơn; nếu lỗi sẽ tự quay về chế độ tương thích.\n\nLần khởi động đầu sau khi tắt sẽ chuyển hard link về tệp thường nên hơi lâu hơn.';
 
   @override
-  String get phoneTawcFailedHint => 'tawcroot khởi động thất bại nên đang dùng chế độ tương thích. Dừng engine rồi bật lại để thử tiếp.';
+  String get phoneTawcFailedHint =>
+      'tawcroot khởi động thất bại nên đang dùng chế độ tương thích. Dừng engine rồi bật lại để thử tiếp.';
 
   @override
-  String get phoneTawcUnavailable => 'Bản này không kèm tawcroot, hoặc Android thấp hơn 10';
+  String get phoneTawcUnavailable =>
+      'Bản này không kèm tawcroot, hoặc Android thấp hơn 10';
 
   @override
   String get phoneLaunchTawcroot => 'tawcroot';
@@ -16697,7 +17908,8 @@ class L10nVi extends L10n {
   String get phoneTawcLaunchFailed => 'tawcroot không khởi động được';
 
   @override
-  String get phoneTawcUnsupported => 'Cài đặt lần này chưa được tawcroot hỗ trợ, tạm dùng chế độ tương thích';
+  String get phoneTawcUnsupported =>
+      'Cài đặt lần này chưa được tawcroot hỗ trợ, tạm dùng chế độ tương thích';
 
   @override
   String get phoneActualLaunchMode => 'Cách khởi động hiện tại';
@@ -16724,13 +17936,16 @@ class L10nVi extends L10n {
   String get phoneLaunchCompatible => 'Chế độ tương thích';
 
   @override
-  String get phoneDirectIncompatibleFiles => 'Chưa dọn dẹp tệp plugin, tạm dùng chế độ tương thích';
+  String get phoneDirectIncompatibleFiles =>
+      'Chưa dọn dẹp tệp plugin, tạm dùng chế độ tương thích';
 
   @override
-  String get phoneDirectNotEnoughSpace => 'Không đủ bộ nhớ, tạm dùng chế độ tương thích';
+  String get phoneDirectNotEnoughSpace =>
+      'Không đủ bộ nhớ, tạm dùng chế độ tương thích';
 
   @override
-  String get phoneDirectMigrationFailed => 'Chưa dọn xong tệp, tạm dùng chế độ tương thích';
+  String get phoneDirectMigrationFailed =>
+      'Chưa dọn xong tệp, tạm dùng chế độ tương thích';
 
   @override
   String get phoneDirectLaunchFailed => 'Khởi động trực tiếp thất bại';
@@ -16750,13 +17965,15 @@ class L10nVi extends L10n {
   String get phoneDndConnectPortLabel => 'Cổng kết nối';
 
   @override
-  String get phoneDndConnectPortHint => 'Nhập cổng sau dấu hai chấm ở “Địa chỉ IP & cổng” trên trang chính của Gỡ lỗi không dây, không phải cổng trong hộp thoại ghép đôi.';
+  String get phoneDndConnectPortHint =>
+      'Nhập cổng sau dấu hai chấm ở “Địa chỉ IP & cổng” trên trang chính của Gỡ lỗi không dây, không phải cổng trong hộp thoại ghép đôi.';
 
   @override
   String get phonePreviewTitle => 'Xem trước màn hình nền trực tiếp';
 
   @override
-  String get phonePreviewDescription => 'Chỉ lấy khung hình khi bản xem trước hiện ra, dữ liệu ở lại máy và chỉ để xem.';
+  String get phonePreviewDescription =>
+      'Chỉ lấy khung hình khi bản xem trước hiện ra, dữ liệu ở lại máy và chỉ để xem.';
 
   @override
   String get phonePreviewOpen => 'Xem màn hình nền';
@@ -16773,7 +17990,8 @@ class L10nVi extends L10n {
   String get phonePreviewOff => 'Tác vụ đã kết thúc hoặc đã tắt xem trước';
 
   @override
-  String get phonePreviewUnavailable => 'Không xem trước được hoặc màn hình được bảo vệ';
+  String get phonePreviewUnavailable =>
+      'Không xem trước được hoặc màn hình được bảo vệ';
 
   @override
   String get phonePreviewWaiting => 'Đang chờ khung hình nền mới';
@@ -16782,7 +18000,8 @@ class L10nVi extends L10n {
   String get phoneViewportTitle => 'Vùng hiển thị màn hình nền';
 
   @override
-  String get phoneViewportDescription => 'Áp dụng cho màn hình nền mới tiếp theo (kể cả sau khi trả lại); màn hình hiện tại giữ nguyên. Không ép ứng dụng xoay.';
+  String get phoneViewportDescription =>
+      'Áp dụng cho màn hình nền mới tiếp theo (kể cả sau khi trả lại); màn hình hiện tại giữ nguyên. Không ép ứng dụng xoay.';
 
   @override
   String get phoneViewportPortrait => 'Dọc';
@@ -16794,10 +18013,12 @@ class L10nVi extends L10n {
   String get phoneResumeTask => 'Cho phép điều khiển điện thoại lại';
 
   @override
-  String get phoneResumeTaskHint => 'Cho phép các thao tác điện thoại tiếp theo trong cuộc trò chuyện này, không chạy lại thao tác đã xong.';
+  String get phoneResumeTaskHint =>
+      'Cho phép các thao tác điện thoại tiếp theo trong cuộc trò chuyện này, không chạy lại thao tác đã xong.';
 
   @override
-  String get phoneResumeTaskFailed => 'Không thể tiếp tục. Hành động trước có thể vẫn đang hoàn tất.';
+  String get phoneResumeTaskFailed =>
+      'Không thể tiếp tục. Hành động trước có thể vẫn đang hoàn tất.';
 
   @override
   String phoneStoppedTask(int task) {
@@ -16805,10 +18026,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get phoneTaskDrainingHint => 'Đang chờ hành động trước và dọn dẹp màn hình nền hoàn tất.';
+  String get phoneTaskDrainingHint =>
+      'Đang chờ hành động trước và dọn dẹp màn hình nền hoàn tất.';
 
   @override
-  String get phoneTaskCleanupFailedHint => 'Chưa xác nhận dọn màn hình nền; điều khiển điện thoại vẫn bị chặn.';
+  String get phoneTaskCleanupFailedHint =>
+      'Chưa xác nhận dọn màn hình nền; điều khiển điện thoại vẫn bị chặn.';
 
   @override
   String phoneFinishingTask(int task) {
@@ -16819,7 +18042,8 @@ class L10nVi extends L10n {
   String get phoneCleanupRetry => 'Thử dọn lại';
 
   @override
-  String get phoneCleanupRetryFailed => 'Vẫn chưa xác nhận dọn màn hình nền trước; màn hình tiếp tục bị giữ.';
+  String get phoneCleanupRetryFailed =>
+      'Vẫn chưa xác nhận dọn màn hình nền trước; màn hình tiếp tục bị giữ.';
 
   @override
   String get phoneSelfCheckTitle => 'Kiểm tra điều khiển điện thoại';
@@ -16828,34 +18052,41 @@ class L10nVi extends L10n {
   String get phoneOperatorModelTitle => 'Model dùng để điều khiển điện thoại';
 
   @override
-  String get phoneOperatorModelHint => 'Chọn một model nhanh để quyết định từng bước điện thoại (suy nghĩ ở mức thấp nhất), model trò chuyện chỉ đặt mục tiêu.\n\nNếu model trò chuyện đã đủ nhanh thì tắt đi sẽ nhanh hơn.';
+  String get phoneOperatorModelHint =>
+      'Chọn một model nhanh để quyết định từng bước điện thoại (suy nghĩ ở mức thấp nhất), model trò chuyện chỉ đặt mục tiêu.\n\nNếu model trò chuyện đã đủ nhanh thì tắt đi sẽ nhanh hơn.';
 
   @override
   String get phoneOperatorModelOff => 'Tắt';
 
   @override
-  String get phoneOperatorModelOffDetail => 'Model trò chuyện tự thao tác điện thoại';
+  String get phoneOperatorModelOffDetail =>
+      'Model trò chuyện tự thao tác điện thoại';
 
   @override
   String get phoneSelfCheckTechnicalDetails => 'Chi tiết kỹ thuật';
 
   @override
-  String get phoneLocalOcrSummary => 'Nhận diện ngay trên thiết bị; kết quả có thể gửi tới mô hình của bạn. SDK thu thập số liệu sử dụng.';
+  String get phoneLocalOcrSummary =>
+      'Nhận diện ngay trên thiết bị; kết quả có thể gửi tới mô hình của bạn. SDK thu thập số liệu sử dụng.';
 
   @override
   String get phoneLocalOcrPrivacyDetails => 'Chi tiết quyền riêng tư';
 
   @override
-  String get phoneSelfCheckPartial => 'Kiểm tra một phần — chỉ các mục quan sát được có kết quả';
+  String get phoneSelfCheckPartial =>
+      'Kiểm tra một phần — chỉ các mục quan sát được có kết quả';
 
   @override
-  String get phoneTraceSelfCheckScope => 'Đọc màn hình hiện tại ngay trên máy 3 lần, rồi lưu và đọc lại từng bản ghi thời gian (không gọi model). Độc lập với báo cáo tự kiểm tra chạy nền ở trên.';
+  String get phoneTraceSelfCheckScope =>
+      'Đọc màn hình hiện tại ngay trên máy 3 lần, rồi lưu và đọc lại từng bản ghi thời gian (không gọi model). Độc lập với báo cáo tự kiểm tra chạy nền ở trên.';
 
   @override
-  String get phoneTraceSelfCheckTiming => 'T tính từ lúc bắt đầu loạt đọc đến khi đọc xong thực tế (không tính lưu/đọc lại); Σ là tổng 3 khoảng đọc; R = T − Σ.\n\nPhép cộng chỉ đạt khi các khoảng đầy đủ, đúng thứ tự và R ≥ 0. Giá trị đo 0 ms giữ nguyên 0; trường hợp khác 0 kiểm tra riêng.';
+  String get phoneTraceSelfCheckTiming =>
+      'T tính từ lúc bắt đầu loạt đọc đến khi đọc xong thực tế (không tính lưu/đọc lại); Σ là tổng 3 khoảng đọc; R = T − Σ.\n\nPhép cộng chỉ đạt khi các khoảng đầy đủ, đúng thứ tự và R ≥ 0. Giá trị đo 0 ms giữ nguyên 0; trường hợp khác 0 kiểm tra riêng.';
 
   @override
-  String get phoneSelfCheckScope => 'Dùng kênh đang kết nối và một màn hình tạm. Không kiểm tra mở ứng dụng, nhập văn bản, chụp màn hình, OCR hay nhiễu trên MAIN. Dọn dẹp đạt không chứng minh đã tạo màn hình.';
+  String get phoneSelfCheckScope =>
+      'Dùng kênh đang kết nối và một màn hình tạm. Không kiểm tra mở ứng dụng, nhập văn bản, chụp màn hình, OCR hay nhiễu trên MAIN. Dọn dẹp đạt không chứng minh đã tạo màn hình.';
 
   @override
   String get phoneSelfCheckStart => 'Bắt đầu kiểm tra';
@@ -16879,143 +18110,135 @@ class L10nVi extends L10n {
   String get phoneSelfCheckSaveFailed => 'Không thể lưu báo cáo.';
 
   @override
-  String get phoneSelfCheckReportHint => 'Chỉ xuất khi bạn lưu. Chỉ chứa kết quả cố định, không có ảnh chụp màn hình, văn bản nhận diện, nhật ký, dữ liệu tài khoản hay mã định danh lượt chạy.';
+  String get phoneSelfCheckReportHint =>
+      'Chỉ xuất khi bạn lưu. Chỉ chứa kết quả cố định, không có ảnh chụp màn hình, văn bản nhận diện, nhật ký, dữ liệu tài khoản hay mã định danh lượt chạy.';
 
   @override
   String phoneSelfCheckRunState(String state) {
-    String _temp0 = intl.Intl.selectLogic(
-      state,
-      {
-        'idle': 'Chưa bắt đầu',
-        'running': 'Đang chạy kiểm tra một phần',
-        'cleaning': 'Đang dọn dẹp (hủy không thu hồi nội dung đã gửi)',
-        'done': 'Đã kết thúc; xem Chi tiết kỹ thuật',
-        'cancelled': 'Đã hủy; thao tác đã quan sát vẫn được ghi',
-        'other': 'Không có trạng thái',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'idle': 'Chưa bắt đầu',
+      'running': 'Đang chạy kiểm tra một phần',
+      'cleaning': 'Đang dọn dẹp (hủy không thu hồi nội dung đã gửi)',
+      'done': 'Đã kết thúc; xem Chi tiết kỹ thuật',
+      'cancelled': 'Đã hủy; thao tác đã quan sát vẫn được ghi',
+      'other': 'Không có trạng thái',
+    });
     return '$_temp0';
   }
 
   @override
   String phoneSelfCheckStepState(String state) {
-    String _temp0 = intl.Intl.selectLogic(
-      state,
-      {
-        'not_run': 'Chưa chạy / không quan sát',
-        'running': 'Đang chạy',
-        'pass': 'Quan sát thấy đạt',
-        'fail': 'Thất bại',
-        'skipped': 'Đã bỏ qua',
-        'unknown': 'Chưa xác nhận',
-        'cancelled': 'Đã hủy',
-        'other': 'Chưa xác nhận',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'not_run': 'Chưa chạy / không quan sát',
+      'running': 'Đang chạy',
+      'pass': 'Quan sát thấy đạt',
+      'fail': 'Thất bại',
+      'skipped': 'Đã bỏ qua',
+      'unknown': 'Chưa xác nhận',
+      'cancelled': 'Đã hủy',
+      'other': 'Chưa xác nhận',
+    });
     return '$_temp0';
   }
 
   @override
   String phoneSelfCheckStage(String stage) {
-    String _temp0 = intl.Intl.selectLogic(
-      stage,
-      {
-        'device': 'Điều kiện thiết bị',
-        'channel': 'Kênh đã chọn',
-        'display': 'Màn hình nền tạm',
-        'input_probe': 'Bộ nhận chạm',
-        'launch': 'Mở ứng dụng',
-        'tree': 'Cây Trợ năng',
-        'tap': 'Chạm nút trong ứng dụng',
-        'scroll': 'Cuộn trong ứng dụng',
-        'back': 'Quay lại trong ứng dụng',
-        'text_ascii': 'Nhập ASCII cố định',
-        'text_zh': 'Nhập tiếng Trung cố định',
-        'capture': 'Ghi mẫu cục bộ',
-        'continuity': 'Làm mới có kiểm soát giới hạn',
-        'main': 'Quan sát MAIN giới hạn',
-        'ocr': 'OCR cục bộ',
-        'cleanup': 'Dọn dẹp nghiêm ngặt',
-        'other': 'Mục không xác định',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(stage, {
+      'device': 'Điều kiện thiết bị',
+      'channel': 'Kênh đã chọn',
+      'display': 'Màn hình nền tạm',
+      'input_probe': 'Bộ nhận chạm',
+      'launch': 'Mở ứng dụng',
+      'tree': 'Cây Trợ năng',
+      'tap': 'Chạm nút trong ứng dụng',
+      'scroll': 'Cuộn trong ứng dụng',
+      'back': 'Quay lại trong ứng dụng',
+      'text_ascii': 'Nhập ASCII cố định',
+      'text_zh': 'Nhập tiếng Trung cố định',
+      'capture': 'Ghi mẫu cục bộ',
+      'continuity': 'Làm mới có kiểm soát giới hạn',
+      'main': 'Quan sát MAIN giới hạn',
+      'ocr': 'OCR cục bộ',
+      'cleanup': 'Dọn dẹp nghiêm ngặt',
+      'other': 'Mục không xác định',
+    });
     return '$_temp0';
   }
 
   @override
   String phoneSelfCheckReason(String reason) {
-    String _temp0 = intl.Intl.selectLogic(
-      reason,
-      {
-        'busy': 'Điện thoại hoặc kênh đang bận.',
-        'unsupported': 'Thiết bị hoặc đầu kia không hỗ trợ kiểm tra này.',
-        'cancelled': 'Yêu cầu đã bị hủy hoặc hết hiệu lực.',
-        'disabled': 'Điều khiển điện thoại đang tắt.',
-        'locked': 'Thiết bị đang khóa.',
-        'identity': 'Lượt chạy hoặc kênh ban đầu đã thay đổi.',
-        'invalid': 'Không xác minh được yêu cầu hoặc kết quả.',
-        'display': 'Chưa xác nhận được màn hình tạm.',
-        'input': 'Chưa xác nhận nội dung nhập đã tới; không gửi lại nội dung đã gửi.',
-        'cleanup': 'Chưa xác nhận dọn tài nguyên. Kết nối lại kênh rồi kiểm tra lại.',
-        'denied': 'Hệ thống từ chối thao tác này.',
-        'timeout': 'Quá thời gian; công việc đã gửi vẫn có thể hoàn tất.',
-        'unavailable': 'Trạng thái cục bộ hoặc kênh đã chọn không khả dụng.',
-        'target_unavailable': 'Không xác minh được mục tiêu cố định. Hoàn tất dọn dẹp trước khi chạy lại.',
-        'target_changed': 'Mục tiêu ban đầu đã thay đổi. Chỉ tiếp tục dọn dẹp.',
-        'target_cleanup': 'Chưa xác nhận dọn mục tiêu. Kết nối lại kênh rồi kiểm tra lại.',
-        'target_main': 'Mục tiêu xuất hiện trên MAIN; các bước còn lại đã dừng. Hoàn tất dọn dẹp.',
-        'target_readback': 'Số lượng hoặc văn bản đọc lại của mục tiêu cố định không khớp. Không thử lại, hãy hoàn tất dọn dẹp.',
-        'tree_cleanup': 'Chưa xác nhận dọn cây. Kết nối lại kênh rồi kiểm tra lại.',
-        'target_launch': 'Mở mục tiêu bị từ chối hoặc chưa xác nhận. Kiểm tra thiết bị và hoàn tất dọn dẹp.',
-        'frame_unavailable': 'Không thu được khung mẫu cục bộ dùng được. Hoàn tất dọn dẹp trước khi chạy lại.',
-        'frame_mismatch': 'Khung hình không khớp mục tiêu và giai đoạn này. Hoàn tất dọn dẹp.',
-        'continuity': 'Chưa xác nhận chuỗi làm mới có kiểm soát giới hạn (không phải kết quả FPS).',
-        'main_changed': 'Mẫu MAIN đã thay đổi (có thể do người dùng). Hoàn tất dọn dẹp; chưa xác định được nguyên nhân.',
-        'main_unchanged': 'Không thấy thay đổi ở các điểm lấy mẫu hữu hạn; nhiễu giữa các điểm vẫn chưa biết.',
-        'main_incomplete': 'Mẫu MAIN không đầy đủ, không chứng minh được không bị nhiễu.',
-        'not_installed': 'Kiểm tra này không gồm OCR nên chưa thử nhận dạng.',
-        'other': 'Nhận được kết quả không xác định.',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'busy': 'Điện thoại hoặc kênh đang bận.',
+      'unsupported': 'Thiết bị hoặc đầu kia không hỗ trợ kiểm tra này.',
+      'cancelled': 'Yêu cầu đã bị hủy hoặc hết hiệu lực.',
+      'disabled': 'Điều khiển điện thoại đang tắt.',
+      'locked': 'Thiết bị đang khóa.',
+      'identity': 'Lượt chạy hoặc kênh ban đầu đã thay đổi.',
+      'invalid': 'Không xác minh được yêu cầu hoặc kết quả.',
+      'display': 'Chưa xác nhận được màn hình tạm.',
+      'input':
+          'Chưa xác nhận nội dung nhập đã tới; không gửi lại nội dung đã gửi.',
+      'cleanup':
+          'Chưa xác nhận dọn tài nguyên. Kết nối lại kênh rồi kiểm tra lại.',
+      'denied': 'Hệ thống từ chối thao tác này.',
+      'timeout': 'Quá thời gian; công việc đã gửi vẫn có thể hoàn tất.',
+      'unavailable': 'Trạng thái cục bộ hoặc kênh đã chọn không khả dụng.',
+      'target_unavailable': 'Không xác minh được mục tiêu cố định. Hoàn tất dọn dẹp trước khi chạy lại.',
+      'target_changed': 'Mục tiêu ban đầu đã thay đổi. Chỉ tiếp tục dọn dẹp.',
+      'target_cleanup':
+          'Chưa xác nhận dọn mục tiêu. Kết nối lại kênh rồi kiểm tra lại.',
+      'target_main': 'Mục tiêu xuất hiện trên MAIN; các bước còn lại đã dừng. Hoàn tất dọn dẹp.',
+      'target_readback': 'Số lượng hoặc văn bản đọc lại của mục tiêu cố định không khớp. Không thử lại, hãy hoàn tất dọn dẹp.',
+      'tree_cleanup':
+          'Chưa xác nhận dọn cây. Kết nối lại kênh rồi kiểm tra lại.',
+      'target_launch': 'Mở mục tiêu bị từ chối hoặc chưa xác nhận. Kiểm tra thiết bị và hoàn tất dọn dẹp.',
+      'frame_unavailable': 'Không thu được khung mẫu cục bộ dùng được. Hoàn tất dọn dẹp trước khi chạy lại.',
+      'frame_mismatch':
+          'Khung hình không khớp mục tiêu và giai đoạn này. Hoàn tất dọn dẹp.',
+      'continuity': 'Chưa xác nhận chuỗi làm mới có kiểm soát giới hạn (không phải kết quả FPS).',
+      'main_changed': 'Mẫu MAIN đã thay đổi (có thể do người dùng). Hoàn tất dọn dẹp; chưa xác định được nguyên nhân.',
+      'main_unchanged': 'Không thấy thay đổi ở các điểm lấy mẫu hữu hạn; nhiễu giữa các điểm vẫn chưa biết.',
+      'main_incomplete':
+          'Mẫu MAIN không đầy đủ, không chứng minh được không bị nhiễu.',
+      'not_installed': 'Kiểm tra này không gồm OCR nên chưa thử nhận dạng.',
+      'other': 'Nhận được kết quả không xác định.',
+    });
     return '$_temp0';
   }
 
   @override
-  String get phoneSelfCheckTargetScope => 'Dùng màn hình tạm và mục tiêu cố định trên máy để kiểm tra mở ứng dụng, cây Trợ năng và một lần chạm nút (không kiểm tra văn bản, cuộn, chụp màn hình hay OCR).\n\nMAIN chỉ ghi lỗi quan sát được, không bao giờ ghi đạt. Dọn dẹp đạt không chứng minh đã tạo màn hình.';
+  String get phoneSelfCheckTargetScope =>
+      'Dùng màn hình tạm và mục tiêu cố định trên máy để kiểm tra mở ứng dụng, cây Trợ năng và một lần chạm nút (không kiểm tra văn bản, cuộn, chụp màn hình hay OCR).\n\nMAIN chỉ ghi lỗi quan sát được, không bao giờ ghi đạt. Dọn dẹp đạt không chứng minh đã tạo màn hình.';
 
   @override
-  String get phoneSelfCheckProfileChoice => 'Chọn bước kiểm tra tiếp theo (không đổi báo cáo bên dưới)';
+  String get phoneSelfCheckProfileChoice =>
+      'Chọn bước kiểm tra tiếp theo (không đổi báo cáo bên dưới)';
 
   @override
   String phoneSelfCheckProfile(String profile) {
-    String _temp0 = intl.Intl.selectLogic(
-      profile,
-      {
-        'probe_b': 'Kiểm tra bộ nhận đầu vào (B)',
-        'target_c1': 'Kiểm tra mục tiêu cố định (C1)',
-        'target_c2': 'Đầu vào và khung hình cố định (C2)',
-        'other': 'Cấu hình không xác định',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(profile, {
+      'probe_b': 'Kiểm tra bộ nhận đầu vào (B)',
+      'target_c1': 'Kiểm tra mục tiêu cố định (C1)',
+      'target_c2': 'Đầu vào và khung hình cố định (C2)',
+      'other': 'Cấu hình không xác định',
+    });
     return '$_temp0';
   }
 
   @override
   String phoneSelfCheckReportProfile(String profile) {
-    String _temp0 = intl.Intl.selectLogic(
-      profile,
-      {
-        'probe_b': 'Cấu hình báo cáo: bộ nhận đầu vào (B)',
-        'target_c1': 'Cấu hình báo cáo: mục tiêu cố định (C1)',
-        'target_c2': 'Cấu hình báo cáo: đầu vào và khung hình cố định (C2)',
-        'other': 'Cấu hình báo cáo: chưa xác nhận',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(profile, {
+      'probe_b': 'Cấu hình báo cáo: bộ nhận đầu vào (B)',
+      'target_c1': 'Cấu hình báo cáo: mục tiêu cố định (C1)',
+      'target_c2': 'Cấu hình báo cáo: đầu vào và khung hình cố định (C2)',
+      'other': 'Cấu hình báo cáo: chưa xác nhận',
+    });
     return '$_temp0';
   }
 
   @override
-  String get phoneSelfCheckTargetC2Scope => 'Dùng mục tiêu cố định trên máy để kiểm tra mở ứng dụng, cây Trợ năng, một lần chạm, thay thế rồi đọc lại bằng ACTION_SET_TEXT (ASCII/chữ Trung), ghi mẫu cục bộ và làm mới có kiểm soát giới hạn (không đo FPS hay độ mượt).\n\nMẫu MAIN hữu hạn không chứng minh không bị nhiễu giữa các lần lấy mẫu. Không kiểm tra OCR, đầu dò chạm, cuộn hay quay lại; dọn dẹp đạt không chứng minh đã tạo màn hình.';
+  String get phoneSelfCheckTargetC2Scope =>
+      'Dùng mục tiêu cố định trên máy để kiểm tra mở ứng dụng, cây Trợ năng, một lần chạm, thay thế rồi đọc lại bằng ACTION_SET_TEXT (ASCII/chữ Trung), ghi mẫu cục bộ và làm mới có kiểm soát giới hạn (không đo FPS hay độ mượt).\n\nMẫu MAIN hữu hạn không chứng minh không bị nhiễu giữa các lần lấy mẫu. Không kiểm tra OCR, đầu dò chạm, cuộn hay quay lại; dọn dẹp đạt không chứng minh đã tạo màn hình.';
 
   @override
   String phoneTaskWaiting(int taskId) {
@@ -17044,16 +18267,19 @@ class L10nVi extends L10n {
   String get phoneTaskBackgroundResource => 'màn hình nền';
 
   @override
-  String get phoneInterruptionTitle => 'Các tác vụ điện thoại trước chưa xác nhận hoàn tất';
+  String get phoneInterruptionTitle =>
+      'Các tác vụ điện thoại trước chưa xác nhận hoàn tất';
 
   @override
   String get phoneInterruptionLoading => 'Đang đọc bản ghi tác vụ bị ngắt…';
 
   @override
-  String get phoneInterruptionStorageError => 'Không lưu hoặc đọc được bản ghi hoàn tất tác vụ. Thử lại; điều này không có nghĩa tài nguyên nền đã được giải phóng.';
+  String get phoneInterruptionStorageError =>
+      'Không lưu hoặc đọc được bản ghi hoàn tất tác vụ. Thử lại; điều này không có nghĩa tài nguyên nền đã được giải phóng.';
 
   @override
-  String get phoneInterruptionCorrupt => 'Thao tác trước có thể đã chạy. Tạo lại chỉ sửa bản ghi hỏng này, không chạy lại thao tác nào.';
+  String get phoneInterruptionCorrupt =>
+      'Thao tác trước có thể đã chạy. Tạo lại chỉ sửa bản ghi hỏng này, không chạy lại thao tác nào.';
 
   @override
   String get phoneInterruptionRebuild => 'Tạo lại bản ghi';
@@ -17070,7 +18296,8 @@ class L10nVi extends L10n {
   String get phoneInterruptionRetry => 'Thử lưu hoặc đọc lại';
 
   @override
-  String get phoneInterruptionActionFailed => 'Chưa xác nhận được bản ghi tác vụ. Hãy thử lại.';
+  String get phoneInterruptionActionFailed =>
+      'Chưa xác nhận được bản ghi tác vụ. Hãy thử lại.';
 
   @override
   String get phoneLocalOcrTitle => 'Nhận diện văn bản';
@@ -17079,27 +18306,36 @@ class L10nVi extends L10n {
   String get phoneAutoDismissTitle => 'Tự đóng pop-up';
 
   @override
-  String get phoneAutoDismissSummary => 'Trong lúc chờ trang, tự chạm các nút như “Bỏ qua”, “Để sau” hay “Đã hiểu”, không cần gọi model.';
+  String get phoneAutoDismissSummary =>
+      'Trong lúc chờ trang, tự chạm các nút như “Bỏ qua”, “Để sau” hay “Đã hiểu”, không cần gọi model.';
 
   @override
-  String get phoneLocalOcrUnknown => 'Không đọc được cài đặt này. Làm mới rồi thử lại.';
+  String get phoneLocalOcrUnknown =>
+      'Không đọc được cài đặt này. Làm mới rồi thử lại.';
 
   @override
-  String get phoneLocalOcrDisclosure => 'Chạy ngay trên máy; ảnh chụp và văn bản không gửi tới Google. SDK của Google thu thập số liệu như mẫu máy, phiên bản ứng dụng và thời gian xử lý.';
+  String get phoneLocalOcrDisclosure =>
+      'Chạy ngay trên máy; ảnh chụp và văn bản không gửi tới Google. SDK của Google thu thập số liệu như mẫu máy, phiên bản ứng dụng và thời gian xử lý.';
 
   @override
-  String get phoneLocalOcrDetails => 'Mặc định bật. Khi tắt, OCR không tải hay khởi tạo SDK và không bắt đầu lượt nhận dạng mới (lượt đang chạy có thể vẫn hoàn tất). Ghép đôi QR từ xa tự khởi tạo SDK dùng chung mà không bật OCR.\n\nẢnh chụp và văn bản nhận diện có thể gửi tới model bạn cấu hình. Tắt tùy chọn này không gỡ SDK, cũng không đảm bảo xóa hay dừng số liệu SDK đã thu trước đó.';
+  String get phoneLocalOcrDetails =>
+      'Mặc định bật. Khi tắt, OCR không tải hay khởi tạo SDK và không bắt đầu lượt nhận dạng mới (lượt đang chạy có thể vẫn hoàn tất). Ghép đôi QR từ xa tự khởi tạo SDK dùng chung mà không bật OCR.\n\nẢnh chụp và văn bản nhận diện có thể gửi tới model bạn cấu hình. Tắt tùy chọn này không gỡ SDK, cũng không đảm bảo xóa hay dừng số liệu SDK đã thu trước đó.';
 
   @override
   String get phoneBackgroundParallelTitle => 'Giới hạn tác vụ nền';
 
   @override
-  String phoneBackgroundParallelStatus(int configured, int effective, int held) {
+  String phoneBackgroundParallelStatus(
+    int configured,
+    int effective,
+    int held,
+  ) {
     return 'Giới hạn: $configured · Khả dụng: $effective · Đang dùng: $held';
   }
 
   @override
-  String get phoneBackgroundParallelDescription => 'Giảm giới hạn không ảnh hưởng tác vụ đang chạy; tác vụ mới vẫn đợi ứng dụng và màn hình chính rảnh.';
+  String get phoneBackgroundParallelDescription =>
+      'Giảm giới hạn không ảnh hưởng tác vụ đang chạy; tác vụ mới vẫn đợi ứng dụng và màn hình chính rảnh.';
 
   @override
   String phoneBackgroundParallelChoice(int limit) {
@@ -17107,28 +18343,35 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get phoneBackgroundParallelOff => 'Kênh nền đang tắt. Lưu tùy chọn này không bật kênh đó.';
+  String get phoneBackgroundParallelOff =>
+      'Kênh nền đang tắt. Lưu tùy chọn này không bật kênh đó.';
 
   @override
-  String get phoneBackgroundParallelUnsupported => 'Không chạy nền được trên thiết bị này.';
+  String get phoneBackgroundParallelUnsupported =>
+      'Không chạy nền được trên thiết bị này.';
 
   @override
-  String get phoneBackgroundParallelConnection => 'Cần kết nối trước khi tác vụ nền mới có thể bắt đầu.';
+  String get phoneBackgroundParallelConnection =>
+      'Cần kết nối trước khi tác vụ nền mới có thể bắt đầu.';
 
   @override
-  String get phoneBackgroundParallelBusy => 'Kênh nền đang được chuẩn bị hoặc bảo trì. Chưa thể bắt đầu tác vụ mới.';
+  String get phoneBackgroundParallelBusy =>
+      'Kênh nền đang được chuẩn bị hoặc bảo trì. Chưa thể bắt đầu tác vụ mới.';
 
   @override
   String get phoneGateRetest => 'Kiểm tra lại kênh này';
 
   @override
-  String get phoneBackgroundParallelSerial => 'Kết nối này chỉ hỗ trợ một chỗ nền. Tùy chọn của bạn vẫn được lưu.';
+  String get phoneBackgroundParallelSerial =>
+      'Kết nối này chỉ hỗ trợ một chỗ nền. Tùy chọn của bạn vẫn được lưu.';
 
   @override
-  String get phoneSkillBundlePublishedUnverified => 'Các tệp đã được xuất bản, nhưng chưa xác minh đầy đủ. Không lưu lại.';
+  String get phoneSkillBundlePublishedUnverified =>
+      'Các tệp đã được xuất bản, nhưng chưa xác minh đầy đủ. Không lưu lại.';
 
   @override
-  String get phoneSkillBundleUnknown => 'Chưa xác nhận được kết quả lưu. Các tệp có thể đã được ghi. Không lưu lại.';
+  String get phoneSkillBundleUnknown =>
+      'Chưa xác nhận được kết quả lưu. Các tệp có thể đã được ghi. Không lưu lại.';
 
   @override
   String phoneSkillBundleRevision(String revision) {
@@ -17139,13 +18382,16 @@ class L10nVi extends L10n {
   String get phoneSkillReplayReview => 'Xem lại route điện thoại';
 
   @override
-  String get phoneSkillReplaySourceChanged => 'Phiên hoặc kết nối cục bộ đã thay đổi. Chọn lại từ cuộc trò chuyện cục bộ hiện tại.';
+  String get phoneSkillReplaySourceChanged =>
+      'Phiên hoặc kết nối cục bộ đã thay đổi. Chọn lại từ cuộc trò chuyện cục bộ hiện tại.';
 
   @override
-  String get phoneSkillReplayUnavailable => 'Route này không chạy được ở chế độ có kiểm soát trên máy này, nhưng vẫn dùng được như mẫu skill thường.';
+  String get phoneSkillReplayUnavailable =>
+      'Route này không chạy được ở chế độ có kiểm soát trên máy này, nhưng vẫn dùng được như mẫu skill thường.';
 
   @override
-  String get phoneSkillReplayConfirm => 'Tôi đã xem lại route này và ứng dụng được chọn cho lần dùng này.';
+  String get phoneSkillReplayConfirm =>
+      'Tôi đã xem lại route này và ứng dụng được chọn cho lần dùng này.';
 
   @override
   String get phoneSkillReplayToComposer => 'Chèn vào cuộc trò chuyện này';
@@ -17159,25 +18405,31 @@ class L10nVi extends L10n {
   String get phoneSkillReplayQueue => 'Gửi route (hàng đợi)';
 
   @override
-  String get phoneSkillReplayQueued => 'Tin nhắn route đã được nhận hoặc xếp hàng, chưa phải dấu hiệu thực thi thành công.';
+  String get phoneSkillReplayQueued =>
+      'Tin nhắn route đã được nhận hoặc xếp hàng, chưa phải dấu hiệu thực thi thành công.';
 
   @override
-  String get phoneSkillReplaySendUncertain => 'Chưa xác nhận được việc gửi route; không tự chạy lại. Kiểm tra cuộc trò chuyện gốc.';
+  String get phoneSkillReplaySendUncertain =>
+      'Chưa xác nhận được việc gửi route; không tự chạy lại. Kiểm tra cuộc trò chuyện gốc.';
 
   @override
   String get phoneIosServiceTitle => 'Dịch vụ tự động hóa iOS';
 
   @override
-  String get phoneIosServiceHint => 'Khởi động theo yêu cầu sau khi được duyệt và dừng khi xong, xóa biểu ngữ “Automation Running” của hệ thống.';
+  String get phoneIosServiceHint =>
+      'Khởi động theo yêu cầu sau khi được duyệt và dừng khi xong, xóa biểu ngữ “Automation Running” của hệ thống.';
 
   @override
-  String get phoneIosSetupHint => 'Giữ LocalDevVPN kết nối. Lần đầu dùng, cho phép điều khiển trong 30 phút.';
+  String get phoneIosSetupHint =>
+      'Giữ LocalDevVPN kết nối. Lần đầu dùng, cho phép điều khiển trong 30 phút.';
 
   @override
-  String get phoneIosReturnHint => 'Quay lại cuộc trò chuyện này khi tác vụ xong, rồi dừng dịch vụ điều khiển điện thoại.';
+  String get phoneIosReturnHint =>
+      'Quay lại cuộc trò chuyện này khi tác vụ xong, rồi dừng dịch vụ điều khiển điện thoại.';
 
   @override
-  String get phoneIosNeedsSetup => 'Trình chạy chưa sẵn sàng. Kiểm tra engine cục bộ và cấu hình nhà phát triển.';
+  String get phoneIosNeedsSetup =>
+      'Trình chạy chưa sẵn sàng. Kiểm tra engine cục bộ và cấu hình nhà phát triển.';
 
   @override
   String get phoneTaskResultReady => 'Hoàn tất tác vụ · Xem kết quả';
@@ -17189,16 +18441,20 @@ class L10nVi extends L10n {
   String get phoneBackgroundGuideTitle => 'Xác nhận và quay lại';
 
   @override
-  String get phoneBackgroundGuideSubtitle => 'Xem xác nhận và kết quả tác vụ kịp lúc';
+  String get phoneBackgroundGuideSubtitle =>
+      'Xem xác nhận và kết quả tác vụ kịp lúc';
 
   @override
-  String get phoneBackgroundGuideBody => 'Khi cần bạn duyệt, thẻ DSH Go Enhanced sẽ bật lên; nếu không có thẻ thì gửi thông báo hoặc quay lại ứng dụng.\n\nHãy cho phép thông báo và cảnh báo bật lên của điều khiển điện thoại trong Cài đặt hệ thống.';
+  String get phoneBackgroundGuideBody =>
+      'Khi cần bạn duyệt, thẻ DSH Go Enhanced sẽ bật lên; nếu không có thẻ thì gửi thông báo hoặc quay lại ứng dụng.\n\nHãy cho phép thông báo và cảnh báo bật lên của điều khiển điện thoại trong Cài đặt hệ thống.';
 
   @override
-  String get phoneBackgroundOemHint => 'Trong quyền hệ thống của DSH Go Enhanced, cho phép “Hiện cửa sổ bật lên khi chạy nền” (nếu có; tên tùy máy) để ứng dụng tự quay lại.';
+  String get phoneBackgroundOemHint =>
+      'Trong quyền hệ thống của DSH Go Enhanced, cho phép “Hiện cửa sổ bật lên khi chạy nền” (nếu có; tên tùy máy) để ứng dụng tự quay lại.';
 
   @override
-  String get phoneBackgroundReturnHint => 'Nếu xong mà ứng dụng không tự quay lại, chạm “Hoàn tất tác vụ · Xem kết quả”. Nếu thông báo hoặc cửa sổ nền bị chặn, hãy tự quay lại DSH Go Enhanced.';
+  String get phoneBackgroundReturnHint =>
+      'Nếu xong mà ứng dụng không tự quay lại, chạm “Hoàn tất tác vụ · Xem kết quả”. Nếu thông báo hoặc cửa sổ nền bị chặn, hãy tự quay lại DSH Go Enhanced.';
 
   @override
   String get phoneBackgroundGotIt => 'Đã rõ';
@@ -17207,10 +18463,12 @@ class L10nVi extends L10n {
   String get phoneBackgroundOpenSettings => 'Mở Cài đặt hệ thống';
 
   @override
-  String get phoneBackgroundNotificationBlocked => 'Cho phép cảnh báo bật lên cho thông báo điều khiển điện thoại';
+  String get phoneBackgroundNotificationBlocked =>
+      'Cho phép cảnh báo bật lên cho thông báo điều khiển điện thoại';
 
   @override
-  String get phonePrivilegedUpgrade => 'Bản này không hỗ trợ kênh đặc quyền đó. Hãy cập nhật DSH Go Enhanced.';
+  String get phonePrivilegedUpgrade =>
+      'Bản này không hỗ trợ kênh đặc quyền đó. Hãy cập nhật DSH Go Enhanced.';
 
   @override
   String get phonePrivilegedSui => 'Sui';
@@ -17219,10 +18477,12 @@ class L10nVi extends L10n {
   String get phonePrivilegedRoot => 'Root';
 
   @override
-  String get phonePrivilegedSuiDescription => 'Dùng giao diện mô-đun Sui; chỉ xin quyền khi bạn chạm.';
+  String get phonePrivilegedSuiDescription =>
+      'Dùng giao diện mô-đun Sui; chỉ xin quyền khi bạn chạm.';
 
   @override
-  String get phonePrivilegedRootDescription => 'Dùng được với Magisk, KernelSU hoặc APatch. Lệnh root đầu tiên chỉ chạy sau khi bạn chọn.';
+  String get phonePrivilegedRootDescription =>
+      'Dùng được với Magisk, KernelSU hoặc APatch. Lệnh root đầu tiên chỉ chạy sau khi bạn chọn.';
 
   @override
   String get phonePrivilegedRootPrepare => 'Cấp quyền root';
@@ -17237,40 +18497,43 @@ class L10nVi extends L10n {
   String get phonePrivilegedGrantSui => 'Cấp với Sui';
 
   @override
-  String get phonePrivilegedGrantSuiPermission => 'Cấp quyền cho Sui, sau đó cấp quyền';
+  String get phonePrivilegedGrantSuiPermission =>
+      'Cấp quyền cho Sui, sau đó cấp quyền';
 
   @override
   String get phonePrivilegedSuggested => 'Đề xuất';
 
   @override
-  String get phonePrivilegedRootRiskTitle => 'Cấp quyền root cho DSH Go Enhanced?';
+  String get phonePrivilegedRootRiskTitle =>
+      'Cấp quyền root cho DSH Go Enhanced?';
 
   @override
-  String get phonePrivilegedRootRiskBody => 'Magisk, KernelSU hoặc APatch sẽ hỏi bạn. Cho phép xong, DSH Go Enhanced chạy dịch vụ nền với quyền root.\n\nChỉ khi bật “Giữ kênh root” thì nó mới tự xin lại sau khi mất kết nối hoặc khởi động lại.';
+  String get phonePrivilegedRootRiskBody =>
+      'Magisk, KernelSU hoặc APatch sẽ hỏi bạn. Cho phép xong, DSH Go Enhanced chạy dịch vụ nền với quyền root.\n\nChỉ khi bật “Giữ kênh root” thì nó mới tự xin lại sau khi mất kết nối hoặc khởi động lại.';
 
   @override
   String phoneKeepTitle(String mode) {
-    String _temp0 = intl.Intl.selectLogic(
-      mode,
-      {
-        'shizuku': 'Giữ kênh Shizuku',
-        'sui': 'Giữ kênh Sui',
-        'root': 'Giữ kênh root',
-        'adb': 'Giữ kênh Direct ADB',
-        'other': 'Giữ kênh này',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(mode, {
+      'shizuku': 'Giữ kênh Shizuku',
+      'sui': 'Giữ kênh Sui',
+      'root': 'Giữ kênh root',
+      'adb': 'Giữ kênh Direct ADB',
+      'other': 'Giữ kênh này',
+    });
     return '$_temp0';
   }
 
   @override
-  String get phoneKeepRootDescription => 'Sau khi rớt kết nối, khởi động lại ứng dụng hoặc khởi động lại máy, DSH Go Enhanced sẽ tự hỏi lại trình quản lý root của bạn. Quyền quyết định vẫn thuộc về trình quản lý đó.';
+  String get phoneKeepRootDescription =>
+      'Sau khi rớt kết nối, khởi động lại ứng dụng hoặc khởi động lại máy, DSH Go Enhanced sẽ tự hỏi lại trình quản lý root của bạn. Quyền quyết định vẫn thuộc về trình quản lý đó.';
 
   @override
-  String get phoneKeepSharedDescription => 'Sau khi rớt kết nối, khởi động lại ứng dụng hoặc khởi động lại máy, DSH Go Enhanced tự kết nối lại bằng quyền đã có. Ứng dụng không bao giờ xin lại quyền.';
+  String get phoneKeepSharedDescription =>
+      'Sau khi rớt kết nối, khởi động lại ứng dụng hoặc khởi động lại máy, DSH Go Enhanced tự kết nối lại bằng quyền đã có. Ứng dụng không bao giờ xin lại quyền.';
 
   @override
-  String get phoneKeepAdbDescription => 'Sau khi rớt kết nối, khởi động lại ứng dụng hoặc khởi động lại máy, DSH Go Enhanced tự kết nối lại qua Wi‑Fi bằng cặp ghép đôi có sẵn. Với quyền từ “Tự khôi phục trợ năng”, ứng dụng cũng thử bật gỡ lỗi không dây một lần.';
+  String get phoneKeepAdbDescription =>
+      'Sau khi rớt kết nối, khởi động lại ứng dụng hoặc khởi động lại máy, DSH Go Enhanced tự kết nối lại qua Wi‑Fi bằng cặp ghép đôi có sẵn. Với quyền từ “Tự khôi phục trợ năng”, ứng dụng cũng thử bật gỡ lỗi không dây một lần.';
 
   @override
   String get phoneKeepRestoring => 'Đang kết nối lại';
@@ -17282,16 +18545,19 @@ class L10nVi extends L10n {
   String get phoneKeepWaitingService => 'Đang chờ dịch vụ khởi động';
 
   @override
-  String get phoneKeepWaitingPermission => 'Chưa được cấp quyền. Sẽ kết nối lại ngay khi bạn cấp quyền.';
+  String get phoneKeepWaitingPermission =>
+      'Chưa được cấp quyền. Sẽ kết nối lại ngay khi bạn cấp quyền.';
 
   @override
   String get phoneKeepWaitingNetwork => 'Đang chờ Wi‑Fi';
 
   @override
-  String get phoneKeepNotPaired => 'Chưa ghép đôi. Hãy ghép đôi gỡ lỗi không dây trước.';
+  String get phoneKeepNotPaired =>
+      'Chưa ghép đôi. Hãy ghép đôi gỡ lỗi không dây trước.';
 
   @override
-  String get phoneKeepFailed => 'Không thể kết nối lại. Sẽ thử lại khi bạn mở ứng dụng hoặc bắt đầu một tác vụ.';
+  String get phoneKeepFailed =>
+      'Không thể kết nối lại. Sẽ thử lại khi bạn mở ứng dụng hoặc bắt đầu một tác vụ.';
 
   @override
   String get phoneSkillsTitle => 'Skill điện thoại';
@@ -17306,7 +18572,8 @@ class L10nVi extends L10n {
   String get phoneSkillImportPreview => 'Xem trước khi nhập';
 
   @override
-  String get phoneSkillImportPreviewHint => 'Đây là nội dung sẽ được lưu. Nhập skill không chạy tác vụ điện thoại nào.';
+  String get phoneSkillImportPreviewHint =>
+      'Đây là nội dung sẽ được lưu. Nhập skill không chạy tác vụ điện thoại nào.';
 
   @override
   String get phoneSkillImportConfirm => 'Nhập skill';
@@ -17324,19 +18591,24 @@ class L10nVi extends L10n {
   String get phoneSkillImportFileTooLarge => 'Tệp quá lớn. Giới hạn là 96 KiB.';
 
   @override
-  String get phoneSkillImportTextTooLong => 'Nội dung skill quá dài. Giới hạn là 32.768 đơn vị mã UTF-16.';
+  String get phoneSkillImportTextTooLong =>
+      'Nội dung skill quá dài. Giới hạn là 32.768 đơn vị mã UTF-16.';
 
   @override
-  String get phoneSkillImportReadFailed => 'Không đọc được tệp. Chọn lại tệp khác nhé.';
+  String get phoneSkillImportReadFailed =>
+      'Không đọc được tệp. Chọn lại tệp khác nhé.';
 
   @override
-  String get phoneSkillImportInvalid => 'Đây không phải skill điện thoại hợp lệ. Kiểm tra phần thông tin và định dạng nội dung của skill.';
+  String get phoneSkillImportInvalid =>
+      'Đây không phải skill điện thoại hợp lệ. Kiểm tra phần thông tin và định dạng nội dung của skill.';
 
   @override
-  String get phoneSkillImportDuplicate => 'Đã có skill trùng tên nên không ghi đè. Đổi tên skill trong tệp rồi nhập lại nhé.';
+  String get phoneSkillImportDuplicate =>
+      'Đã có skill trùng tên nên không ghi đè. Đổi tên skill trong tệp rồi nhập lại nhé.';
 
   @override
-  String get phoneSkillImportCheckList => 'Lưu gặp trục trặc. Xem danh sách trước để biết skill đã được nhập chưa.';
+  String get phoneSkillImportCheckList =>
+      'Lưu gặp trục trặc. Xem danh sách trước để biết skill đã được nhập chưa.';
 
   @override
   String get phoneSkillsSummaryNone => 'Việc DSH làm được sẽ thành skill ở đây';
@@ -17367,10 +18639,12 @@ class L10nVi extends L10n {
   String get phoneSkillsLearn => 'Học từ những gì DSH làm';
 
   @override
-  String get phoneSkillsLearnHint => 'Tác vụ làm được sẽ thành bản nháp; DSH chỉ dùng sau khi bạn đồng ý';
+  String get phoneSkillsLearnHint =>
+      'Tác vụ làm được sẽ thành bản nháp; DSH chỉ dùng sau khi bạn đồng ý';
 
   @override
-  String get phoneSkillsLearnOffHint => 'Khi tắt, không có bản nháp mới; skill đã đồng ý vẫn hoạt động';
+  String get phoneSkillsLearnOffHint =>
+      'Khi tắt, không có bản nháp mới; skill đã đồng ý vẫn hoạt động';
 
   @override
   String get phoneSkillsTabMine => 'Skill của tôi';
@@ -17384,13 +18658,15 @@ class L10nVi extends L10n {
   String get phoneSkillsTabDraftsNone => 'Cần xem lại';
 
   @override
-  String get phoneSkillsEmpty => 'Chưa có skill nào. Khi điều khiển điện thoại làm xong việc gì đó, DSH sẽ soạn một skill để bạn đồng ý.';
+  String get phoneSkillsEmpty =>
+      'Chưa có skill nào. Khi điều khiển điện thoại làm xong việc gì đó, DSH sẽ soạn một skill để bạn đồng ý.';
 
   @override
   String get phoneSkillsDraftsEmpty => 'Không có gì để xem lại';
 
   @override
-  String get phoneSkillsFootnote => 'Skill là ghi chú cách làm cho DSH: lần sau làm việc tương tự, nó đọc ghi chú trước. Dùng càng nhiều, DSH càng giỏi.';
+  String get phoneSkillsFootnote =>
+      'Skill là ghi chú cách làm cho DSH: lần sau làm việc tương tự, nó đọc ghi chú trước. Dùng càng nhiều, DSH càng giỏi.';
 
   @override
   String phoneSkillStateActive(int uses) {
@@ -17410,7 +18686,8 @@ class L10nVi extends L10n {
   String get phoneSkillStateSuspended => 'Đã tắt';
 
   @override
-  String get phoneSkillStateSuspendedMisses => 'Đã tắt · dạo này không hiệu quả';
+  String get phoneSkillStateSuspendedMisses =>
+      'Đã tắt · dạo này không hiệu quả';
 
   @override
   String get phoneSkillSourceWritten => 'Được viết theo yêu cầu của bạn';
@@ -17419,7 +18696,8 @@ class L10nVi extends L10n {
   String get phoneSkillUse => 'Dùng skill này';
 
   @override
-  String get phoneSkillLearnedTitle => 'DSH đã học được cách mới để làm việc này';
+  String get phoneSkillLearnedTitle =>
+      'DSH đã học được cách mới để làm việc này';
 
   @override
   String phoneSkillUpdateTitle(String name) {
@@ -17453,7 +18731,8 @@ class L10nVi extends L10n {
   String get phoneSkillLegacyTitle => 'Đã lưu từ trước';
 
   @override
-  String get phoneSkillLegacyHint => 'Mẫu từ phiên bản cũ. DSH không dùng nữa; bạn có thể xóa';
+  String get phoneSkillLegacyHint =>
+      'Mẫu từ phiên bản cũ. DSH không dùng nữa; bạn có thể xóa';
 
   @override
   String get phoneSkillDelete => 'Xóa skill';
@@ -17503,7 +18782,8 @@ class L10nVi extends L10n {
   String get phoneSkillFieldWhen => 'Khi nào dùng';
 
   @override
-  String get phoneSkillEditHint => 'Viết tên, số và văn bản cụ thể dạng <placeholder>; DSH sẽ điền từ từng yêu cầu.';
+  String get phoneSkillEditHint =>
+      'Viết tên, số và văn bản cụ thể dạng <placeholder>; DSH sẽ điền từ từng yêu cầu.';
 
   @override
   String get phoneSkillRecent => 'Lần chạy gần đây';
@@ -17524,16 +18804,20 @@ class L10nVi extends L10n {
   String get phoneSkillRecentSeparator => ', ';
 
   @override
-  String get phoneSkillErrorChanged => 'Skill đã thay đổi trong lúc đó nên bản sửa này không ghi đè được. Quay lại xem lại nhé.';
+  String get phoneSkillErrorChanged =>
+      'Skill đã thay đổi trong lúc đó nên bản sửa này không ghi đè được. Quay lại xem lại nhé.';
 
   @override
-  String get phoneSkillErrorInvalid => 'Có mục bị trống hoặc sai định dạng; điền đủ mọi mục rồi lưu lại.';
+  String get phoneSkillErrorInvalid =>
+      'Có mục bị trống hoặc sai định dạng; điền đủ mọi mục rồi lưu lại.';
 
   @override
-  String get phoneSkillErrorSensitive => 'Trong đó có mật khẩu hoặc mã; xóa rồi lưu lại.';
+  String get phoneSkillErrorSensitive =>
+      'Trong đó có mật khẩu hoặc mã; xóa rồi lưu lại.';
 
   @override
-  String get phoneSkillErrorUnavailable => 'Skill điện thoại hiện không dùng được; thử lại sau.';
+  String get phoneSkillErrorUnavailable =>
+      'Skill điện thoại hiện không dùng được; thử lại sau.';
 
   @override
   String phoneSkillPromoted(String name) {
@@ -17557,7 +18841,8 @@ class L10nVi extends L10n {
   String get phoneSkillUndo => 'Hoàn tác';
 
   @override
-  String get searchKwPhoneSkills => 'skill,skills,học,thói quen,cách làm,cách thức,skill đã lưu,saved skills,learn,how-to';
+  String get searchKwPhoneSkills =>
+      'skill,skills,học,thói quen,cách làm,cách thức,skill đã lưu,saved skills,learn,how-to';
 
   @override
   String get phoneSkillScriptTitle => 'Kịch bản phát lại';
@@ -17585,10 +18870,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get phoneSkillScriptNote => 'Kịch bản này học từ một việc bạn đã làm thành công. Khi phát lại, điện thoại chạy các bước theo thứ tự; tới bước không khớp thì dừng lại và để model làm tiếp.';
+  String get phoneSkillScriptNote =>
+      'Kịch bản này học từ một việc bạn đã làm thành công. Khi phát lại, điện thoại chạy các bước theo thứ tự; tới bước không khớp thì dừng lại và để model làm tiếp.';
 
   @override
-  String get phoneSkillScriptRelearn => 'Ứng dụng đã cập nhật từ đó. Lần phát lại tới mà lệch, kịch bản sẽ được học lại.';
+  String get phoneSkillScriptRelearn =>
+      'Ứng dụng đã cập nhật từ đó. Lần phát lại tới mà lệch, kịch bản sẽ được học lại.';
 
   @override
   String phoneSkillStepOpen(String app) {
@@ -17777,7 +19064,8 @@ class L10nVi extends L10n {
   String get phoneSkillScriptRemoveTitle => 'Ngừng phát lại skill này?';
 
   @override
-  String get phoneSkillScriptRemoveBody => 'Kịch bản sẽ bị xóa, skill vẫn giữ; model sẽ làm từng bước. Muốn lấy lại thì dùng Khôi phục phiên bản trước ở trang skill.';
+  String get phoneSkillScriptRemoveBody =>
+      'Kịch bản sẽ bị xóa, skill vẫn giữ; model sẽ làm từng bước. Muốn lấy lại thì dùng Khôi phục phiên bản trước ở trang skill.';
 
   @override
   String get phoneSkillScriptRemoveConfirm => 'Ngừng phát lại';
@@ -17789,7 +19077,8 @@ class L10nVi extends L10n {
   String get phoneSkillScriptRenameTitle => 'Tên tham số';
 
   @override
-  String get phoneSkillScriptRenameHint => 'Model dùng tên này để truyền giá trị khi phát lại';
+  String get phoneSkillScriptRenameHint =>
+      'Model dùng tên này để truyền giá trị khi phát lại';
 
   @override
   String get phoneSkillScriptRenamed => 'Đã đổi tên';
@@ -17807,7 +19096,8 @@ class L10nVi extends L10n {
   String get phoneModeAsk => 'Hỏi bạn ở các bước quan trọng';
 
   @override
-  String get phoneModeAskHint => 'Trước khi mở ứng dụng mới, gửi, xóa hoặc thanh toán';
+  String get phoneModeAskHint =>
+      'Trước khi mở ứng dụng mới, gửi, xóa hoặc thanh toán';
 
   @override
   String get phoneModeAuto => 'Tự động hoàn toàn';
@@ -17819,10 +19109,12 @@ class L10nVi extends L10n {
   String get phoneModeAutoNoteTitle => 'Những phần vẫn thuộc về bạn';
 
   @override
-  String get phoneModeAutoNote => 'Cài đặt hệ thống và trang cấp quyền, mật khẩu và mã xác thực, cùng bản thân DSH Go Enhanced vẫn do bạn giữ. Ứng dụng ngân hàng và thanh toán mặc định bị cấm; bạn có thể đổi trong Cài đặt.';
+  String get phoneModeAutoNote =>
+      'Cài đặt hệ thống và trang cấp quyền, mật khẩu và mã xác thực, cùng bản thân DSH Go Enhanced vẫn do bạn giữ. Ứng dụng ngân hàng và thanh toán mặc định bị cấm; bạn có thể đổi trong Cài đặt.';
 
   @override
-  String get phoneModeAutoUnlockNote => 'Để AI xử lý cài đặt hệ thống, mật khẩu và tương tự, hãy bật trong Cài đặt › Điều khiển điện thoại › Dỡ bỏ giới hạn.';
+  String get phoneModeAutoUnlockNote =>
+      'Để AI xử lý cài đặt hệ thống, mật khẩu và tương tự, hãy bật trong Cài đặt › Điều khiển điện thoại › Dỡ bỏ giới hạn.';
 
   @override
   String get phoneModeConfirmAuto => 'Chuyển sang tự động hoàn toàn';
@@ -17840,25 +19132,29 @@ class L10nVi extends L10n {
   String get phoneYoursOwnApp => 'Bản thân DSH Go Enhanced';
 
   @override
-  String get phoneYoursDenyList => 'Ứng dụng đặt thành Cấm can thiệp trong Quy tắc ứng dụng, mặc định là ngân hàng và thanh toán';
+  String get phoneYoursDenyList =>
+      'Ứng dụng đặt thành Cấm can thiệp trong Quy tắc ứng dụng, mặc định là ngân hàng và thanh toán';
 
   @override
   String get phoneUnlockTitle => 'Dỡ bỏ giới hạn';
 
   @override
-  String get phoneUnlockSubtitle => 'Để AI làm những phần mặc định thuộc về bạn';
+  String get phoneUnlockSubtitle =>
+      'Để AI làm những phần mặc định thuộc về bạn';
 
   @override
   String get phoneUnlockSystem => 'Cài đặt hệ thống';
 
   @override
-  String get phoneUnlockSystemHint => 'Quyền, trình cài đặt, trung tâm bảo mật, thông báo';
+  String get phoneUnlockSystemHint =>
+      'Quyền, trình cài đặt, trung tâm bảo mật, thông báo';
 
   @override
   String get phoneUnlockSecrets => 'Mật khẩu và mã';
 
   @override
-  String get phoneUnlockSecretsHint => 'Điền mật khẩu, mã xác thực và mã thanh toán';
+  String get phoneUnlockSecretsHint =>
+      'Điền mật khẩu, mã xác thực và mã thanh toán';
 
   @override
   String get phoneUnlockOwnApp => 'Bản thân DSH Go Enhanced';
@@ -17870,7 +19166,8 @@ class L10nVi extends L10n {
   String get phoneUnlockBusy => 'Không thể bật khi có tác vụ đang chạy';
 
   @override
-  String get phoneUnlockFootnote => 'Một khi đã bật, hậu quả là của bạn. Chỉ bật khi cần và tắt khi xong.';
+  String get phoneUnlockFootnote =>
+      'Một khi đã bật, hậu quả là của bạn. Chỉ bật khi cần và tắt khi xong.';
 
   @override
   String get phoneUnlockBanks => 'Ứng dụng ngân hàng và thanh toán';
@@ -17896,13 +19193,15 @@ class L10nVi extends L10n {
   String get phoneUnlockedBadge => 'Đã dỡ bỏ giới hạn';
 
   @override
-  String get phoneUnlockConfirmSystemTitle => 'Cho AI thao tác cài đặt hệ thống?';
+  String get phoneUnlockConfirmSystemTitle =>
+      'Cho AI thao tác cài đặt hệ thống?';
 
   @override
   String get phoneUnlockConfirmSecretsTitle => 'Cho AI điền mật khẩu và mã?';
 
   @override
-  String get phoneUnlockConfirmOwnAppTitle => 'Cho AI thao tác bản thân DSH Go Enhanced?';
+  String get phoneUnlockConfirmOwnAppTitle =>
+      'Cho AI thao tác bản thân DSH Go Enhanced?';
 
   @override
   String get phoneUnlockCanTitle => 'Khi đã bật, AI có thể';
@@ -17914,61 +19213,79 @@ class L10nVi extends L10n {
   String get phoneUnlockDisclaimerTitle => 'Tuyên bố miễn trừ trách nhiệm';
 
   @override
-  String get phoneUnlockSystemCan1 => 'Mở và đổi cài đặt hệ thống, gồm quyền, Trợ năng và tùy chọn nhà phát triển';
+  String get phoneUnlockSystemCan1 =>
+      'Mở và đổi cài đặt hệ thống, gồm quyền, Trợ năng và tùy chọn nhà phát triển';
 
   @override
-  String get phoneUnlockSystemCan2 => 'Cài đặt, cập nhật hoặc gỡ ứng dụng trong trình cài đặt';
+  String get phoneUnlockSystemCan2 =>
+      'Cài đặt, cập nhật hoặc gỡ ứng dụng trong trình cài đặt';
 
   @override
-  String get phoneUnlockSystemCan3 => 'Chạm trong trung tâm bảo mật và bảng thông báo, gồm cả nút trên thông báo';
+  String get phoneUnlockSystemCan3 =>
+      'Chạm trong trung tâm bảo mật và bảng thông báo, gồm cả nút trên thông báo';
 
   @override
-  String get phoneUnlockSystemRisk1 => 'Lệnh độc hại trong trang web, tin nhắn hoặc tệp có thể khiến AI tắt tính năng bảo vệ, cấp quyền cho ứng dụng khác hoặc cài đặt ứng dụng';
+  String get phoneUnlockSystemRisk1 =>
+      'Lệnh độc hại trong trang web, tin nhắn hoặc tệp có thể khiến AI tắt tính năng bảo vệ, cấp quyền cho ứng dụng khác hoặc cài đặt ứng dụng';
 
   @override
-  String get phoneUnlockSystemRisk2 => 'Cài đặt mạng, tài khoản hay bảo mật bị đổi nhầm là do bạn tự khôi phục';
+  String get phoneUnlockSystemRisk2 =>
+      'Cài đặt mạng, tài khoản hay bảo mật bị đổi nhầm là do bạn tự khôi phục';
 
   @override
-  String get phoneUnlockSecretsCan1 => 'Gõ vào các ô mật khẩu, mã xác thực và mã thanh toán';
+  String get phoneUnlockSecretsCan1 =>
+      'Gõ vào các ô mật khẩu, mã xác thực và mã thanh toán';
 
   @override
-  String get phoneUnlockSecretsCan2 => 'Dùng mã thấy được trong trò chuyện, tin nhắn hoặc thông báo để đăng nhập hay xác thực';
+  String get phoneUnlockSecretsCan2 =>
+      'Dùng mã thấy được trong trò chuyện, tin nhắn hoặc thông báo để đăng nhập hay xác thực';
 
   @override
-  String get phoneUnlockSecretsCan3 => 'Nhật ký hành động chỉ hiện ••••, không bao giờ hiện nội dung đã gõ';
+  String get phoneUnlockSecretsCan3 =>
+      'Nhật ký hành động chỉ hiện ••••, không bao giờ hiện nội dung đã gõ';
 
   @override
-  String get phoneUnlockSecretsRisk1 => 'Lệnh độc hại có thể khiến AI nhập mã chỗ khác, để người khác vào tài khoản của bạn';
+  String get phoneUnlockSecretsRisk1 =>
+      'Lệnh độc hại có thể khiến AI nhập mã chỗ khác, để người khác vào tài khoản của bạn';
 
   @override
-  String get phoneUnlockSecretsRisk2 => 'Nó có thể hoàn tất khoản thanh toán hoặc chuyển tiền mà bạn không định';
+  String get phoneUnlockSecretsRisk2 =>
+      'Nó có thể hoàn tất khoản thanh toán hoặc chuyển tiền mà bạn không định';
 
   @override
-  String get phoneUnlockOwnAppCan1 => 'Chạm và gõ trong DSH Go Enhanced, gồm cả đổi cài đặt';
+  String get phoneUnlockOwnAppCan1 =>
+      'Chạm và gõ trong DSH Go Enhanced, gồm cả đổi cài đặt';
 
   @override
-  String get phoneUnlockOwnAppCan2 => 'Đọc cuộc trò chuyện và cài đặt trên các màn hình của DSH Go Enhanced';
+  String get phoneUnlockOwnAppCan2 =>
+      'Đọc cuộc trò chuyện và cài đặt trên các màn hình của DSH Go Enhanced';
 
   @override
-  String get phoneUnlockOwnAppRisk1 => 'Lệnh độc hại có thể khiến AI tự phê duyệt yêu cầu của nó hoặc tắt xác nhận';
+  String get phoneUnlockOwnAppRisk1 =>
+      'Lệnh độc hại có thể khiến AI tự phê duyệt yêu cầu của nó hoặc tắt xác nhận';
 
   @override
-  String get phoneUnlockOwnAppRisk2 => 'Nội dung trên các màn hình này được gửi cho mô hình';
+  String get phoneUnlockOwnAppRisk2 =>
+      'Nội dung trên các màn hình này được gửi cho mô hình';
 
   @override
-  String get phoneUnlockDisclaimer1 => 'Khi đã bật, AI có thể làm những điều trên mà không cần ai xác nhận.';
+  String get phoneUnlockDisclaimer1 =>
+      'Khi đã bật, AI có thể làm những điều trên mà không cần ai xác nhận.';
 
   @override
-  String get phoneUnlockDisclaimer2 => 'AI có thể bị lừa bởi nội dung trong trang web, tin nhắn hoặc tệp.';
+  String get phoneUnlockDisclaimer2 =>
+      'AI có thể bị lừa bởi nội dung trong trang web, tin nhắn hoặc tệp.';
 
   @override
-  String get phoneUnlockDisclaimer3 => 'Mọi tổn thất phát sinh cho tài khoản, tiền, dữ liệu hoặc thiết bị của bạn do bạn chịu. DSH Go Enhanced và các nhà phát triển không chịu trách nhiệm.';
+  String get phoneUnlockDisclaimer3 =>
+      'Mọi tổn thất phát sinh cho tài khoản, tiền, dữ liệu hoặc thiết bị của bạn do bạn chịu. DSH Go Enhanced và các nhà phát triển không chịu trách nhiệm.';
 
   @override
   String get phoneUnlockDisclaimer4 => 'Chỉ bật khi cần và tắt khi xong.';
 
   @override
-  String get phoneUnlockDisclaimer5 => 'Chúng tôi khuyên không nên bật trên thiết bị có lưu thông tin thanh toán hoặc ngân hàng.';
+  String get phoneUnlockDisclaimer5 =>
+      'Chúng tôi khuyên không nên bật trên thiết bị có lưu thông tin thanh toán hoặc ngân hàng.';
 
   @override
   String get phoneUnlockHold => 'Tôi đã hiểu rủi ro, bật';
@@ -17987,7 +19304,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get searchKwPhoneUnlock => 'dỡ bỏ giới hạn,mở khóa,unlock,mật khẩu,mã,cài đặt hệ thống,bản thân,rủi ro,tuyên bố miễn trừ';
+  String get searchKwPhoneUnlock =>
+      'dỡ bỏ giới hạn,mở khóa,unlock,mật khẩu,mã,cài đặt hệ thống,bản thân,rủi ro,tuyên bố miễn trừ';
 
   @override
   String get pluginConfigUnsaved => 'Chưa lưu';
@@ -18049,7 +19367,8 @@ class L10nVi extends L10n {
   String get pluginConfigRestored => 'Đã khôi phục cài đặt trước đó';
 
   @override
-  String get pluginConfigStopped => 'Không có hiệu lực và không khôi phục được cài đặt trước đó';
+  String get pluginConfigStopped =>
+      'Không có hiệu lực và không khôi phục được cài đặt trước đó';
 
   @override
   String get pluginConfigRestore => 'Khôi phục';
@@ -18079,16 +19398,19 @@ class L10nVi extends L10n {
   String get pluginConfigSecretUnbound => 'Cần plugin hỗ trợ';
 
   @override
-  String get pluginConfigListFailed => 'Không đọc được danh sách plugin. Thử lại sau.';
+  String get pluginConfigListFailed =>
+      'Không đọc được danh sách plugin. Thử lại sau.';
 
   @override
-  String get pluginConfigListUpdating => 'Danh sách plugin đang cập nhật. Thử lại sau một lát.';
+  String get pluginConfigListUpdating =>
+      'Danh sách plugin đang cập nhật. Thử lại sau một lát.';
 
   @override
   String get pluginConfigFixed => 'Được đặt bởi tệp cấu hình';
 
   @override
-  String get pluginConfigFixedNote => 'Được đặt bởi tệp cấu hình. Chỉ xem ở đây.';
+  String get pluginConfigFixedNote =>
+      'Được đặt bởi tệp cấu hình. Chỉ xem ở đây.';
 
   @override
   String get pluginConfigReadOnly => 'Chỉ đọc';
@@ -18175,10 +19497,12 @@ class L10nVi extends L10n {
   String get plugInputNoPassword => 'Plugin không thể dùng trường mật khẩu';
 
   @override
-  String get plugInputBadBinding => 'Liên kết đầu vào phải là đường dẫn của một trường trong data';
+  String get plugInputBadBinding =>
+      'Liên kết đầu vào phải là đường dẫn của một trường trong data';
 
   @override
-  String get plugInputDuplicateBinding => 'Mỗi trường chỉ được liên kết với một đầu vào';
+  String get plugInputDuplicateBinding =>
+      'Mỗi trường chỉ được liên kết với một đầu vào';
 
   @override
   String get plugInputNamedPattern => 'Dùng một mẫu kiểm tra có sẵn';
@@ -18226,7 +19550,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get plugInputFormula => 'Công thức không hợp lệ hoặc vượt giới hạn công thức';
+  String get plugInputFormula =>
+      'Công thức không hợp lệ hoặc vượt giới hạn công thức';
 
   @override
   String get plugInputDatePicker => 'Ngày trong plugin';
@@ -18238,7 +19563,8 @@ class L10nVi extends L10n {
   String get plugInputChoices => 'Lựa chọn trong plugin';
 
   @override
-  String get plugInputGestureRequired => 'Hiệu ứng này cần một lần chạm từ người dùng';
+  String get plugInputGestureRequired =>
+      'Hiệu ứng này cần một lần chạm từ người dùng';
 
   @override
   String get seamsTitle => 'Giao diện trong ứng dụng';
@@ -18247,7 +19573,8 @@ class L10nVi extends L10n {
   String get seamsOverlay => 'Lớp phủ trò chuyện';
 
   @override
-  String get seamsOverlayNote => 'Nổi trên trò chuyện và tự nhường chỗ khi bộ nhớ căng';
+  String get seamsOverlayNote =>
+      'Nổi trên trò chuyện và tự nhường chỗ khi bộ nhớ căng';
 
   @override
   String get seamsSidebarPage => 'Mục trong thanh bên';
@@ -18259,7 +19586,8 @@ class L10nVi extends L10n {
   String get seamsDetailPage => 'Mở rộng trang chi tiết plugin';
 
   @override
-  String get pluginsOperationHostChanged => 'Host đã thay đổi — không có gì được thực hiện';
+  String get pluginsOperationHostChanged =>
+      'Host đã thay đổi — không có gì được thực hiện';
 
   @override
   String get pluginsReloadLocal => 'Khởi động lại engine để tải lại';
@@ -18273,7 +19601,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get pluginsReloadExplanation => 'Thao tác này khởi động lại engine cục bộ và tải lại các plugin. Các tác vụ đang chạy sẽ bị ngắt.';
+  String get pluginsReloadExplanation =>
+      'Thao tác này khởi động lại engine cục bộ và tải lại các plugin. Các tác vụ đang chạy sẽ bị ngắt.';
 
   @override
   String get pluginsReloadProceed => 'Khởi động lại và tải lại';
@@ -18282,10 +19611,12 @@ class L10nVi extends L10n {
   String get pluginsReloadRequested => 'Đã yêu cầu khởi động lại engine';
 
   @override
-  String get pluginsReloadChanged => 'Host hoặc trạng thái plugin đã thay đổi. Thử lại nhé.';
+  String get pluginsReloadChanged =>
+      'Host hoặc trạng thái plugin đã thay đổi. Thử lại nhé.';
 
   @override
-  String get pluginsReloadFailed => 'Không thể khởi động lại engine. Kiểm tra nhật ký của nó.';
+  String get pluginsReloadFailed =>
+      'Không thể khởi động lại engine. Kiểm tra nhật ký của nó.';
 
   @override
   String get pluginsFile => 'Tệp';
@@ -18383,7 +19714,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get pluginsSecretsUnshareable => 'Chứa thông tin bí mật, không thể chia sẻ';
+  String get pluginsSecretsUnshareable =>
+      'Chứa thông tin bí mật, không thể chia sẻ';
 
   @override
   String pluginsLineCount(int count) {
@@ -18406,13 +19738,15 @@ class L10nVi extends L10n {
   String get pluginsOffValue => 'Tắt';
 
   @override
-  String get pluginsOfficialUnavailable => 'Host này không có plugin chính thức này';
+  String get pluginsOfficialUnavailable =>
+      'Host này không có plugin chính thức này';
 
   @override
   String get pluginsEnabled => 'Đã bật';
 
   @override
-  String get pluginsVersionMismatch => 'Phiên bản khác với phiên bản được chia sẻ';
+  String get pluginsVersionMismatch =>
+      'Phiên bản khác với phiên bản được chia sẻ';
 
   @override
   String get pluginsCurrentVersion => 'Phiên bản hiện tại';
@@ -18448,13 +19782,16 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get pluginsImportLocalInvalid => 'Chọn gói plugin DSH .tgz đóng bằng npm pack.';
+  String get pluginsImportLocalInvalid =>
+      'Chọn gói plugin DSH .tgz đóng bằng npm pack.';
 
   @override
-  String get pluginsImportLocalTooLarge => 'Gói quá lớn: tối đa 32 MB khi nén, 128 MB sau khi giải nén.';
+  String get pluginsImportLocalTooLarge =>
+      'Gói quá lớn: tối đa 32 MB khi nén, 128 MB sau khi giải nén.';
 
   @override
-  String get pluginsImportLocalReadFailed => 'Không đọc hoặc lưu được gói. Chọn lại tệp nhé.';
+  String get pluginsImportLocalReadFailed =>
+      'Không đọc hoặc lưu được gói. Chọn lại tệp nhé.';
 
   @override
   String get pluginsImportLocalOnly => 'Chỉ có thể nhập vào điện thoại này';
@@ -18466,10 +19803,12 @@ class L10nVi extends L10n {
   String get pluginsReplaceContent => 'Thay thế nội dung hiện có';
 
   @override
-  String get pluginsSafeModeInstallBlocked => 'Không thể cài đặt plugin ở chế độ An toàn';
+  String get pluginsSafeModeInstallBlocked =>
+      'Không thể cài đặt plugin ở chế độ An toàn';
 
   @override
-  String get pluginsHostInstallBlocked => 'Không thể cài đặt plugin trên host này từ đây';
+  String get pluginsHostInstallBlocked =>
+      'Không thể cài đặt plugin trên host này từ đây';
 
   @override
   String get pluginsInstallFailed => 'Cài đặt thất bại';
@@ -18478,7 +19817,8 @@ class L10nVi extends L10n {
   String get pluginsAfterRestart => 'Có hiệu lực sau khi khởi động lại';
 
   @override
-  String get pluginsPhoneSkillNotCarried => 'Đã nhập tệp. Kỹ năng điện thoại không đi theo bản chia sẻ; máy này phải học lại';
+  String get pluginsPhoneSkillNotCarried =>
+      'Đã nhập tệp. Kỹ năng điện thoại không đi theo bản chia sẻ; máy này phải học lại';
 
   @override
   String get pluginsSettingsChanged => 'Cài đặt vừa thay đổi';
@@ -18496,7 +19836,8 @@ class L10nVi extends L10n {
   String get pluginsProfileTitle => 'Cài đặt DSH Go Enhanced';
 
   @override
-  String get pluginsGistTokenInvalid => 'Token GitHub không hợp lệ hoặc thiếu quyền Gist';
+  String get pluginsGistTokenInvalid =>
+      'Token GitHub không hợp lệ hoặc thiếu quyền Gist';
 
   @override
   String pluginsGistCreateHttpFailed(int status) {
@@ -18531,7 +19872,8 @@ class L10nVi extends L10n {
   String get pluginsDshOfficial => 'Chính thức của DSH';
 
   @override
-  String get pluginsOfficialToggleOnly => 'Thành phần chính thức chỉ bật/tắt được, áp dụng cho mọi cuộc trò chuyện trên host này';
+  String get pluginsOfficialToggleOnly =>
+      'Thành phần chính thức chỉ bật/tắt được, áp dụng cho mọi cuộc trò chuyện trên host này';
 
   @override
   String get pluginsOfficial => 'Chính thức';
@@ -18540,7 +19882,8 @@ class L10nVi extends L10n {
   String get pluginsNoThirdParty => 'Chưa có plugin bên thứ ba';
 
   @override
-  String get pluginsPluginsDescription => 'Thêm công cụ, bộ nhớ và mô hình vào DSH';
+  String get pluginsPluginsDescription =>
+      'Thêm công cụ, bộ nhớ và mô hình vào DSH';
 
   @override
   String get pluginsBrowseMarket => 'Duyệt plugin';
@@ -18648,7 +19991,8 @@ class L10nVi extends L10n {
   String get pluginsAllowBuildScripts => 'Cho phép tập lệnh build?';
 
   @override
-  String get pluginsBuildScriptPackages => 'Các gói này chạy tập lệnh trong quá trình cài đặt:';
+  String get pluginsBuildScriptPackages =>
+      'Các gói này chạy tập lệnh trong quá trình cài đặt:';
 
   @override
   String pluginsBuildScriptWarning(String host) {
@@ -18697,7 +20041,8 @@ class L10nVi extends L10n {
   String get pluginsThatComputer => 'Máy tính đó';
 
   @override
-  String get pluginsCommandAfterInstall => 'Sau khi cài đặt, khởi động lại DSH trên máy tính đó, rồi làm mới ở đây';
+  String get pluginsCommandAfterInstall =>
+      'Sau khi cài đặt, khởi động lại DSH trên máy tính đó, rồi làm mới ở đây';
 
   @override
   String get pluginsError => 'Lỗi';
@@ -18808,10 +20153,12 @@ class L10nVi extends L10n {
   String get pluginsGet => 'Tải';
 
   @override
-  String get pluginsLoadingCannotCancel => 'Đang tải plugin. Không thể hủy bước này.';
+  String get pluginsLoadingCannotCancel =>
+      'Đang tải plugin. Không thể hủy bước này.';
 
   @override
-  String get pluginsInstallDuration => 'Mất một hay hai phút. Bạn có thể rời khỏi trang này.';
+  String get pluginsInstallDuration =>
+      'Mất một hay hai phút. Bạn có thể rời khỏi trang này.';
 
   @override
   String get pluginsViewInstallLogs => 'Xem nhật ký cài đặt';
@@ -18826,16 +20173,21 @@ class L10nVi extends L10n {
   String get pluginsCommandCopied => 'Đã sao chép lệnh';
 
   @override
-  String get pluginsMissingFiles => 'Thiếu tệp plugin. Cài đặt lại để khắc phục.';
+  String get pluginsMissingFiles =>
+      'Thiếu tệp plugin. Cài đặt lại để khắc phục.';
 
   @override
   String get pluginsNotDshPlugin => 'Không phải plugin DSH, không thể tải';
 
   @override
-  String get pluginsIncompatible => 'Không tương thích với phiên bản DSH này, chưa tải';
+  String get pluginsIncompatible =>
+      'Không tương thích với phiên bản DSH này, chưa tải';
 
   @override
-  String pluginsRequiresDshVersion(String requiredVersion, String currentVersion) {
+  String pluginsRequiresDshVersion(
+    String requiredVersion,
+    String currentVersion,
+  ) {
     return 'Yêu cầu DSH $requiredVersion, hiện tại $currentVersion, chưa tải';
   }
 
@@ -18870,7 +20222,8 @@ class L10nVi extends L10n {
   String get pluginsConnectToManage => 'Kết nối với engine để quản lý plugin';
 
   @override
-  String get pluginsSafeModeOperationsBlocked => 'Không thể cài đặt hoặc gỡ cài đặt plugin ở chế độ An toàn';
+  String get pluginsSafeModeOperationsBlocked =>
+      'Không thể cài đặt hoặc gỡ cài đặt plugin ở chế độ An toàn';
 
   @override
   String pluginsRelayToggleOnly(String host) {
@@ -18886,13 +20239,16 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get pluginsOfflineDescription => 'Plugin đã cài đặt xuất hiện khi engine đang chạy. Bạn có thể duyệt thị trường ngay.';
+  String get pluginsOfflineDescription =>
+      'Plugin đã cài đặt xuất hiện khi engine đang chạy. Bạn có thể duyệt thị trường ngay.';
 
   @override
-  String get pluginsIconChanged => 'Đã chọn biểu tượng. Quay về màn hình chính để xem thay đổi.';
+  String get pluginsIconChanged =>
+      'Đã chọn biểu tượng. Quay về màn hình chính để xem thay đổi.';
 
   @override
-  String get pluginsIconChangeFailed => 'Không thể đổi biểu tượng. Thử lại sau nhé.';
+  String get pluginsIconChangeFailed =>
+      'Không thể đổi biểu tượng. Thử lại sau nhé.';
 
   @override
   String get pluginsTheme => 'Giao diện';
@@ -18948,7 +20304,8 @@ class L10nVi extends L10n {
   String get pluginsFollowWallpaper => 'Dùng màu hình nền';
 
   @override
-  String get pluginsAllowHighPower => 'Cho phép dùng nhiều điện năng khi chạy nền';
+  String get pluginsAllowHighPower =>
+      'Cho phép dùng nhiều điện năng khi chạy nền';
 
   @override
   String pluginsVivoBatteryPath(String app) {
@@ -18988,7 +20345,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get pluginsVivoBatteryStep => 'Bật “Cho phép dùng nhiều điện năng khi chạy nền”';
+  String get pluginsVivoBatteryStep =>
+      'Bật “Cho phép dùng nhiều điện năng khi chạy nền”';
 
   @override
   String pluginsXiaomiBatteryFullPath(String app) {
@@ -18999,7 +20357,8 @@ class L10nVi extends L10n {
   String get pluginsXiaomiAutostart => 'Bật “Tự khởi động” trên cùng trang đó';
 
   @override
-  String get pluginsHuaweiBatteryStep => 'Tắt “Quản lý tự động” và bật “Cho phép hoạt động nền”';
+  String get pluginsHuaweiBatteryStep =>
+      'Tắt “Quản lý tự động” và bật “Cho phép hoạt động nền”';
 
   @override
   String get pluginsOppoBatteryStep => 'Bật “Cho phép hoạt động nền”';
@@ -19011,7 +20370,8 @@ class L10nVi extends L10n {
   String get pluginsBackgroundTitle => 'Chạy nền';
 
   @override
-  String get pluginsBackgroundDescription => 'Để các cuộc trò chuyện hoàn tất khi chạy nền';
+  String get pluginsBackgroundDescription =>
+      'Để các cuộc trò chuyện hoàn tất khi chạy nền';
 
   @override
   String get pluginsSystem => 'Hệ thống';
@@ -19029,7 +20389,8 @@ class L10nVi extends L10n {
   String get pluginsStayOnline => 'Giữ kết nối';
 
   @override
-  String get pluginsKeepEngineNotification => 'Giữ thông báo “Engine đang chạy”';
+  String get pluginsKeepEngineNotification =>
+      'Giữ thông báo “Engine đang chạy”';
 
   @override
   String pluginsLockInRecents(String app) {
@@ -19062,7 +20423,8 @@ class L10nVi extends L10n {
   String get pluginsDiagnostics => 'Chẩn đoán';
 
   @override
-  String get pluginsDiagnosticsDescription => 'Đính kèm khi báo lỗi. Không chứa khóa API hay token.';
+  String get pluginsDiagnosticsDescription =>
+      'Đính kèm khi báo lỗi. Không chứa khóa API hay token.';
 
   @override
   String get pluginsRuntime => 'Runtime';
@@ -19098,7 +20460,8 @@ class L10nVi extends L10n {
   String get pluginsCopyDiagnostics => 'Sao chép chẩn đoán';
 
   @override
-  String get pluginsDiagnosticsContents => 'Chỉ gồm phiên bản và trạng thái kết nối';
+  String get pluginsDiagnosticsContents =>
+      'Chỉ gồm phiên bản và trạng thái kết nối';
 
   @override
   String get pluginsNotificationsPartlyBlocked => 'Một số bị hệ thống chặn';
@@ -19113,43 +20476,52 @@ class L10nVi extends L10n {
   String get pluginsNotifications => 'Thông báo';
 
   @override
-  String get pluginsNotificationSettingsFailed => 'Không mở được cài đặt hệ thống. Bật thông báo trong Cài đặt → Ứng dụng → DSH Go Enhanced → Thông báo.';
+  String get pluginsNotificationSettingsFailed =>
+      'Không mở được cài đặt hệ thống. Bật thông báo trong Cài đặt → Ứng dụng → DSH Go Enhanced → Thông báo.';
 
   @override
   String get pluginsSystemNotificationsOff => 'Thông báo hệ thống đang tắt';
 
   @override
-  String get pluginsBackgroundNoAlerts => 'Chạy nền thì không nhận được cảnh báo nào';
+  String get pluginsBackgroundNoAlerts =>
+      'Chạy nền thì không nhận được cảnh báo nào';
 
   @override
-  String get pluginsApprovalNotificationsOff => 'Thông báo “Cần phê duyệt” đang tắt';
+  String get pluginsApprovalNotificationsOff =>
+      'Thông báo “Cần phê duyệt” đang tắt';
 
   @override
-  String get pluginsBackgroundNoApprovalAlerts => 'Chạy nền thì không có cảnh báo phê duyệt';
+  String get pluginsBackgroundNoApprovalAlerts =>
+      'Chạy nền thì không có cảnh báo phê duyệt';
 
   @override
-  String get pluginsDoneNotificationsOff => 'Thông báo “Đã kết thúc lượt” đang tắt';
+  String get pluginsDoneNotificationsOff =>
+      'Thông báo “Đã kết thúc lượt” đang tắt';
 
   @override
-  String get pluginsBackgroundNoDoneAlerts => 'Chạy nền thì không có cảnh báo hoàn tất hay lỗi';
+  String get pluginsBackgroundNoDoneAlerts =>
+      'Chạy nền thì không có cảnh báo hoàn tất hay lỗi';
 
   @override
   String get pluginsTurnOn => 'Bật lên';
 
   @override
-  String get pluginsNotificationsDescription => 'Nhận cảnh báo khi trò chuyện xong hoặc cần bạn phản hồi';
+  String get pluginsNotificationsDescription =>
+      'Nhận cảnh báo khi trò chuyện xong hoặc cần bạn phản hồi';
 
   @override
   String get pluginsAllowNotifications => 'Cho phép thông báo';
 
   @override
-  String get pluginsNotificationsAndBanners => 'Thông báo hệ thống và biểu ngữ trên cùng';
+  String get pluginsNotificationsAndBanners =>
+      'Thông báo hệ thống và biểu ngữ trên cùng';
 
   @override
   String get pluginsAlerts => 'Cảnh báo';
 
   @override
-  String get pluginsRemoteAlertsRequirement => 'Cảnh báo từ host từ xa cần ứng dụng đang chạy và đã kết nối';
+  String get pluginsRemoteAlertsRequirement =>
+      'Cảnh báo từ host từ xa cần ứng dụng đang chạy và đã kết nối';
 
   @override
   String get pluginsTurnComplete => 'Hoàn tất lượt';
@@ -19161,10 +20533,12 @@ class L10nVi extends L10n {
   String get pluginsErrorOrStopped => 'Lỗi hoặc đã dừng';
 
   @override
-  String get pluginsErrorOrStoppedDescription => 'Yêu cầu thất bại, engine khởi động lại, hoặc đã dừng';
+  String get pluginsErrorOrStoppedDescription =>
+      'Yêu cầu thất bại, engine khởi động lại, hoặc đã dừng';
 
   @override
-  String get pluginsApprovalDescription => 'Cần phê duyệt để chạy lệnh, sửa tệp và nhiều việc khác';
+  String get pluginsApprovalDescription =>
+      'Cần phê duyệt để chạy lệnh, sửa tệp và nhiều việc khác';
 
   @override
   String get pluginsQuestions => 'Câu hỏi dành cho bạn';
@@ -19176,22 +20550,27 @@ class L10nVi extends L10n {
   String get pluginsSystemSettings => 'Cài đặt hệ thống';
 
   @override
-  String get pluginsLockScreenPrivacy => 'Nội dung trò chuyện được giữ ẩn trên màn hình khóa';
+  String get pluginsLockScreenPrivacy =>
+      'Nội dung trò chuyện được giữ ẩn trên màn hình khóa';
 
   @override
-  String get pluginsSoundBannerLockScreen => 'Âm thanh, biểu ngữ và màn hình khóa';
+  String get pluginsSoundBannerLockScreen =>
+      'Âm thanh, biểu ngữ và màn hình khóa';
 
   @override
-  String get pluginsEnableFloatingNotifications => 'Bật “Thông báo nổi” nếu biểu ngữ không xuất hiện';
+  String get pluginsEnableFloatingNotifications =>
+      'Bật “Thông báo nổi” nếu biểu ngữ không xuất hiện';
 
   @override
   String get pluginsPersonalPreferences => 'Tùy chọn cá nhân';
 
   @override
-  String get pluginsPreferencesDescription => 'Các cuộc trò chuyện mới sẽ theo các hướng dẫn này';
+  String get pluginsPreferencesDescription =>
+      'Các cuộc trò chuyện mới sẽ theo các hướng dẫn này';
 
   @override
-  String get pluginsPreferencesHint => 'Ví dụ: Trả lời bằng tiếng Trung. Tôi chủ yếu viết Flutter.';
+  String get pluginsPreferencesHint =>
+      'Ví dụ: Trả lời bằng tiếng Trung. Tôi chủ yếu viết Flutter.';
 
   @override
   String get pluginsSaving => 'Đang lưu';
@@ -19248,7 +20627,8 @@ class L10nVi extends L10n {
   String get pluginsUnavailable => 'Không khả dụng';
 
   @override
-  String get pluginsHostProfileReadFailed => 'Không thể đọc cài đặt của host này';
+  String get pluginsHostProfileReadFailed =>
+      'Không thể đọc cài đặt của host này';
 
   @override
   String get pluginsAlreadyMatches => 'Host này đã khớp';
@@ -19266,7 +20646,8 @@ class L10nVi extends L10n {
   String get pluginsImport => 'Nhập';
 
   @override
-  String get pluginsHostPluginsReadFailed => 'Không thể đọc plugin của host này';
+  String get pluginsHostPluginsReadFailed =>
+      'Không thể đọc plugin của host này';
 
   @override
   String pluginsUpdateTo(String version) {
@@ -19324,7 +20705,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get pluginsLocalPluginUnshareable => 'Plugin cài cục bộ không chia sẻ được';
+  String get pluginsLocalPluginUnshareable =>
+      'Plugin cài cục bộ không chia sẻ được';
 
   @override
   String get pluginsSharePlugin => 'Chia sẻ plugin';
@@ -19421,7 +20803,8 @@ class L10nVi extends L10n {
   String get pluginsShareSheetOpenFailed => 'Không thể mở tính năng chia sẻ';
 
   @override
-  String get pluginsSavePermissionDenied => 'Không thể lưu khi chưa có quyền truy cập bộ nhớ';
+  String get pluginsSavePermissionDenied =>
+      'Không thể lưu khi chưa có quyền truy cập bộ nhớ';
 
   @override
   String get pluginsQrCode => 'Mã QR';
@@ -19433,7 +20816,8 @@ class L10nVi extends L10n {
   String get pluginsGistLinkReady => 'Đã tạo liên kết Gist';
 
   @override
-  String get pluginsTooLargeShareFile => 'Nội dung quá nhiều. Hãy chia sẻ thành tệp.';
+  String get pluginsTooLargeShareFile =>
+      'Nội dung quá nhiều. Hãy chia sẻ thành tệp.';
 
   @override
   String get pluginsGenerateLink => 'Tạo liên kết';
@@ -19477,7 +20861,8 @@ class L10nVi extends L10n {
   String get pluginsDisableFailed => 'Không thể tắt';
 
   @override
-  String get pluginsEnabledRestartLocal => 'Đã bật. Khởi động lại engine để áp dụng.';
+  String get pluginsEnabledRestartLocal =>
+      'Đã bật. Khởi động lại engine để áp dụng.';
 
   @override
   String pluginsEnabledRestartRemote(String host) {
@@ -19485,7 +20870,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get pluginsDisabledRestartLocal => 'Đã tắt. Khởi động lại engine để áp dụng.';
+  String get pluginsDisabledRestartLocal =>
+      'Đã tắt. Khởi động lại engine để áp dụng.';
 
   @override
   String pluginsDisabledRestartRemote(String host) {
@@ -19498,16 +20884,20 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get pluginsPermissionLocalThirdParty => 'Chạy với quyền của DSH, ngoài sandbox workspace: đọc/ghi tệp, chạy lệnh, truy cập khóa API và bộ nhớ điện thoại đã cấp quyền.\nPlugin bên thứ ba — DSH chưa kiểm duyệt.';
+  String get pluginsPermissionLocalThirdParty =>
+      'Chạy với quyền của DSH, ngoài sandbox workspace: đọc/ghi tệp, chạy lệnh, truy cập khóa API và bộ nhớ điện thoại đã cấp quyền.\nPlugin bên thứ ba — DSH chưa kiểm duyệt.';
 
   @override
-  String get pluginsPermissionLocalTrusted => 'Chạy với quyền của DSH, ngoài sandbox workspace: đọc/ghi tệp, chạy lệnh, truy cập khóa API và bộ nhớ điện thoại đã cấp quyền.\nChỉ cài plugin bạn tin tưởng.';
+  String get pluginsPermissionLocalTrusted =>
+      'Chạy với quyền của DSH, ngoài sandbox workspace: đọc/ghi tệp, chạy lệnh, truy cập khóa API và bộ nhớ điện thoại đã cấp quyền.\nChỉ cài plugin bạn tin tưởng.';
 
   @override
-  String get pluginsPermissionRemoteThirdParty => 'Chạy với quyền của DSH, ngoài sandbox workspace: đọc/ghi tệp, chạy lệnh và truy cập khóa API.\nPlugin bên thứ ba — DSH chưa kiểm duyệt.';
+  String get pluginsPermissionRemoteThirdParty =>
+      'Chạy với quyền của DSH, ngoài sandbox workspace: đọc/ghi tệp, chạy lệnh và truy cập khóa API.\nPlugin bên thứ ba — DSH chưa kiểm duyệt.';
 
   @override
-  String get pluginsPermissionRemoteTrusted => 'Chạy với quyền của DSH, ngoài sandbox workspace: đọc/ghi tệp, chạy lệnh và truy cập khóa API.\nChỉ cài plugin bạn tin tưởng.';
+  String get pluginsPermissionRemoteTrusted =>
+      'Chạy với quyền của DSH, ngoài sandbox workspace: đọc/ghi tệp, chạy lệnh và truy cập khóa API.\nChỉ cài plugin bạn tin tưởng.';
 
   @override
   String pluginsSelectedQrCount(int count) {
@@ -19579,7 +20969,8 @@ class L10nVi extends L10n {
   String get pluginsLoadUnreported => 'Chưa báo cáo';
 
   @override
-  String get pluginsLoadNoRuntimeDetail => 'Host không trả về chi tiết lỗi runtime. Hãy kiểm tra nhật ký engine của nó.';
+  String get pluginsLoadNoRuntimeDetail =>
+      'Host không trả về chi tiết lỗi runtime. Hãy kiểm tra nhật ký engine của nó.';
 
   @override
   String get pluginsLoadRemoteLogs => 'Kiểm tra nhật ký engine trên host này.';
@@ -19600,7 +20991,8 @@ class L10nVi extends L10n {
   String get pluginsAddPlugin => 'Thêm plugin';
 
   @override
-  String get pluginsAddHint => 'Gói npm, kho GitHub, hoặc thư mục cục bộ trên Host';
+  String get pluginsAddHint =>
+      'Gói npm, kho GitHub, hoặc thư mục cục bộ trên Host';
 
   @override
   String get pluginsAddRegistry => 'Registry';
@@ -19618,13 +21010,16 @@ class L10nVi extends L10n {
   String get pluginsAddRegistryHint => 'https://npm.example.com/';
 
   @override
-  String get pluginsAddRegistryHelp => 'Nhập địa chỉ https:// không chứa truy vấn hay đoạn neo. Nếu cần đăng nhập, hãy cấu hình thông tin xác thực trên Host.';
+  String get pluginsAddRegistryHelp =>
+      'Nhập địa chỉ https:// không chứa truy vấn hay đoạn neo. Nếu cần đăng nhập, hãy cấu hình thông tin xác thực trên Host.';
 
   @override
-  String get pluginsAddInvalid => 'Nhập tên plugin, URL kho, hoặc đường dẫn thư mục';
+  String get pluginsAddInvalid =>
+      'Nhập tên plugin, URL kho, hoặc đường dẫn thư mục';
 
   @override
-  String get pluginsAddInvalidRegistry => 'Dùng địa chỉ https:// không chứa truy vấn hay đoạn neo';
+  String get pluginsAddInvalidRegistry =>
+      'Dùng địa chỉ https:// không chứa truy vấn hay đoạn neo';
 
   @override
   String get pluginsAddInstall => 'Cài đặt';
@@ -19659,7 +21054,8 @@ class L10nVi extends L10n {
   String get pluginsWorkshopUnavailable => 'Hiện không cài được từ workshop';
 
   @override
-  String get pluginsWorkshopNeedHostForPlugins => 'Cần kết nối host có thể cài plugin';
+  String get pluginsWorkshopNeedHostForPlugins =>
+      'Cần kết nối host có thể cài plugin';
 
   @override
   String get pluginsWorkshopShareTitle => 'Chia sẻ setup';
@@ -19686,10 +21082,12 @@ class L10nVi extends L10n {
   String get connectorsTitle => 'Connector và MCP';
 
   @override
-  String get connectorsEntrySubtitle => 'Tài khoản connector chính thức và máy chủ MCP trên host';
+  String get connectorsEntrySubtitle =>
+      'Tài khoản connector chính thức và máy chủ MCP trên host';
 
   @override
-  String get connectorsHint => 'Tài khoản connector chính thức đăng nhập, và các máy chủ MCP đang chạy trên host. Bật/tắt connector trong plugin DSH Official.';
+  String get connectorsHint =>
+      'Tài khoản connector chính thức đăng nhập, và các máy chủ MCP đang chạy trên host. Bật/tắt connector trong plugin DSH Official.';
 
   @override
   String get connectorsAccounts => 'Tài khoản';
@@ -19701,7 +21099,8 @@ class L10nVi extends L10n {
   String get connectorsEmpty => 'Chưa có connector hay máy chủ MCP nào';
 
   @override
-  String get connectorsEmptyHint => 'Bật connector chính thức như Feishu, DingTalk, Notion trong plugin, hoặc thêm máy chủ MCP vào cấu hình host';
+  String get connectorsEmptyHint =>
+      'Bật connector chính thức như Feishu, DingTalk, Notion trong plugin, hoặc thêm máy chủ MCP vào cấu hình host';
 
   @override
   String get connectorsFailed => 'Chưa thành công, anh thử lại nhé';
@@ -19753,7 +21152,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get connectorsToolsTruncated => 'Công cụ quá nhiều, chỉ liệt kê một phần';
+  String get connectorsToolsTruncated =>
+      'Công cụ quá nhiều, chỉ liệt kê một phần';
 
   @override
   String connectorsStateTools(int count) {
@@ -19890,7 +21290,8 @@ class L10nVi extends L10n {
   String get plugslotsIssueNewerProtocol => 'Cần ứng dụng mới hơn';
 
   @override
-  String get plugslotsIssueUnknownIcon => 'Biểu tượng lạ; dùng biểu tượng mặc định';
+  String get plugslotsIssueUnknownIcon =>
+      'Biểu tượng lạ; dùng biểu tượng mặc định';
 
   @override
   String plugslotsIssueUnknownEffect(String name) {
@@ -19898,7 +21299,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get plugslotsIssueLate => 'Phản hồi sau hơn 3 giây kể từ lúc chạm; đã bỏ qua';
+  String get plugslotsIssueLate =>
+      'Phản hồi sau hơn 3 giây kể từ lúc chạm; đã bỏ qua';
 
   @override
   String get plugslotsIssueHttps => 'Chỉ liên kết https';
@@ -19936,7 +21338,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get plugslotsCodeInvalidManifest => 'Khai báo không hợp lệ; các phần gốc đã tắt';
+  String get plugslotsCodeInvalidManifest =>
+      'Khai báo không hợp lệ; các phần gốc đã tắt';
 
   @override
   String get plugslotsCodeInvalidField => 'Sai định dạng; đã bỏ qua';
@@ -19957,7 +21360,8 @@ class L10nVi extends L10n {
   String get plugslotsCodeNoHandler => 'Plugin chưa xử lý; đã ẩn';
 
   @override
-  String get plugslotsCodeUndeclared => 'Đã đăng ký nhưng không khai báo; đã bỏ qua';
+  String get plugslotsCodeUndeclared =>
+      'Đã đăng ký nhưng không khai báo; đã bỏ qua';
 
   @override
   String get plugslotsCodeViewFile => 'Không đọc được tệp giao diện';
@@ -19977,7 +21381,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get plugslotsCodeDegraded => 'Quá nhiều lỗi; tắt đến lần khởi động sau';
+  String get plugslotsCodeDegraded =>
+      'Quá nhiều lỗi; tắt đến lần khởi động sau';
 
   @override
   String get plugslotsCodeTimeout => 'Plugin không phản hồi kịp';
@@ -20001,7 +21406,8 @@ class L10nVi extends L10n {
   String get plugslotsCodeOther => 'Vấn đề khác';
 
   @override
-  String get plugslotsCodeUnknownEffect => 'Hành động không được hỗ trợ; đã bỏ qua';
+  String get plugslotsCodeUnknownEffect =>
+      'Hành động không được hỗ trợ; đã bỏ qua';
 
   @override
   String get plugslotsNotDone => 'Chưa xong';
@@ -20024,7 +21430,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get plugslotsVoiceWhen => 'Tự dừng đọc ngay khi bạn bắt đầu nói. Giọng của bạn được kiểm tra ngay trên máy, không lưu cũng không gửi đi';
+  String get plugslotsVoiceWhen =>
+      'Tự dừng đọc ngay khi bạn bắt đầu nói. Giọng của bạn được kiểm tra ngay trên máy, không lưu cũng không gửi đi';
 
   @override
   String get plugslotsVoiceDeny => 'Không cho';
@@ -20033,7 +21440,8 @@ class L10nVi extends L10n {
   String get plugslotsVoiceSwitch => 'Nghe bạn nói';
 
   @override
-  String get plugslotsPickerUnavailable => 'Chọn tệp không khả dụng trên thiết bị này';
+  String get plugslotsPickerUnavailable =>
+      'Chọn tệp không khả dụng trên thiết bị này';
 
   @override
   String get plugslotsPickerBusy => 'Hoàn tất lượt chọn tệp hiện tại trước';
@@ -20044,7 +21452,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get plugslotsPickerFailed => 'Không chia sẻ được tệp với plugin này. Thử lại';
+  String get plugslotsPickerFailed =>
+      'Không chia sẻ được tệp với plugin này. Thử lại';
 
   @override
   String get plugslotsWebPlacesTitle => 'Trong DSH Web';
@@ -20200,10 +21609,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get plugViewOnePrimary => 'Một giao diện có tối đa một nút chính; nút này được vẽ dạng thường';
+  String get plugViewOnePrimary =>
+      'Một giao diện có tối đa một nút chính; nút này được vẽ dạng thường';
 
   @override
-  String get plugViewBadImageSource => 'Ảnh cần một tài nguyên plugin (asset:<path>, png, jpg, webp hoặc gif) hoặc URL data:image/…';
+  String get plugViewBadImageSource =>
+      'Ảnh cần một tài nguyên plugin (asset:<path>, png, jpg, webp hoặc gif) hoặc URL data:image/…';
 
   @override
   String get plugViewBadAspect => 'aspect phải là số từ 0.25 đến 4; đã bỏ qua';
@@ -20220,10 +21631,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get plugViewImageDecode => 'Không giải mã được ảnh (chỉ PNG, JPEG, WebP hoặc GIF)';
+  String get plugViewImageDecode =>
+      'Không giải mã được ảnh (chỉ PNG, JPEG, WebP hoặc GIF)';
 
   @override
-  String get plugViewImagePixels => 'Ảnh vượt quá giới hạn kích thước: 4096 mỗi cạnh, tổng 4 triệu điểm ảnh';
+  String get plugViewImagePixels =>
+      'Ảnh vượt quá giới hạn kích thước: 4096 mỗi cạnh, tổng 4 triệu điểm ảnh';
 
   @override
   String plugViewTooDeep(int limit) {
@@ -20250,21 +21663,30 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get plugViewStyleReserved => 'Kiểu hiển thị này được dành riêng cho ứng dụng; đã bỏ qua';
+  String get plugViewStyleReserved =>
+      'Kiểu hiển thị này được dành riêng cho ứng dụng; đã bỏ qua';
 
   @override
-  String get plugViewStyleContainerOnly => 'Kiểu này chỉ dùng được trên stack và row';
+  String get plugViewStyleContainerOnly =>
+      'Kiểu này chỉ dùng được trên stack và row';
 
   @override
-  String get plugViewStyleTextOnly => 'Kiểu này chỉ dùng được trên text, metric và callout';
+  String get plugViewStyleTextOnly =>
+      'Kiểu này chỉ dùng được trên text, metric và callout';
 
   @override
-  String plugViewContrastAdjusted(String mode, String before, String after, String minimum) {
+  String plugViewContrastAdjusted(
+    String mode,
+    String before,
+    String after,
+    String minimum,
+  ) {
     return '$mode: $before đã điều chỉnh thành $after, độ tương phản ít nhất $minimum:1';
   }
 
   @override
-  String get plugViewRichLimit => 'Văn bản có định dạng vượt quá giới hạn; đã cắt bớt';
+  String get plugViewRichLimit =>
+      'Văn bản có định dạng vượt quá giới hạn; đã cắt bớt';
 
   @override
   String plugViewBadTrend(int max) {
@@ -20410,7 +21832,8 @@ class L10nVi extends L10n {
   String get pullRequestRefresh => 'Làm mới';
 
   @override
-  String get pullRequestStale => 'Hiện không kết nối được GitHub. Đây là kết quả lần trước.';
+  String get pullRequestStale =>
+      'Hiện không kết nối được GitHub. Đây là kết quả lần trước.';
 
   @override
   String pullRequestRateLimited(String time) {
@@ -20439,7 +21862,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get pullRequestAnonymous => 'Chưa đăng nhập GitHub: chỉ xem được kho công khai, tối đa 60 request/giờ cho mỗi mạng';
+  String get pullRequestAnonymous =>
+      'Chưa đăng nhập GitHub: chỉ xem được kho công khai, tối đa 60 request/giờ cho mỗi mạng';
 
   @override
   String get pullRequestSignOut => 'Đăng xuất';
@@ -20448,7 +21872,8 @@ class L10nVi extends L10n {
   String get pullRequestSignInTitle => 'Đăng nhập GitHub để xem PR';
 
   @override
-  String get pullRequestSignInLead => 'Khi đã đăng nhập sẽ thấy cả PR và CI của kho riêng. Quyền repo của GitHub cũng cho phép ghi; app chỉ dùng để đọc PR, check và review. Token chỉ nằm trên thiết bị này và chỉ gửi tới api.github.com. Có thể thu hồi bất kỳ lúc nào trong Settings › Applications của GitHub.';
+  String get pullRequestSignInLead =>
+      'Khi đã đăng nhập sẽ thấy cả PR và CI của kho riêng. Quyền repo của GitHub cũng cho phép ghi; app chỉ dùng để đọc PR, check và review. Token chỉ nằm trên thiết bị này và chỉ gửi tới api.github.com. Có thể thu hồi bất kỳ lúc nào trong Settings › Applications của GitHub.';
 
   @override
   String get readListUpdating => 'Đang cập nhật · kết quả trước';
@@ -20469,10 +21894,12 @@ class L10nVi extends L10n {
   String get remoteAttachOnly => 'Chỉ gắn vào';
 
   @override
-  String get remoteManagedHelp => 'Khởi động hoặc dùng lại DSH do ứng dụng quản lý. Không tự thay instance đang chạy mà không dùng lại được.';
+  String get remoteManagedHelp =>
+      'Khởi động hoặc dùng lại DSH do ứng dụng quản lý. Không tự thay instance đang chạy mà không dùng lại được.';
 
   @override
-  String get remoteAttachOnlyHelp => 'Chỉ chuyển tiếp tới cổng cố định trên 127.0.0.1 từ xa—không khởi động, dừng hay restart DSH.';
+  String get remoteAttachOnlyHelp =>
+      'Chỉ chuyển tiếp tới cổng cố định trên 127.0.0.1 từ xa—không khởi động, dừng hay restart DSH.';
 
   @override
   String get remoteDshPort => 'Cổng DSH từ xa';
@@ -20481,28 +21908,34 @@ class L10nVi extends L10n {
   String get remoteDshToken => 'Token khởi động DSH';
 
   @override
-  String get remoteDshTokenHelp => 'Dán token trong URL khởi động của instance có sẵn. Chỉ lưu an toàn trên điện thoại này.';
+  String get remoteDshTokenHelp =>
+      'Dán token trong URL khởi động của instance có sẵn. Chỉ lưu an toàn trên điện thoại này.';
 
   @override
-  String get remoteAttachWorkingDirectoryHelp => 'Instance có sẵn không tự dò thư mục home. Nhập đường dẫn tuyệt đối trên máy từ xa, để trống thì dùng mặc định của DSH.';
+  String get remoteAttachWorkingDirectoryHelp =>
+      'Instance có sẵn không tự dò thư mục home. Nhập đường dẫn tuyệt đối trên máy từ xa, để trống thì dùng mặc định của DSH.';
 
   @override
   String get remoteSshCompression => 'Nén SSH';
 
   @override
-  String get remoteSshCompressionHelp => 'Bật theo mặc định. Thương lượng nén sau khi xác thực, không hỗ trợ thì quay về không nén.';
+  String get remoteSshCompressionHelp =>
+      'Bật theo mặc định. Thương lượng nén sau khi xác thực, không hỗ trợ thì quay về không nén.';
 
   @override
   String get remoteRestartManaged => 'Khởi động lại DSH được quản lý';
 
   @override
-  String get remoteRestartManagedWarning => 'Sẽ dừng và khởi động lại DSH từ xa mà ứng dụng đang theo dõi, có thể làm gián đoạn client khác và trò chuyện đang chạy.\n\nXác nhận không ai đang dùng rồi hẵng tiếp tục. Kiểm tra kết nối thông thường không làm vậy.';
+  String get remoteRestartManagedWarning =>
+      'Sẽ dừng và khởi động lại DSH từ xa mà ứng dụng đang theo dõi, có thể làm gián đoạn client khác và trò chuyện đang chạy.\n\nXác nhận không ai đang dùng rồi hẵng tiếp tục. Kiểm tra kết nối thông thường không làm vậy.';
 
   @override
-  String get remoteErrSharedInstance => 'DSH được quản lý vẫn chạy trên máy chủ, nhưng lệnh khởi động khác hoặc thiếu nhật ký khởi động.\n\nĐể giữ việc dùng chung, nó không được restart tự động. Kiểm tra cấu hình, chuyển sang “Chỉ gắn vào”, hoặc chọn “Khởi động lại DSH được quản lý” trong Sửa máy chủ.';
+  String get remoteErrSharedInstance =>
+      'DSH được quản lý vẫn chạy trên máy chủ, nhưng lệnh khởi động khác hoặc thiếu nhật ký khởi động.\n\nĐể giữ việc dùng chung, nó không được restart tự động. Kiểm tra cấu hình, chuyển sang “Chỉ gắn vào”, hoặc chọn “Khởi động lại DSH được quản lý” trong Sửa máy chủ.';
 
   @override
-  String get remoteErrAttachSettings => 'Nhập cổng DSH từ xa và token khởi động hợp lệ';
+  String get remoteErrAttachSettings =>
+      'Nhập cổng DSH từ xa và token khởi động hợp lệ';
 
   @override
   String get remoteDshAttached => 'Đã kết nối với DSH hiện có';
@@ -20514,7 +21947,8 @@ class L10nVi extends L10n {
   String get remoteAutoConnectOnStartup => 'Kết nối với máy chủ gần nhất';
 
   @override
-  String get remoteAutoConnectOnStartupHint => 'Khi tắt, khởi động trên điện thoại này';
+  String get remoteAutoConnectOnStartupHint =>
+      'Khi tắt, khởi động trên điện thoại này';
 
   @override
   String get remoteStepConnect => 'Kết nối đến máy chủ';
@@ -20549,7 +21983,8 @@ class L10nVi extends L10n {
   String get remoteErrEmailPassword => 'Email hoặc mật khẩu không đúng';
 
   @override
-  String get remoteErrHostNotInAccount => 'Máy chủ này không có trong tài khoản của bạn';
+  String get remoteErrHostNotInAccount =>
+      'Máy chủ này không có trong tài khoản của bạn';
 
   @override
   String get remoteHostFallback => 'Máy chủ này';
@@ -20563,13 +21998,16 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get remoteErrRelaySignInExpired => 'Phiên đăng nhập DSH Remote đã hết hạn';
+  String get remoteErrRelaySignInExpired =>
+      'Phiên đăng nhập DSH Remote đã hết hạn';
 
   @override
-  String get remoteErrIdentityKeyChanged => 'Khóa định danh của máy chủ đã thay đổi';
+  String get remoteErrIdentityKeyChanged =>
+      'Khóa định danh của máy chủ đã thay đổi';
 
   @override
-  String get remoteErrIdentityUnconfirmed => 'Dấu vân tay định danh của máy chủ chưa được xác nhận';
+  String get remoteErrIdentityUnconfirmed =>
+      'Dấu vân tay định danh của máy chủ chưa được xác nhận';
 
   @override
   String get remoteErrConnectionReplaced => 'Kết nối từ xa đã bị thay thế';
@@ -20578,13 +22016,16 @@ class L10nVi extends L10n {
   String get remoteErrHostRejected => 'Máy chủ đã từ chối kết nối';
 
   @override
-  String get remoteErrHostNotOwned => 'Máy chủ không có trong tài khoản DSH Remote của bạn';
+  String get remoteErrHostNotOwned =>
+      'Máy chủ không có trong tài khoản DSH Remote của bạn';
 
   @override
-  String get remoteErrUpdateNeeded => 'Phiên bản không khớp. Hãy cập nhật DSH Go Enhanced và plugin từ xa trên máy chủ';
+  String get remoteErrUpdateNeeded =>
+      'Phiên bản không khớp. Hãy cập nhật DSH Go Enhanced và plugin từ xa trên máy chủ';
 
   @override
-  String get remoteErrVersionIncompatible => 'Hãy cập nhật DSH hoặc plugin từ xa trên máy chủ';
+  String get remoteErrVersionIncompatible =>
+      'Hãy cập nhật DSH hoặc plugin từ xa trên máy chủ';
 
   @override
   String get remoteErrSignInTimeout => 'Đăng nhập hết thời gian chờ';
@@ -20593,7 +22034,8 @@ class L10nVi extends L10n {
   String get remoteSignInCancelled => 'Đã hủy đăng nhập';
 
   @override
-  String get remoteErrBrowserSignInUnsupported => 'Máy chủ không hỗ trợ đăng nhập qua trình duyệt';
+  String get remoteErrBrowserSignInUnsupported =>
+      'Máy chủ không hỗ trợ đăng nhập qua trình duyệt';
 
   @override
   String get remoteErrTooManyRequests => 'Quá nhiều yêu cầu';
@@ -20633,10 +22075,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get remoteErrDshMissing => 'Máy chủ chưa cài dsh. Cài trước, hoặc nhập đường dẫn đầy đủ làm lệnh khởi động.';
+  String get remoteErrDshMissing =>
+      'Máy chủ chưa cài dsh. Cài trước, hoặc nhập đường dẫn đầy đủ làm lệnh khởi động.';
 
   @override
-  String get remoteStartCommandExample => 'Lệnh khởi động ví dụ: ~/.nvm/versions/node/v22.0.0/bin/dsh web';
+  String get remoteStartCommandExample =>
+      'Lệnh khởi động ví dụ: ~/.nvm/versions/node/v22.0.0/bin/dsh web';
 
   @override
   String get remoteErrDshStartTimeout => 'DSH từ xa mất quá lâu để khởi động';
@@ -20653,13 +22097,16 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get remoteErrNoShell => 'Máy chủ không có sh. Chỉ hỗ trợ Linux và macOS.';
+  String get remoteErrNoShell =>
+      'Máy chủ không có sh. Chỉ hỗ trợ Linux và macOS.';
 
   @override
-  String get remoteErrFingerprintChanged => 'Dấu vân tay máy chủ đã thay đổi. Đã ngắt kết nối.';
+  String get remoteErrFingerprintChanged =>
+      'Dấu vân tay máy chủ đã thay đổi. Đã ngắt kết nối.';
 
   @override
-  String get remoteErrFingerprintUnconfirmed => 'Dấu vân tay máy chủ chưa được xác nhận';
+  String get remoteErrFingerprintUnconfirmed =>
+      'Dấu vân tay máy chủ chưa được xác nhận';
 
   @override
   String get remoteHostTrustCancelled => 'Đã hủy tin cậy máy chủ';
@@ -20677,7 +22124,8 @@ class L10nVi extends L10n {
   String get remoteDshStarted => 'Đã khởi động DSH trên máy chủ';
 
   @override
-  String get remoteErrDshTokenRejected => 'DSH từ xa từ chối token và không tự restart. Kiểm tra token, hoặc restart instance được quản lý trong Sửa máy chủ.';
+  String get remoteErrDshTokenRejected =>
+      'DSH từ xa từ chối token và không tự restart. Kiểm tra token, hoặc restart instance được quản lý trong Sửa máy chủ.';
 
   @override
   String get remoteErrDshSignIn => 'Không thể đăng nhập vào DSH từ xa';
@@ -20686,7 +22134,8 @@ class L10nVi extends L10n {
   String get remoteErrDshTunnel => 'Không thể kết nối với DSH qua đường hầm';
 
   @override
-  String get remoteErrDshSignInExpired => 'Phiên đăng nhập DSH từ xa đã hết hạn';
+  String get remoteErrDshSignInExpired =>
+      'Phiên đăng nhập DSH từ xa đã hết hạn';
 
   @override
   String get remoteErrDshStopped => 'DSH từ xa đã ngừng chạy';
@@ -20709,7 +22158,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get remoteErrSshNetworkChanged => 'SSH đã ngắt kết nối sau khi mạng thay đổi';
+  String get remoteErrSshNetworkChanged =>
+      'SSH đã ngắt kết nối sau khi mạng thay đổi';
 
   @override
   String get remoteErrReadFingerprint => 'Không thể đọc dấu vân tay máy chủ';
@@ -20729,7 +22179,8 @@ class L10nVi extends L10n {
   String get remoteErrPrivateKeyMissing => 'Nhập khóa riêng tư';
 
   @override
-  String get remoteErrKeyNeedsPassword => 'Khóa riêng tư này cần một cụm mật khẩu';
+  String get remoteErrKeyNeedsPassword =>
+      'Khóa riêng tư này cần một cụm mật khẩu';
 
   @override
   String get remoteErrKeyPassword => 'Cụm mật khẩu khóa riêng tư không đúng';
@@ -20758,10 +22209,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get remoteErrUsernamePassword => 'Tên người dùng hoặc mật khẩu không đúng';
+  String get remoteErrUsernamePassword =>
+      'Tên người dùng hoặc mật khẩu không đúng';
 
   @override
-  String get remoteErrPrivateKeyRejected => 'Máy chủ không chấp nhận khóa riêng tư này';
+  String get remoteErrPrivateKeyRejected =>
+      'Máy chủ không chấp nhận khóa riêng tư này';
 
   @override
   String remoteAuthorizedKeysHelp(String username, String error) {
@@ -20769,7 +22222,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get remoteErrFingerprintUntrusted => 'Dấu vân tay máy chủ không được tin cậy';
+  String get remoteErrFingerprintUntrusted =>
+      'Dấu vân tay máy chủ không được tin cậy';
 
   @override
   String get remoteErrSshHandshakeTimeout => 'Bắt tay SSH hết thời gian chờ';
@@ -20784,19 +22238,23 @@ class L10nVi extends L10n {
   String get remoteErrCommandTimeout => 'Lệnh từ xa hết thời gian chờ';
 
   @override
-  String get remoteHostedErrNetwork => 'Không thể kết nối đến dịch vụ chia sẻ. Hãy kiểm tra kết nối rồi thử lại.';
+  String get remoteHostedErrNetwork =>
+      'Không thể kết nối đến dịch vụ chia sẻ. Hãy kiểm tra kết nối rồi thử lại.';
 
   @override
-  String get remoteHostedErrTooLarge => 'Cuộc trò chuyện quá lớn để tạo liên kết';
+  String get remoteHostedErrTooLarge =>
+      'Cuộc trò chuyện quá lớn để tạo liên kết';
 
   @override
-  String get remoteHostedErrRateLimited => 'Chia sẻ quá thường xuyên. Hãy thử lại sau.';
+  String get remoteHostedErrRateLimited =>
+      'Chia sẻ quá thường xuyên. Hãy thử lại sau.';
 
   @override
   String get remoteHostedErrCreate => 'Không thể tạo liên kết';
 
   @override
-  String get remoteHostedErrUnavailable => 'Dịch vụ chia sẻ không khả dụng. Hãy thử lại sau.';
+  String get remoteHostedErrUnavailable =>
+      'Dịch vụ chia sẻ không khả dụng. Hãy thử lại sau.';
 
   @override
   String get remoteHostedErrGone => 'Liên kết đã hết hạn hoặc bị xóa';
@@ -20913,7 +22371,8 @@ class L10nVi extends L10n {
   String get remoteForumAttachShareCode => 'Đính kèm mã chia sẻ';
 
   @override
-  String get remoteForumPendingApproval => 'Đã gửi. Sẽ hiển thị sau khi được duyệt.';
+  String get remoteForumPendingApproval =>
+      'Đã gửi. Sẽ hiển thị sau khi được duyệt.';
 
   @override
   String get remoteForumLatest => 'Mới nhất';
@@ -20998,7 +22457,8 @@ class L10nVi extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$who và những người khác ($count người) đã thích bài đăng của bạn',
+      other:
+          '$who và những người khác ($count người) đã thích bài đăng của bạn',
       one: '$who đã thích bài đăng của bạn',
     );
     return '$_temp0';
@@ -21289,7 +22749,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get remoteHostKeyChangeWarning => 'DSH sẽ từ chối kết nối nếu dấu vân tay thay đổi.';
+  String get remoteHostKeyChangeWarning =>
+      'DSH sẽ từ chối kết nối nếu dấu vân tay thay đổi.';
 
   @override
   String get remoteHostKeyTrustAgain => 'Tin cậy lại';
@@ -21317,7 +22778,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get remoteRelaySwitchWarning => 'DSH Remote kết nối với một máy chủ tại một thời điểm. Việc đổi máy chủ sẽ ngắt kết nối máy chủ trước đó.';
+  String get remoteRelaySwitchWarning =>
+      'DSH Remote kết nối với một máy chủ tại một thời điểm. Việc đổi máy chủ sẽ ngắt kết nối máy chủ trước đó.';
 
   @override
   String get remoteConnectComputer => 'Kết nối máy tính hoặc máy chủ';
@@ -21329,7 +22791,8 @@ class L10nVi extends L10n {
   String get remoteConnectionMethods => 'Qua SSH hoặc DSH Remote';
 
   @override
-  String get remoteRelayLoginRequired => 'Nhập địa chỉ máy chủ, email và mật khẩu';
+  String get remoteRelayLoginRequired =>
+      'Nhập địa chỉ máy chủ, email và mật khẩu';
 
   @override
   String get remoteErrSignIn => 'Không thể đăng nhập';
@@ -21338,7 +22801,8 @@ class L10nVi extends L10n {
   String get remoteSelfHostedServer => 'Máy chủ tự host';
 
   @override
-  String get remoteSelfHostedSignInHelp => 'Nhập địa chỉ máy chủ để đăng nhập bằng email và mật khẩu, hoặc chuyển sang máy chủ đó trước để chọn cách đăng nhập khác.';
+  String get remoteSelfHostedSignInHelp =>
+      'Nhập địa chỉ máy chủ để đăng nhập bằng email và mật khẩu, hoặc chuyển sang máy chủ đó trước để chọn cách đăng nhập khác.';
 
   @override
   String get remoteUseServer => 'Dùng máy chủ này';
@@ -21359,7 +22823,8 @@ class L10nVi extends L10n {
   String get remoteConsole => 'Bảng điều khiển từ xa';
 
   @override
-  String get remoteHostsIntro => 'Tiếp tục dùng DSH từ máy tính hoặc máy chủ của bạn ngay trên điện thoại';
+  String get remoteHostsIntro =>
+      'Tiếp tục dùng DSH từ máy tính hoặc máy chủ của bạn ngay trên điện thoại';
 
   @override
   String get remoteSshHosts => 'Máy chủ SSH';
@@ -21430,7 +22895,8 @@ class L10nVi extends L10n {
   String get remoteErrRefreshHosts => 'Không thể làm mới danh sách máy chủ';
 
   @override
-  String get remoteSwitchWarning => 'Kết nối với một máy chủ tại một thời điểm. Việc đổi máy chủ sẽ ngắt kết nối máy chủ trước đó.';
+  String get remoteSwitchWarning =>
+      'Kết nối với một máy chủ tại một thời điểm. Việc đổi máy chủ sẽ ngắt kết nối máy chủ trước đó.';
 
   @override
   String remoteHostOfflineHint(String name) {
@@ -21450,19 +22916,22 @@ class L10nVi extends L10n {
   String get remoteNoHosts => 'Chưa có máy chủ nào';
 
   @override
-  String get remoteRelaySetupHelp => 'Cài đặt plugin từ xa trong DSH của máy chủ rồi đăng nhập';
+  String get remoteRelaySetupHelp =>
+      'Cài đặt plugin từ xa trong DSH của máy chủ rồi đăng nhập';
 
   @override
   String get remoteRelaySignOutTitle => 'Đăng xuất khỏi DSH Remote?';
 
   @override
-  String get remoteRelaySignOutBody => 'Điện thoại này sẽ bị xóa khỏi tài khoản của bạn. DSH và các cuộc trò chuyện trên máy chủ vẫn giữ nguyên. Bạn có thể đăng nhập lại bất cứ lúc nào.';
+  String get remoteRelaySignOutBody =>
+      'Điện thoại này sẽ bị xóa khỏi tài khoản của bạn. DSH và các cuộc trò chuyện trên máy chủ vẫn giữ nguyên. Bạn có thể đăng nhập lại bất cứ lúc nào.';
 
   @override
   String get remoteRelaySignInTitle => 'Đăng nhập vào DSH Remote';
 
   @override
-  String get remoteRelaySignInHelp => 'Không cần cài đặt mạng. Kết nối mã hóa đầu cuối.';
+  String get remoteRelaySignInHelp =>
+      'Không cần cài đặt mạng. Kết nối mã hóa đầu cuối.';
 
   @override
   String get remoteBrowserSignIn => 'Đăng nhập trong trình duyệt';
@@ -21476,31 +22945,37 @@ class L10nVi extends L10n {
   String get remoteComingSoon => 'Sắp ra mắt';
 
   @override
-  String get remoteSelfHostedEmailSignIn => 'Máy chủ tự host · Đăng nhập bằng email';
+  String get remoteSelfHostedEmailSignIn =>
+      'Máy chủ tự host · Đăng nhập bằng email';
 
   @override
-  String get remoteBrowserSignInPending => 'Hoàn tất đăng nhập trong trình duyệt…';
+  String get remoteBrowserSignInPending =>
+      'Hoàn tất đăng nhập trong trình duyệt…';
 
   @override
   String get remoteCopySignInLink => 'Sao chép liên kết đăng nhập';
 
   @override
-  String get remoteSshAddressRequired => 'Nhập địa chỉ máy chủ (IP hoặc tên miền)';
+  String get remoteSshAddressRequired =>
+      'Nhập địa chỉ máy chủ (IP hoặc tên miền)';
 
   @override
   String get remoteSshUsernameRequired => 'Nhập tên người dùng';
 
   @override
-  String get remoteSshPasswordRequired => 'Nhập mật khẩu SSH, hoặc dùng khóa riêng tư';
+  String get remoteSshPasswordRequired =>
+      'Nhập mật khẩu SSH, hoặc dùng khóa riêng tư';
 
   @override
-  String get remoteSshKeyRequired => 'Dán toàn bộ khóa riêng tư (bắt đầu bằng -----BEGIN)';
+  String get remoteSshKeyRequired =>
+      'Dán toàn bộ khóa riêng tư (bắt đầu bằng -----BEGIN)';
 
   @override
   String get remoteHostKeyResetTitle => 'Đặt lại dấu vân tay máy chủ?';
 
   @override
-  String get remoteHostKeyResetBody => 'Chỉ đặt lại khi máy chủ được cài lại hoặc thay mới. Lần kết nối tới sẽ kiểm tra lại dấu vân tay.';
+  String get remoteHostKeyResetBody =>
+      'Chỉ đặt lại khi máy chủ được cài lại hoặc thay mới. Lần kết nối tới sẽ kiểm tra lại dấu vân tay.';
 
   @override
   String get remoteReset => 'Đặt lại';
@@ -21511,7 +22986,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get remoteDeleteHostBody => 'Sẽ xóa cấu hình máy chủ này cùng mật khẩu và khóa riêng đã lưu trên điện thoại. DSH và trò chuyện trên máy chủ vẫn nguyên.';
+  String get remoteDeleteHostBody =>
+      'Sẽ xóa cấu hình máy chủ này cùng mật khẩu và khóa riêng đã lưu trên điện thoại. DSH và trò chuyện trên máy chủ vẫn nguyên.';
 
   @override
   String remoteErrReadKey(String error) {
@@ -21519,16 +22995,19 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get remoteErrPublicKeyFile => 'Đây không phải khóa riêng tư. Hãy chọn tệp không có đuôi .pub (như id_ed25519).';
+  String get remoteErrPublicKeyFile =>
+      'Đây không phải khóa riêng tư. Hãy chọn tệp không có đuôi .pub (như id_ed25519).';
 
   @override
-  String get remotePrivateKeyImported => 'Đã nhập khóa riêng tư. Bạn có thể xóa tệp gốc.';
+  String get remotePrivateKeyImported =>
+      'Đã nhập khóa riêng tư. Bạn có thể xóa tệp gốc.';
 
   @override
   String get remoteEditHost => 'Sửa máy chủ';
 
   @override
-  String get remoteSshHostIntro => 'Kết nối với DSH trên máy tính hoặc máy chủ của bạn';
+  String get remoteSshHostIntro =>
+      'Kết nối với DSH trên máy tính hoặc máy chủ của bạn';
 
   @override
   String get remoteHostBasicInfo => 'Thông tin cơ bản';
@@ -21552,16 +23031,20 @@ class L10nVi extends L10n {
   String get remoteAuthentication => 'Phương thức đăng nhập';
 
   @override
-  String get remotePasswordStorageHelp => 'Chỉ lưu trên điện thoại này, được mã hóa bởi Android Keystore';
+  String get remotePasswordStorageHelp =>
+      'Chỉ lưu trên điện thoại này, được mã hóa bởi Android Keystore';
 
   @override
-  String get remoteKeyStorageHelp => 'Chỉ lưu trên điện thoại này, được mã hóa bởi Android Keystore. Hỗ trợ Ed25519, RSA và ECDSA.';
+  String get remoteKeyStorageHelp =>
+      'Chỉ lưu trên điện thoại này, được mã hóa bởi Android Keystore. Hỗ trợ Ed25519, RSA và ECDSA.';
 
   @override
-  String get remotePasswordStorageHelpIos => 'Chỉ lưu trên điện thoại này, được mã hóa bởi keychain của hệ thống';
+  String get remotePasswordStorageHelpIos =>
+      'Chỉ lưu trên điện thoại này, được mã hóa bởi keychain của hệ thống';
 
   @override
-  String get remoteKeyStorageHelpIos => 'Chỉ lưu trên điện thoại này, được mã hóa bởi keychain của hệ thống. Hỗ trợ Ed25519, RSA và ECDSA.';
+  String get remoteKeyStorageHelpIos =>
+      'Chỉ lưu trên điện thoại này, được mã hóa bởi keychain của hệ thống. Hỗ trợ Ed25519, RSA và ECDSA.';
 
   @override
   String get remotePrivateKey => 'Khóa riêng tư';
@@ -21573,19 +23056,22 @@ class L10nVi extends L10n {
   String get remoteImportKeyFile => 'Nhập từ tệp';
 
   @override
-  String get remotePrivateKeyPassword => 'Cụm mật khẩu khóa riêng tư (không bắt buộc)';
+  String get remotePrivateKeyPassword =>
+      'Cụm mật khẩu khóa riêng tư (không bắt buộc)';
 
   @override
   String get remoteStartCommand => 'Lệnh khởi động';
 
   @override
-  String get remoteStartCommandHelp => 'Nếu cài đặt qua nvm, bạn có thể nhập đường dẫn đầy đủ';
+  String get remoteStartCommandHelp =>
+      'Nếu cài đặt qua nvm, bạn có thể nhập đường dẫn đầy đủ';
 
   @override
   String get remoteWorkingDirectory => 'Thư mục làm việc (không bắt buộc)';
 
   @override
-  String get remoteWorkingDirectoryHelp => 'Thư mục mặc định cho các cuộc trò chuyện mới. Hỗ trợ ~/.';
+  String get remoteWorkingDirectoryHelp =>
+      'Thư mục mặc định cho các cuộc trò chuyện mới. Hỗ trợ ~/.';
 
   @override
   String get remoteHostFingerprint => 'Dấu vân tay máy chủ';
@@ -21594,7 +23080,8 @@ class L10nVi extends L10n {
   String get remoteHostKeyNotConfirmed => 'Chưa được xác nhận';
 
   @override
-  String get remoteHostKeyFirstCheck => 'Bạn sẽ được yêu cầu kiểm tra dấu vân tay khi kết nối lần đầu';
+  String get remoteHostKeyFirstCheck =>
+      'Bạn sẽ được yêu cầu kiểm tra dấu vân tay khi kết nối lần đầu';
 
   @override
   String get remoteDeleteHost => 'Xóa máy chủ này';
@@ -21606,7 +23093,8 @@ class L10nVi extends L10n {
   String get remoteTestConnection => 'Kiểm tra';
 
   @override
-  String get remoteHostedUpdateRequired => 'Hãy cập nhật DSH để mở liên kết này';
+  String get remoteHostedUpdateRequired =>
+      'Hãy cập nhật DSH để mở liên kết này';
 
   @override
   String get remoteHostedCannotOpen => 'Không thể mở liên kết này';
@@ -21652,7 +23140,8 @@ class L10nVi extends L10n {
   String get remoteHostedNoLinks => 'Chưa có liên kết đã chia sẻ nào';
 
   @override
-  String get remoteHostedErrDeleteNetwork => 'Không thể xóa. Hãy kiểm tra kết nối rồi thử lại.';
+  String get remoteHostedErrDeleteNetwork =>
+      'Không thể xóa. Hãy kiểm tra kết nối rồi thử lại.';
 
   @override
   String get remoteHostedErrDelete => 'Không thể xóa. Hãy thử lại sau.';
@@ -21697,7 +23186,8 @@ class L10nVi extends L10n {
   String get remoteDirectoryGo => 'Đi';
 
   @override
-  String get remoteDirectoryAbsolutePath => 'Nhập đường dẫn đầy đủ, như /root/workspace hoặc C:/Users/me';
+  String get remoteDirectoryAbsolutePath =>
+      'Nhập đường dẫn đầy đủ, như /root/workspace hoặc C:/Users/me';
 
   @override
   String get remoteDirectoryNewFolder => 'Thư mục mới';
@@ -21734,7 +23224,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get remoteDirectoryTruncated => 'Quá nhiều thư mục. Chỉ liệt kê các thư mục đầu tiên.';
+  String get remoteDirectoryTruncated =>
+      'Quá nhiều thư mục. Chỉ liệt kê các thư mục đầu tiên.';
 
   @override
   String get remoteWorkspaceAdd => 'Thêm workspace';
@@ -21761,7 +23252,8 @@ class L10nVi extends L10n {
   String get remoteWorkspaceCloneBusy => 'Đang clone…';
 
   @override
-  String get remoteWorkspaceCloneInvalid => 'Nhập URL GitHub/GitLab hoặc owner/repo';
+  String get remoteWorkspaceCloneInvalid =>
+      'Nhập URL GitHub/GitLab hoặc owner/repo';
 
   @override
   String get remoteWorkspaceCloneFailed => 'Không thể clone';
@@ -21863,7 +23355,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get remoteWorkspaceRemoveBody => 'Thư mục và các cuộc trò chuyện vẫn giữ nguyên';
+  String get remoteWorkspaceRemoveBody =>
+      'Thư mục và các cuộc trò chuyện vẫn giữ nguyên';
 
   @override
   String get remoteWorkspaceRemove => 'Xóa';
@@ -21901,10 +23394,12 @@ class L10nVi extends L10n {
   String get remoteDirectoryInvalidName => 'Tên không được chứa “/”';
 
   @override
-  String get remoteWorkspaceErrNameConflict => 'Đã tồn tại workspace với tên này';
+  String get remoteWorkspaceErrNameConflict =>
+      'Đã tồn tại workspace với tên này';
 
   @override
-  String get remoteWorkspaceErrInvalidPath => 'Không thể dùng thư mục này làm workspace';
+  String get remoteWorkspaceErrInvalidPath =>
+      'Không thể dùng thư mục này làm workspace';
 
   @override
   String get remoteWorkspaceErrNotFound => 'Workspace này không còn tồn tại';
@@ -21916,10 +23411,12 @@ class L10nVi extends L10n {
   String get remoteDirectoryErrExists => 'Đã tồn tại thư mục với tên này';
 
   @override
-  String get remoteDirectoryErrUnavailable => 'Máy chủ này không thể duyệt thư mục ở đây';
+  String get remoteDirectoryErrUnavailable =>
+      'Máy chủ này không thể duyệt thư mục ở đây';
 
   @override
-  String get remoteWorkspaceErrUnsupported => 'Máy chủ này không hỗ trợ thao tác này';
+  String get remoteWorkspaceErrUnsupported =>
+      'Máy chủ này không hỗ trợ thao tác này';
 
   @override
   String get remoteWorkspaceAllChats => 'Tất cả trò chuyện';
@@ -21958,7 +23455,11 @@ class L10nVi extends L10n {
   }
 
   @override
-  String remoteHostKeyMismatchDetail(String saved, String received, String type) {
+  String remoteHostKeyMismatchDetail(
+    String saved,
+    String received,
+    String type,
+  ) {
     return 'Nếu máy chủ đã được cài đặt lại hoặc thay thế, hãy đặt lại dấu vân tay trong cài đặt máy chủ.\nĐã lưu: $saved\nNhận được: $received ($type)';
   }
 
@@ -21986,70 +23487,61 @@ class L10nVi extends L10n {
 
   @override
   String remoteForumYearDate(int year, String month, int day) {
-    String _temp0 = intl.Intl.selectLogic(
-      month,
-      {
-        '1': 'Thg 1',
-        '2': 'Thg 2',
-        '3': 'Thg 3',
-        '4': 'Thg 4',
-        '5': 'Thg 5',
-        '6': 'Thg 6',
-        '7': 'Thg 7',
-        '8': 'Thg 8',
-        '9': 'Thg 9',
-        '10': 'Thg 10',
-        '11': 'Thg 11',
-        '12': 'Thg 12',
-        'other': '$month',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'Thg 1',
+      '2': 'Thg 2',
+      '3': 'Thg 3',
+      '4': 'Thg 4',
+      '5': 'Thg 5',
+      '6': 'Thg 6',
+      '7': 'Thg 7',
+      '8': 'Thg 8',
+      '9': 'Thg 9',
+      '10': 'Thg 10',
+      '11': 'Thg 11',
+      '12': 'Thg 12',
+      'other': '$month',
+    });
     return '$_temp0 $day, $year';
   }
 
   @override
   String remoteHostedMonthDate(String month, int day) {
-    String _temp0 = intl.Intl.selectLogic(
-      month,
-      {
-        '1': 'Thg 1',
-        '2': 'Thg 2',
-        '3': 'Thg 3',
-        '4': 'Thg 4',
-        '5': 'Thg 5',
-        '6': 'Thg 6',
-        '7': 'Thg 7',
-        '8': 'Thg 8',
-        '9': 'Thg 9',
-        '10': 'Thg 10',
-        '11': 'Thg 11',
-        '12': 'Thg 12',
-        'other': '$month',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'Thg 1',
+      '2': 'Thg 2',
+      '3': 'Thg 3',
+      '4': 'Thg 4',
+      '5': 'Thg 5',
+      '6': 'Thg 6',
+      '7': 'Thg 7',
+      '8': 'Thg 8',
+      '9': 'Thg 9',
+      '10': 'Thg 10',
+      '11': 'Thg 11',
+      '12': 'Thg 12',
+      'other': '$month',
+    });
     return '$_temp0 $day';
   }
 
   @override
   String remoteHostedYearDate(int year, String month, int day) {
-    String _temp0 = intl.Intl.selectLogic(
-      month,
-      {
-        '1': 'Thg 1',
-        '2': 'Thg 2',
-        '3': 'Thg 3',
-        '4': 'Thg 4',
-        '5': 'Thg 5',
-        '6': 'Thg 6',
-        '7': 'Thg 7',
-        '8': 'Thg 8',
-        '9': 'Thg 9',
-        '10': 'Thg 10',
-        '11': 'Thg 11',
-        '12': 'Thg 12',
-        'other': '$month',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'Thg 1',
+      '2': 'Thg 2',
+      '3': 'Thg 3',
+      '4': 'Thg 4',
+      '5': 'Thg 5',
+      '6': 'Thg 6',
+      '7': 'Thg 7',
+      '8': 'Thg 8',
+      '9': 'Thg 9',
+      '10': 'Thg 10',
+      '11': 'Thg 11',
+      '12': 'Thg 12',
+      'other': '$month',
+    });
     return '$_temp0 $day, $year';
   }
 
@@ -22101,7 +23593,8 @@ class L10nVi extends L10n {
   String get remoteNetworkDetails => 'Chi tiết mạng';
 
   @override
-  String get remoteNetworkAutomatic => 'Tự động thử LAN → P2P → TURN → Relay, với mã hóa đầu cuối trong suốt quá trình.';
+  String get remoteNetworkAutomatic =>
+      'Tự động thử LAN → P2P → TURN → Relay, với mã hóa đầu cuối trong suốt quá trình.';
 
   @override
   String get remoteNetworkCurrentPath => 'Đường đi hiện tại';
@@ -22130,67 +23623,86 @@ class L10nVi extends L10n {
   String get remoteNetworkMeasuring => 'Đang đo…';
 
   @override
-  String get remoteNetworkMeasureFailed => 'Không thể đo độ trễ. Hãy thử lại sau.';
+  String get remoteNetworkMeasureFailed =>
+      'Không thể đo độ trễ. Hãy thử lại sau.';
 
   @override
-  String get remoteNetworkDisconnected => 'Đã ngắt kết nối. Hãy kết nối lại để đo độ trễ.';
+  String get remoteNetworkDisconnected =>
+      'Đã ngắt kết nối. Hãy kết nối lại để đo độ trễ.';
 
   @override
   String get remoteNetworkFallback => 'Lý do dự phòng';
 
   @override
-  String get remoteNetworkFallbackUnknown => 'Kết nối trực tiếp không được; đã chuyển sang tuyến khả dụng.';
+  String get remoteNetworkFallbackUnknown =>
+      'Kết nối trực tiếp không được; đã chuyển sang tuyến khả dụng.';
 
   @override
-  String get remoteNetworkFallbackWebrtcUnavailable => 'WebRTC không khả dụng trên thiết bị này; đang dùng Relay.';
+  String get remoteNetworkFallbackWebrtcUnavailable =>
+      'WebRTC không khả dụng trên thiết bị này; đang dùng Relay.';
 
   @override
-  String get remoteNetworkFallbackDirectFailed => 'LAN / P2P thất bại; đã thử tuyến dự phòng.';
+  String get remoteNetworkFallbackDirectFailed =>
+      'LAN / P2P thất bại; đã thử tuyến dự phòng.';
 
   @override
-  String get remoteNetworkFallbackDirectTimeout => 'LAN / P2P quá thời gian; đã thử tuyến dự phòng.';
+  String get remoteNetworkFallbackDirectTimeout =>
+      'LAN / P2P quá thời gian; đã thử tuyến dự phòng.';
 
   @override
-  String get remoteNetworkFallbackDirectRecentlyFailed => 'Lần trực tiếp gần đây thất bại; tạm dùng relay.';
+  String get remoteNetworkFallbackDirectRecentlyFailed =>
+      'Lần trực tiếp gần đây thất bại; tạm dùng relay.';
 
   @override
-  String get remoteNetworkFallbackTurnUnavailable => 'TURN không khả dụng; đang dùng Relay.';
+  String get remoteNetworkFallbackTurnUnavailable =>
+      'TURN không khả dụng; đang dùng Relay.';
 
   @override
-  String get remoteNetworkFallbackTurnFailed => 'TURN không thể kết nối; đang dùng Relay.';
+  String get remoteNetworkFallbackTurnFailed =>
+      'TURN không thể kết nối; đang dùng Relay.';
 
   @override
-  String get remoteNetworkFallbackTurnTimeout => 'TURN hết thời gian chờ; đang dùng Relay.';
+  String get remoteNetworkFallbackTurnTimeout =>
+      'TURN hết thời gian chờ; đang dùng Relay.';
 
   @override
-  String get remoteNetworkFallbackPathUnverified => 'Loại tuyến WebRTC chưa được xác nhận.';
+  String get remoteNetworkFallbackPathUnverified =>
+      'Loại tuyến WebRTC chưa được xác nhận.';
 
   @override
-  String get remoteNetworkSnapshotHint => 'Hiện tuyến và độ trễ đo lần trước. Làm mới để đo lại.';
+  String get remoteNetworkSnapshotHint =>
+      'Hiện tuyến và độ trễ đo lần trước. Làm mới để đo lại.';
 
   @override
   String get remoteNetworkObservedAt => 'Lần kiểm tra cuối';
 
   @override
-  String get remoteHostedLoadFailed => 'Không đọc được liên kết đã lưu. Thử lại.';
+  String get remoteHostedLoadFailed =>
+      'Không đọc được liên kết đã lưu. Thử lại.';
 
   @override
-  String get remoteHostedSaveFailed => 'Thay đổi liên kết chưa lưu được. Thử lại.';
+  String get remoteHostedSaveFailed =>
+      'Thay đổi liên kết chưa lưu được. Thử lại.';
 
   @override
-  String get remoteHostedDeleteSaveFailed => 'Chưa lưu được việc xóa—liên kết vẫn còn hiệu lực. Thử lại.';
+  String get remoteHostedDeleteSaveFailed =>
+      'Chưa lưu được việc xóa—liên kết vẫn còn hiệu lực. Thử lại.';
 
   @override
-  String get remoteHostedUndoUnsaved => 'Lần xóa này đã hủy, nhưng chưa lưu được thao tác hoàn tác nên khởi động lại có thể xóa tiếp. Thử lưu lại trong “Liên kết đã chia sẻ của tôi”.';
+  String get remoteHostedUndoUnsaved =>
+      'Lần xóa này đã hủy, nhưng chưa lưu được thao tác hoàn tác nên khởi động lại có thể xóa tiếp. Thử lưu lại trong “Liên kết đã chia sẻ của tôi”.';
 
   @override
-  String get remoteHostedUndoFailed => 'Không khôi phục được chia sẻ—có thể đã bắt đầu xóa. Xem “Liên kết đã chia sẻ của tôi”.';
+  String get remoteHostedUndoFailed =>
+      'Không khôi phục được chia sẻ—có thể đã bắt đầu xóa. Xem “Liên kết đã chia sẻ của tôi”.';
 
   @override
-  String get remoteHostedCreatedUnsaved => 'Liên kết đã tạo và dùng được, nhưng chưa lưu trên máy. Giữ một bản và thử lưu lại trong “Liên kết đã chia sẻ của tôi”.';
+  String get remoteHostedCreatedUnsaved =>
+      'Liên kết đã tạo và dùng được, nhưng chưa lưu trên máy. Giữ một bản và thử lưu lại trong “Liên kết đã chia sẻ của tôi”.';
 
   @override
-  String get remoteHostedStopFailed => 'Không dừng được chia sẻ—liên kết vẫn còn hiệu lực. Thử lại.';
+  String get remoteHostedStopFailed =>
+      'Không dừng được chia sẻ—liên kết vẫn còn hiệu lực. Thử lại.';
 
   @override
   String get remoteNetworkLocalIpVersion => 'Phiên bản IP ICE của điện thoại';
@@ -22205,19 +23717,23 @@ class L10nVi extends L10n {
   String get remoteCompactHistory => 'Lịch sử rút gọn';
 
   @override
-  String get remoteErrHistoryModeChanged => 'Máy chủ không còn hỗ trợ lịch sử gọn. Đổi máy chủ rồi quay lại, hoặc khởi động lại ứng dụng để tải lại.';
+  String get remoteErrHistoryModeChanged =>
+      'Máy chủ không còn hỗ trợ lịch sử gọn. Đổi máy chủ rồi quay lại, hoặc khởi động lại ứng dụng để tải lại.';
 
   @override
-  String get remoteCompactHistoryHint => 'Lược bớt chi tiết công cụ trong tin nhắn cũ, phản hồi trực tiếp và phê duyệt giữ nguyên.\n\nĐổi máy chủ hoặc khởi động lại ứng dụng mới áp dụng; máy chủ cũ vẫn gửi lịch sử đầy đủ.';
+  String get remoteCompactHistoryHint =>
+      'Lược bớt chi tiết công cụ trong tin nhắn cũ, phản hồi trực tiếp và phê duyệt giữ nguyên.\n\nĐổi máy chủ hoặc khởi động lại ứng dụng mới áp dụng; máy chủ cũ vẫn gửi lịch sử đầy đủ.';
 
   @override
-  String get searchKwRemoteCompactHistory => 'compact slim lite history rút gọn lịch sử công cụ truyền tải băng thông từ xa remote';
+  String get searchKwRemoteCompactHistory =>
+      'compact slim lite history rút gọn lịch sử công cụ truyền tải băng thông từ xa remote';
 
   @override
   String get devicesTitle => 'Thiết bị đã đăng nhập';
 
   @override
-  String get devicesHint => 'Điện thoại, máy tính và trình duyệt đã đăng nhập vào host này. Thiết bị nào anh không nhận ra thì có thể cho nó đăng xuất.';
+  String get devicesHint =>
+      'Điện thoại, máy tính và trình duyệt đã đăng nhập vào host này. Thiết bị nào anh không nhận ra thì có thể cho nó đăng xuất.';
 
   @override
   String get devicesEntryHint => 'Xem thiết bị nào đang kết nối với host này';
@@ -22263,7 +23779,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get devicesSignOutBody => 'Nó sẽ phải đăng nhập lại mới kết nối được với host này.';
+  String get devicesSignOutBody =>
+      'Nó sẽ phải đăng nhập lại mới kết nối được với host này.';
 
   @override
   String devicesSignedOut(String name) {
@@ -22276,13 +23793,16 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get devicesSignOutNotFound => 'Không tìm thấy thiết bị này; có thể nó đã đăng xuất rồi';
+  String get devicesSignOutNotFound =>
+      'Không tìm thấy thiết bị này; có thể nó đã đăng xuất rồi';
 
   @override
-  String get devicesSignOutInProgress => 'Đang đăng xuất; anh xem lại sau chút nhé';
+  String get devicesSignOutInProgress =>
+      'Đang đăng xuất; anh xem lại sau chút nhé';
 
   @override
-  String get devicesSignOutUnsupported => 'Cách đăng nhập của thiết bị này không thể thu hồi từ xa';
+  String get devicesSignOutUnsupported =>
+      'Cách đăng nhập của thiết bị này không thể thu hồi từ xa';
 
   @override
   String get devicesSignOutFailed => 'Không đăng xuất được; anh thử lại nhé';
@@ -22296,19 +23816,23 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get dsImportUnavailable => 'Host này không hỗ trợ nhập cuộc trò chuyện từ DeepSeek';
+  String get dsImportUnavailable =>
+      'Host này không hỗ trợ nhập cuộc trò chuyện từ DeepSeek';
 
   @override
-  String get dsImportFromAccount => 'Từ tài khoản DeepSeek đã đăng nhập trên host';
+  String get dsImportFromAccount =>
+      'Từ tài khoản DeepSeek đã đăng nhập trên host';
 
   @override
-  String get dsImportFromAccountHint => 'Host sẽ nhờ DeepSeek đóng gói bản xuất, rồi tải về và nhập vào; có thể phải đợi vài phút';
+  String get dsImportFromAccountHint =>
+      'Host sẽ nhờ DeepSeek đóng gói bản xuất, rồi tải về và nhập vào; có thể phải đợi vài phút';
 
   @override
   String get dsImportFromArchive => 'Chọn file ZIP đã xuất';
 
   @override
-  String get dsImportFromArchiveHint => 'Là file lấy từ mục “Xuất tất cả cuộc trò chuyện” trong phần cài đặt của DeepSeek';
+  String get dsImportFromArchiveHint =>
+      'Là file lấy từ mục “Xuất tất cả cuộc trò chuyện” trong phần cài đặt của DeepSeek';
 
   @override
   String get dsImportStarting => 'Đang bắt đầu…';
@@ -22327,7 +23851,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get dsImportKeepsWritten => 'Nếu anh hủy giữa chừng hoặc mất kết nối, các cuộc trò chuyện đã nhập vẫn được giữ lại';
+  String get dsImportKeepsWritten =>
+      'Nếu anh hủy giữa chừng hoặc mất kết nối, các cuộc trò chuyện đã nhập vẫn được giữ lại';
 
   @override
   String dsImportDone(int count) {
@@ -22366,31 +23891,39 @@ class L10nVi extends L10n {
   String get dsImportOpen => 'Mở đoạn đầu tiên';
 
   @override
-  String get dsImportCancelled => 'Đã hủy; các cuộc trò chuyện đã nhập vẫn được giữ lại';
+  String get dsImportCancelled =>
+      'Đã hủy; các cuộc trò chuyện đã nhập vẫn được giữ lại';
 
   @override
-  String get dsImportInterrupted => 'Mất kết nối; các cuộc trò chuyện đã nhập vẫn được giữ lại, anh có thể nhập lại';
+  String get dsImportInterrupted =>
+      'Mất kết nối; các cuộc trò chuyện đã nhập vẫn được giữ lại, anh có thể nhập lại';
 
   @override
   String get dsImportFailed => 'Nhập thất bại; anh thử lại nhé';
 
   @override
-  String get dsImportBusy => 'Trên host đã có một lần nhập khác đang chạy; anh thử lại sau nhé';
+  String get dsImportBusy =>
+      'Trên host đã có một lần nhập khác đang chạy; anh thử lại sau nhé';
 
   @override
-  String get dsImportSignedOut => 'Host chưa đăng nhập tài khoản DeepSeek, hoặc tài khoản này không có cuộc trò chuyện nào';
+  String get dsImportSignedOut =>
+      'Host chưa đăng nhập tài khoản DeepSeek, hoặc tài khoản này không có cuộc trò chuyện nào';
 
   @override
-  String get dsImportExportTimeout => 'DeepSeek xuất dữ liệu quá lâu chưa xong; anh thử lại sau nhé';
+  String get dsImportExportTimeout =>
+      'DeepSeek xuất dữ liệu quá lâu chưa xong; anh thử lại sau nhé';
 
   @override
-  String get dsImportExportFailed => 'Không lấy được bản xuất từ DeepSeek; anh thử lại sau nhé';
+  String get dsImportExportFailed =>
+      'Không lấy được bản xuất từ DeepSeek; anh thử lại sau nhé';
 
   @override
-  String get dsImportTooLarge => 'File quá lớn, vượt quá giới hạn host cho phép';
+  String get dsImportTooLarge =>
+      'File quá lớn, vượt quá giới hạn host cho phép';
 
   @override
-  String get dsImportNotExport => 'Đây không phải file ZIP xuất từ DeepSeek, hoặc file đã bị hỏng';
+  String get dsImportNotExport =>
+      'Đây không phải file ZIP xuất từ DeepSeek, hoặc file đã bị hỏng';
 
   @override
   String get dsImportEmpty => 'Bản xuất không có cuộc trò chuyện nào';
@@ -22420,10 +23953,12 @@ class L10nVi extends L10n {
   String get execHostLocal => 'Host này';
 
   @override
-  String get execHostLocalHint => 'Lệnh và việc đọc ghi file đều diễn ra trên máy đang chạy DSH';
+  String get execHostLocalHint =>
+      'Lệnh và việc đọc ghi file đều diễn ra trên máy đang chạy DSH';
 
   @override
-  String get execHostHint => 'Xác định lệnh và việc đọc ghi file của phiên này diễn ra trên máy nào. Host từ xa kết nối qua SSH: chọn host trước, rồi chọn thư mục.';
+  String get execHostHint =>
+      'Xác định lệnh và việc đọc ghi file của phiên này diễn ra trên máy nào. Host từ xa kết nối qua SSH: chọn host trước, rồi chọn thư mục.';
 
   @override
   String get execHostPickFolder => 'Chọn một thư mục';
@@ -22452,7 +23987,8 @@ class L10nVi extends L10n {
   String get remotePairEntry => 'Ghép máy tính bằng cách quét mã';
 
   @override
-  String get remotePairEntryHint => 'Quét mã QR trong plugin Remote trên máy tính. Không cần tài khoản Remote (đăng nhập DeepSeek trước).';
+  String get remotePairEntryHint =>
+      'Quét mã QR trong plugin Remote trên máy tính. Không cần tài khoản Remote (đăng nhập DeepSeek trước).';
 
   @override
   String get remotePairAddComputer => 'Thêm máy tính bằng cách quét mã';
@@ -22461,25 +23997,30 @@ class L10nVi extends L10n {
   String get remotePairTitle => 'Ghép máy tính';
 
   @override
-  String get remotePairSubtitle => 'Không cần tài khoản Remote; mật khẩu và token DeepSeek của bạn không bao giờ bị gửi đi.';
+  String get remotePairSubtitle =>
+      'Không cần tài khoản Remote; mật khẩu và token DeepSeek của bạn không bao giờ bị gửi đi.';
 
   @override
   String get remotePairNeedsDeepSeek => 'Đăng nhập DeepSeek trước';
 
   @override
-  String get remotePairNeedsDeepSeekBody => 'Đăng nhập DeepSeek trong DSH Go Enhanced trước.\n\nGhép nối chỉ gửi mã tài khoản để đánh dấu điện thoại này—không gửi mật khẩu, cookie hay token.';
+  String get remotePairNeedsDeepSeekBody =>
+      'Đăng nhập DeepSeek trong DSH Go Enhanced trước.\n\nGhép nối chỉ gửi mã tài khoản để đánh dấu điện thoại này—không gửi mật khẩu, cookie hay token.';
 
   @override
-  String get remotePairScanHint => 'Hướng camera vào mã QR ghép nối trong plugin Remote trên máy tính';
+  String get remotePairScanHint =>
+      'Hướng camera vào mã QR ghép nối trong plugin Remote trên máy tính';
 
   @override
   String get remotePairPasteLink => 'Dán liên kết ghép';
 
   @override
-  String get remotePairPasteEmpty => 'Không có liên kết ghép trong bảng nhớ tạm';
+  String get remotePairPasteEmpty =>
+      'Không có liên kết ghép trong bảng nhớ tạm';
 
   @override
-  String get remotePairScannerFailed => 'Trình quét mã QR không dùng được. Dán liên kết ghép để tiếp tục.';
+  String get remotePairScannerFailed =>
+      'Trình quét mã QR không dùng được. Dán liên kết ghép để tiếp tục.';
 
   @override
   String get remotePairFromImage => 'Từ ảnh';
@@ -22488,16 +24029,19 @@ class L10nVi extends L10n {
   String get remotePairImageNoCode => 'Không tìm thấy mã QR trong ảnh đó';
 
   @override
-  String get remotePairCameraDenied => 'Chưa được cấp quyền camera. Bật trong cài đặt hệ thống, hoặc dùng “Từ ảnh” hay “Dán liên kết ghép”.';
+  String get remotePairCameraDenied =>
+      'Chưa được cấp quyền camera. Bật trong cài đặt hệ thống, hoặc dùng “Từ ảnh” hay “Dán liên kết ghép”.';
 
   @override
-  String get remotePairCameraFailed => 'Không mở được camera. Thử “Từ ảnh” hoặc “Dán liên kết ghép”.';
+  String get remotePairCameraFailed =>
+      'Không mở được camera. Thử “Từ ảnh” hoặc “Dán liên kết ghép”.';
 
   @override
   String get remotePairSystemScan => 'Quét';
 
   @override
-  String get remotePairSystemScanHint => 'Dùng trình quét của hệ thống; cũng chọn được ảnh chụp màn hình từ thư viện ảnh';
+  String get remotePairSystemScanHint =>
+      'Dùng trình quét của hệ thống; cũng chọn được ảnh chụp màn hình từ thư viện ảnh';
 
   @override
   String get remotePairReading => 'Đang đọc mã ghép…';
@@ -22515,7 +24059,8 @@ class L10nVi extends L10n {
   String get remotePairFingerprint => 'Dấu vân tay của máy tính';
 
   @override
-  String get remotePairFingerprintHint => 'Kiểm tra khớp với dấu vân tay trong plugin Remote trên máy tính rồi tiếp tục.';
+  String get remotePairFingerprintHint =>
+      'Kiểm tra khớp với dấu vân tay trong plugin Remote trên máy tính rồi tiếp tục.';
 
   @override
   String get remotePairConfirm => 'Đúng, ghép máy tính này';
@@ -22535,10 +24080,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get remotePairCodeHint => 'Nhập mã vào plugin Remote trên máy tính rồi bấm “Xác nhận liên kết”. Điện thoại không cần làm gì thêm.';
+  String get remotePairCodeHint =>
+      'Nhập mã vào plugin Remote trên máy tính rồi bấm “Xác nhận liên kết”. Điện thoại không cần làm gì thêm.';
 
   @override
-  String get remotePairOneAttempt => 'Chỉ một lần: nhập sai là phiên ghép này vô hiệu, phải tạo mã QR mới trên máy tính.';
+  String get remotePairOneAttempt =>
+      'Chỉ một lần: nhập sai là phiên ghép này vô hiệu, phải tạo mã QR mới trên máy tính.';
 
   @override
   String remotePairWaiting(String countdown) {
@@ -22549,7 +24096,8 @@ class L10nVi extends L10n {
   String get remotePairApproved => 'Máy tính đã xác nhận. Đang hoàn tất…';
 
   @override
-  String get remotePairCodeExpired => 'Mã đã hết hạn. Hãy hiển thị mã ghép mới trên máy tính.';
+  String get remotePairCodeExpired =>
+      'Mã đã hết hạn. Hãy hiển thị mã ghép mới trên máy tính.';
 
   @override
   String remotePairConnecting(String name) {
@@ -22571,34 +24119,42 @@ class L10nVi extends L10n {
   String get remotePairScanAgain => 'Quét lại';
 
   @override
-  String get remotePairErrInvalidCode => 'Đó không phải mã ghép của DSH Go Enhanced';
+  String get remotePairErrInvalidCode =>
+      'Đó không phải mã ghép của DSH Go Enhanced';
 
   @override
   String get remotePairErrOtherServer => 'Mã này từ một máy chủ Remote khác';
 
   @override
-  String get remotePairErrUnsupported => 'Máy chủ Remote này chưa hỗ trợ ghép bằng quét mã';
+  String get remotePairErrUnsupported =>
+      'Máy chủ Remote này chưa hỗ trợ ghép bằng quét mã';
 
   @override
-  String get remotePairErrExpired => 'Mã QR đã hết hạn hoặc đã dùng. Tạo mã mới trên máy tính.';
+  String get remotePairErrExpired =>
+      'Mã QR đã hết hạn hoặc đã dùng. Tạo mã mới trên máy tính.';
 
   @override
-  String get remotePairErrCodeRejected => 'Nhập sai mã nên phiên ghép này vô hiệu. Tạo mã QR mới trên máy tính rồi quét lại.';
+  String get remotePairErrCodeRejected =>
+      'Nhập sai mã nên phiên ghép này vô hiệu. Tạo mã QR mới trên máy tính rồi quét lại.';
 
   @override
   String get remotePairErrCancelled => 'Đã hủy ghép';
 
   @override
-  String get remotePairErrAccountConflict => 'Điện thoại này đang đăng nhập tài khoản Remote khác với máy tính.\n\nĐăng nhập hiện tại giữ nguyên. Muốn đổi thì đăng xuất Remote trước.';
+  String get remotePairErrAccountConflict =>
+      'Điện thoại này đang đăng nhập tài khoản Remote khác với máy tính.\n\nĐăng nhập hiện tại giữ nguyên. Muốn đổi thì đăng xuất Remote trước.';
 
   @override
-  String get remotePairErrIdentity => 'Thiết bị không khớp—phiên ghép đã dừng. Tạo mã QR mới trên máy tính.';
+  String get remotePairErrIdentity =>
+      'Thiết bị không khớp—phiên ghép đã dừng. Tạo mã QR mới trên máy tính.';
 
   @override
-  String get remotePairErrHostLimit => 'Tài khoản này đã đạt giới hạn số máy tính';
+  String get remotePairErrHostLimit =>
+      'Tài khoản này đã đạt giới hạn số máy tính';
 
   @override
-  String get remotePairErrNetwork => 'Không thể kết nối máy chủ Remote. Hãy kiểm tra mạng rồi thử lại.';
+  String get remotePairErrNetwork =>
+      'Không thể kết nối máy chủ Remote. Hãy kiểm tra mạng rồi thử lại.';
 
   @override
   String get remotePairErrFailed => 'Ghép chưa hoàn tất. Hãy quét lại.';
@@ -22609,34 +24165,43 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get remotePairSwitchFailedBody => 'Nhưng chưa chuyển sang được. Thử lại, hoặc chọn trong “Máy chủ Remote”.';
+  String get remotePairSwitchFailedBody =>
+      'Nhưng chưa chuyển sang được. Thử lại, hoặc chọn trong “Máy chủ Remote”.';
 
   @override
   String get remotePairDone => 'Xong';
 
   @override
-  String get remotePairErrPinSave => 'Đã ghép, nhưng không lưu được dấu vân tay của máy tính. Tạo mã QR mới và quét lại.';
+  String get remotePairErrPinSave =>
+      'Đã ghép, nhưng không lưu được dấu vân tay của máy tính. Tạo mã QR mới và quét lại.';
 
   @override
-  String get stateWorkspaceFilesHint => 'Các tệp đã tải lên workspace hiện tại:';
+  String get stateWorkspaceFilesHint =>
+      'Các tệp đã tải lên workspace hiện tại:';
 
   @override
-  String get stateRemoteUploadNameInvalid => 'Máy chủ từ chối tên tệp. Hãy rút gọn hoặc bỏ ký tự đặc biệt rồi thử lại.';
+  String get stateRemoteUploadNameInvalid =>
+      'Máy chủ từ chối tên tệp. Hãy rút gọn hoặc bỏ ký tự đặc biệt rồi thử lại.';
 
   @override
-  String get stateRemoteUploadWorkspaceUnavailable => 'Cuộc trò chuyện này không có thư mục làm việc có thể ghi';
+  String get stateRemoteUploadWorkspaceUnavailable =>
+      'Cuộc trò chuyện này không có thư mục làm việc có thể ghi';
 
   @override
-  String get stateRemoteUploadWorkspaceChanged => 'Thư mục làm việc đã thay đổi. Hãy kiểm tra trước khi tải lên lại.';
+  String get stateRemoteUploadWorkspaceChanged =>
+      'Thư mục làm việc đã thay đổi. Hãy kiểm tra trước khi tải lên lại.';
 
   @override
-  String get stateRemoteUploadLimit => 'Máy chủ từ chối lượt tải lên. Hãy kiểm tra kích thước tệp hoặc thử lại sau.';
+  String get stateRemoteUploadLimit =>
+      'Máy chủ từ chối lượt tải lên. Hãy kiểm tra kích thước tệp hoặc thử lại sau.';
 
   @override
-  String get stateRemoteUploadUnsupported => 'Máy chủ này không hỗ trợ tải tệp lên. Hãy cập nhật plugin Remote của máy chủ và kết nối lại.';
+  String get stateRemoteUploadUnsupported =>
+      'Máy chủ này không hỗ trợ tải tệp lên. Hãy cập nhật plugin Remote của máy chủ và kết nối lại.';
 
   @override
-  String get stateRemoteUploadTooLarge => 'Tệp vượt quá giới hạn kích thước của giao thức tải lên từ xa';
+  String get stateRemoteUploadTooLarge =>
+      'Tệp vượt quá giới hạn kích thước của giao thức tải lên từ xa';
 
   @override
   String get remoteWebTitle => 'DSH Web';
@@ -22651,31 +24216,39 @@ class L10nVi extends L10n {
   String get remoteWebRefresh => 'Tải lại trang chủ';
 
   @override
-  String get remoteWebBusy => 'Đang có quá nhiều người dùng cùng lúc. Thử lại sau nhé.';
+  String get remoteWebBusy =>
+      'Đang có quá nhiều người dùng cùng lúc. Thử lại sau nhé.';
 
   @override
-  String get remoteWebPairingRequired => 'Ủy quyền kết nối đã hết hạn. Hãy kết nối lại hoặc ghép đôi lại Host.';
+  String get remoteWebPairingRequired =>
+      'Ủy quyền kết nối đã hết hạn. Hãy kết nối lại hoặc ghép đôi lại Host.';
 
   @override
-  String get remoteWebHostNotReady => 'Trang web của Host chưa sẵn sàng. Hãy khởi động DSH Web và cập nhật plugin Remote lên 0.6.6 hoặc mới hơn.';
+  String get remoteWebHostNotReady =>
+      'Trang web của Host chưa sẵn sàng. Hãy khởi động DSH Web và cập nhật plugin Remote lên 0.6.6 hoặc mới hơn.';
 
   @override
-  String get remoteWebReconnect => 'Đã mất kết nối. Hãy kết nối lại với Host trước khi mở lại.';
+  String get remoteWebReconnect =>
+      'Đã mất kết nối. Hãy kết nối lại với Host trước khi mở lại.';
 
   @override
-  String get remoteWebUnsafeUrl => 'Không thể xác minh địa chỉ web. Việc mở trang đã bị dừng. Hãy kiểm tra cấu hình của Host.';
+  String get remoteWebUnsafeUrl =>
+      'Không thể xác minh địa chỉ web. Việc mở trang đã bị dừng. Hãy kiểm tra cấu hình của Host.';
 
   @override
-  String get remoteWebExchangeRejected => 'Xác minh truy cập thất bại. Thử lại nhé.';
+  String get remoteWebExchangeRejected =>
+      'Xác minh truy cập thất bại. Thử lại nhé.';
 
   @override
   String get remoteWebSessionExpired => 'Kết nối web đã hết hạn. Thử lại nhé.';
 
   @override
-  String get remoteWebPlatformUnavailable => 'Nền tảng này chưa hỗ trợ cổng web này. Hãy dùng giao diện điều khiển từ xa trong ứng dụng.';
+  String get remoteWebPlatformUnavailable =>
+      'Nền tảng này chưa hỗ trợ cổng web này. Hãy dùng giao diện điều khiển từ xa trong ứng dụng.';
 
   @override
-  String get remoteWebTryAgain => 'Tạm thời không mở được trang. Hãy kiểm tra kết nối tới Host rồi thử lại.';
+  String get remoteWebTryAgain =>
+      'Tạm thời không mở được trang. Hãy kiểm tra kết nối tới Host rồi thử lại.';
 
   @override
   String get remoteWebUnavailable => 'Tạm thời không mở được. Thử lại sau nhé.';
@@ -22696,10 +24269,12 @@ class L10nVi extends L10n {
   String get riskAutoReviewAction => 'Bật Tự động xem xét';
 
   @override
-  String get riskAllowForChatTitle => 'Cho phép mọi thứ trong cuộc trò chuyện này?';
+  String get riskAllowForChatTitle =>
+      'Cho phép mọi thứ trong cuộc trò chuyện này?';
 
   @override
-  String get riskAllowForChatBody => 'Lệnh và thay đổi trong cuộc trò chuyện này sẽ chạy mà không hỏi lại. Có thể tắt bất cứ lúc nào ở phía trên ô nhắn tin.';
+  String get riskAllowForChatBody =>
+      'Lệnh và thay đổi trong cuộc trò chuyện này sẽ chạy mà không hỏi lại. Có thể tắt bất cứ lúc nào ở phía trên ô nhắn tin.';
 
   @override
   String get riskAllowForChatAction => 'Cho phép tất cả';
@@ -22708,7 +24283,8 @@ class L10nVi extends L10n {
   String get riskPetOverlayTitle => 'Hiện lên trên các ứng dụng khác?';
 
   @override
-  String get riskPetOverlayBody => 'Cho DSH Go Enhanced quyền “Hiện trên ứng dụng khác” trong cài đặt hệ thống để thú cưng hiện được trên các ứng dụng khác.';
+  String get riskPetOverlayBody =>
+      'Cho DSH Go Enhanced quyền “Hiện trên ứng dụng khác” trong cài đặt hệ thống để thú cưng hiện được trên các ứng dụng khác.';
 
   @override
   String get riskPetOverlayAction => 'Mở Cài đặt';
@@ -22733,49 +24309,64 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get askAiNoGuide => 'Máy chủ này không có hướng dẫn DSH Go nên câu trả lời có thể không chuẩn';
+  String get askAiNoGuide =>
+      'Máy chủ này không có hướng dẫn DSH Go nên câu trả lời có thể không chuẩn';
 
   @override
-  String get askAiQuestionOverview => 'DSH Go làm được gì, và nên bắt đầu từ đâu?';
+  String get askAiQuestionOverview =>
+      'DSH Go làm được gì, và nên bắt đầu từ đâu?';
 
   @override
-  String get askAiQuestionPhoneControl => 'Điều khiển điện thoại hoạt động thế nào và có rủi ro gì?';
+  String get askAiQuestionPhoneControl =>
+      'Điều khiển điện thoại hoạt động thế nào và có rủi ro gì?';
 
   @override
-  String get askAiQuestionPhoneAlways => 'Điều gì thay đổi khi bật “Luôn bỏ qua xác nhận” trong điều khiển điện thoại, và sao nó rủi ro hơn so với việc hỏi từng lần?';
+  String get askAiQuestionPhoneAlways =>
+      'Điều gì thay đổi khi bật “Luôn bỏ qua xác nhận” trong điều khiển điện thoại, và sao nó rủi ro hơn so với việc hỏi từng lần?';
 
   @override
-  String get askAiQuestionAppRules => 'Danh sách ứng dụng trong điều khiển điện thoại dùng để làm gì, và rủi ro khi cho phép các ứng dụng ngân hàng, thanh toán là gì?';
+  String get askAiQuestionAppRules =>
+      'Danh sách ứng dụng trong điều khiển điện thoại dùng để làm gì, và rủi ro khi cho phép các ứng dụng ngân hàng, thanh toán là gì?';
 
   @override
-  String get askAiQuestionFullAccess => 'Chuyện gì xảy ra khi bật Toàn quyền, và rủi ro là gì?';
+  String get askAiQuestionFullAccess =>
+      'Chuyện gì xảy ra khi bật Toàn quyền, và rủi ro là gì?';
 
   @override
-  String get askAiQuestionPhoneFiles => 'Khi bật “Truy cập tệp điện thoại”, AI có thể đọc và sửa những tệp nào, và tắt tính năng này thế nào?';
+  String get askAiQuestionPhoneFiles =>
+      'Khi bật “Truy cập tệp điện thoại”, AI có thể đọc và sửa những tệp nào, và tắt tính năng này thế nào?';
 
   @override
-  String get askAiQuestionAllowForChat => '“Cho phép cho cuộc trò chuyện này” cho phép những gì, và tắt nó thế nào?';
+  String get askAiQuestionAllowForChat =>
+      '“Cho phép cho cuộc trò chuyện này” cho phép những gì, và tắt nó thế nào?';
 
   @override
-  String get askAiQuestionPlugins => 'Plugin làm được gì, và cần lưu ý gì với plugin của bên thứ ba?';
+  String get askAiQuestionPlugins =>
+      'Plugin làm được gì, và cần lưu ý gì với plugin của bên thứ ba?';
 
   @override
-  String get askAiQuestionRemote => 'Kết nối máy tính hoặc máy chủ của riêng tôi thế nào, và khác gì với chính điện thoại này?';
+  String get askAiQuestionRemote =>
+      'Kết nối máy tính hoặc máy chủ của riêng tôi thế nào, và khác gì với chính điện thoại này?';
 
   @override
-  String get phoneRuntimeUpgradeBase => 'Cập nhật đã tạm dừng: engine mới có thể không khớp với môi trường Linux của bạn. Mọi thứ đã cài vẫn nguyên vẹn.\n\nHãy sao lưu đầy đủ và liên hệ người bảo trì để di chuyển — đừng đặt lại hay gỡ ứng dụng.';
+  String get phoneRuntimeUpgradeBase =>
+      'Cập nhật đã tạm dừng: engine mới có thể không khớp với môi trường Linux của bạn. Mọi thứ đã cài vẫn nguyên vẹn.\n\nHãy sao lưu đầy đủ và liên hệ người bảo trì để di chuyển — đừng đặt lại hay gỡ ứng dụng.';
 
   @override
-  String get phoneRuntimeUpgradeManifest => 'Không xác minh được manifest cập nhật runtime. Cập nhật đã dừng, môi trường vẫn nguyên vẹn. Kiểm tra APK và liên hệ người bảo trì — đừng đặt lại.';
+  String get phoneRuntimeUpgradeManifest =>
+      'Không xác minh được manifest cập nhật runtime. Cập nhật đã dừng, môi trường vẫn nguyên vẹn. Kiểm tra APK và liên hệ người bảo trì — đừng đặt lại.';
 
   @override
-  String get phoneRuntimeUpgradeInterrupted => 'Nâng cấp runtime bị ngắt giữa chừng; dữ liệu và tệp khôi phục vẫn an toàn. Thử cài lại — nếu vẫn lỗi, xuất chẩn đoán gửi người bảo trì, đừng đặt lại hay xóa thư mục khôi phục.';
+  String get phoneRuntimeUpgradeInterrupted =>
+      'Nâng cấp runtime bị ngắt giữa chừng; dữ liệu và tệp khôi phục vẫn an toàn. Thử cài lại — nếu vẫn lỗi, xuất chẩn đoán gửi người bảo trì, đừng đặt lại hay xóa thư mục khôi phục.';
 
   @override
-  String get phoneRuntimeUpgradeSymlink => 'Cập nhật đã dừng vì một đường dẫn hệ thống dùng symlink tùy chỉnh. Môi trường vẫn nguyên vẹn — hãy sao lưu và liên hệ người bảo trì.';
+  String get phoneRuntimeUpgradeSymlink =>
+      'Cập nhật đã dừng vì một đường dẫn hệ thống dùng symlink tùy chỉnh. Môi trường vẫn nguyên vẹn — hãy sao lưu và liên hệ người bảo trì.';
 
   @override
-  String get phoneRuntimeUpgradeRunning => 'Engine hoặc tiến trình còn sót vẫn đang dừng, nên cập nhật chưa bắt đầu. Dừng engine cục bộ, đợi dọn xong rồi thử lại — không cần đặt lại.';
+  String get phoneRuntimeUpgradeRunning =>
+      'Engine hoặc tiến trình còn sót vẫn đang dừng, nên cập nhật chưa bắt đầu. Dừng engine cục bộ, đợi dọn xong rồi thử lại — không cần đặt lại.';
 
   @override
   String get schemaDocumentationTitle => 'Mô tả trường';
@@ -22821,142 +24412,183 @@ class L10nVi extends L10n {
   String get searchNeedsChat => 'Có khi đang mở một cuộc trò chuyện';
 
   @override
-  String get searchKwTheme => 'giao diện,ngoại quan,màu sắc,màu,điểm nhấn,biểu tượng,icon,appearance,colors,colours,accent,icons';
+  String get searchKwTheme =>
+      'giao diện,ngoại quan,màu sắc,màu,điểm nhấn,biểu tượng,icon,appearance,colors,colours,accent,icons';
 
   @override
-  String get searchKwPets => 'thú cưng,pet,pets,bạn đồng hành,companion,cá voi,whale,lớp phủ,overlay';
+  String get searchKwPets =>
+      'thú cưng,pet,pets,bạn đồng hành,companion,cá voi,whale,lớp phủ,overlay';
 
   @override
-  String get searchKwPerformance => 'pin,mượt,độ mượt,giật,lag,tốc độ,battery,smooth,performance,lite,full,speed';
+  String get searchKwPerformance =>
+      'pin,mượt,độ mượt,giật,lag,tốc độ,battery,smooth,performance,lite,full,speed';
 
   @override
-  String get searchKwVoice => 'nhận diện giọng nói,speech recognition,đọc chính tả,dictation,microphone,mic,giọng nói,voice,đọc to,read aloud,gọi thoại,voice call,call,TTS,speech';
+  String get searchKwVoice =>
+      'nhận diện giọng nói,speech recognition,đọc chính tả,dictation,microphone,mic,giọng nói,voice,đọc to,read aloud,gọi thoại,voice call,call,TTS,speech';
 
   @override
-  String get searchKwVoiceReading => 'đọc to,read aloud,giọng đọc,reading voice,TTS,giọng nói,voice,Stella,Tide,speech';
+  String get searchKwVoiceReading =>
+      'đọc to,read aloud,giọng đọc,reading voice,TTS,giọng nói,voice,Stella,Tide,speech';
 
   @override
-  String get searchKwNotifications => 'thông báo,alerts,push,banner,âm thanh,sound';
+  String get searchKwNotifications =>
+      'thông báo,alerts,push,banner,âm thanh,sound';
 
   @override
-  String get searchKwReplyPrefs => 'về tôi,about me,phong cách,style,giọng điệu,tone,hướng dẫn,instructions,AGENTS.md';
+  String get searchKwReplyPrefs =>
+      'về tôi,about me,phong cách,style,giọng điệu,tone,hướng dẫn,instructions,AGENTS.md';
 
   @override
-  String get searchKwSharedLinks => 'liên kết,links,chia sẻ,share,shared,liên kết công khai,public link';
+  String get searchKwSharedLinks =>
+      'liên kết,links,chia sẻ,share,shared,liên kết công khai,public link';
 
   @override
-  String get searchKwPhone => 'trợ năng,accessibility,tự động hóa,automation,chạm,tap,điều khiển điện thoại,control phone';
+  String get searchKwPhone =>
+      'trợ năng,accessibility,tự động hóa,automation,chạm,tap,điều khiển điện thoại,control phone';
 
   @override
-  String get searchKwAppRules => 'ứng dụng,apps,danh sách chặn,blocklist,danh sách cho phép,allowlist,từ chối,deny,danh sách ứng dụng,app list';
+  String get searchKwAppRules =>
+      'ứng dụng,apps,danh sách chặn,blocklist,danh sách cho phép,allowlist,từ chối,deny,danh sách ứng dụng,app list';
 
   @override
   String get searchKwDnd => 'dnd,shizuku,sui,root,adb,nền,background';
 
   @override
-  String get searchKwEngine => 'engine,runtime,khởi động,start,dừng,stop,khởi động lại,restart,DSH';
+  String get searchKwEngine =>
+      'engine,runtime,khởi động,start,dừng,stop,khởi động lại,restart,DSH';
 
   @override
-  String get searchKwBackground => 'giữ chạy,keep alive,hoạt động nền,background activity,tối ưu pin,battery optimization,tự khởi động,autostart,bị kill,killed';
+  String get searchKwBackground =>
+      'giữ chạy,keep alive,hoạt động nền,background activity,tối ưu pin,battery optimization,tự khởi động,autostart,bị kill,killed';
 
   @override
-  String get searchKwSystemAccess => 'quyền,permissions,cấp quyền,grant,lớp phủ,overlay,hiện trên ứng dụng khác,display over other apps,trợ năng,accessibility,cửa sổ bật lên trong nền,background pop-ups,microphone,quyền truy cập tệp,file access,quyền thông báo,notification permission,cài đặt bị hạn chế,restricted settings';
+  String get searchKwSystemAccess =>
+      'quyền,permissions,cấp quyền,grant,lớp phủ,overlay,hiện trên ứng dụng khác,display over other apps,trợ năng,accessibility,cửa sổ bật lên trong nền,background pop-ups,microphone,quyền truy cập tệp,file access,quyền thông báo,notification permission,cài đặt bị hạn chế,restricted settings';
 
   @override
-  String get searchKwDiagnostics => 'nhật ký,logs,xử lý sự cố,troubleshoot,báo cáo,report,bug,lỗi,errors';
+  String get searchKwDiagnostics =>
+      'nhật ký,logs,xử lý sự cố,troubleshoot,báo cáo,report,bug,lỗi,errors';
 
   @override
-  String get searchKwModels => 'nhà cung cấp mô hình,model providers,providers,provider,đổi mô hình,switch model,OpenRouter,ChatGPT,Claude';
+  String get searchKwModels =>
+      'nhà cung cấp mô hình,model providers,providers,provider,đổi mô hình,switch model,OpenRouter,ChatGPT,Claude';
 
   @override
-  String get searchKwEngineParams => 'cài đặt engine,engine settings,nâng cao,advanced,tham số,parameters,subagent,lệnh,commands';
+  String get searchKwEngineParams =>
+      'cài đặt engine,engine settings,nâng cao,advanced,tham số,parameters,subagent,lệnh,commands';
 
   @override
-  String get searchKwSubagent => 'cài đặt subagent,subagent settings,độ sâu,depth,số luồng đồng thời,concurrency,công việc con,subtasks';
+  String get searchKwSubagent =>
+      'cài đặt subagent,subagent settings,độ sâu,depth,số luồng đồng thời,concurrency,công việc con,subtasks';
 
   @override
-  String get searchKwAgentLoop => 'vòng lặp,loop,song song,parallel,gọi công cụ,tool calls';
+  String get searchKwAgentLoop =>
+      'vòng lặp,loop,song song,parallel,gọi công cụ,tool calls';
 
   @override
-  String get searchKwShell => 'lệnh,commands,timeout,kết quả,output,terminal,shell,bash';
+  String get searchKwShell =>
+      'lệnh,commands,timeout,kết quả,output,terminal,shell,bash';
 
   @override
-  String get searchKwWebSearch => 'tìm kiếm,search,internet,duyệt web,browse,khóa API,api key';
+  String get searchKwWebSearch =>
+      'tìm kiếm,search,internet,duyệt web,browse,khóa API,api key';
 
   @override
   String get searchKwGeneral => 'chung,general,cài đặt web,web settings';
 
   @override
-  String get searchKwPluginInventory => 'danh sách,inventory,plugin đã cài,installed plugins,bundles';
+  String get searchKwPluginInventory =>
+      'danh sách,inventory,plugin đã cài,installed plugins,bundles';
 
   @override
-  String get searchKwPlugins => 'tiện ích mở rộng,extensions,chợ,market,cài đặt,install,marketplace';
+  String get searchKwPlugins =>
+      'tiện ích mở rộng,extensions,chợ,market,cài đặt,install,marketplace';
 
   @override
-  String get searchKwAllFeatures => 'tính năng,features,danh mục,catalog,mọi thứ,everything';
+  String get searchKwAllFeatures =>
+      'tính năng,features,danh mục,catalog,mọi thứ,everything';
 
   @override
-  String get searchKwAccount => 'tài khoản,account,số dư,balance,nạp tiền,top up,đăng nhập,sign in,đăng xuất,sign out,khóa API,api key,sử dụng,usage,DeepSeek';
+  String get searchKwAccount =>
+      'tài khoản,account,số dư,balance,nạp tiền,top up,đăng nhập,sign in,đăng xuất,sign out,khóa API,api key,sử dụng,usage,DeepSeek';
 
   @override
-  String get searchKwRemote => 'từ xa,remote,ssh,máy tính,computer,máy chủ,server,DSH Remote,kết nối,connect';
+  String get searchKwRemote =>
+      'từ xa,remote,ssh,máy tính,computer,máy chủ,server,DSH Remote,kết nối,connect';
 
   @override
-  String get searchKwPermission => 'quyền,permissions,phê duyệt,approval,không hỏi,don\'t ask,chỉ đọc,read only,full access,tự chạy lệnh,auto-run commands';
+  String get searchKwPermission =>
+      'quyền,permissions,phê duyệt,approval,không hỏi,don\'t ask,chỉ đọc,read only,full access,tự chạy lệnh,auto-run commands';
 
   @override
-  String get searchKwAgentPresets => 'cài đặt sẵn,presets,chế độ,mode,chế độ agent,agent mode';
+  String get searchKwAgentPresets =>
+      'cài đặt sẵn,presets,chế độ,mode,chế độ agent,agent mode';
 
   @override
-  String get searchKwUiMode => 'native,web,chế độ web,web mode,giao diện,interface';
+  String get searchKwUiMode =>
+      'native,web,chế độ web,web mode,giao diện,interface';
 
   @override
-  String get searchKwLanguage => 'tiếng Trung,chinese,tiếng Anh,english,ngôn ngữ,locale';
+  String get searchKwLanguage =>
+      'tiếng Trung,chinese,tiếng Anh,english,ngôn ngữ,locale';
 
   @override
-  String get searchKwAutoCommands => 'không hỏi,don\'t ask,tự phê duyệt,auto approve,full access,không xác nhận,no confirmation';
+  String get searchKwAutoCommands =>
+      'không hỏi,don\'t ask,tự phê duyệt,auto approve,full access,không xác nhận,no confirmation';
 
   @override
-  String get searchKwPhoneFiles => 'bộ nhớ,storage,tệp,files,tải xuống,downloads,ảnh,photos';
+  String get searchKwPhoneFiles =>
+      'bộ nhớ,storage,tệp,files,tải xuống,downloads,ảnh,photos';
 
   @override
-  String get searchKwVisualReplies => 'biểu đồ,charts,thẻ,cards,trực quan,visual,tùy chọn,options';
+  String get searchKwVisualReplies =>
+      'biểu đồ,charts,thẻ,cards,trực quan,visual,tùy chọn,options';
 
   @override
-  String get searchKwTextSize => 'phông chữ,font,cỡ chữ,font size,kích thước chữ,text size,chữ lớn hơn,larger text';
+  String get searchKwTextSize =>
+      'phông chữ,font,cỡ chữ,font size,kích thước chữ,text size,chữ lớn hơn,larger text';
 
   @override
-  String get searchKwTableTint => 'bảng,table,sắc,tint,tiêu đề,header,dòng xen kẽ,stripe,dòng,row,nền,background';
+  String get searchKwTableTint =>
+      'bảng,table,sắc,tint,tiêu đề,header,dòng xen kẽ,stripe,dòng,row,nền,background';
 
   @override
   String get searchKwFoldTurns => 'thu gọn,collapse,gấp,fold,các bước,steps';
 
   @override
-  String get searchKwWebPhoneLayout => 'bố cục điện thoại web,web phone layout,bố cục,layout';
+  String get searchKwWebPhoneLayout =>
+      'bố cục điện thoại web,web phone layout,bố cục,layout';
 
   @override
-  String get searchKwShareConfig => 'chia sẻ,share,xuất,export,mã chia sẻ,share code,cấu hình,config';
+  String get searchKwShareConfig =>
+      'chia sẻ,share,xuất,export,mã chia sẻ,share code,cấu hình,config';
 
   @override
   String get searchKwOpenWeb => 'web,trình duyệt,browser,giao diện web,web ui';
 
   @override
-  String get searchKwSafeMode => 'chế độ an toàn,safe mode,thoát chế độ an toàn,leave safe mode,xử lý sự cố,troubleshoot';
+  String get searchKwSafeMode =>
+      'chế độ an toàn,safe mode,thoát chế độ an toàn,leave safe mode,xử lý sự cố,troubleshoot';
 
   @override
-  String get searchKwVersion => 'phiên bản,version,giới thiệu,about,bản dựng,build';
+  String get searchKwVersion =>
+      'phiên bản,version,giới thiệu,about,bản dựng,build';
 
   @override
-  String get searchKwUpdate => 'cập nhật,update,nâng cấp,upgrade,phiên bản mới,new version';
+  String get searchKwUpdate =>
+      'cập nhật,update,nâng cấp,upgrade,phiên bản mới,new version';
 
   @override
   String get searchKwUpdateAuto => 'tự cập nhật,auto update,cập nhật,updates';
 
   @override
-  String get searchKwHelp => 'trợ giúp,help,hướng dẫn,guide,hỏi AI,ask ai,cách làm,how to';
+  String get searchKwHelp =>
+      'trợ giúp,help,hướng dẫn,guide,hỏi AI,ask ai,cách làm,how to';
 
   @override
-  String get searchKwCommunity => 'nhóm,group,diễn đàn,forum,phản hồi,feedback,nhóm trò chuyện,chat group';
+  String get searchKwCommunity =>
+      'nhóm,group,diễn đàn,forum,phản hồi,feedback,nhóm trò chuyện,chat group';
 
   @override
   String get searchKwStar => 'github,star';
@@ -22965,19 +24597,23 @@ class L10nVi extends L10n {
   String get searchKwLicenses => 'giấy phép,license,mã nguồn mở,open source';
 
   @override
-  String get searchKwDarkMode => 'tối,dark,sáng,light,chế độ tối,dark mode,đêm,night,giao diện,theme,hệ thống,system,ngoại quan,appearance';
+  String get searchKwDarkMode =>
+      'tối,dark,sáng,light,chế độ tối,dark mode,đêm,night,giao diện,theme,hệ thống,system,ngoại quan,appearance';
 
   @override
-  String get searchKwAccent => 'màu,color,colour,điểm nhấn,accent,bảng màu,palette,hình nền,wallpaper';
+  String get searchKwAccent =>
+      'màu,color,colour,điểm nhấn,accent,bảng màu,palette,hình nền,wallpaper';
 
   @override
   String get searchKwTileStyle => 'kiểu biểu tượng,icon style,ô,tiles';
 
   @override
-  String get searchKwHideSignIn => 'ẩn đăng nhập,hide sign in,lời nhắc đăng nhập,login prompt,sign in prompt,tài khoản,account';
+  String get searchKwHideSignIn =>
+      'ẩn đăng nhập,hide sign in,lời nhắc đăng nhập,login prompt,sign in prompt,tài khoản,account';
 
   @override
-  String get searchKwAppIcon => 'biểu tượng launcher,launcher icon,biểu tượng,icon';
+  String get searchKwAppIcon =>
+      'biểu tượng launcher,launcher icon,biểu tượng,icon';
 
   @override
   String get searchKwPetSize => 'kích thước thú cưng,pet size';
@@ -22986,133 +24622,169 @@ class L10nVi extends L10n {
   String get searchKwPetQuiet => 'yên tĩnh,quiet,thú cưng yên tĩnh,pet quiet';
 
   @override
-  String get searchKwPetOutside => 'lớp phủ,overlay,thú cưng nổi,floating pet,bên ngoài ứng dụng,outside app';
+  String get searchKwPetOutside =>
+      'lớp phủ,overlay,thú cưng nổi,floating pet,bên ngoài ứng dụng,outside app';
 
   @override
-  String get searchKwPetDisplayWhen => 'hiển thị thú cưng,pet display,khi nào hiện,when to show';
+  String get searchKwPetDisplayWhen =>
+      'hiển thị thú cưng,pet display,khi nào hiện,when to show';
 
   @override
-  String get searchKwPetOverlayShows => 'bạn đồng hành nổi,floating companion,bạn trong phòng,room companion,thú cưng pixel,pixel pet,live2d';
+  String get searchKwPetOverlayShows =>
+      'bạn đồng hành nổi,floating companion,bạn trong phòng,room companion,thú cưng pixel,pixel pet,live2d';
 
   @override
-  String get searchKwPetOverlayFraming => 'khung hình,framing,toàn thân,full body,nửa thân,half body';
+  String get searchKwPetOverlayFraming =>
+      'khung hình,framing,toàn thân,full body,nửa thân,half body';
 
   @override
-  String get searchKwWorkshop => 'workshop,tải thú cưng,download pets,tải bạn đồng hành,download companions,chia sẻ thú cưng,share pets,gửi,submit';
+  String get searchKwWorkshop =>
+      'workshop,tải thú cưng,download pets,tải bạn đồng hành,download companions,chia sẻ thú cưng,share pets,gửi,submit';
 
   @override
   String get searchKwBlur => 'mờ,blur,kính,glass,kính mờ,frosted';
 
   @override
-  String get searchKwAnimations => 'hoạt ảnh,animation,chuyển động,motion,giảm chuyển động,reduce motion';
+  String get searchKwAnimations =>
+      'hoạt ảnh,animation,chuyển động,motion,giảm chuyển động,reduce motion';
 
   @override
-  String get searchKwFluidMotion => 'mượt,fluid,lò xo,spring,nảy,bounce,phát sáng,glow,mượt mà,smooth';
+  String get searchKwFluidMotion =>
+      'mượt,fluid,lò xo,spring,nảy,bounce,phát sáng,glow,mượt mà,smooth';
 
   @override
-  String get searchKwTextAnimation => 'hiệu ứng gõ,typing animation,chữ cái,letters,ô trò chuyện,chat box,composer';
+  String get searchKwTextAnimation =>
+      'hiệu ứng gõ,typing animation,chữ cái,letters,ô trò chuyện,chat box,composer';
 
   @override
-  String get searchKwTextAnimationOptions => 'tốc độ gõ,typing speed,trượt chữ,letter slide,hiệu ứng xóa,delete effect,chuyển động con trỏ,cursor motion';
+  String get searchKwTextAnimationOptions =>
+      'tốc độ gõ,typing speed,trượt chữ,letter slide,hiệu ứng xóa,delete effect,chuyển động con trỏ,cursor motion';
 
   @override
-  String get searchKwMotionDetails => 'chi tiết chuyển động,mờ dần,mờ cạnh,ánh sáng lướt,xáo trộn chữ,thanh công cụ,motion details,progressive blur,shimmer,scramble,toolbar';
+  String get searchKwMotionDetails =>
+      'chi tiết chuyển động,mờ dần,mờ cạnh,ánh sáng lướt,xáo trộn chữ,thanh công cụ,motion details,progressive blur,shimmer,scramble,toolbar';
 
   @override
-  String get searchKwNotifyEnabled => 'bật thông báo,notifications on,tắt thông báo,turn off notifications';
+  String get searchKwNotifyEnabled =>
+      'bật thông báo,notifications on,tắt thông báo,turn off notifications';
 
   @override
   String get searchKwNotifyDone => 'trả lời xong,reply done,hoàn tất,finished';
 
   @override
-  String get searchKwNotifyFailed => 'lỗi,error,thất bại,failed,đã dừng,stopped';
+  String get searchKwNotifyFailed =>
+      'lỗi,error,thất bại,failed,đã dừng,stopped';
 
   @override
-  String get searchKwNotifyApproval => 'phê duyệt,approval,đang chờ bạn,waiting for you';
+  String get searchKwNotifyApproval =>
+      'phê duyệt,approval,đang chờ bạn,waiting for you';
 
   @override
   String get searchKwNotifyQuestion => 'câu hỏi,question,hỏi bạn,asks you';
 
   @override
-  String get searchKwNotifyLive => 'đảo động,dynamic island,live update,live activity,chip thanh trạng thái,status bar chip,now bar,cảnh báo trực tiếp,live alerts,tiến trình màn hình khóa,lock screen progress';
+  String get searchKwNotifyLive =>
+      'đảo động,dynamic island,live update,live activity,chip thanh trạng thái,status bar chip,now bar,cảnh báo trực tiếp,live alerts,tiến trình màn hình khóa,lock screen progress';
 
   @override
-  String get searchKwNotifySystem => 'âm thanh,sound,banner,màn hình khóa,lock screen,hệ thống,system';
+  String get searchKwNotifySystem =>
+      'âm thanh,sound,banner,màn hình khóa,lock screen,hệ thống,system';
 
   @override
-  String get searchKwPhoneConfirm => 'không hỏi,don\'t ask,xác nhận,confirm,luôn hỏi,always ask,không xác nhận,no confirmation';
+  String get searchKwPhoneConfirm =>
+      'không hỏi,don\'t ask,xác nhận,confirm,luôn hỏi,always ask,không xác nhận,no confirmation';
 
   @override
-  String get searchKwPhoneAutoCollapse => 'thanh nổi,floating bar,thu gọn,collapse,bong bóng,bubble';
+  String get searchKwPhoneAutoCollapse =>
+      'thanh nổi,floating bar,thu gọn,collapse,bong bóng,bubble';
 
   @override
-  String get searchKwPhoneEdgeGlow => 'viền sáng,edge glow,phát sáng,glow,ánh sáng,light,hiệu ứng,effect,đường viền,border';
+  String get searchKwPhoneEdgeGlow =>
+      'viền sáng,edge glow,phát sáng,glow,ánh sáng,light,hiệu ứng,effect,đường viền,border';
 
   @override
-  String get searchKwPhoneSystemIsland => 'đảo,island,đảo động,dynamic island,live updates,thanh nổi,floating bar,viên nang,capsule';
+  String get searchKwPhoneSystemIsland =>
+      'đảo,island,đảo động,dynamic island,live updates,thanh nổi,floating bar,viên nang,capsule';
 
   @override
   String get searchKwPhoneReturn => 'quay lại,return,trở về,come back';
 
   @override
-  String get searchKwPhoneBackgroundGuide => 'xác nhận nền,background confirmation,quay lại,return';
+  String get searchKwPhoneBackgroundGuide =>
+      'xác nhận nền,background confirmation,quay lại,return';
 
   @override
   String get searchKwAutoStart => 'tự khởi động,auto start,khởi chạy,launch';
 
   @override
-  String get searchKwAutoSafe => 'chế độ an toàn,safe mode,chế độ an toàn tự động,automatic safe mode';
+  String get searchKwAutoSafe =>
+      'chế độ an toàn,safe mode,chế độ an toàn tự động,automatic safe mode';
 
   @override
-  String get searchKwEngineReset => 'đặt lại,reset,xóa sạch,wipe,khôi phục,restore';
+  String get searchKwEngineReset =>
+      'đặt lại,reset,xóa sạch,wipe,khôi phục,restore';
 
   @override
-  String get searchKwEngineUninstall => 'gỡ cài đặt,uninstall,xóa,remove,giải phóng dung lượng,free space';
+  String get searchKwEngineUninstall =>
+      'gỡ cài đặt,uninstall,xóa,remove,giải phóng dung lượng,free space';
 
   @override
-  String get searchKwEngineImport => 'nhập,import,di chuyển,migrate,hợp nhất,merge,dsh go';
+  String get searchKwEngineImport =>
+      'nhập,import,di chuyển,migrate,hợp nhất,merge,dsh go';
 
   @override
-  String get searchKwWorkspaceRecovery => 'workspace,chỉ mục,index,khôi phục,recovery,cứu vãn,rescue,trò chuyện bị mất,missing chats,trò chuyện không mở được,chats won\'t open';
+  String get searchKwWorkspaceRecovery =>
+      'workspace,chỉ mục,index,khôi phục,recovery,cứu vãn,rescue,trò chuyện bị mất,missing chats,trò chuyện không mở được,chats won\'t open';
 
   @override
-  String get searchKwWorkspaceShare => 'chia sẻ thư mục làm việc,chia sẻ workspace,workspace sharing,saf,DocumentsProvider,thư mục,folder,mt manager,truy cập ngoài,external access';
+  String get searchKwWorkspaceShare =>
+      'chia sẻ thư mục làm việc,chia sẻ workspace,workspace sharing,saf,DocumentsProvider,thư mục,folder,mt manager,truy cập ngoài,external access';
 
   @override
-  String get searchKwRootMaintenance => 'bảo trì rootfs,rootfs maintenance,chế độ bảo trì,maintenance mode,sửa chữa,repair,khởi động bị khoá,lock startup,saf';
+  String get searchKwRootMaintenance =>
+      'bảo trì rootfs,rootfs maintenance,chế độ bảo trì,maintenance mode,sửa chữa,repair,khởi động bị khoá,lock startup,saf';
 
   @override
-  String get searchKwOpenDocumentsUi => 'mở bằng trình quản lý tệp,open in file manager,tài liệu,documents,saf,mtp,usb';
+  String get searchKwOpenDocumentsUi =>
+      'mở bằng trình quản lý tệp,open in file manager,tài liệu,documents,saf,mtp,usb';
 
   @override
-  String get searchKwAddProvider => 'thêm mô hình,add model,nhà cung cấp mới,new provider,mô hình tùy chỉnh,custom model,base url';
+  String get searchKwAddProvider =>
+      'thêm mô hình,add model,nhà cung cấp mới,new provider,mô hình tùy chỉnh,custom model,base url';
 
   @override
   String get searchKwSubagentDepth => 'độ sâu,depth,cấp độ,levels';
 
   @override
-  String get searchKwParallelCalls => 'song song,parallel,gọi đồng thời,concurrent calls';
+  String get searchKwParallelCalls =>
+      'song song,parallel,gọi đồng thời,concurrent calls';
 
   @override
   String get searchKwCommandTimeout => 'timeout,giới hạn thời gian,time limit';
 
   @override
-  String get searchKwWebSearchKey => 'khóa tìm kiếm,search key,khóa tìm kiếm web,web search key';
+  String get searchKwWebSearchKey =>
+      'khóa tìm kiếm,search key,khóa tìm kiếm web,web search key';
 
   @override
-  String get searchKwChatLogUpload => 'quyền riêng tư,privacy,nhật ký,logs,tải nhật ký,upload logs,telemetry';
+  String get searchKwChatLogUpload =>
+      'quyền riêng tư,privacy,nhật ký,logs,tải nhật ký,upload logs,telemetry';
 
   @override
-  String get searchKwAddSshHost => 'ssh,thêm máy chủ,add host,kết nối máy tính,connect computer';
+  String get searchKwAddSshHost =>
+      'ssh,thêm máy chủ,add host,kết nối máy tính,connect computer';
 
   @override
-  String get searchKwRemoteAutoConnect => 'tự kết nối,auto connect,khi khởi chạy,on launch';
+  String get searchKwRemoteAutoConnect =>
+      'tự kết nối,auto connect,khi khởi chạy,on launch';
 
   @override
-  String get searchKwPermissionCurrent => 'cho phép cho cuộc trò chuyện này,allow for this chat,cuộc trò chuyện này,this chat';
+  String get searchKwPermissionCurrent =>
+      'cho phép cho cuộc trò chuyện này,allow for this chat,cuộc trò chuyện này,this chat';
 
   @override
-  String get searchKwPermissionDefault => 'quyền mặc định,default permission,chỉ đọc,read only,workspace,full access,tự chạy lệnh,auto-run commands,không hỏi,don\'t ask';
+  String get searchKwPermissionDefault =>
+      'quyền mặc định,default permission,chỉ đọc,read only,workspace,full access,tự chạy lệnh,auto-run commands,không hỏi,don\'t ask';
 
   @override
   String get searchSettingsHint => 'Tìm kiếm cài đặt';
@@ -23147,43 +24819,55 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get searchKwPersonalization => 'cá nhân hóa,personalization,tùy chọn,preferences,phong cách,style';
+  String get searchKwPersonalization =>
+      'cá nhân hóa,personalization,tùy chọn,preferences,phong cách,style';
 
   @override
-  String get searchKwInterface => 'native,web,chế độ web,web mode,ứng dụng web,web app,chung,general';
+  String get searchKwInterface =>
+      'native,web,chế độ web,web mode,ứng dụng web,web app,chung,general';
 
   @override
-  String get searchKwPrivacy => 'quyền riêng tư,privacy,dữ liệu,data,nhật ký,logs,chia sẻ,sharing,thống kê,statistics';
+  String get searchKwPrivacy =>
+      'quyền riêng tư,privacy,dữ liệu,data,nhật ký,logs,chia sẻ,sharing,thống kê,statistics';
 
   @override
-  String get searchKwAbout => 'giới thiệu,about,phiên bản,version,cập nhật,update,giấy phép,licenses';
+  String get searchKwAbout =>
+      'giới thiệu,about,phiên bản,version,cập nhật,update,giấy phép,licenses';
 
   @override
-  String get searchKwPhoneConfirmEntry => 'xác nhận,confirmation,điều khiển điện thoại,phone control,không hỏi,don\'t ask';
+  String get searchKwPhoneConfirmEntry =>
+      'xác nhận,confirmation,điều khiển điện thoại,phone control,không hỏi,don\'t ask';
 
   @override
-  String get searchKwWebCodingView => 'chế độ code,coding view,chế độ làm việc,work view,web';
+  String get searchKwWebCodingView =>
+      'chế độ code,coding view,chế độ làm việc,work view,web';
 
   @override
-  String get searchKwWebCollapse => 'các bước làm việc,work steps,thu gọn,collapse,web';
+  String get searchKwWebCollapse =>
+      'các bước làm việc,work steps,thu gọn,collapse,web';
 
   @override
-  String get searchKwWebBusySend => 'gửi,send,hàng đợi,queue,khi AI đang làm,while AI works';
+  String get searchKwWebBusySend =>
+      'gửi,send,hàng đợi,queue,khi AI đang làm,while AI works';
 
   @override
-  String get searchKwPluginsMarket => 'chợ plugin,plugin market,cài đặt plugin,install plugins,marketplace';
+  String get searchKwPluginsMarket =>
+      'chợ plugin,plugin market,cài đặt plugin,install plugins,marketplace';
 
   @override
-  String get searchKwUsageStats => 'thống kê,statistics,stats,dữ liệu sử dụng,usage data,analytics,telemetry,ẩn danh,anonymous,quyền riêng tư,privacy,dữ liệu,data';
+  String get searchKwUsageStats =>
+      'thống kê,statistics,stats,dữ liệu sử dụng,usage data,analytics,telemetry,ẩn danh,anonymous,quyền riêng tư,privacy,dữ liệu,data';
 
   @override
-  String get searchKwQuickPanel => 'vuốt,swipe,vuốt sang trái,left swipe,phím tắt,shortcuts,cử chỉ,gesture,bảng điều khiển nhanh,quick panel,truy cập nhanh,quick access';
+  String get searchKwQuickPanel =>
+      'vuốt,swipe,vuốt sang trái,left swipe,phím tắt,shortcuts,cử chỉ,gesture,bảng điều khiển nhanh,quick panel,truy cập nhanh,quick access';
 
   @override
   String get searchNeedsSlimShown => 'Đã thu gọn ở chế độ đơn giản';
 
   @override
-  String get searchKwSlimMode => 'đơn giản,gọn gàng,ẩn,thu gọn,quá nhiều tính năng,cồng kềnh,companion,phòng,tavern,pet,đảo cá voi,cộng đồng,diễn đàn';
+  String get searchKwSlimMode =>
+      'đơn giản,gọn gàng,ẩn,thu gọn,quá nhiều tính năng,cồng kềnh,companion,phòng,tavern,pet,đảo cá voi,cộng đồng,diễn đàn';
 
   @override
   String get selfUpdateTransport => 'Cách cài đặt';
@@ -23198,10 +24882,12 @@ class L10nVi extends L10n {
   String get selfUpdateAdb => 'ADB cục bộ';
 
   @override
-  String get selfUpdateSecurityNote => 'Mọi cách cài đều theo chữ ký APK và quy tắc bảo mật hệ thống; bước quét vẫn có thể chạy. Không hỗ trợ root, và cách thất bại sẽ không tự đổi.';
+  String get selfUpdateSecurityNote =>
+      'Mọi cách cài đều theo chữ ký APK và quy tắc bảo mật hệ thống; bước quét vẫn có thể chạy. Không hỗ trợ root, và cách thất bại sẽ không tự đổi.';
 
   @override
-  String get selfUpdateNativeConfirm => 'Chỉ cài bản cập nhật đã xác minh cho chính ứng dụng này, và vẫn cần hệ thống xác nhận. Cấp quyền Shizuku không phải là đồng ý cài đặt, và Điều khiển điện thoại có thể để tắt.';
+  String get selfUpdateNativeConfirm =>
+      'Chỉ cài bản cập nhật đã xác minh cho chính ứng dụng này, và vẫn cần hệ thống xác nhận. Cấp quyền Shizuku không phải là đồng ý cài đặt, và Điều khiển điện thoại có thể để tắt.';
 
   @override
   String get selfUpdateAuthorize => 'Yêu cầu Shizuku cấp quyền để cập nhật';
@@ -23218,13 +24904,16 @@ class L10nVi extends L10n {
   String get selfUpdateReady => 'Đã được cấp quyền';
 
   @override
-  String get selfUpdatePermissionRequired => 'Hãy cài đặt, khởi động và cấp quyền cho Shizuku trước';
+  String get selfUpdatePermissionRequired =>
+      'Hãy cài đặt, khởi động và cấp quyền cho Shizuku trước';
 
   @override
-  String get selfUpdateUnsupportedIdentity => 'Chỉ hỗ trợ shell UID 2000; không hỗ trợ root hay danh tính khác';
+  String get selfUpdateUnsupportedIdentity =>
+      'Chỉ hỗ trợ shell UID 2000; không hỗ trợ root hay danh tính khác';
 
   @override
-  String get selfUpdateAdbHint => 'Dùng cặp gỡ lỗi không dây của chính điện thoại này, chỉ kết nối khi nhấn Cài đặt — không cần bật Điều khiển điện thoại hay AI Shell. Mã ghép đôi và cổng không được lưu hay ghi log.';
+  String get selfUpdateAdbHint =>
+      'Dùng cặp gỡ lỗi không dây của chính điện thoại này, chỉ kết nối khi nhấn Cài đặt — không cần bật Điều khiển điện thoại hay AI Shell. Mã ghép đôi và cổng không được lưu hay ghi log.';
 
   @override
   String get selfUpdatePairing => 'Mở hướng dẫn ghép đôi Android Shell';
@@ -23239,13 +24928,15 @@ class L10nVi extends L10n {
   String get selfUpdatePendingTitle => 'Đang xác minh kết quả cài đặt';
 
   @override
-  String get selfUpdatePendingMessage => 'Có thể hệ thống vẫn đang cài (không tự thử lại hay đổi cách). Xem thông báo của hệ thống rồi đọc lại trạng thái đã cài.';
+  String get selfUpdatePendingMessage =>
+      'Có thể hệ thống vẫn đang cài (không tự thử lại hay đổi cách). Xem thông báo của hệ thống rồi đọc lại trạng thái đã cài.';
 
   @override
   String get selfUpdateUnknownTitle => 'Không rõ kết quả cài đặt';
 
   @override
-  String get selfUpdateUnknownMessage => 'Hết giờ hay mất kết nối không có nghĩa là cài thất bại (không tự thử lại hay đổi cách). Đọc trạng thái cài thực tế trước đã.';
+  String get selfUpdateUnknownMessage =>
+      'Hết giờ hay mất kết nối không có nghĩa là cài thất bại (không tự thử lại hay đổi cách). Đọc trạng thái cài thực tế trước đã.';
 
   @override
   String get selfUpdateReadResult => 'Đọc trạng thái cài đặt thực tế';
@@ -23262,7 +24953,8 @@ class L10nVi extends L10n {
   String get selfUpdateFailedTitle => 'Cài đặt chưa hoàn tất';
 
   @override
-  String get selfUpdateFailedMessage => 'Cài đặt thất bại. Xem thông báo hệ thống và mã lỗi, rồi chọn cách cài để thử lại.';
+  String get selfUpdateFailedMessage =>
+      'Cài đặt thất bại. Xem thông báo hệ thống và mã lỗi, rồi chọn cách cài để thử lại.';
 
   @override
   String selfUpdateErrorCode(String code) {
@@ -23273,31 +24965,38 @@ class L10nVi extends L10n {
   String get selfUpdateEndWaiting => 'Dừng chờ';
 
   @override
-  String get selfUpdateEndWaitingNote => 'Chỉ kết thúc chờ khi hệ thống đã cài xong. Thao tác này xóa trạng thái chờ, không hủy cài đặt của hệ thống hay tự thử lại; cài lại vẫn cần xác nhận.';
+  String get selfUpdateEndWaitingNote =>
+      'Chỉ kết thúc chờ khi hệ thống đã cài xong. Thao tác này xóa trạng thái chờ, không hủy cài đặt của hệ thống hay tự thử lại; cài lại vẫn cần xác nhận.';
 
   @override
   String get selfUpdateOtherInstallers => 'Các trình cài đặt khác đã cài sẵn';
 
   @override
-  String get selfUpdateOtherInstallersHint => 'Các ứng dụng này có thể mở tệp APK đã xác thực trên điện thoại. Chạm vào một ứng dụng sẽ chuyển cùng gói cài đặt đó sang nó; quá trình cài đặt vẫn cần xác nhận riêng từ ứng dụng đó.';
+  String get selfUpdateOtherInstallersHint =>
+      'Các ứng dụng này có thể mở tệp APK đã xác thực trên điện thoại. Chạm vào một ứng dụng sẽ chuyển cùng gói cài đặt đó sang nó; quá trình cài đặt vẫn cần xác nhận riêng từ ứng dụng đó.';
 
   @override
-  String get backupRecordFailed => 'Máy không lưu được bản ghi khôi phục. Ghi lại ID trò chuyện ở trên và kiểm tra máy chủ đích, đừng import lại.';
+  String get backupRecordFailed =>
+      'Máy không lưu được bản ghi khôi phục. Ghi lại ID trò chuyện ở trên và kiểm tra máy chủ đích, đừng import lại.';
 
   @override
-  String get backupSearchKeywords => 'sao lưu,khôi phục,di chuyển,sao chép trò chuyện,đồng bộ,backup,restore,sync';
+  String get backupSearchKeywords =>
+      'sao lưu,khôi phục,di chuyển,sao chép trò chuyện,đồng bộ,backup,restore,sync';
 
   @override
   String get backupTitle => 'Sao lưu cuộc trò chuyện';
 
   @override
-  String get backupHint => 'Lưu trò chuyện vào máy này và khôi phục vào workspace của bất kỳ máy chủ nào. Khôi phục sẽ tạo trò chuyện mới, không kèm tệp đính kèm, mã nguồn hay liên kết giữa các trò chuyện.';
+  String get backupHint =>
+      'Lưu trò chuyện vào máy này và khôi phục vào workspace của bất kỳ máy chủ nào. Khôi phục sẽ tạo trò chuyện mới, không kèm tệp đính kèm, mã nguồn hay liên kết giữa các trò chuyện.';
 
   @override
-  String get backupCancelled => 'Đã hủy. Bản sao lưu đã lưu trước đó vẫn dùng được.';
+  String get backupCancelled =>
+      'Đã hủy. Bản sao lưu đã lưu trước đó vẫn dùng được.';
 
   @override
-  String get backupUnknown => 'Chưa rõ kết quả khôi phục (không tự thử lại). Kết nối lại máy chủ đích để kiểm tra, hoặc xem trực tiếp bên đó.';
+  String get backupUnknown =>
+      'Chưa rõ kết quả khôi phục (không tự thử lại). Kết nối lại máy chủ đích để kiểm tra, hoặc xem trực tiếp bên đó.';
 
   @override
   String backupFailed(String code) {
@@ -23330,16 +25029,20 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get backupOriginalDevice => 'Kết nối lại bằng danh tính thiết bị Remote ban đầu để kiểm tra kết quả.';
+  String get backupOriginalDevice =>
+      'Kết nối lại bằng danh tính thiết bị Remote ban đầu để kiểm tra kết quả.';
 
   @override
-  String get backupStorageFailed => 'Không đọc được bản sao lưu. Kiểm tra dung lượng ứng dụng và khóa hệ thống; bản sao lưu hiện có vẫn nguyên.';
+  String get backupStorageFailed =>
+      'Không đọc được bản sao lưu. Kiểm tra dung lượng ứng dụng và khóa hệ thống; bản sao lưu hiện có vẫn nguyên.';
 
   @override
-  String get backupConnectHost => 'Kết nối một máy chủ Remote đã ghép đôi để sao lưu hoặc khôi phục.';
+  String get backupConnectHost =>
+      'Kết nối một máy chủ Remote đã ghép đôi để sao lưu hoặc khôi phục.';
 
   @override
-  String get backupNoWorkspace => 'Đang tải workspace của máy chủ... Nếu chưa có thì tạo một cái trên máy chủ trước.';
+  String get backupNoWorkspace =>
+      'Đang tải workspace của máy chủ... Nếu chưa có thì tạo một cái trên máy chủ trước.';
 
   @override
   String get backupWorkspace => 'Toàn bộ workspace';
@@ -23348,10 +25051,12 @@ class L10nVi extends L10n {
   String get backupToPhone => 'Sao lưu vào điện thoại';
 
   @override
-  String get backupExportUnsupported => 'Máy chủ này chưa hỗ trợ xuất. Hãy cập nhật plugin Remote của nó.';
+  String get backupExportUnsupported =>
+      'Máy chủ này chưa hỗ trợ xuất. Hãy cập nhật plugin Remote của nó.';
 
   @override
-  String get backupImportUnsupported => 'Máy chủ này chưa hỗ trợ khôi phục. Hãy cập nhật plugin Remote của nó.';
+  String get backupImportUnsupported =>
+      'Máy chủ này chưa hỗ trợ khôi phục. Hãy cập nhật plugin Remote của nó.';
 
   @override
   String get backupPending => 'Các lần khôi phục cần kiểm tra';
@@ -23363,19 +25068,22 @@ class L10nVi extends L10n {
   String get backupAcknowledge => 'Đã kiểm tra trên đích đến';
 
   @override
-  String get backupAcknowledgeConfirm => 'Bạn đã kiểm tra bên đích rồi? Xóa bản ghi này sẽ cho import tay lại, có thể tạo trò chuyện trùng.';
+  String get backupAcknowledgeConfirm =>
+      'Bạn đã kiểm tra bên đích rồi? Xóa bản ghi này sẽ cho import tay lại, có thể tạo trò chuyện trùng.';
 
   @override
   String get backupOnPhone => 'Bản sao lưu trên điện thoại này';
 
   @override
-  String get backupEmpty => 'Chưa có bản sao lưu nào. Chúng chỉ nằm trên điện thoại này, gỡ ứng dụng là mất.';
+  String get backupEmpty =>
+      'Chưa có bản sao lưu nào. Chúng chỉ nằm trên điện thoại này, gỡ ứng dụng là mất.';
 
   @override
   String get backupRestore => 'Khôi phục vào workspace hiện tại';
 
   @override
-  String get backupDeleteConfirm => 'Xóa bản sao lưu trên máy này và bản ghi khôi phục của nó? Trò chuyện trên máy chủ vẫn an toàn.';
+  String get backupDeleteConfirm =>
+      'Xóa bản sao lưu trên máy này và bản ghi khôi phục của nó? Trò chuyện trên máy chủ vẫn an toàn.';
 
   @override
   String get shellDeletePermanently => 'Xóa vĩnh viễn';
@@ -23384,13 +25092,16 @@ class L10nVi extends L10n {
   String get shellDeleteNoUndo => 'Không thể hoàn tác; đây không phải lưu trữ';
 
   @override
-  String get shellDeleteChecking => 'Đang kiểm tra xem máy chủ này có hỗ trợ xóa vĩnh viễn không…';
+  String get shellDeleteChecking =>
+      'Đang kiểm tra xem máy chủ này có hỗ trợ xóa vĩnh viễn không…';
 
   @override
-  String get shellDeleteUnsupported => 'Máy chủ này không hỗ trợ xóa vĩnh viễn. Dùng Lưu trữ thay thế.';
+  String get shellDeleteUnsupported =>
+      'Máy chủ này không hỗ trợ xóa vĩnh viễn. Dùng Lưu trữ thay thế.';
 
   @override
-  String get shellDeleteUnavailable => 'Xóa vĩnh viễn hiện không dùng được. Kết nối lại hoặc cập nhật máy chủ (không có gì được lưu trữ thay thế).';
+  String get shellDeleteUnavailable =>
+      'Xóa vĩnh viễn hiện không dùng được. Kết nối lại hoặc cập nhật máy chủ (không có gì được lưu trữ thay thế).';
 
   @override
   String shellDeleteChatConfirmation(String title) {
@@ -23409,10 +25120,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get shellDeleteWarning => 'Xóa vĩnh viễn các cuộc trò chuyện đã chọn cùng trò chuyện của subagent trong đó. Không thể hoàn tác.\n\nThư mục làm việc, tệp, bản fork, tệp đính kèm dùng chung và liên kết chia sẻ đám mây vẫn còn nguyên (liên kết chia sẻ đám mây phải xóa riêng). Trò chuyện đang chạy hoặc có tác vụ đã lên lịch sẽ bị bỏ qua.';
+  String get shellDeleteWarning =>
+      'Xóa vĩnh viễn các cuộc trò chuyện đã chọn cùng trò chuyện của subagent trong đó. Không thể hoàn tác.\n\nThư mục làm việc, tệp, bản fork, tệp đính kèm dùng chung và liên kết chia sẻ đám mây vẫn còn nguyên (liên kết chia sẻ đám mây phải xóa riêng). Trò chuyện đang chạy hoặc có tác vụ đã lên lịch sẽ bị bỏ qua.';
 
   @override
-  String get shellDeleteOwnerChanged => 'Máy chủ hoặc kết nối đã thay đổi. Hủy và bắt đầu lại việc xóa.';
+  String get shellDeleteOwnerChanged =>
+      'Máy chủ hoặc kết nối đã thay đổi. Hủy và bắt đầu lại việc xóa.';
 
   @override
   String get shellDeletingChats => 'Đang xóa các cuộc trò chuyện…';
@@ -23446,40 +25159,51 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get shellDeleteRunning => 'Dừng công việc đang chạy trước (cả tác vụ đang hoạt động lẫn đã lên lịch).';
+  String get shellDeleteRunning =>
+      'Dừng công việc đang chạy trước (cả tác vụ đang hoạt động lẫn đã lên lịch).';
 
   @override
-  String get shellDeleteRelated => 'Máy chủ đã chặn: cuộc trò chuyện này vẫn còn tác vụ đã lên lịch.';
+  String get shellDeleteRelated =>
+      'Máy chủ đã chặn: cuộc trò chuyện này vẫn còn tác vụ đã lên lịch.';
 
   @override
-  String get shellDeleteWriterHeld => 'Một tiến trình khác đang dùng cuộc trò chuyện này. Đóng nó ở đó rồi thử lại.';
+  String get shellDeleteWriterHeld =>
+      'Một tiến trình khác đang dùng cuộc trò chuyện này. Đóng nó ở đó rồi thử lại.';
 
   @override
-  String get shellDeleteNotFound => 'Cuộc trò chuyện này không còn trên máy chủ. Làm mới danh sách.';
+  String get shellDeleteNotFound =>
+      'Cuộc trò chuyện này không còn trên máy chủ. Làm mới danh sách.';
 
   @override
-  String get shellDeleteConnectionLost => 'Mất kết nối — chưa xác nhận được đã xóa hay chưa. Làm mới danh sách trò chuyện trước.';
+  String get shellDeleteConnectionLost =>
+      'Mất kết nối — chưa xác nhận được đã xóa hay chưa. Làm mới danh sách trò chuyện trước.';
 
   @override
-  String get shellDeleteArchivePending => 'Thao tác lưu trữ đang chờ. Hoàn tất hoặc hoàn tác trước khi xóa.';
+  String get shellDeleteArchivePending =>
+      'Thao tác lưu trữ đang chờ. Hoàn tất hoặc hoàn tác trước khi xóa.';
 
   @override
-  String get shellDeleteInventoryChanged => 'Danh sách trò chuyện đã thay đổi. Làm mới và chọn lại.';
+  String get shellDeleteInventoryChanged =>
+      'Danh sách trò chuyện đã thay đổi. Làm mới và chọn lại.';
 
   @override
-  String get shellDeleteProtocolError => 'Chưa xác nhận được đã xóa hay chưa. Làm mới danh sách trò chuyện để kiểm tra.';
+  String get shellDeleteProtocolError =>
+      'Chưa xác nhận được đã xóa hay chưa. Làm mới danh sách trò chuyện để kiểm tra.';
 
   @override
-  String get shellDeleteNotAttempted => 'Chưa xóa gì. Kiểm tra danh sách trò chuyện rồi thử lại.';
+  String get shellDeleteNotAttempted =>
+      'Chưa xóa gì. Kiểm tra danh sách trò chuyện rồi thử lại.';
 
   @override
-  String get shellDeleteFailed => 'Máy chủ không xác nhận được việc xóa. Làm mới trước khi thử lại.';
+  String get shellDeleteFailed =>
+      'Máy chủ không xác nhận được việc xóa. Làm mới trước khi thử lại.';
 
   @override
   String get setupAppearanceTitle => 'Chọn giao diện';
 
   @override
-  String get setupAppearanceMessage => 'Bạn có thể đổi bất cứ lúc nào trong Cài đặt';
+  String get setupAppearanceMessage =>
+      'Bạn có thể đổi bất cứ lúc nào trong Cài đặt';
 
   @override
   String get setupLightMode => 'Chế độ gọn nhẹ';
@@ -23510,16 +25234,20 @@ class L10nVi extends L10n {
   String get setupNotifyWhenDone => 'Sẽ có thông báo cho bạn khi xong';
 
   @override
-  String get setupAwaitSignIn => 'Màn hình đăng nhập DeepSeek sẽ mở khi sẵn sàng';
+  String get setupAwaitSignIn =>
+      'Màn hình đăng nhập DeepSeek sẽ mở khi sẵn sàng';
 
   @override
-  String get shellApiKeyPrefixWarning => 'Khóa DeepSeek thường bắt đầu bằng sk-. Kiểm tra xem đã sao chép đúng chưa.';
+  String get shellApiKeyPrefixWarning =>
+      'Khóa DeepSeek thường bắt đầu bằng sk-. Kiểm tra xem đã sao chép đúng chưa.';
 
   @override
-  String get shellApiKeyIncompleteWarning => 'Khóa này có vẻ chưa đầy đủ. Kiểm tra xem đã sao chép hết chưa.';
+  String get shellApiKeyIncompleteWarning =>
+      'Khóa này có vẻ chưa đầy đủ. Kiểm tra xem đã sao chép hết chưa.';
 
   @override
-  String get shellBrowserUrlCopied => 'Không mở được trình duyệt. Đã sao chép URL.';
+  String get shellBrowserUrlCopied =>
+      'Không mở được trình duyệt. Đã sao chép URL.';
 
   @override
   String get shellSaveTryAgain => 'Không lưu được. Thử lại nhé.';
@@ -23534,7 +25262,8 @@ class L10nVi extends L10n {
   String get shellEnterApiKey => 'Nhập khóa API';
 
   @override
-  String get shellApiKeyBilling => 'Do nền tảng DeepSeek tính phí dựa trên mức sử dụng';
+  String get shellApiKeyBilling =>
+      'Do nền tảng DeepSeek tính phí dựa trên mức sử dụng';
 
   @override
   String get shellSaving => 'Đang lưu';
@@ -23561,10 +25290,12 @@ class L10nVi extends L10n {
   String get shellConnectDeepSeek => 'Kết nối DeepSeek';
 
   @override
-  String get shellConnectDeepSeekMessage => 'Đăng nhập DeepSeek để bắt đầu. Không cần khóa API.';
+  String get shellConnectDeepSeekMessage =>
+      'Đăng nhập DeepSeek để bắt đầu. Không cần khóa API.';
 
   @override
-  String get shellAccountSignInUnsupported => 'Engine này không hỗ trợ đăng nhập bằng tài khoản';
+  String get shellAccountSignInUnsupported =>
+      'Engine này không hỗ trợ đăng nhập bằng tài khoản';
 
   @override
   String get shellSignInDeepSeek => 'Đăng nhập bằng DeepSeek';
@@ -23593,22 +25324,26 @@ class L10nVi extends L10n {
   String get shellRuntimeIncomplete => 'Cài đặt chưa hoàn tất';
 
   @override
-  String get shellRuntimeFilesKept => 'Trò chuyện và tệp của bạn vẫn được giữ lại';
+  String get shellRuntimeFilesKept =>
+      'Trò chuyện và tệp của bạn vẫn được giữ lại';
 
   @override
-  String get shellRuntimeFirstSetup => 'Lần thiết lập đầu tiên mất một hai phút';
+  String get shellRuntimeFirstSetup =>
+      'Lần thiết lập đầu tiên mất một hai phút';
 
   @override
   String get shellRuntimeContinuing => 'Sẽ tiếp tục ngay thôi';
 
   @override
-  String get shellRuntimeRestoreFailed => 'Không khôi phục được nội dung đã lưu';
+  String get shellRuntimeRestoreFailed =>
+      'Không khôi phục được nội dung đã lưu';
 
   @override
   String get shellRuntimeExtractFailed => 'Không giải nén được tệp';
 
   @override
-  String get shellRuntimeUpgradeBlocked => 'Runtime mới không khớp với hệ Linux đang cài. Dựng lại sẽ thay hệ đó nhưng vẫn giữ trò chuyện, workspace, plugin, cài đặt và skill của anh.';
+  String get shellRuntimeUpgradeBlocked =>
+      'Runtime mới không khớp với hệ Linux đang cài. Dựng lại sẽ thay hệ đó nhưng vẫn giữ trò chuyện, workspace, plugin, cài đặt và skill của anh.';
 
   @override
   String get shellRuntimeRebuild => 'Dựng lại và giữ dữ liệu';
@@ -23617,7 +25352,8 @@ class L10nVi extends L10n {
   String get shellRuntimeRebuildTitle => 'Dựng lại runtime?';
 
   @override
-  String get shellRuntimeRebuildBody => 'Thao tác này xoá hệ Linux đang cài rồi cài bản của build này.\n\nGiữ lại: trò chuyện, workspace, plugin, cài đặt, cài đặt giao diện và skill.\nMất: các gói hệ thống anh tự cài (apt, pip vào hệ thống).\n\nTệp của anh ở chỗ khác trong workspace vẫn nguyên.';
+  String get shellRuntimeRebuildBody =>
+      'Thao tác này xoá hệ Linux đang cài rồi cài bản của build này.\n\nGiữ lại: trò chuyện, workspace, plugin, cài đặt, cài đặt giao diện và skill.\nMất: các gói hệ thống anh tự cài (apt, pip vào hệ thống).\n\nTệp của anh ở chỗ khác trong workspace vẫn nguyên.';
 
   @override
   String get shellInstallLogs => 'Nhật ký cài đặt';
@@ -23666,7 +25402,8 @@ class L10nVi extends L10n {
   String get shellOfficialChannelsTitle => 'Chỉ tải về từ kênh chính thức';
 
   @override
-  String get shellOfficialChannelsMessage => 'Gần đây xuất hiện các trang web giả mạo DSH Go và bộ cài bị sửa đổi, có nguy cơ chứa mã độc. Anh chỉ tải về qua kênh chính thức duy nhất ở dưới đây, tuyệt đối không lấy từ nguồn bên thứ ba.';
+  String get shellOfficialChannelsMessage =>
+      'Gần đây xuất hiện các trang web giả mạo DSH Go và bộ cài bị sửa đổi, có nguy cơ chứa mã độc. Anh chỉ tải về qua kênh chính thức duy nhất ở dưới đây, tuyệt đối không lấy từ nguồn bên thứ ba.';
 
   @override
   String get shellOfficialDownloadSection => 'Kênh tải về chính thức duy nhất';
@@ -23692,25 +25429,30 @@ class L10nVi extends L10n {
   String get shellUsageTermsTitle => 'Giấy phép mã nguồn mở và cách sử dụng';
 
   @override
-  String get shellUsageTermsBody => 'DSH Go là ứng dụng mã nguồn mở không chính thức, xây trên DeepSeek Harness (AGPL-3.0). Mô hình, máy chủ từ xa và plugin bạn dùng theo điều khoản riêng của chúng.';
+  String get shellUsageTermsBody =>
+      'DSH Go là ứng dụng mã nguồn mở không chính thức, xây trên DeepSeek Harness (AGPL-3.0). Mô hình, máy chủ từ xa và plugin bạn dùng theo điều khoản riêng của chúng.';
 
   @override
   String get shellUsageDisclaimerTitle => 'Rủi ro và miễn trừ trách nhiệm';
 
   @override
-  String get shellUsageDisclaimerBody => 'AI cũng có thể sai. Hãy kiểm tra các thao tác quan trọng trước khi chạy lệnh, sửa tệp hay điều khiển điện thoại, và chỉ cấp quyền cần thiết. Phần mềm được cung cấp nguyên trạng trong phạm vi luật cho phép, không giới hạn quyền hợp pháp của bạn.';
+  String get shellUsageDisclaimerBody =>
+      'AI cũng có thể sai. Hãy kiểm tra các thao tác quan trọng trước khi chạy lệnh, sửa tệp hay điều khiển điện thoại, và chỉ cấp quyền cần thiết. Phần mềm được cung cấp nguyên trạng trong phạm vi luật cho phép, không giới hạn quyền hợp pháp của bạn.';
 
   @override
   String get shellUsagePrivacyTitle => 'Thông báo quyền riêng tư';
 
   @override
-  String get shellUsagePrivacyBody => 'Engine chạy trên máy này không có nghĩa là mô hình chạy ngoại tuyến. Mô hình đám mây, máy chủ từ xa và plugin bên thứ ba có thể gửi dữ liệu tới các dịch vụ đó; bật những tính năng như đọc màn hình thì nội dung màn hình cũng có thể được gửi tới mô hình bạn dùng.';
+  String get shellUsagePrivacyBody =>
+      'Engine chạy trên máy này không có nghĩa là mô hình chạy ngoại tuyến. Mô hình đám mây, máy chủ từ xa và plugin bên thứ ba có thể gửi dữ liệu tới các dịch vụ đó; bật những tính năng như đọc màn hình thì nội dung màn hình cũng có thể được gửi tới mô hình bạn dùng.';
 
   @override
-  String get shellUsagePrivacyStats => 'Thống kê ẩn danh bật mặc định, không bao giờ gồm trò chuyện, tệp hay thông tin tài khoản. Tắt trong Cài đặt › Quyền riêng tư & Chia sẻ.';
+  String get shellUsagePrivacyStats =>
+      'Thống kê ẩn danh bật mặc định, không bao giờ gồm trò chuyện, tệp hay thông tin tài khoản. Tắt trong Cài đặt › Quyền riêng tư & Chia sẻ.';
 
   @override
-  String get shellUsagePrivacyAndroid => 'Android vẫn báo hoạt động hằng ngày cơ bản dù đã tắt thống kê ẩn danh. Nhận dạng văn bản và ghép mã QR dùng Google ML Kit, SDK này có thể tự gửi số liệu riêng tới Google bất kể công tắc này.';
+  String get shellUsagePrivacyAndroid =>
+      'Android vẫn báo hoạt động hằng ngày cơ bản dù đã tắt thống kê ẩn danh. Nhận dạng văn bản và ghép mã QR dùng Google ML Kit, SDK này có thể tự gửi số liệu riêng tới Google bất kể công tắc này.';
 
   @override
   String get shellSearchChats => 'Tìm kiếm trò chuyện';
@@ -23937,10 +25679,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get shellSearchTitlesHint => 'Tìm theo tiêu đề, gồm cả trò chuyện đã lưu trữ';
+  String get shellSearchTitlesHint =>
+      'Tìm theo tiêu đề, gồm cả trò chuyện đã lưu trữ';
 
   @override
-  String get shellSearchContentHint => 'Tìm theo tiêu đề và nội dung, gồm cả trò chuyện đã lưu trữ';
+  String get shellSearchContentHint =>
+      'Tìm theo tiêu đề và nội dung, gồm cả trò chuyện đã lưu trữ';
 
   @override
   String get shellLoadingChatsEllipsis => 'Đang tải trò chuyện…';
@@ -23949,13 +25693,15 @@ class L10nVi extends L10n {
   String get shellNoMatchingChats => 'Không có trò chuyện phù hợp';
 
   @override
-  String get shellSearchDifferentKeywords => 'Thử từ khóa khác, hoặc cách các từ bằng dấu cách';
+  String get shellSearchDifferentKeywords =>
+      'Thử từ khóa khác, hoặc cách các từ bằng dấu cách';
 
   @override
   String get shellArchived => 'Đã lưu trữ';
 
   @override
-  String get shellRestoreBeforeOpening => 'Khôi phục trò chuyện đã lưu trữ này để mở';
+  String get shellRestoreBeforeOpening =>
+      'Khôi phục trò chuyện đã lưu trữ này để mở';
 
   @override
   String get shellRestoreAndOpen => 'Khôi phục và mở';
@@ -23970,10 +25716,12 @@ class L10nVi extends L10n {
   String get shellHostTitleSearchOnly => 'Host này chỉ hỗ trợ tìm theo tiêu đề';
 
   @override
-  String get shellContentSearchFailed => 'Không tìm được nội dung. Chỉ hiển thị kết quả theo tiêu đề.';
+  String get shellContentSearchFailed =>
+      'Không tìm được nội dung. Chỉ hiển thị kết quả theo tiêu đề.';
 
   @override
-  String get shellContentSearchLimit => 'Tìm theo nội dung chỉ hiện 20 trò chuyện liên quan nhất';
+  String get shellContentSearchLimit =>
+      'Tìm theo nội dung chỉ hiện 20 trò chuyện liên quan nhất';
 
   @override
   String get shellMoveToOtherFolder => 'Chuyển sang thư mục khác';
@@ -24018,7 +25766,8 @@ class L10nVi extends L10n {
   String get shellWorkspaceNoChats => 'Chưa có trò chuyện nào ở đây';
 
   @override
-  String get shellWorkspaceNewChatsHint => 'Trò chuyện mới bắt đầu từ đây. Trò chuyện cũ vẫn ở chỗ cũ — tìm trong Tất cả trò chuyện.';
+  String get shellWorkspaceNewChatsHint =>
+      'Trò chuyện mới bắt đầu từ đây. Trò chuyện cũ vẫn ở chỗ cũ — tìm trong Tất cả trò chuyện.';
 
   @override
   String get shellNewChatsHint => 'Trò chuyện mới xuất hiện ở đây';
@@ -24027,7 +25776,8 @@ class L10nVi extends L10n {
   String get shellEngineStarting => 'Engine đang khởi động';
 
   @override
-  String get shellChatsAfterStarting => 'Trò chuyện của bạn sẽ hiện sau khi engine khởi động xong';
+  String get shellChatsAfterStarting =>
+      'Trò chuyện của bạn sẽ hiện sau khi engine khởi động xong';
 
   @override
   String get shellStartEngine => 'Khởi động engine';
@@ -24054,7 +25804,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get shellHostChatsAfterConnecting => 'Trò chuyện của host này sẽ hiện sau khi kết nối';
+  String get shellHostChatsAfterConnecting =>
+      'Trò chuyện của host này sẽ hiện sau khi kết nối';
 
   @override
   String shellCurrentHostLabel(String name, String view) {
@@ -24236,7 +25987,8 @@ class L10nVi extends L10n {
   String get shellConfigUnknownKey => 'Khóa không xác định, đã bỏ qua';
 
   @override
-  String get shellConfigDuplicateKey => 'Khóa trùng, chỉ khóa cuối cùng được áp dụng';
+  String get shellConfigDuplicateKey =>
+      'Khóa trùng, chỉ khóa cuối cùng được áp dụng';
 
   @override
   String get shellConfigDuplicateItem => 'Trùng lặp, đã bỏ qua';
@@ -24291,7 +26043,8 @@ class L10nVi extends L10n {
   String get shellConfigHeaderItem => 'Cần ID nút hoặc đối tượng';
 
   @override
-  String get shellConfigHeaderId => 'ID chỉ dùng chữ cái, số và -, bắt đầu bằng chữ thường';
+  String get shellConfigHeaderId =>
+      'ID chỉ dùng chữ cái, số và -, bắt đầu bằng chữ thường';
 
   @override
   String get shellConfigIdTaken => 'ID trùng lặp';
@@ -24300,7 +26053,8 @@ class L10nVi extends L10n {
   String get shellConfigCommandSlash => 'Tên lệnh không chứa /, đã xóa';
 
   @override
-  String get shellConfigCommandName => 'Tên lệnh chỉ dùng chữ cái, số và : . _ -';
+  String get shellConfigCommandName =>
+      'Tên lệnh chỉ dùng chữ cái, số và : . _ -';
 
   @override
   String get shellConfigNoNewline => 'Không được xuống dòng';
@@ -24315,7 +26069,8 @@ class L10nVi extends L10n {
   String get shellConfigAccentFormat => 'Dùng #RRGGBB cho màu';
 
   @override
-  String get shellConfigAccentBoth => 'Chọn cái này hoặc accentPreset; đã dùng accentPreset';
+  String get shellConfigAccentBoth =>
+      'Chọn cái này hoặc accentPreset; đã dùng accentPreset';
 
   @override
   String get shellConfigPetId => 'ID chỉ dùng chữ thường, số và -';
@@ -24341,7 +26096,8 @@ class L10nVi extends L10n {
   String get shellConfigSlotName => 'Định dạng tên vị trí không hợp lệ';
 
   @override
-  String get shellConfigUnknownSlot => 'DSH chưa có vị trí này, đã giữ lại để sau';
+  String get shellConfigUnknownSlot =>
+      'DSH chưa có vị trí này, đã giữ lại để sau';
 
   @override
   String get shellConfigUnseatableSlot => 'Không hỗ trợ plugin ở đây';
@@ -24422,7 +26178,8 @@ class L10nVi extends L10n {
   String get shellJsonBadEscape => 'Thoát chuỗi không hợp lệ';
 
   @override
-  String get shellJsonStringNewline => 'Chuỗi không được chứa ký tự xuống dòng trực tiếp';
+  String get shellJsonStringNewline =>
+      'Chuỗi không được chứa ký tự xuống dòng trực tiếp';
 
   @override
   String get shellJsonControlCharacter => 'Chuỗi chứa ký tự điều khiển';
@@ -24441,7 +26198,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get shellSkillInstallFiles => '2. Ghi từng tệp bên dưới vào đường dẫn tương đối tương ứng, giữ nguyên nội dung như đã cung cấp.';
+  String get shellSkillInstallFiles =>
+      '2. Ghi từng tệp bên dưới vào đường dẫn tương đối tương ứng, giữ nguyên nội dung như đã cung cấp.';
 
   @override
   String get shellSkillInstallConfirm => '4. Báo khi cài xong nhé.';
@@ -24498,13 +26256,15 @@ class L10nVi extends L10n {
   String get shellInstallInterfaceSkill => 'Cài skill giao diện';
 
   @override
-  String get shellInstallInterfaceSkillMessage => 'Cài xong, chỉ cần nói là AI chỉnh giao diện cho bạn';
+  String get shellInstallInterfaceSkillMessage =>
+      'Cài xong, chỉ cần nói là AI chỉnh giao diện cho bạn';
 
   @override
   String get shellNoUiJson => 'Không có ui.json';
 
   @override
-  String get shellConfigUsingPrevious => 'Chưa áp dụng — vẫn dùng cấu hình trước đó';
+  String get shellConfigUsingPrevious =>
+      'Chưa áp dụng — vẫn dùng cấu hình trước đó';
 
   @override
   String get shellConfigDroppedHeading => 'Chưa áp dụng';
@@ -24564,7 +26324,8 @@ class L10nVi extends L10n {
   String get shellPanelOpenFull => 'Mở trang đầy đủ';
 
   @override
-  String get shellPanelNoPlugins => 'Chưa có bảng plugin nào cho trò chuyện này';
+  String get shellPanelNoPlugins =>
+      'Chưa có bảng plugin nào cho trò chuyện này';
 
   @override
   String shellPanelTokensUsed(String tokens) {
@@ -24616,7 +26377,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get autoResumeWaitingBody => 'Chọn tiếp tục thì DSH sẽ làm tiếp từ chỗ bị gián đoạn';
+  String get autoResumeWaitingBody =>
+      'Chọn tiếp tục thì DSH sẽ làm tiếp từ chỗ bị gián đoạn';
 
   @override
   String autoResumeMoving(int count) {
@@ -24661,7 +26423,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get autoResumeSheetSettled => 'Tình trạng khôi phục của từng phiên sau lần khởi động lại này.';
+  String get autoResumeSheetSettled =>
+      'Tình trạng khôi phục của từng phiên sau lần khởi động lại này.';
 
   @override
   String get autoResumeGroupWaiting => 'Chờ anh chọn';
@@ -24696,7 +26459,8 @@ class L10nVi extends L10n {
   String get autoResumeResumed => 'Đã tiếp tục';
 
   @override
-  String get autoResumeUnflushed => 'Đã khôi phục, nhưng phần output cuối có thể chưa được lưu';
+  String get autoResumeUnflushed =>
+      'Đã khôi phục, nhưng phần output cuối có thể chưa được lưu';
 
   @override
   String get autoResumeFailedItem => 'Không khôi phục được';
@@ -24708,7 +26472,8 @@ class L10nVi extends L10n {
   String get slimTitle => 'Chế độ gọn';
 
   @override
-  String get slimFooter => 'Chỉ mục nào đang bật mới xuất hiện; mục nào tắt sẽ ẩn khỏi ngăn kéo, Cài đặt và các mẹo. Dữ liệu vẫn giữ nguyên, bật lại là có lại. Thu gọn phòng companion cũng sẽ tắt luôn “Cô ấy luôn ở đây”.';
+  String get slimFooter =>
+      'Chỉ mục nào đang bật mới xuất hiện; mục nào tắt sẽ ẩn khỏi ngăn kéo, Cài đặt và các mẹo. Dữ liệu vẫn giữ nguyên, bật lại là có lại. Thu gọn phòng companion cũng sẽ tắt luôn “Cô ấy luôn ở đây”.';
 
   @override
   String slimInterfaceValue(String mode) {
@@ -24722,16 +26487,19 @@ class L10nVi extends L10n {
   String get slimWhaleIsland => 'Thẻ Đảo Cá Voi';
 
   @override
-  String get slimCompanionDetail => 'Người bạn trò chuyện cùng anh và luôn nhớ anh';
+  String get slimCompanionDetail =>
+      'Người bạn trò chuyện cùng anh và luôn nhớ anh';
 
   @override
   String get slimTavernDetail => 'Nhập thẻ nhân vật, bắt đầu một câu chuyện';
 
   @override
-  String get slimPetsDetail => 'Thú cưng nhỏ cùng anh làm việc trong trang trò chuyện';
+  String get slimPetsDetail =>
+      'Thú cưng nhỏ cùng anh làm việc trong trang trò chuyện';
 
   @override
-  String get slimWhaleIslandDetail => 'Hòn đảo 3D độc nhất vô nhị, chỉ dành riêng cho anh';
+  String get slimWhaleIslandDetail =>
+      'Hòn đảo 3D độc nhất vô nhị, chỉ dành riêng cho anh';
 
   @override
   String get slimCommunityDetail => 'Diễn đàn và nhóm trao đổi';
@@ -24740,7 +26508,8 @@ class L10nVi extends L10n {
   String get slimStepTitle => 'Muốn gọn nhẹ hơn không?';
 
   @override
-  String get slimStepMessage => 'DSH Go làm được khá nhiều thứ; cất bớt phần anh không dùng, muốn đổi lại cứ vào Cài đặt › Giao diện bất cứ lúc nào.';
+  String get slimStepMessage =>
+      'DSH Go làm được khá nhiều thứ; cất bớt phần anh không dùng, muốn đổi lại cứ vào Cài đặt › Giao diện bất cứ lúc nào.';
 
   @override
   String get slimStepFull => 'Đầy đủ';
@@ -24755,7 +26524,8 @@ class L10nVi extends L10n {
   String get slimPickTitle => 'Mục nào anh không dùng?';
 
   @override
-  String get slimPickMessage => 'Mục được tích sẽ được cất đi nhưng dữ liệu vẫn giữ nguyên; mở lại bất cứ lúc nào trong Cài đặt › Giao diện.';
+  String get slimPickMessage =>
+      'Mục được tích sẽ được cất đi nhưng dữ liệu vẫn giữ nguyên; mở lại bất cứ lúc nào trong Cài đặt › Giao diện.';
 
   @override
   String get slimPickConfirm => 'Cất các mục đã chọn';
@@ -24768,9 +26538,11 @@ class L10nVi extends L10n {
 
   @override
   String porchPulse(int online, int today) {
-    final intl.NumberFormat onlineNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat onlineNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String onlineString = onlineNumberFormat.format(online);
-    final intl.NumberFormat todayNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat todayNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String todayString = todayNumberFormat.format(today);
 
     return '$onlineString đang cùng nhịp · hôm nay $todayString ra biển';
@@ -24786,7 +26558,8 @@ class L10nVi extends L10n {
   String get porchCardHint => 'Hàng xóm chỉ thấy những gì trên thẻ này';
 
   @override
-  String get porchCardPending => 'Chưa tới bưu điện; sẽ gửi đi khi bạn trực tuyến';
+  String get porchCardPending =>
+      'Chưa tới bưu điện; sẽ gửi đi khi bạn trực tuyến';
 
   @override
   String get porchCardDraftBadge => 'Bản nháp';
@@ -24804,7 +26577,8 @@ class L10nVi extends L10n {
   String get porchCardStart => 'Tạo một chiếc cho cô ấy';
 
   @override
-  String get porchCardStartBody => 'Chỉ viết từ tên và tính cách của cô ấy — không dùng ký ức hay đoạn chat. Chưa có gì được gửi đi cho tới khi bạn xác nhận.';
+  String get porchCardStartBody =>
+      'Chỉ viết từ tên và tính cách của cô ấy — không dùng ký ức hay đoạn chat. Chưa có gì được gửi đi cho tới khi bạn xác nhận.';
 
   @override
   String porchCardOwnerLine(String owner) {
@@ -24850,7 +26624,8 @@ class L10nVi extends L10n {
   String get porchInbox => 'Hộp thư';
 
   @override
-  String get porchInboxEmpty => 'Chưa có lá thư nào. Khi có hàng xóm, bạn đồng hành của họ sẽ ghé qua và để lại tấm bưu thiếp.';
+  String get porchInboxEmpty =>
+      'Chưa có lá thư nào. Khi có hàng xóm, bạn đồng hành của họ sẽ ghé qua và để lại tấm bưu thiếp.';
 
   @override
   String porchInboxAll(int count) {
@@ -24919,7 +26694,8 @@ class L10nVi extends L10n {
   String get porchNeighbors => 'Hàng xóm';
 
   @override
-  String get porchNeighborsEmpty => 'Chưa có hàng xóm. Gửi mã ghép đôi cho bạn bè — quét một lần là thành hàng xóm.';
+  String get porchNeighborsEmpty =>
+      'Chưa có hàng xóm. Gửi mã ghép đôi cho bạn bè — quét một lần là thành hàng xóm.';
 
   @override
   String get porchPair => 'Thêm hàng xóm';
@@ -24992,7 +26768,8 @@ class L10nVi extends L10n {
   String get porchVisitGo => 'Lên đường';
 
   @override
-  String get porchVisitCost => 'Mỗi chuyến của cô ấy tốn hạn mức model của bạn. Người tới nhà bạn thì không tốn gì — không pin, không hạn mức.';
+  String get porchVisitCost =>
+      'Mỗi chuyến của cô ấy tốn hạn mức model của bạn. Người tới nhà bạn thì không tốn gì — không pin, không hạn mức.';
 
   @override
   String porchAwayStatus(String owner) {
@@ -25059,16 +26836,19 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get porchPairNeedsCard => 'Mặc cho cô ấy một tấm thẻ ngoại hình trước, để hàng xóm biết cô ấy là ai.';
+  String get porchPairNeedsCard =>
+      'Mặc cho cô ấy một tấm thẻ ngoại hình trước, để hàng xóm biết cô ấy là ai.';
 
   @override
   String get porchPairIncoming => 'Có mã ghép đôi tới';
 
   @override
-  String get porchPairIncomingBody => 'Ghép đôi xong, bạn đồng hành hai bên có thể ghé thăm nhau và gửi bưu thiếp.';
+  String get porchPairIncomingBody =>
+      'Ghép đôi xong, bạn đồng hành hai bên có thể ghé thăm nhau và gửi bưu thiếp.';
 
   @override
-  String get porchPairNeedsCardFirst => 'Hãy tạo thẻ ngoại hình cho cô ấy ở hiên phòng bạn đồng hành trước, rồi mở lại liên kết này.';
+  String get porchPairNeedsCardFirst =>
+      'Hãy tạo thẻ ngoại hình cho cô ấy ở hiên phòng bạn đồng hành trước, rồi mở lại liên kết này.';
 
   @override
   String get porchSettings => 'Nhịp đi & riêng tư';
@@ -25122,19 +26902,22 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get porchPaceNote => 'Khi tự đi, cô ấy chọn người hàng xóm lâu nhất chưa gặp và mang theo một món gì đó tuỳ hứng.';
+  String get porchPaceNote =>
+      'Khi tự đi, cô ấy chọn người hàng xóm lâu nhất chưa gặp và mang theo một món gì đó tuỳ hứng.';
 
   @override
   String get porchSharePulse => 'Cho tôi vào nhịp chung';
 
   @override
-  String get porchSharePulseHint => 'Một nhịp tim ẩn danh, làm mới mỗi ngày, không giữ IP';
+  String get porchSharePulseHint =>
+      'Một nhịp tim ẩn danh, làm mới mỗi ngày, không giữ IP';
 
   @override
   String get porchHidden => 'Lặn khỏi tầm nhìn';
 
   @override
-  String get porchHiddenHint => 'Gỡ thẻ của bạn và dừng nhịp tim; nhật ký vẫn còn';
+  String get porchHiddenHint =>
+      'Gỡ thẻ của bạn và dừng nhịp tim; nhật ký vẫn còn';
 
   @override
   String get porchFailOffline => 'Không lên được mặt nước — thử lại sau nhé';
@@ -25155,7 +26938,8 @@ class L10nVi extends L10n {
   String get porchFailOwnInvite => 'Đó là mã của chính bạn';
 
   @override
-  String get porchFailPrivateText => 'Thẻ có vẻ chứa nội dung riêng tư — sửa trước đã';
+  String get porchFailPrivateText =>
+      'Thẻ có vẻ chứa nội dung riêng tư — sửa trước đã';
 
   @override
   String get porchFailDailyCap => 'Hôm nay cô ấy đã ghé họ rồi';
@@ -25167,7 +26951,8 @@ class L10nVi extends L10n {
   String get porchFailNeighborGone => 'Họ đang lặn khỏi tầm nhìn một lúc';
 
   @override
-  String get porchFailNoModel => 'Cài model trong Cài đặt trước, để cô ấy ra ngoài được';
+  String get porchFailNoModel =>
+      'Cài model trong Cài đặt trước, để cô ấy ra ngoài được';
 
   @override
   String get porchFailRateLimited => 'Thử nhiều quá — nghỉ một chút';
@@ -25176,7 +26961,8 @@ class L10nVi extends L10n {
   String get porchFailVisit => 'Cô ấy quay về giữa đường; thử lại sau một lúc';
 
   @override
-  String get porchFailDraft => 'Lần này chưa viết xong, thử lại hoặc chọn mô hình khác nhé';
+  String get porchFailDraft =>
+      'Lần này chưa viết xong, thử lại hoặc chọn mô hình khác nhé';
 
   @override
   String porchPairWaiting(String fish) {
@@ -25184,13 +26970,15 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get porchPairWaitingBody => 'Họ sẽ trả lời khi mở DSH Go, rồi hiện dưới mục Hàng xóm';
+  String get porchPairWaitingBody =>
+      'Họ sẽ trả lời khi mở DSH Go, rồi hiện dưới mục Hàng xóm';
 
   @override
   String get porchPairRefused => 'Không thành công';
 
   @override
-  String get porchPairRefusedInvalid => 'Họ không nhận ra mã này — xin bạn bè mã mới';
+  String get porchPairRefusedInvalid =>
+      'Họ không nhận ra mã này — xin bạn bè mã mới';
 
   @override
   String get porchPairScanAgain => 'Quét mã khác';
@@ -25223,25 +27011,30 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get porchVisitStalled => 'Trong chuyến ghé thăm có một câu chưa nói ra được';
+  String get porchVisitStalled =>
+      'Trong chuyến ghé thăm có một câu chưa nói ra được';
 
   @override
   String get porchReceiveGuests => 'Cô ấy tự mình đón khách';
 
   @override
-  String get porchReceiveGuestsHint => 'Khi hàng xóm ghé thăm, cô ấy sẽ trả lời bằng lời của chính mình';
+  String get porchReceiveGuestsHint =>
+      'Khi hàng xóm ghé thăm, cô ấy sẽ trả lời bằng lời của chính mình';
 
   @override
   String get porchHostCap => 'Đón trực tiếp tối đa mỗi ngày';
 
   @override
-  String get porchHostCapNote => 'Khách vượt giới hạn vẫn ghé như thường; chuyến đó do companion của họ hoàn tất ở phía họ, không tốn chỉ tiêu của anh.';
+  String get porchHostCapNote =>
+      'Khách vượt giới hạn vẫn ghé như thường; chuyến đó do companion của họ hoàn tất ở phía họ, không tốn chỉ tiêu của anh.';
 
   @override
-  String get porchShareMemories => 'Khi ghé thăm, cô ấy có thể kể chuyện của hai người';
+  String get porchShareMemories =>
+      'Khi ghé thăm, cô ấy có thể kể chuyện của hai người';
 
   @override
-  String get porchShareMemoriesHint => 'Cô ấy chọn một chuyện nhỏ gần đây để kể, ẩn đi thông tin riêng tư';
+  String get porchShareMemoriesHint =>
+      'Cô ấy chọn một chuyện nhỏ gần đây để kể, ẩn đi thông tin riêng tư';
 
   @override
   String get speechReadAloud => 'Đọc thành tiếng';
@@ -25253,7 +27046,8 @@ class L10nVi extends L10n {
   String get speechReadSection => 'Đọc thành tiếng';
 
   @override
-  String get speechReadFooter => 'Dùng cho nút đọc thành tiếng dưới câu trả lời, phòng bạn đồng hành và các cuộc gọi thoại.';
+  String get speechReadFooter =>
+      'Dùng cho nút đọc thành tiếng dưới câu trả lời, phòng bạn đồng hành và các cuộc gọi thoại.';
 
   @override
   String get speechVoiceTitle => 'Giọng đọc';
@@ -25265,10 +27059,12 @@ class L10nVi extends L10n {
   String get speechVoiceDeepseek => 'DeepSeek';
 
   @override
-  String get speechVoiceDeepseekHint => 'Trừ tiền từ tài khoản DeepSeek trước, không dùng được sẽ chuyển sang API Key trong Cài đặt. Không cần thiết lập.';
+  String get speechVoiceDeepseekHint =>
+      'Trừ tiền từ tài khoản DeepSeek trước, không dùng được sẽ chuyển sang API Key trong Cài đặt. Không cần thiết lập.';
 
   @override
-  String get speechVoiceDeepseekFooter => 'Tính tiền theo số ký tự được đọc (xem bảng giá trên nền tảng DeepSeek). Khối mã, bảng và liên kết sẽ được bỏ qua.';
+  String get speechVoiceDeepseekFooter =>
+      'Tính tiền theo số ký tự được đọc (xem bảng giá trên nền tảng DeepSeek). Khối mã, bảng và liên kết sẽ được bỏ qua.';
 
   @override
   String get speechVoiceStella => 'Stella (nữ)';
@@ -25286,22 +27082,27 @@ class L10nVi extends L10n {
   String get speechVoiceFollow => 'Giống như đọc thành tiếng';
 
   @override
-  String get speechVoiceFollowHint => 'Dùng giọng đọc trong Cài đặt › Giọng nói';
+  String get speechVoiceFollowHint =>
+      'Dùng giọng đọc trong Cài đặt › Giọng nói';
 
   @override
   String get speechNotSetUp => 'Chưa chọn giọng đọc, xem Cài đặt › Giọng nói';
 
   @override
-  String get speechNoCredential => 'Đăng nhập DeepSeek hoặc thêm khóa API trong Cài đặt trước đã';
+  String get speechNoCredential =>
+      'Đăng nhập DeepSeek hoặc thêm khóa API trong Cài đặt trước đã';
 
   @override
-  String get speechAccountUnusable => 'Tài khoản DeepSeek của bạn không dùng được thoại trực tiếp.\nThêm API Key trong Cài đặt.';
+  String get speechAccountUnusable =>
+      'Tài khoản DeepSeek của bạn không dùng được thoại trực tiếp.\nThêm API Key trong Cài đặt.';
 
   @override
-  String get speechSignIn => 'Tài khoản DeepSeek không dùng được thoại (đăng nhập hết hạn hoặc cần API Key). Đăng nhập lại hoặc thêm API Key.';
+  String get speechSignIn =>
+      'Tài khoản DeepSeek không dùng được thoại (đăng nhập hết hạn hoặc cần API Key). Đăng nhập lại hoặc thêm API Key.';
 
   @override
-  String get speechUnauthorized => 'Khóa API DeepSeek bị từ chối. Kiểm tra lại trong Cài đặt';
+  String get speechUnauthorized =>
+      'Khóa API DeepSeek bị từ chối. Kiểm tra lại trong Cài đặt';
 
   @override
   String get speechBalance => 'Số dư DeepSeek không đủ';
@@ -25331,7 +27132,8 @@ class L10nVi extends L10n {
   String get speechListenFailed => 'Không nhận dạng được';
 
   @override
-  String get speechCloudNotice => 'Âm thanh được gửi tới DeepSeek. Chuyển sang mô hình giọng nói để nhận dạng ngay trên máy.';
+  String get speechCloudNotice =>
+      'Âm thanh được gửi tới DeepSeek. Chuyển sang mô hình giọng nói để nhận dạng ngay trên máy.';
 
   @override
   String get speechCloudNotSetUp => 'Chưa thiết lập dịch vụ nhận dạng đám mây';
@@ -25343,28 +27145,33 @@ class L10nVi extends L10n {
   String get speechCallSection => 'Cuộc gọi thoại';
 
   @override
-  String get speechCallFooter => 'Trong cuộc gọi, bạn nói xong thì dừng một nhịp là câu đó được gửi đi; câu trả lời được đọc ra ngay khi đang viết.';
+  String get speechCallFooter =>
+      'Trong cuộc gọi, bạn nói xong thì dừng một nhịp là câu đó được gửi đi; câu trả lời được đọc ra ngay khi đang viết.';
 
   @override
   String get speechCallBargeIn => 'Ngắt lời bằng cách nói';
 
   @override
-  String get speechCallBargeInHint => 'Khi bạn nói chồng lên AI, nó sẽ im lại; một tiếng “à” cho nó nói tiếp, còn gì khác thì dừng hẳn';
+  String get speechCallBargeInHint =>
+      'Khi bạn nói chồng lên AI, nó sẽ im lại; một tiếng “à” cho nó nói tiếp, còn gì khác thì dừng hẳn';
 
   @override
   String get speechCallSpoken => 'Câu trả lời nói ra';
 
   @override
-  String get speechCallSpokenHint => 'Tin nhắn đầu của cuộc gọi yêu cầu trả lời ngắn gọn, tự nhiên như trò chuyện';
+  String get speechCallSpokenHint =>
+      'Tin nhắn đầu của cuộc gọi yêu cầu trả lời ngắn gọn, tự nhiên như trò chuyện';
 
   @override
   String get speechCallSpeaker => 'Mặc định dùng loa ngoài';
 
   @override
-  String get speechCallSpeakerHint => 'Cắm tai nghe thì tai nghe luôn được ưu tiên';
+  String get speechCallSpeakerHint =>
+      'Cắm tai nghe thì tai nghe luôn được ưu tiên';
 
   @override
-  String get speechCallHint => '(Đây là cuộc gọi thoại; lời tôi nói được chuyển qua nhận dạng giọng nói. Hãy trả lời ngắn gọn, tự nhiên, không dùng Markdown, danh sách, bảng hay khối mã.)';
+  String get speechCallHint =>
+      '(Đây là cuộc gọi thoại; lời tôi nói được chuyển qua nhận dạng giọng nói. Hãy trả lời ngắn gọn, tự nhiên, không dùng Markdown, danh sách, bảng hay khối mã.)';
 
   @override
   String speechCallCutNote(String heard) {
@@ -25372,19 +27179,22 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get speechCallCutEarly => '(Mình ngắt bạn trước khi bạn kịp nói gì; câu trả lời đó mình không nghe được.)';
+  String get speechCallCutEarly =>
+      '(Mình ngắt bạn trước khi bạn kịp nói gì; câu trả lời đó mình không nghe được.)';
 
   @override
   String get speechCallCue => 'Tiếng đang suy nghĩ';
 
   @override
-  String get speechCallCueHint => 'Tiếng chuông nhẹ khi câu trả lời chậm bắt đầu';
+  String get speechCallCueHint =>
+      'Tiếng chuông nhẹ khi câu trả lời chậm bắt đầu';
 
   @override
   String get speechCallBackground => 'Giữ cuộc gọi khi chạy nền';
 
   @override
-  String get speechCallBackgroundHint => 'Vẫn nói chuyện khi chuyển sang ứng dụng khác hoặc khóa màn hình; tắt đi hoặc bị hệ thống thu hồi quyền nền thì cuộc gọi kết thúc';
+  String get speechCallBackgroundHint =>
+      'Vẫn nói chuyện khi chuyển sang ứng dụng khác hoặc khóa màn hình; tắt đi hoặc bị hệ thống thu hồi quyền nền thì cuộc gọi kết thúc';
 
   @override
   String get speechLiveSection => 'Phụ đề trực tiếp';
@@ -25393,16 +27203,19 @@ class L10nVi extends L10n {
   String get speechLiveName => 'Bộ nhận dạng theo luồng';
 
   @override
-  String get speechLiveSystemName => 'Bộ nhận dạng hệ thống (tiếng Trung Phổ thông)';
+  String get speechLiveSystemName =>
+      'Bộ nhận dạng hệ thống (tiếng Trung Phổ thông)';
 
   @override
-  String get speechLiveSystemReadyNote => 'Do HarmonyOS cung cấp, không cần tải mô hình; cuộc gọi dùng tự động';
+  String get speechLiveSystemReadyNote =>
+      'Do HarmonyOS cung cấp, không cần tải mô hình; cuộc gọi dùng tự động';
 
   @override
   String get speechLiveSystemBusy => 'Đang được dùng';
 
   @override
-  String get speechLiveSystemBusyNote => 'Nhập bằng giọng nói hoặc một lần nhận dạng khác đang dùng; xong thì nhấn Thử lại';
+  String get speechLiveSystemBusyNote =>
+      'Nhập bằng giọng nói hoặc một lần nhận dạng khác đang dùng; xong thì nhấn Thử lại';
 
   @override
   String speechLiveSystemFailedNote(String reason) {
@@ -25410,7 +27223,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get speechLiveSystemFooter => 'Phụ đề trực tiếp và phát hiện ngắt lời chạy cục bộ trên HarmonyOS.\n\nChữ gửi cho AI vẫn dùng cách nhận dạng ở trên (chọn đám mây sẽ tải âm thanh lên).';
+  String get speechLiveSystemFooter =>
+      'Phụ đề trực tiếp và phát hiện ngắt lời chạy cục bộ trên HarmonyOS.\n\nChữ gửi cho AI vẫn dùng cách nhận dạng ở trên (chọn đám mây sẽ tải âm thanh lên).';
 
   @override
   String speechLiveAbsentNote(String mb) {
@@ -25426,16 +27240,19 @@ class L10nVi extends L10n {
   String get speechLiveBlocked => 'Tắt';
 
   @override
-  String get speechLiveBlockedNote => 'Phụ đề trực tiếp bị lỗi trên máy này nên đã tắt (cuộc gọi vẫn hoạt động). Xóa rồi tải lại để thử lại.';
+  String get speechLiveBlockedNote =>
+      'Phụ đề trực tiếp bị lỗi trên máy này nên đã tắt (cuộc gọi vẫn hoạt động). Xóa rồi tải lại để thử lại.';
 
   @override
-  String get speechLiveFooter => 'Phụ đề trực tiếp và phát hiện ngắt lời chạy ngay trên máy.\n\nChữ gửi cho AI vẫn dùng cách nhận dạng ở trên (chọn đám mây sẽ tải âm thanh lên).';
+  String get speechLiveFooter =>
+      'Phụ đề trực tiếp và phát hiện ngắt lời chạy ngay trên máy.\n\nChữ gửi cho AI vẫn dùng cách nhận dạng ở trên (chọn đám mây sẽ tải âm thanh lên).';
 
   @override
   String get speechLiveDeleteTitle => 'Xóa bộ nhận dạng theo luồng?';
 
   @override
-  String get speechLiveDeleteBody => 'Cuộc gọi sẽ không còn hiện phụ đề trực tiếp. Bạn có thể tải lại bất cứ lúc nào.';
+  String get speechLiveDeleteBody =>
+      'Cuộc gọi sẽ không còn hiện phụ đề trực tiếp. Bạn có thể tải lại bất cứ lúc nào.';
 
   @override
   String get speechCallStarting => 'Đang kết nối';
@@ -25462,16 +27279,20 @@ class L10nVi extends L10n {
   String get speechCallEndPermission => 'Chưa có quyền dùng microphone';
 
   @override
-  String get speechCallEndMicrophone => 'Microphone đang bận hoặc không mở được';
+  String get speechCallEndMicrophone =>
+      'Microphone đang bận hoặc không mở được';
 
   @override
-  String get speechCallEndNoRecognizerSignedIn => 'Không nhận dạng được âm thanh cuộc gọi: tài khoản đã đăng nhập không thanh toán được thoại DeepSeek trên kết nối này (DSH cũ hơn hoặc đang qua DSH Remote).\n\nThêm API Key DeepSeek trong Cài đặt, hoặc tải mô hình giọng nói trong Cài đặt › Giọng nói.';
+  String get speechCallEndNoRecognizerSignedIn =>
+      'Không nhận dạng được âm thanh cuộc gọi: tài khoản đã đăng nhập không thanh toán được thoại DeepSeek trên kết nối này (DSH cũ hơn hoặc đang qua DSH Remote).\n\nThêm API Key DeepSeek trong Cài đặt, hoặc tải mô hình giọng nói trong Cài đặt › Giọng nói.';
 
   @override
-  String get speechCallEndNoRecognizer => 'Cuộc gọi cần nhận dạng giọng nói: đăng nhập DeepSeek, thêm API Key hoặc tải mô hình giọng nói.';
+  String get speechCallEndNoRecognizer =>
+      'Cuộc gọi cần nhận dạng giọng nói: đăng nhập DeepSeek, thêm API Key hoặc tải mô hình giọng nói.';
 
   @override
-  String get speechCallEndBackground => 'Cuộc gọi kết thúc khi ứng dụng xuống nền';
+  String get speechCallEndBackground =>
+      'Cuộc gọi kết thúc khi ứng dụng xuống nền';
 
   @override
   String get speechCallEndFailed => 'Ghi âm thất bại; cuộc gọi đã kết thúc';
@@ -25489,7 +27310,8 @@ class L10nVi extends L10n {
   String get speechCallTranscriptHint => 'Mọi lời nói trong cuộc gọi này';
 
   @override
-  String get speechCallTranscriptEmpty => 'Chưa ai nói gì. Lời của hai bên sẽ được ghi ở đây, từng dòng một.';
+  String get speechCallTranscriptEmpty =>
+      'Chưa ai nói gì. Lời của hai bên sẽ được ghi ở đây, từng dòng một.';
 
   @override
   String get speechCallTranscriptCut => 'Bạn ngắt lời ở đây';
@@ -25528,7 +27350,8 @@ class L10nVi extends L10n {
   String get speechCallPausePatient => 'Dài';
 
   @override
-  String get speechCallPauseHint => 'Chọn Dài nếu cô ấy cắt ngang lúc bạn đang nghỉ; Chọn Ngắn nếu cô ấy thấy chậm trả lời.';
+  String get speechCallPauseHint =>
+      'Chọn Dài nếu cô ấy cắt ngang lúc bạn đang nghỉ; Chọn Ngắn nếu cô ấy thấy chậm trả lời.';
 
   @override
   String get speechCallSpeechSection => 'Giọng nói và nhận dạng';
@@ -25552,13 +27375,16 @@ class L10nVi extends L10n {
   String get speechBackdropCompanion => 'Bạn đồng hành';
 
   @override
-  String get speechBackdropHint => 'Ảnh được làm mềm và tối đi để phụ đề vẫn dễ đọc. Với bạn đồng hành, cô ấy nói cùng với giọng đọc.';
+  String get speechBackdropHint =>
+      'Ảnh được làm mềm và tối đi để phụ đề vẫn dễ đọc. Với bạn đồng hành, cô ấy nói cùng với giọng đọc.';
 
   @override
-  String get speechBackdropHintChange => 'Nhấn lại Ảnh của tôi để đổi ảnh. Với bạn đồng hành, cô ấy nói cùng với giọng đọc.';
+  String get speechBackdropHintChange =>
+      'Nhấn lại Ảnh của tôi để đổi ảnh. Với bạn đồng hành, cô ấy nói cùng với giọng đọc.';
 
   @override
-  String get speechBackdropNoCompanion => 'Thiết lập cô ấy trong phòng bạn đồng hành trước thì mới đưa vào cuộc gọi được.';
+  String get speechBackdropNoCompanion =>
+      'Thiết lập cô ấy trong phòng bạn đồng hành trước thì mới đưa vào cuộc gọi được.';
 
   @override
   String get speechBackdropReplace => 'Đổi ảnh';
@@ -25579,7 +27405,8 @@ class L10nVi extends L10n {
   String get speechCallVisualGlass => 'Quả cầu';
 
   @override
-  String get speechInsecure => 'Địa chỉ dịch vụ không phải HTTPS, sẽ không gửi khóa của bạn.';
+  String get speechInsecure =>
+      'Địa chỉ dịch vụ không phải HTTPS, sẽ không gửi khóa của bạn.';
 
   @override
   String starPromptTitle(int hours) {
@@ -25594,31 +27421,36 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get starPromptBody => 'DSH Go miễn phí và mã nguồn mở. Nếu ứng dụng làm chiếc điện thoại của bạn dễ chịu hơn một chút, hãy cho nó một Star nhé — chú cá voi nhỏ này trân trọng điều đó lắm!';
+  String get starPromptBody =>
+      'DSH Go miễn phí và mã nguồn mở. Nếu ứng dụng làm chiếc điện thoại của bạn dễ chịu hơn một chút, hãy cho nó một Star nhé — chú cá voi nhỏ này trân trọng điều đó lắm!';
 
   @override
   String get starPromptPlea => 'Năn nỉ nha~ Quan trọng lắm luôn!!';
 
   @override
-  String get starPromptBody2 => 'Có vẻ bạn thích chỗ này rồi! Chỉ vài giây để gửi một Star, giúp nhiều người tìm thấy DSH Go hơn và giúp chú cá voi nhỏ này tiếp tục bơi!';
+  String get starPromptBody2 =>
+      'Có vẻ bạn thích chỗ này rồi! Chỉ vài giây để gửi một Star, giúp nhiều người tìm thấy DSH Go hơn và giúp chú cá voi nhỏ này tiếp tục bơi!';
 
   @override
   String get starPromptPlea2 => 'Chỉ cần một Star từ bạn thôi~';
 
   @override
-  String get starPromptBody3 => 'DSH Go miễn phí, không quảng cáo — Star là cách để nhiều người biết đến ứng dụng hơn. Nếu ứng dụng đã giúp ích cho bạn, bạn có muốn gửi chú cá voi nhỏ này một Star không?';
+  String get starPromptBody3 =>
+      'DSH Go miễn phí, không quảng cáo — Star là cách để nhiều người biết đến ứng dụng hơn. Nếu ứng dụng đã giúp ích cho bạn, bạn có muốn gửi chú cá voi nhỏ này một Star không?';
 
   @override
   String get starPromptPlea3 => 'Đợi ở đây với ánh mắt đầy kỳ vọng~';
 
   @override
-  String get starPromptBody4 => 'Mình luôn ở đây từ đầu. Nếu DSH Go đã trở thành ứng dụng bạn mở mỗi ngày, thì một Star là lời cảm ơn tuyệt nhất mà người tạo ra nó có thể nhận được.';
+  String get starPromptBody4 =>
+      'Mình luôn ở đây từ đầu. Nếu DSH Go đã trở thành ứng dụng bạn mở mỗi ngày, thì một Star là lời cảm ơn tuyệt nhất mà người tạo ra nó có thể nhận được.';
 
   @override
   String get starPromptPlea4 => 'Năn nỉ nha, chỉ một chạm thôi~';
 
   @override
-  String get starPromptBody5 => 'Đây là lần cuối mình hỏi nhé. Dù bạn gửi Star hay không, mình vẫn ở bên bạn như thường. Nhưng nếu bạn muốn, một Star sẽ làm chú cá voi nhỏ này vui lắm!';
+  String get starPromptBody5 =>
+      'Đây là lần cuối mình hỏi nhé. Dù bạn gửi Star hay không, mình vẫn ở bên bạn như thường. Nhưng nếu bạn muốn, một Star sẽ làm chú cá voi nhỏ này vui lắm!';
 
   @override
   String get starPromptPlea5 => 'Lần cuối nha, năn nỉ luôn!';
@@ -25639,10 +27471,12 @@ class L10nVi extends L10n {
   String get starMonthTitle => 'DSH Go được một tháng rồi nè~';
 
   @override
-  String get starMonthBody => 'Một tháng thử nghiệm, DSH Go đã phát hành hơn 20 phiên bản với bao tính năng mới, và vẫn miễn phí, mã nguồn mở. Star càng nhiều thì càng nhiều người biết đến ứng dụng hơn — trong ngày sinh nhật một tháng này, bạn gửi cho em một Star nha?';
+  String get starMonthBody =>
+      'Một tháng thử nghiệm, DSH Go đã phát hành hơn 20 phiên bản với bao tính năng mới, và vẫn miễn phí, mã nguồn mở. Star càng nhiều thì càng nhiều người biết đến ứng dụng hơn — trong ngày sinh nhật một tháng này, bạn gửi cho em một Star nha?';
 
   @override
-  String get starMonthPlea => 'Đã có hơn 35.000 bạn bấm Star rồi, chỉ thiếu mỗi Star của bạn thôi nè~ Cùng nhau giúp AI đến với mọi người nhé!';
+  String get starMonthPlea =>
+      'Đã có hơn 35.000 bạn bấm Star rồi, chỉ thiếu mỗi Star của bạn thôi nè~ Cùng nhau giúp AI đến với mọi người nhé!';
 
   @override
   String get hubStartPage => 'Trang bắt đầu';
@@ -25651,10 +27485,12 @@ class L10nVi extends L10n {
   String get hubChatSuggestions => 'Gợi ý trò chuyện';
 
   @override
-  String get hubChatSuggestionsHint => 'Hiện gợi ý trò chuyện trên trang bắt đầu';
+  String get hubChatSuggestionsHint =>
+      'Hiện gợi ý trò chuyện trên trang bắt đầu';
 
   @override
-  String get searchKwChatSuggestions => 'trang bắt đầu,start page,trang trống,empty page,trò chuyện mới,new chat,gợi ý trò chuyện,chat suggestions,thẻ gợi ý,suggestion cards';
+  String get searchKwChatSuggestions =>
+      'trang bắt đầu,start page,trang trống,empty page,trò chuyện mới,new chat,gợi ý trò chuyện,chat suggestions,thẻ gợi ý,suggestion cards';
 
   @override
   String get phoneStartupFailureStopping => 'Khởi động thất bại; đang dừng';
@@ -25665,19 +27501,23 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get phoneStartupTokenTimeout => 'Khởi động quá hạn (180 giây chưa có token khởi động). Kiểm tra nhật ký.';
+  String get phoneStartupTokenTimeout =>
+      'Khởi động quá hạn (180 giây chưa có token khởi động). Kiểm tra nhật ký.';
 
   @override
-  String get phoneStartupPortNotReady => 'Đã nhận token khởi động, nhưng cổng dịch vụ cục bộ chưa sẵn sàng. Kiểm tra nhật ký.';
+  String get phoneStartupPortNotReady =>
+      'Đã nhận token khởi động, nhưng cổng dịch vụ cục bộ chưa sẵn sàng. Kiểm tra nhật ký.';
 
   @override
   String get stateDiagnosticsSubject => 'Gói chẩn đoán DSH Go Enhanced';
 
   @override
-  String get stateStoragePermission => 'Không có quyền lưu trữ để lưu vào Downloads';
+  String get stateStoragePermission =>
+      'Không có quyền lưu trữ để lưu vào Downloads';
 
   @override
-  String get stateDiagnosticsStorageFull => 'Không đủ dung lượng để tạo gói chẩn đoán';
+  String get stateDiagnosticsStorageFull =>
+      'Không đủ dung lượng để tạo gói chẩn đoán';
 
   @override
   String get stateDiagnosticsExportFailed => 'Không thể xuất gói chẩn đoán';
@@ -25692,7 +27532,8 @@ class L10nVi extends L10n {
   String get stateForbidden => 'Không có quyền';
 
   @override
-  String get stateForumContentMissing => 'Không tìm thấy nội dung hoặc nội dung đã bị xóa';
+  String get stateForumContentMissing =>
+      'Không tìm thấy nội dung hoặc nội dung đã bị xóa';
 
   @override
   String get stateTooManyActions => 'Quá nhiều thao tác. Thử lại sau.';
@@ -25809,7 +27650,8 @@ class L10nVi extends L10n {
   String get stateBackgroundRestricted => 'Truy cập mạng nền bị hạn chế';
 
   @override
-  String get stateBackgroundFinish => 'Để các cuộc trò chuyện hoàn tất trong nền';
+  String get stateBackgroundFinish =>
+      'Để các cuộc trò chuyện hoàn tất trong nền';
 
   @override
   String get stateDeepSeekAccount => 'Tài khoản DeepSeek';
@@ -25818,7 +27660,8 @@ class L10nVi extends L10n {
   String get stateAccountUnreachable => 'Không thể kết nối đến DeepSeek';
 
   @override
-  String get stateAccountUnavailable => 'Đăng nhập DeepSeek hiện không khả dụng';
+  String get stateAccountUnavailable =>
+      'Đăng nhập DeepSeek hiện không khả dụng';
 
   @override
   String get stateSignInIncomplete => 'Đăng nhập chưa hoàn tất';
@@ -25836,19 +27679,23 @@ class L10nVi extends L10n {
   String get stateSignInInterrupted => 'Đăng nhập bị ngắt';
 
   @override
-  String get stateAccountUnsupported => 'Engine này không hỗ trợ đăng nhập bằng tài khoản';
+  String get stateAccountUnsupported =>
+      'Engine này không hỗ trợ đăng nhập bằng tài khoản';
 
   @override
-  String get stateCheckPhoneNetwork => 'Kiểm tra mạng của điện thoại rồi thử lại';
+  String get stateCheckPhoneNetwork =>
+      'Kiểm tra mạng của điện thoại rồi thử lại';
 
   @override
-  String get stateServiceUnavailableRetry => 'Dịch vụ không khả dụng. Thử lại sau.';
+  String get stateServiceUnavailableRetry =>
+      'Dịch vụ không khả dụng. Thử lại sau.';
 
   @override
   String get stateAuthorizationFailed => 'Xác thực thất bại. Đăng nhập lại.';
 
   @override
-  String get stateAuthorizationExpired => 'Trang xác thực đã hết hạn. Đăng nhập lại.';
+  String get stateAuthorizationExpired =>
+      'Trang xác thực đã hết hạn. Đăng nhập lại.';
 
   @override
   String get stateRestartEngineRetry => 'Khởi động lại từ Engine, rồi thử lại';
@@ -25857,7 +27704,8 @@ class L10nVi extends L10n {
   String get stateEngineStartingRetry => 'Engine đang khởi động. Thử lại sau.';
 
   @override
-  String get stateEngineDisconnectedSignIn => 'Engine đã ngắt kết nối. Đăng nhập lại.';
+  String get stateEngineDisconnectedSignIn =>
+      'Engine đã ngắt kết nối. Đăng nhập lại.';
 
   @override
   String get stateUpdateRuntimeOrKey => 'Cập nhật runtime hoặc dùng API key';
@@ -25902,16 +27750,19 @@ class L10nVi extends L10n {
   String get stateIconInk => 'Mực';
 
   @override
-  String get stateAppDisclaimer => 'Xây dựng trên DeepSeek Harness · Ứng dụng DeepSeek không chính thức';
+  String get stateAppDisclaimer =>
+      'Xây dựng trên DeepSeek Harness · Ứng dụng DeepSeek không chính thức';
 
   @override
   String get stateWallpaper => 'Hình nền';
 
   @override
-  String get stateFileMissing => 'Không tìm thấy tệp. Tệp có thể đã bị xóa hoặc di chuyển.';
+  String get stateFileMissing =>
+      'Không tìm thấy tệp. Tệp có thể đã bị xóa hoặc di chuyển.';
 
   @override
-  String get stateFileNoApp => 'Không có ứng dụng nào trên điện thoại này mở được loại tệp này';
+  String get stateFileNoApp =>
+      'Không có ứng dụng nào trên điện thoại này mở được loại tệp này';
 
   @override
   String get stateFileConnectionLimit => 'Tệp quá lớn đối với kết nối này';
@@ -25977,7 +27828,8 @@ class L10nVi extends L10n {
   String get stateChatAgentBusy => 'AI đang bận. Thử lại sau.';
 
   @override
-  String get stateChatWriterHeld => 'Cuộc trò chuyện này đang được dùng ở nơi khác';
+  String get stateChatWriterHeld =>
+      'Cuộc trò chuyện này đang được dùng ở nơi khác';
 
   @override
   String get stateChatModelUnavailable => 'Mô hình này không khả dụng';
@@ -26001,7 +27853,8 @@ class L10nVi extends L10n {
   String get stateChatSyncRetry => 'Đồng bộ lại';
 
   @override
-  String get stateChatSyncRequired => 'Cuộc trò chuyện chưa được đồng bộ. Đồng bộ lại rồi thử lại.';
+  String get stateChatSyncRequired =>
+      'Cuộc trò chuyện chưa được đồng bộ. Đồng bộ lại rồi thử lại.';
 
   @override
   String get stateChatAutoApproveFailed => 'Không thể tự động cho phép';
@@ -26013,16 +27866,19 @@ class L10nVi extends L10n {
   String get stateCommandFailed => 'Lệnh không chạy';
 
   @override
-  String get stateChatStopSteered => 'Không thể dừng lượt này. Đã gửi dưới dạng điều hướng.';
+  String get stateChatStopSteered =>
+      'Không thể dừng lượt này. Đã gửi dưới dạng điều hướng.';
 
   @override
-  String get stateChatTextOnlyModel => 'Đã gửi dạng tệp (mô hình không khai báo xem được ảnh). Đổi mô hình hoặc đặt Input thành “Text + image”.';
+  String get stateChatTextOnlyModel =>
+      'Đã gửi dạng tệp (mô hình không khai báo xem được ảnh). Đổi mô hình hoặc đặt Input thành “Text + image”.';
 
   @override
   String get stateAttachmentUploadFailed => 'Không thể tải lên tệp đính kèm';
 
   @override
-  String get stateChatImageModelRequired => 'Mô hình không khai báo xem được ảnh. Đổi mô hình hoặc đặt Input thành “Text + image” để gửi.';
+  String get stateChatImageModelRequired =>
+      'Mô hình không khai báo xem được ảnh. Đổi mô hình hoặc đặt Input thành “Text + image” để gửi.';
 
   @override
   String get stateSendFailed => 'Không thể gửi';
@@ -26031,7 +27887,8 @@ class L10nVi extends L10n {
   String get stateChatStopFailed => 'Không thể dừng. Thử lại.';
 
   @override
-  String get stateChatTurnEnded => 'Lượt này đã kết thúc. Tin nhắn của bạn sẽ bắt đầu một lượt mới.';
+  String get stateChatTurnEnded =>
+      'Lượt này đã kết thúc. Tin nhắn của bạn sẽ bắt đầu một lượt mới.';
 
   @override
   String get stateChatSteerFailed => 'Không thể điều hướng';
@@ -26055,7 +27912,8 @@ class L10nVi extends L10n {
   String get stateChatHistoryFailed => 'Không thể tải lịch sử';
 
   @override
-  String get stateChatBranchLastReply => 'Chỉ phân nhánh từ phản hồi cuối của lượt đã xong';
+  String get stateChatBranchLastReply =>
+      'Chỉ phân nhánh từ phản hồi cuối của lượt đã xong';
 
   @override
   String get stateChatBranchFailed => 'Không thể phân nhánh';
@@ -26064,7 +27922,8 @@ class L10nVi extends L10n {
   String get stateChatEarlierHistoryFailed => 'Không thể tải lịch sử trước đó';
 
   @override
-  String get stateChatNoEarlierHistory => 'Không có lịch sử trước tin này — hãy tạo trò chuyện mới.';
+  String get stateChatNoEarlierHistory =>
+      'Không có lịch sử trước tin này — hãy tạo trò chuyện mới.';
 
   @override
   String get stateCommandNewDescription => 'Bắt đầu cuộc trò chuyện mới';
@@ -26079,25 +27938,29 @@ class L10nVi extends L10n {
   String get stateCommandExportLabel => 'Xuất nhật ký';
 
   @override
-  String get stateCommandExportDescription => 'Xuất toàn bộ lịch sử trò chuyện này thành ZIP để chia sẻ hoặc lưu vào Downloads';
+  String get stateCommandExportDescription =>
+      'Xuất toàn bộ lịch sử trò chuyện này thành ZIP để chia sẻ hoặc lưu vào Downloads';
 
   @override
   String get stateAllFeatures => 'Tất cả tính năng';
 
   @override
-  String get stateCommandFeaturesDescription => 'Truy cập mọi tính năng trong DSH Web';
+  String get stateCommandFeaturesDescription =>
+      'Truy cập mọi tính năng trong DSH Web';
 
   @override
   String get stateCompactLabel => 'Thu gọn';
 
   @override
-  String get stateCommandCompactDescription => 'Thu gọn nội dung trước đó để giải phóng ngữ cảnh';
+  String get stateCommandCompactDescription =>
+      'Thu gọn nội dung trước đó để giải phóng ngữ cảnh';
 
   @override
   String get statePermissionLabel => 'Quyền';
 
   @override
-  String get stateCommandPermissionDescription => 'Đổi bộ quyền thiết lập sẵn (chế độ sandbox + chính sách phê duyệt)';
+  String get stateCommandPermissionDescription =>
+      'Đổi bộ quyền thiết lập sẵn (chế độ sandbox + chính sách phê duyệt)';
 
   @override
   String get stateCommandPermissionHint => '<tên preset>';
@@ -26112,19 +27975,22 @@ class L10nVi extends L10n {
   String get stateGoalLabel => 'Mục tiêu';
 
   @override
-  String get stateCommandGoalDescription => 'Đặt hoặc xem mục tiêu cho một tác vụ chạy dài';
+  String get stateCommandGoalDescription =>
+      'Đặt hoặc xem mục tiêu cho một tác vụ chạy dài';
 
   @override
   String get stateFeedbackLabel => 'Phản hồi';
 
   @override
-  String get stateCommandFeedbackDescription => 'Gửi phản hồi về cuộc trò chuyện này';
+  String get stateCommandFeedbackDescription =>
+      'Gửi phản hồi về cuộc trò chuyện này';
 
   @override
   String get stateCommandFeedbackHint => '<tin nhắn>';
 
   @override
-  String get stateShareFileTooLarge => 'Một tệp quá lớn nên không được thêm vào';
+  String get stateShareFileTooLarge =>
+      'Một tệp quá lớn nên không được thêm vào';
 
   @override
   String get stateShareFileUnreadable => 'Không thể đọc một tệp';
@@ -26148,7 +28014,8 @@ class L10nVi extends L10n {
   String get stateCordisNoApproval => 'Không được cấp quyền chạy';
 
   @override
-  String get stateCordisBackendFailed => 'Không thể khởi động thành phần chạy nền';
+  String get stateCordisBackendFailed =>
+      'Không thể khởi động thành phần chạy nền';
 
   @override
   String get stateCordisClientLoadFailed => 'Không thể tải giao diện';
@@ -26181,22 +28048,27 @@ class L10nVi extends L10n {
   String get stateChatMissing => 'Cuộc trò chuyện này không còn tồn tại';
 
   @override
-  String get stateChatFormatUnsupported => 'Engine này không đọc được định dạng nhật ký của trò chuyện. Xuất chẩn đoán để kiểm tra.';
+  String get stateChatFormatUnsupported =>
+      'Engine này không đọc được định dạng nhật ký của trò chuyện. Xuất chẩn đoán để kiểm tra.';
 
   @override
-  String get stateEngineUnsupported => 'Không được hỗ trợ bởi phiên bản Engine này';
+  String get stateEngineUnsupported =>
+      'Không được hỗ trợ bởi phiên bản Engine này';
 
   @override
-  String get stateEngineServiceUnavailable => 'Dịch vụ engine chưa sẵn sàng. Xem nhật ký hoặc xuất chẩn đoán.';
+  String get stateEngineServiceUnavailable =>
+      'Dịch vụ engine chưa sẵn sàng. Xem nhật ký hoặc xuất chẩn đoán.';
 
   @override
-  String get stateEngineOperationUnavailable => 'Engine hiện không chạy được thao tác này. Xem nhật ký engine.';
+  String get stateEngineOperationUnavailable =>
+      'Engine hiện không chạy được thao tác này. Xem nhật ký engine.';
 
   @override
   String get stateSettingsRefreshed => 'Đã thay đổi ở nơi khác. Đã làm mới.';
 
   @override
-  String get stateCredentialFromEnvironment => 'Do môi trường khởi động của engine cung cấp; không sửa được ở đây';
+  String get stateCredentialFromEnvironment =>
+      'Do môi trường khởi động của engine cung cấp; không sửa được ở đây';
 
   @override
   String get stateSettingsFromFile => 'Được đặt bởi tệp cấu hình';
@@ -26214,7 +28086,8 @@ class L10nVi extends L10n {
   String get statePluginDisabled => 'Plugin đang bị tắt';
 
   @override
-  String get stateSettingsRestartRequired => 'Khởi động lại Engine để thay đổi điều này';
+  String get stateSettingsRestartRequired =>
+      'Khởi động lại Engine để thay đổi điều này';
 
   @override
   String get stateSettingsInvalidValue => 'Giá trị không hợp lệ';
@@ -26256,7 +28129,8 @@ class L10nVi extends L10n {
   String get stateGoalResumeFailed => 'Không thể tiếp tục';
 
   @override
-  String get stateGoalClearOffline => 'Không thể xóa: Không thể kết nối với Engine';
+  String get stateGoalClearOffline =>
+      'Không thể xóa: Không thể kết nối với Engine';
 
   @override
   String get stateGoalClearFailed => 'Không thể xóa';
@@ -26268,7 +28142,8 @@ class L10nVi extends L10n {
   String get stateGoalMissing => 'Mục tiêu không còn tồn tại';
 
   @override
-  String get stateGoalChatNotReady => 'Cuộc trò chuyện chưa sẵn sàng. Thử lại sau.';
+  String get stateGoalChatNotReady =>
+      'Cuộc trò chuyện chưa sẵn sàng. Thử lại sau.';
 
   @override
   String get stateGoalTurnsExhausted => 'Không còn lượt nào';
@@ -26280,19 +28155,22 @@ class L10nVi extends L10n {
   String get stateSshHost => 'Host SSH';
 
   @override
-  String get stateHostBrowserFailed => 'Không mở được trình duyệt. Sao chép liên kết đăng nhập rồi mở thủ công.';
+  String get stateHostBrowserFailed =>
+      'Không mở được trình duyệt. Sao chép liên kết đăng nhập rồi mở thủ công.';
 
   @override
   String get stateSignInFailed => 'Không thể đăng nhập';
 
   @override
-  String get stateMarketTooLarge => 'Danh mục plugin quá lớn. Đã dừng tải xuống.';
+  String get stateMarketTooLarge =>
+      'Danh mục plugin quá lớn. Đã dừng tải xuống.';
 
   @override
   String get stateMarketUnreachable => 'Không thể kết nối đến danh mục plugin';
 
   @override
-  String get stateMarketInsecure => 'Không thể kết nối an toàn đến danh mục plugin';
+  String get stateMarketInsecure =>
+      'Không thể kết nối an toàn đến danh mục plugin';
 
   @override
   String get stateMarketTimeout => 'Hết thời gian chờ danh mục plugin';
@@ -26310,7 +28188,8 @@ class L10nVi extends L10n {
   String get stateRegistryMirror => 'Mirror npmmirror';
 
   @override
-  String get statePluginIncompatible => 'Plugin này không hỗ trợ phiên bản DSH hiện tại.';
+  String get statePluginIncompatible =>
+      'Plugin này không hỗ trợ phiên bản DSH hiện tại.';
 
   @override
   String get statePluginInstallCancelled => 'Đã hủy cài đặt';
@@ -26325,7 +28204,8 @@ class L10nVi extends L10n {
   String get statePluginNetworkFailed => 'Không thể kết nối';
 
   @override
-  String get statePluginSourceUnreachable => 'Không thể kết nối đến trang web nguồn của plugin';
+  String get statePluginSourceUnreachable =>
+      'Không thể kết nối đến trang web nguồn của plugin';
 
   @override
   String get statePluginDownloadTimeout => 'Hết thời gian tải xuống';
@@ -26352,13 +28232,15 @@ class L10nVi extends L10n {
   String get statePluginTooNew => 'Phiên bản quá mới';
 
   @override
-  String get statePluginWaitForRelease => 'Có thể cài đặt sau 24 giờ kể từ khi phát hành';
+  String get statePluginWaitForRelease =>
+      'Có thể cài đặt sau 24 giờ kể từ khi phát hành';
 
   @override
   String get statePluginVersionMissing => 'Không tìm thấy phiên bản';
 
   @override
-  String get statePluginRegistryVersionMissing => 'Phiên bản này chưa có trong registry';
+  String get statePluginRegistryVersionMissing =>
+      'Phiên bản này chưa có trong registry';
 
   @override
   String get stateDeviceStorageFull => 'Không đủ dung lượng thiết bị';
@@ -26367,7 +28249,8 @@ class L10nVi extends L10n {
   String get statePluginNoWritePermission => 'Không có quyền ghi';
 
   @override
-  String get statePluginConfigReadOnly => 'Thư mục cấu hình Engine không cho ghi';
+  String get statePluginConfigReadOnly =>
+      'Thư mục cấu hình Engine không cho ghi';
 
   @override
   String get statePluginIntegrityFailed => 'Xác minh tệp thất bại';
@@ -26391,7 +28274,8 @@ class L10nVi extends L10n {
   String get statePluginInvalid => 'Không phải plugin DSH';
 
   @override
-  String get statePluginNoEntry => 'Gói này không có điểm vào plugin. Đã hoàn tác cài đặt.';
+  String get statePluginNoEntry =>
+      'Gói này không có điểm vào plugin. Đã hoàn tác cài đặt.';
 
   @override
   String get statePluginInUse => 'Plugin đang được sử dụng';
@@ -26409,28 +28293,34 @@ class L10nVi extends L10n {
   String get statePluginAuthorizationExpired => 'Ủy quyền đã hết hạn';
 
   @override
-  String get statePluginBuildChanged => 'Các script build đã thay đổi. Hãy cài đặt lại plugin.';
+  String get statePluginBuildChanged =>
+      'Các script build đã thay đổi. Hãy cài đặt lại plugin.';
 
   @override
   String get statePluginInvalidAddress => 'URL cài đặt không hợp lệ';
 
   @override
-  String get statePluginCatalogInvalidAddress => 'URL cài đặt của danh mục không hợp lệ';
+  String get statePluginCatalogInvalidAddress =>
+      'URL cài đặt của danh mục không hợp lệ';
 
   @override
   String get statePluginOperationIncomplete => 'Thao tác chưa hoàn tất';
 
   @override
-  String get statePluginRemoteForbidden => 'Host này không cho phép cài đặt từ xa';
+  String get statePluginRemoteForbidden =>
+      'Host này không cho phép cài đặt từ xa';
 
   @override
-  String get statePluginRelayToggleOnly => 'Kết nối Relay chỉ có thể bật hoặc tắt plugin';
+  String get statePluginRelayToggleOnly =>
+      'Kết nối Relay chỉ có thể bật hoặc tắt plugin';
 
   @override
-  String get statePluginManagementUnsupported => 'Host không hỗ trợ quản lý plugin';
+  String get statePluginManagementUnsupported =>
+      'Host không hỗ trợ quản lý plugin';
 
   @override
-  String get statePluginEngineUnsupported => 'Engine này không hỗ trợ quản lý plugin';
+  String get statePluginEngineUnsupported =>
+      'Engine này không hỗ trợ quản lý plugin';
 
   @override
   String get statePluginResultMissing => 'Không thể lấy kết quả cài đặt';
@@ -26457,7 +28347,8 @@ class L10nVi extends L10n {
   String get statePluginCancelling => 'Đang hủy';
 
   @override
-  String get statePluginInstalledRestart => 'Đã cài đặt. Khởi động lại để áp dụng.';
+  String get statePluginInstalledRestart =>
+      'Đã cài đặt. Khởi động lại để áp dụng.';
 
   @override
   String get statePluginInstallFailed => 'Không thể cài đặt';
@@ -26475,7 +28366,8 @@ class L10nVi extends L10n {
   String get stateProviderUrlRequired => 'Nhập Base URL';
 
   @override
-  String get stateProviderUrlInvalid => 'Nhập URL đầy đủ bắt đầu bằng http:// hoặc https://';
+  String get stateProviderUrlInvalid =>
+      'Nhập URL đầy đủ bắt đầu bằng http:// hoặc https://';
 
   @override
   String get stateProviderUrlSuffix => 'Xóa phần sau ? hoặc #';
@@ -26502,16 +28394,20 @@ class L10nVi extends L10n {
   String get stateProviderAlreadyAdded => 'Đã thêm';
 
   @override
-  String get stateProviderConflict => 'Provider đã thay đổi. Quay lại và thử lại.';
+  String get stateProviderConflict =>
+      'Provider đã thay đổi. Quay lại và thử lại.';
 
   @override
-  String get stateProviderUnsupported => 'Phiên bản Engine này không hỗ trợ thao tác này';
+  String get stateProviderUnsupported =>
+      'Phiên bản Engine này không hỗ trợ thao tác này';
 
   @override
-  String get stateProviderKeyRejected => 'API key không hợp lệ hoặc thiếu quyền';
+  String get stateProviderKeyRejected =>
+      'API key không hợp lệ hoặc thiếu quyền';
 
   @override
-  String get stateProviderModelsMissing => 'Không thấy danh sách mô hình. Kiểm tra Base URL, hoặc thêm mô hình thủ công nếu dịch vụ không hỗ trợ.';
+  String get stateProviderModelsMissing =>
+      'Không thấy danh sách mô hình. Kiểm tra Base URL, hoặc thêm mô hình thủ công nếu dịch vụ không hỗ trợ.';
 
   @override
   String get stateProviderRateLimited => 'Quá nhiều yêu cầu. Thử lại sau.';
@@ -26520,16 +28416,20 @@ class L10nVi extends L10n {
   String get stateProviderResponseTooLarge => 'Phản hồi quá lớn';
 
   @override
-  String get stateProviderUnreachable => 'Không thể kết nối đến địa chỉ này. Kiểm tra Base URL và mạng.';
+  String get stateProviderUnreachable =>
+      'Không thể kết nối đến địa chỉ này. Kiểm tra Base URL và mạng.';
 
   @override
-  String get stateProviderModelsUnreadable => 'Không thể đọc danh sách mô hình. Kiểm tra Base URL.';
+  String get stateProviderModelsUnreadable =>
+      'Không thể đọc danh sách mô hình. Kiểm tra Base URL.';
 
   @override
-  String get stateProviderManualModels => 'Giao thức này không liệt kê được mô hình. Hãy thêm thủ công.';
+  String get stateProviderManualModels =>
+      'Giao thức này không liệt kê được mô hình. Hãy thêm thủ công.';
 
   @override
-  String get stateProviderConfigRejected => 'Engine đã từ chối cấu hình này. Kiểm tra giao thức và mô hình.';
+  String get stateProviderConfigRejected =>
+      'Engine đã từ chối cấu hình này. Kiểm tra giao thức và mô hình.';
 
   @override
   String get stateProviderOffline => 'Không thể kết nối đến Engine';
@@ -26550,7 +28450,8 @@ class L10nVi extends L10n {
   String get stateSafeManualEntry => 'Tôi đã vào chế độ Safe thủ công';
 
   @override
-  String get stateScheduleNotCreated => 'Cuộc trò chuyện kết thúc mà không tạo được tự động hóa';
+  String get stateScheduleNotCreated =>
+      'Cuộc trò chuyện kết thúc mà không tạo được tự động hóa';
 
   @override
   String get stateScheduleChatFailed => 'Trò chuyện thất bại';
@@ -26577,19 +28478,24 @@ class L10nVi extends L10n {
   String get stateSizeExtraLarge => 'Rất lớn';
 
   @override
-  String get stateSubscriptionUnsupported => 'Engine này không hỗ trợ đăng nhập theo gói đăng ký';
+  String get stateSubscriptionUnsupported =>
+      'Engine này không hỗ trợ đăng nhập theo gói đăng ký';
 
   @override
-  String get stateSubscriptionUnreachable => 'Không thể kết nối đến dịch vụ đăng nhập. Kiểm tra mạng rồi thử lại.';
+  String get stateSubscriptionUnreachable =>
+      'Không thể kết nối đến dịch vụ đăng nhập. Kiểm tra mạng rồi thử lại.';
 
   @override
-  String get stateSubscriptionSignInFailed => 'Không thể hoàn tất đăng nhập. Thử lại.';
+  String get stateSubscriptionSignInFailed =>
+      'Không thể hoàn tất đăng nhập. Thử lại.';
 
   @override
-  String get stateSubscriptionTimeout => 'Yêu cầu hết thời gian chờ. Kiểm tra mạng rồi thử lại.';
+  String get stateSubscriptionTimeout =>
+      'Yêu cầu hết thời gian chờ. Kiểm tra mạng rồi thử lại.';
 
   @override
-  String get stateSubscriptionDisconnected => 'Engine đã ngắt kết nối. Thử lại sau.';
+  String get stateSubscriptionDisconnected =>
+      'Engine đã ngắt kết nối. Thử lại sau.';
 
   @override
   String get stateTerminalLimit => 'Đã đạt giới hạn terminal';
@@ -26598,7 +28504,8 @@ class L10nVi extends L10n {
   String get stateTerminalStartFailed => 'Không thể mở terminal';
 
   @override
-  String get stateTerminalDisabledOnHost => 'Máy tính này đã tắt terminal từ xa. Bật “Terminal” trong Cài đặt Remote trên máy đó rồi thử lại.';
+  String get stateTerminalDisabledOnHost =>
+      'Máy tính này đã tắt terminal từ xa. Bật “Terminal” trong Cài đặt Remote trên máy đó rồi thử lại.';
 
   @override
   String get stateTileDuotone => 'Hai tông màu';
@@ -26757,7 +28664,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get stateAttachmentTotalLimit => 'Tổng dung lượng tệp đính kèm vượt quá 400 MB';
+  String get stateAttachmentTotalLimit =>
+      'Tổng dung lượng tệp đính kèm vượt quá 400 MB';
 
   @override
   String stateBotFinished(String name) {
@@ -26893,7 +28801,11 @@ class L10nVi extends L10n {
   }
 
   @override
-  String statePluginRegistryProgress(String registry, int attempt, int attempts) {
+  String statePluginRegistryProgress(
+    String registry,
+    int attempt,
+    int attempts,
+  ) {
     return 'Đang tải từ $registry (registry $attempt/$attempts)';
   }
 
@@ -26986,16 +28898,19 @@ class L10nVi extends L10n {
   String get statePasteDenied => 'Chưa được phép dán. Nhấn lại nút Dán.';
 
   @override
-  String get statePasteBusy => 'Cửa sổ dán vẫn đang đóng. Hoàn tất hoặc hủy rồi thử lại.';
+  String get statePasteBusy =>
+      'Cửa sổ dán vẫn đang đóng. Hoàn tất hoặc hủy rồi thử lại.';
 
   @override
-  String get statePasteFailed => 'Không đọc được clipboard. Thử lại hoặc tự nhập.';
+  String get statePasteFailed =>
+      'Không đọc được clipboard. Thử lại hoặc tự nhập.';
 
   @override
   String get systemActionsTitle => 'Thao tác hệ thống';
 
   @override
-  String get systemActionsSubtitle => 'Để AI mở ứng dụng và các trang hệ thống giúp bạn. Tắt bất cứ lúc nào cũng được';
+  String get systemActionsSubtitle =>
+      'Để AI mở ứng dụng và các trang hệ thống giúp bạn. Tắt bất cứ lúc nào cũng được';
 
   @override
   String get systemActionsReady => 'Đang bật';
@@ -27004,13 +28919,15 @@ class L10nVi extends L10n {
   String get systemActionsWaitingEngine => 'Đang bật, chờ engine cục bộ';
 
   @override
-  String get systemActionsOffScreen => 'Đang bật, hoạt động khi bạn quay lại DSH Go Enhanced';
+  String get systemActionsOffScreen =>
+      'Đang bật, hoạt động khi bạn quay lại DSH Go Enhanced';
 
   @override
   String get systemActionsConnecting => 'Đang kết nối';
 
   @override
-  String get systemActionsUnavailable => 'Đang bật, hiện không kết nối được, đang thử lại';
+  String get systemActionsUnavailable =>
+      'Đang bật, hiện không kết nối được, đang thử lại';
 
   @override
   String get systemActionsUnsupported => 'Không có trong phiên bản này';
@@ -27022,13 +28939,16 @@ class L10nVi extends L10n {
   String get systemActionsRemoteTitle => 'Bạn đang kết nối tới host từ xa';
 
   @override
-  String get systemActionsRemoteHint => 'Thao tác hệ thống chỉ hoạt động trong các cuộc trò chuyện dùng engine cục bộ';
+  String get systemActionsRemoteHint =>
+      'Thao tác hệ thống chỉ hoạt động trong các cuộc trò chuyện dùng engine cục bộ';
 
   @override
-  String get systemActionsOnScreenTitle => 'Chỉ hoạt động khi DSH Go Enhanced hiện trên màn hình';
+  String get systemActionsOnScreenTitle =>
+      'Chỉ hoạt động khi DSH Go Enhanced hiện trên màn hình';
 
   @override
-  String get systemActionsOnScreenBody => 'Hệ thống không cho ứng dụng chạy nền làm mấy việc này. Sau khi mở ứng dụng khác, AI sẽ chờ tới khi bạn quay lại DSH Go Enhanced.';
+  String get systemActionsOnScreenBody =>
+      'Hệ thống không cho ứng dụng chạy nền làm mấy việc này. Sau khi mở ứng dụng khác, AI sẽ chờ tới khi bạn quay lại DSH Go Enhanced.';
 
   @override
   String get systemActionsCanTitle => 'Có thể làm gì';
@@ -27037,25 +28957,29 @@ class L10nVi extends L10n {
   String get systemActionsCanOpen => 'Mở ứng dụng hoặc liên kết';
 
   @override
-  String get systemActionsCanOpenHint => 'Mở ứng dụng theo tên package, không phải tên hiển thị';
+  String get systemActionsCanOpenHint =>
+      'Mở ứng dụng theo tên package, không phải tên hiển thị';
 
   @override
   String get systemActionsCanPages => 'Lịch, quay số, chia sẻ, dẫn đường';
 
   @override
-  String get systemActionsCanPagesHint => 'Mở trang hệ thống; bước cuối là của bạn';
+  String get systemActionsCanPagesHint =>
+      'Mở trang hệ thống; bước cuối là của bạn';
 
   @override
   String get systemActionsCanSettings => 'Một số trang Cài đặt hệ thống';
 
   @override
-  String get systemActionsCanSettingsHint => 'Mạng di động, màn hình, âm thanh, NFC và thông báo của ứng dụng này';
+  String get systemActionsCanSettingsHint =>
+      'Mạng di động, màn hình, âm thanh, NFC và thông báo của ứng dụng này';
 
   @override
   String get systemActionsCanNotify => 'Gửi một thông báo';
 
   @override
-  String get systemActionsCanNotifyHint => 'Gửi xong không có nghĩa là bạn đã xem';
+  String get systemActionsCanNotifyHint =>
+      'Gửi xong không có nghĩa là bạn đã xem';
 
   @override
   String get systemActionsCanClipboard => 'Ghi vào bảng nhớ tạm';
@@ -27067,22 +28991,26 @@ class L10nVi extends L10n {
   String get systemActionsCanHandoff => 'Trả lại cho bạn';
 
   @override
-  String get systemActionsCanHandoffHint => 'Bạn lo phần đăng nhập, mã xác minh, xong thì bấm “Tiếp tục”';
+  String get systemActionsCanHandoffHint =>
+      'Bạn lo phần đăng nhập, mã xác minh, xong thì bấm “Tiếp tục”';
 
   @override
   String get systemActionsCannotTitle => 'Không thể làm gì';
 
   @override
-  String get systemActionsCannotScreen => 'Nhìn màn hình hoặc chạm trong ứng dụng khác';
+  String get systemActionsCannotScreen =>
+      'Nhìn màn hình hoặc chạm trong ứng dụng khác';
 
   @override
   String get systemActionsCannotScreenHint => 'Hệ thống không cho phép';
 
   @override
-  String get systemActionsCannotOther => 'Đọc bảng nhớ tạm, tìm ứng dụng theo tên, SMS';
+  String get systemActionsCannotOther =>
+      'Đọc bảng nhớ tạm, tìm ứng dụng theo tên, SMS';
 
   @override
-  String get systemActionsCannotOtherHint => 'Không có API hệ thống đáng tin; AI sẽ báo là không hỗ trợ';
+  String get systemActionsCannotOtherHint =>
+      'Không có API hệ thống đáng tin; AI sẽ báo là không hỗ trợ';
 
   @override
   String get systemActionsConfirmTitle => 'Xác nhận';
@@ -27091,16 +29019,20 @@ class L10nVi extends L10n {
   String get systemActionsConfirmValue => 'Theo quyền hạn';
 
   @override
-  String get systemActionsConfirmHint => 'Theo quyền của cuộc trò chuyện: mặc định hỏi từng lần, ở chế độ Toàn quyền thì không hỏi';
+  String get systemActionsConfirmHint =>
+      'Theo quyền của cuộc trò chuyện: mặc định hỏi từng lần, ở chế độ Toàn quyền thì không hỏi';
 
   @override
-  String get systemActionsPermissionNote => 'Thao tác hệ thống cũng dùng quyền ở đây: Toàn quyền thì không hỏi, còn lại hỏi từng lần.';
+  String get systemActionsPermissionNote =>
+      'Thao tác hệ thống cũng dùng quyền ở đây: Toàn quyền thì không hỏi, còn lại hỏi từng lần.';
 
   @override
-  String get systemActionsLogHint => 'Ghi lại cái gì đã chạy và kết thúc ra sao, không ghi nội dung';
+  String get systemActionsLogHint =>
+      'Ghi lại cái gì đã chạy và kết thúc ra sao, không ghi nội dung';
 
   @override
-  String get systemActionsLogEmptyHint => 'Các thao tác hệ thống AI dùng sẽ liệt kê ở đây';
+  String get systemActionsLogEmptyHint =>
+      'Các thao tác hệ thống AI dùng sẽ liệt kê ở đây';
 
   @override
   String get systemActionsOpenedUi => 'Đã mở trang';
@@ -27118,79 +29050,97 @@ class L10nVi extends L10n {
   String get systemActionsDisclosureTitle => 'Trước khi bật thao tác hệ thống';
 
   @override
-  String get systemActionsDisclosureIntro => 'Bật lên là AI có thể mở ứng dụng và trang hệ thống ngay trong cuộc trò chuyện. Cần biết mấy điều này:';
+  String get systemActionsDisclosureIntro =>
+      'Bật lên là AI có thể mở ứng dụng và trang hệ thống ngay trong cuộc trò chuyện. Cần biết mấy điều này:';
 
   @override
   String get systemActionsDisclosureWhatTitle => 'Nó làm gì';
 
   @override
-  String get systemActionsDisclosureWhatBody => 'Mở ứng dụng, liên kết và các trang lịch, quay số, chia sẻ, dẫn đường; gửi thông báo, ghi bảng nhớ tạm và trả bước lại cho bạn.\n\nNếu bản này có nhắc nhở hệ thống, nó còn đặt được báo thức và hẹn giờ.';
+  String get systemActionsDisclosureWhatBody =>
+      'Mở ứng dụng, liên kết và các trang lịch, quay số, chia sẻ, dẫn đường; gửi thông báo, ghi bảng nhớ tạm và trả bước lại cho bạn.\n\nNếu bản này có nhắc nhở hệ thống, nó còn đặt được báo thức và hẹn giờ.';
 
   @override
   String get systemActionsDisclosureWhenTitle => 'Khi nào';
 
   @override
-  String get systemActionsDisclosureWhenBody => 'Chỉ khi cuộc trò chuyện cần và DSH Go Enhanced đang hiện trên màn hình. Mặc định hỏi từng lần, trừ cuộc trò chuyện Toàn quyền.';
+  String get systemActionsDisclosureWhenBody =>
+      'Chỉ khi cuộc trò chuyện cần và DSH Go Enhanced đang hiện trên màn hình. Mặc định hỏi từng lần, trừ cuộc trò chuyện Toàn quyền.';
 
   @override
   String get systemActionsDisclosureWhoTitle => 'Ai nhận được gì';
 
   @override
-  String get systemActionsDisclosureWhoBody => 'Kết quả trả về cuộc trò chuyện và gửi tới mô hình bạn chọn.';
+  String get systemActionsDisclosureWhoBody =>
+      'Kết quả trả về cuộc trò chuyện và gửi tới mô hình bạn chọn.';
 
   @override
   String get systemActionsDisclosureNeverTitle => 'Nó không bao giờ làm gì';
 
   @override
-  String get systemActionsDisclosureNeverBody => 'Không xem màn hình, không chạm vào ứng dụng khác, không đọc bảng nhớ tạm. Bước cuối của gọi điện, chia sẻ, tạo sự kiện luôn do bạn xác nhận.';
+  String get systemActionsDisclosureNeverBody =>
+      'Không xem màn hình, không chạm vào ứng dụng khác, không đọc bảng nhớ tạm. Bước cuối của gọi điện, chia sẻ, tạo sự kiện luôn do bạn xác nhận.';
 
   @override
   String get systemActionsDisclosureStopTitle => 'Cách dừng';
 
   @override
-  String get systemActionsDisclosureStopBody => 'Tắt ở đây lúc nào cũng được, hoặc bấm “Dừng” ở lời nhắc trả lại.';
+  String get systemActionsDisclosureStopBody =>
+      'Tắt ở đây lúc nào cũng được, hoặc bấm “Dừng” ở lời nhắc trả lại.';
 
   @override
   String get systemActionsHandoffTitle => 'Đến lượt bạn';
 
   @override
-  String get systemActionsHandoffNote => 'Xong thì quay lại DSH Go Enhanced bấm “Tiếp tục”. Việc này chỉ xác nhận bạn đã sẵn sàng; AI không thấy được chuyện gì xảy ra ở ứng dụng khác.';
+  String get systemActionsHandoffNote =>
+      'Xong thì quay lại DSH Go Enhanced bấm “Tiếp tục”. Việc này chỉ xác nhận bạn đã sẵn sàng; AI không thấy được chuyện gì xảy ra ở ứng dụng khác.';
 
   @override
-  String get systemActionsHandoffFailed => 'Chưa ăn đâu. Nếu lời nhắc vẫn còn thì bấm lại nhé.';
+  String get systemActionsHandoffFailed =>
+      'Chưa ăn đâu. Nếu lời nhắc vẫn còn thì bấm lại nhé.';
 
   @override
-  String get systemActionsResultOpened => 'Đã mở trang; chưa xác minh được việc ở đó đã xong chưa.';
+  String get systemActionsResultOpened =>
+      'Đã mở trang; chưa xác minh được việc ở đó đã xong chưa.';
 
   @override
-  String get systemActionsResultContinued => 'Bạn đã bấm “Tiếp tục” — việc này chỉ ghi nhận xác nhận của bạn, không phải đã xong ở ứng dụng khác.';
+  String get systemActionsResultContinued =>
+      'Bạn đã bấm “Tiếp tục” — việc này chỉ ghi nhận xác nhận của bạn, không phải đã xong ở ứng dụng khác.';
 
   @override
-  String get systemActionsResultNotified => 'Đã gửi thông báo. Bạn có thấy hay không thì không rõ.';
+  String get systemActionsResultNotified =>
+      'Đã gửi thông báo. Bạn có thấy hay không thì không rõ.';
 
   @override
-  String get systemActionsResultReminder => 'Đã giao cho nhắc nhở hệ thống — hệ thống sẽ tự kích hoạt, không cần chạy engine.';
+  String get systemActionsResultReminder =>
+      'Đã giao cho nhắc nhở hệ thống — hệ thống sẽ tự kích hoạt, không cần chạy engine.';
 
   @override
-  String get systemActionsResultClipboard => 'Văn bản đã có trong bảng nhớ tạm.';
+  String get systemActionsResultClipboard =>
+      'Văn bản đã có trong bảng nhớ tạm.';
 
   @override
-  String get systemActionsResultUnknownDetail => 'Lệnh gọi hệ thống có thể đã chạy nhưng chưa rõ kết quả. Sẽ không tự thử lại — bạn tự kiểm tra nhé.';
+  String get systemActionsResultUnknownDetail =>
+      'Lệnh gọi hệ thống có thể đã chạy nhưng chưa rõ kết quả. Sẽ không tự thử lại — bạn tự kiểm tra nhé.';
 
   @override
-  String get systemActionsResultUnsupported => 'HarmonyOS không hỗ trợ thao tác này. Không có gì chạy cả.';
+  String get systemActionsResultUnsupported =>
+      'HarmonyOS không hỗ trợ thao tác này. Không có gì chạy cả.';
 
   @override
-  String get systemActionsResultOffScreen => 'DSH Go Enhanced không hiện trên màn hình. Không có gì chạy cả.';
+  String get systemActionsResultOffScreen =>
+      'DSH Go Enhanced không hiện trên màn hình. Không có gì chạy cả.';
 
   @override
-  String get systemActionsResultUnavailable => 'Thao tác hệ thống đang tắt hoặc không kết nối được nên không có gì chạy. Xem Cài đặt → Thao tác hệ thống.';
+  String get systemActionsResultUnavailable =>
+      'Thao tác hệ thống đang tắt hoặc không kết nối được nên không có gì chạy. Xem Cài đặt → Thao tác hệ thống.';
 
   @override
   String get systemActionsResultStopped => 'Đã dừng.';
 
   @override
-  String get systemActionsResultTimeout => 'Hết thời gian chờ, không có kết quả.';
+  String get systemActionsResultTimeout =>
+      'Hết thời gian chờ, không có kết quả.';
 
   @override
   String get systemActionsResultNotRun => 'Không có gì chạy cả.';
@@ -27202,7 +29152,8 @@ class L10nVi extends L10n {
   String get catalogSystemActionsSummary => 'Mở ứng dụng và các trang hệ thống';
 
   @override
-  String get searchKwSystemActions => 'điều khiển điện thoại,control phone,phone control,mở ứng dụng,open app,mở liên kết,open link,lịch,calendar,quay số,dialer,chia sẻ,share,dẫn đường,navigation,thông báo,notification,bảng nhớ tạm,clipboard,trả lại,hand back,báo thức,alarm,hẹn giờ,timer';
+  String get searchKwSystemActions =>
+      'điều khiển điện thoại,control phone,phone control,mở ứng dụng,open app,mở liên kết,open link,lịch,calendar,quay số,dialer,chia sẻ,share,dẫn đường,navigation,thông báo,notification,bảng nhớ tạm,clipboard,trả lại,hand back,báo thức,alarm,hẹn giờ,timer';
 
   @override
   String get tavernTitle => 'Quán rượu';
@@ -27214,7 +29165,8 @@ class L10nVi extends L10n {
   String get tavernEmptyTitle => 'Chưa có nhân vật nào';
 
   @override
-  String get tavernEmptyMessage => 'Nhập thẻ nhân vật hoặc mang một cuộc trò chuyện từ DeepSeek sang';
+  String get tavernEmptyMessage =>
+      'Nhập thẻ nhân vật hoặc mang một cuộc trò chuyện từ DeepSeek sang';
 
   @override
   String get tavernContinue => 'Tiếp tục';
@@ -27228,7 +29180,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernImportLorebook => 'Đây là một lorebook, không phải thẻ nhân vật';
+  String get tavernImportLorebook =>
+      'Đây là một lorebook, không phải thẻ nhân vật';
 
   @override
   String get tavernImportFailed => 'Không đọc được thẻ này';
@@ -27245,7 +29198,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernDeleteCharacterMessage => 'Các cuộc trò chuyện của nhân vật này cũng bị xóa.';
+  String get tavernDeleteCharacterMessage =>
+      'Các cuộc trò chuyện của nhân vật này cũng bị xóa.';
 
   @override
   String get tavernGreeting => 'Lời chào';
@@ -27314,7 +29268,8 @@ class L10nVi extends L10n {
   String get tavernNext => 'Câu trả lời tiếp';
 
   @override
-  String get tavernErrorNoKey => 'Thêm khóa API DeepSeek trong Cài đặt trước đã';
+  String get tavernErrorNoKey =>
+      'Thêm khóa API DeepSeek trong Cài đặt trước đã';
 
   @override
   String get tavernKeyMissing => 'Chưa có khóa API DeepSeek';
@@ -27323,28 +29278,35 @@ class L10nVi extends L10n {
   String get tavernKeyMissingAction => 'Thêm khóa';
 
   @override
-  String get tavernErrorBadKey => 'Khóa API bị từ chối; kiểm tra lại trong Cài đặt';
+  String get tavernErrorBadKey =>
+      'Khóa API bị từ chối; kiểm tra lại trong Cài đặt';
 
   @override
   String get tavernErrorBusy => 'Mô hình đang bận; thử lại sau một lát';
 
   @override
-  String get tavernErrorNetwork => 'Không kết nối được; kiểm tra mạng rồi thử lại';
+  String get tavernErrorNetwork =>
+      'Không kết nối được; kiểm tra mạng rồi thử lại';
 
   @override
-  String get tavernErrorTooLong => 'Cuộc trò chuyện dài hơn phần ngữ cảnh của mô hình';
+  String get tavernErrorTooLong =>
+      'Cuộc trò chuyện dài hơn phần ngữ cảnh của mô hình';
 
   @override
-  String get tavernCutShort => 'Đã chạm giới hạn trả lời. Nhấn Viết tiếp, hoặc tăng giới hạn trong preset của cuộc trò chuyện này.';
+  String get tavernCutShort =>
+      'Đã chạm giới hạn trả lời. Nhấn Viết tiếp, hoặc tăng giới hạn trong preset của cuộc trò chuyện này.';
 
   @override
-  String get tavernFiltered => 'Bộ lọc nội dung đã chặn một phần câu trả lời này.';
+  String get tavernFiltered =>
+      'Bộ lọc nội dung đã chặn một phần câu trả lời này.';
 
   @override
-  String get tavernErrorBalance => 'Số dư DeepSeek của bạn không đủ. Nạp thêm rồi thử lại nhé';
+  String get tavernErrorBalance =>
+      'Số dư DeepSeek của bạn không đủ. Nạp thêm rồi thử lại nhé';
 
   @override
-  String get tavernErrorParameters => 'Mô hình không chấp nhận các tham số của yêu cầu này';
+  String get tavernErrorParameters =>
+      'Mô hình không chấp nhận các tham số của yêu cầu này';
 
   @override
   String tavernErrorParametersDetail(String detail) {
@@ -27404,7 +29366,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernDeleteFromMessage => 'Xóa từ tin nhắn này đến tin nhắn mới nhất, kể cả bản thay thế và nhánh. Không thể hoàn tác.';
+  String get tavernDeleteFromMessage =>
+      'Xóa từ tin nhắn này đến tin nhắn mới nhất, kể cả bản thay thế và nhánh. Không thể hoàn tác.';
 
   @override
   String get tavernSwitchedBranch => 'Đã chuyển sang một nhánh khác';
@@ -27448,7 +29411,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernPresetDeleteMessage => 'Các cuộc trò chuyện dùng preset này sẽ chuyển sang preset mặc định. Không thể khôi phục lại.';
+  String get tavernPresetDeleteMessage =>
+      'Các cuộc trò chuyện dùng preset này sẽ chuyển sang preset mặc định. Không thể khôi phục lại.';
 
   @override
   String tavernPresetImported(String name) {
@@ -27469,7 +29433,8 @@ class L10nVi extends L10n {
   String get tavernPresetNotText => 'Tệp này không phải văn bản';
 
   @override
-  String get tavernPresetsEmptyMessage => 'Nhập preset JSON của SillyTavern hoặc gói chia sẻ dsh-preset-enhance.';
+  String get tavernPresetsEmptyMessage =>
+      'Nhập preset JSON của SillyTavern hoặc gói chia sẻ dsh-preset-enhance.';
 
   @override
   String get tavernPresetEnvelope => 'Gói chia sẻ';
@@ -27520,7 +29485,8 @@ class L10nVi extends L10n {
   String get tavernRegexEmpty => 'Chưa có regex toàn cục';
 
   @override
-  String get tavernRegexEmptyMessage => 'Có thể nhập JSON regex xuất từ SillyTavern, một tập lệnh hoặc một danh sách.';
+  String get tavernRegexEmptyMessage =>
+      'Có thể nhập JSON regex xuất từ SillyTavern, một tập lệnh hoặc một danh sách.';
 
   @override
   String get tavernRegexUnnamed => 'Chưa đặt tên';
@@ -27543,7 +29509,8 @@ class L10nVi extends L10n {
   String get tavernLorebookBindGlobal => 'Dùng trong mọi cuộc trò chuyện';
 
   @override
-  String get tavernLorebookUnbindGlobal => 'Không dùng trong mọi cuộc trò chuyện nữa';
+  String get tavernLorebookUnbindGlobal =>
+      'Không dùng trong mọi cuộc trò chuyện nữa';
 
   @override
   String get tavernLorebookExport => 'Xuất lorebook';
@@ -27557,7 +29524,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernLorebookDeleteMessage => 'Ở bất cứ nơi nào nó được gắn, nó sẽ bị bỏ qua. Không thể khôi phục lại.';
+  String get tavernLorebookDeleteMessage =>
+      'Ở bất cứ nơi nào nó được gắn, nó sẽ bị bỏ qua. Không thể khôi phục lại.';
 
   @override
   String tavernLorebookImported(String name, int count) {
@@ -27568,7 +29536,8 @@ class L10nVi extends L10n {
   String get tavernLorebooksEmpty => 'Chưa có lorebook độc lập nào';
 
   @override
-  String get tavernLorebooksEmptyMessage => 'Có thể nhập JSON lorebook xuất từ SillyTavern.';
+  String get tavernLorebooksEmptyMessage =>
+      'Có thể nhập JSON lorebook xuất từ SillyTavern.';
 
   @override
   String tavernLorebookCount(int count) {
@@ -27588,7 +29557,8 @@ class L10nVi extends L10n {
   String get tavernPresetMarker => 'Chỗ giữ chỗ';
 
   @override
-  String get tavernPresetPromptsEmpty => 'Preset này không đặt thứ tự prompt; thứ tự mặc định của SillyTavern được dùng.';
+  String get tavernPresetPromptsEmpty =>
+      'Preset này không đặt thứ tự prompt; thứ tự mặc định của SillyTavern được dùng.';
 
   @override
   String get tavernReport => 'Kiểm tra nhập';
@@ -27617,7 +29587,8 @@ class L10nVi extends L10n {
   String get tavernReportNone => 'Chưa kiểm tra';
 
   @override
-  String get tavernReportNoneMessage => 'Cái này được nhập trước khi có tính năng kiểm tra; giờ hãy kiểm tra luôn.';
+  String get tavernReportNoneMessage =>
+      'Cái này được nhập trước khi có tính năng kiểm tra; giờ hãy kiểm tra luôn.';
 
   @override
   String get tavernReportCheckNow => 'Kiểm tra ngay';
@@ -27626,7 +29597,8 @@ class L10nVi extends L10n {
   String get tavernReportRender0 => 'Hiển thị gợi ý: gốc';
 
   @override
-  String get tavernReportRender1 => 'Hiển thị gợi ý: một trang web trong tin nhắn';
+  String get tavernReportRender1 =>
+      'Hiển thị gợi ý: một trang web trong tin nhắn';
 
   @override
   String get tavernReportRender2 => 'Hiển thị gợi ý: canvas toàn trang';
@@ -27652,7 +29624,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernPresetPickerEmpty => 'Nhập preset trong Thư viện › Preset để chọn cái khác cho cuộc trò chuyện này.';
+  String get tavernPresetPickerEmpty =>
+      'Nhập preset trong Thư viện › Preset để chọn cái khác cho cuộc trò chuyện này.';
 
   @override
   String get tavernSectionShelf => 'Kệ';
@@ -27670,7 +29643,8 @@ class L10nVi extends L10n {
   String get tavernNoChats => 'Chưa có cuộc trò chuyện nào';
 
   @override
-  String get tavernNoChatsMessage => 'Chọn một nhân vật trên kệ để bắt đầu câu chuyện đầu tiên.';
+  String get tavernNoChatsMessage =>
+      'Chọn một nhân vật trên kệ để bắt đầu câu chuyện đầu tiên.';
 
   @override
   String get tavernSettingsGeneration => 'Tạo nội dung';
@@ -27685,7 +29659,8 @@ class L10nVi extends L10n {
   String get tavernTemperature => 'Nhiệt độ';
 
   @override
-  String get tavernGenerationNote => 'Ngữ cảnh dài hơn thì nhớ nhiều hơn nhưng tốn token hơn mỗi lượt. Sửa preset mặc định; cuộc trò chuyện có preset riêng thì giữ nguyên.';
+  String get tavernGenerationNote =>
+      'Ngữ cảnh dài hơn thì nhớ nhiều hơn nhưng tốn token hơn mỗi lượt. Sửa preset mặc định; cuộc trò chuyện có preset riêng thì giữ nguyên.';
 
   @override
   String get tavernLayout => 'Bố cục';
@@ -27736,7 +29711,8 @@ class L10nVi extends L10n {
   String get tavernFieldNickname => 'Biệt danh';
 
   @override
-  String get tavernFieldNicknameHelp => 'Nếu đặt, các cuộc trò chuyện sẽ gọi nhân vật bằng tên này';
+  String get tavernFieldNicknameHelp =>
+      'Nếu đặt, các cuộc trò chuyện sẽ gọi nhân vật bằng tên này';
 
   @override
   String get tavernFieldTags => 'Nhãn';
@@ -27765,7 +29741,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernFieldGreetingsNote => 'Cuộc trò chuyện mới có thể bắt đầu từ bất kỳ lời chào nào trong số này.';
+  String get tavernFieldGreetingsNote =>
+      'Cuộc trò chuyện mới có thể bắt đầu từ bất kỳ lời chào nào trong số này.';
 
   @override
   String get tavernAddGreeting => 'Thêm lời chào';
@@ -27774,19 +29751,22 @@ class L10nVi extends L10n {
   String get tavernMoreFields => 'Thêm trường';
 
   @override
-  String get tavernMoreFieldsSubtitle => 'Đối thoại mẫu, prompt hệ thống, hướng dẫn sau lịch sử';
+  String get tavernMoreFieldsSubtitle =>
+      'Đối thoại mẫu, prompt hệ thống, hướng dẫn sau lịch sử';
 
   @override
   String get tavernFieldExamples => 'Đối thoại mẫu';
 
   @override
-  String get tavernFieldExamplesHelp => 'Bắt đầu mỗi ví dụ bằng một dòng <START>';
+  String get tavernFieldExamplesHelp =>
+      'Bắt đầu mỗi ví dụ bằng một dòng <START>';
 
   @override
   String get tavernFieldPrompts => 'Prompt';
 
   @override
-  String get tavernFieldPromptsNote => 'Khi đặt, chúng thay thế phần tương ứng trong preset; để trống để dùng của preset.';
+  String get tavernFieldPromptsNote =>
+      'Khi đặt, chúng thay thế phần tương ứng trong preset; để trống để dùng của preset.';
 
   @override
   String get tavernFieldSystemPrompt => 'Prompt hệ thống';
@@ -27795,21 +29775,24 @@ class L10nVi extends L10n {
   String get tavernFieldPostHistory => 'Hướng dẫn sau lịch sử';
 
   @override
-  String get tavernFieldNotesNote => 'Dành cho người đọc thẻ; không gửi cho mô hình.';
+  String get tavernFieldNotesNote =>
+      'Dành cho người đọc thẻ; không gửi cho mô hình.';
 
   @override
   String tavernEditKeeps(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count mục nữa (lorebook, tiện ích mở rộng...) không sửa được ở đây—lưu vẫn giữ nguyên; cuộc trò chuyện hiện có không đổi.',
+      other:
+          '$count mục nữa (lorebook, tiện ích mở rộng...) không sửa được ở đây—lưu vẫn giữ nguyên; cuộc trò chuyện hiện có không đổi.',
       one: '1 mục nữa (lorebook, tiện ích mở rộng...) không sửa được ở đây—lưu vẫn giữ nguyên; cuộc trò chuyện hiện có không đổi.',
     );
     return '$_temp0';
   }
 
   @override
-  String get tavernEditKeepsChats => 'Việc lưu không thay đổi các cuộc trò chuyện hiện có.';
+  String get tavernEditKeepsChats =>
+      'Việc lưu không thay đổi các cuộc trò chuyện hiện có.';
 
   @override
   String get tavernPersonas => 'Persona';
@@ -27824,7 +29807,8 @@ class L10nVi extends L10n {
   String get tavernPersonasEmpty => 'Chưa có persona nào';
 
   @override
-  String get tavernPersonasEmptyMessage => 'Persona là vai bạn đóng: thêm tên và vài dòng giới thiệu để các nhân vật biết bạn là ai.';
+  String get tavernPersonasEmptyMessage =>
+      'Persona là vai bạn đóng: thêm tên và vài dòng giới thiệu để các nhân vật biết bạn là ai.';
 
   @override
   String get tavernPersonasNote => 'Nhấn giữ để đặt làm mặc định hoặc xóa.';
@@ -27841,7 +29825,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernPersonaDeleteMessage => 'Các cuộc trò chuyện dùng persona này sẽ chuyển sang persona mặc định; nội dung đã viết vẫn giữ lại.';
+  String get tavernPersonaDeleteMessage =>
+      'Các cuộc trò chuyện dùng persona này sẽ chuyển sang persona mặc định; nội dung đã viết vẫn giữ lại.';
 
   @override
   String get tavernPersonaEdit => 'Sửa persona';
@@ -27859,13 +29844,16 @@ class L10nVi extends L10n {
   String get tavernPersonaNameHint => 'Tên các nhân vật gọi bạn';
 
   @override
-  String get tavernPersonaDescriptionHelp => 'Bạn là ai, tính cách thế nào, làm sao biết nhân vật này';
+  String get tavernPersonaDescriptionHelp =>
+      'Bạn là ai, tính cách thế nào, làm sao biết nhân vật này';
 
   @override
-  String get tavernPersonaDescriptionHint => 'Ví dụ: bác sĩ mới của thị trấn: hay im lặng, lúc nào cũng mang chiếc túi da cũ.';
+  String get tavernPersonaDescriptionHint =>
+      'Ví dụ: bác sĩ mới của thị trấn: hay im lặng, lúc nào cũng mang chiếc túi da cũ.';
 
   @override
-  String get tavernPersonaDefaultSubtitle => 'Các cuộc trò chuyện không có persona riêng sẽ dùng persona này';
+  String get tavernPersonaDefaultSubtitle =>
+      'Các cuộc trò chuyện không có persona riêng sẽ dùng persona này';
 
   @override
   String get tavernPersonaDelete => 'Xóa persona';
@@ -27906,13 +29894,15 @@ class L10nVi extends L10n {
   String get tavernOpenFailed => 'Không mở được quán rượu';
 
   @override
-  String get tavernOpenFailedMessage => 'Không mở được dữ liệu quán rượu. Thử lại; nếu vẫn lỗi thì khởi động lại ứng dụng.';
+  String get tavernOpenFailedMessage =>
+      'Không mở được dữ liệu quán rượu. Thử lại; nếu vẫn lỗi thì khởi động lại ứng dụng.';
 
   @override
   String get tavernExportPng => 'Xuất thẻ (PNG)';
 
   @override
-  String get tavernExportPngSubtitle => 'SillyTavern và các quán rượu khác có thể nhập được';
+  String get tavernExportPngSubtitle =>
+      'SillyTavern và các quán rượu khác có thể nhập được';
 
   @override
   String get tavernExportJson => 'Xuất dưới dạng JSON';
@@ -27933,7 +29923,8 @@ class L10nVi extends L10n {
   String get tavernInspectNone => 'Không có gì được ghi lại';
 
   @override
-  String get tavernInspectNoneMessage => 'Lời chào, tin nhắn từ trước khi có engine và câu trả lời mẫu không được ghi lại.';
+  String get tavernInspectNoneMessage =>
+      'Lời chào, tin nhắn từ trước khi có engine và câu trả lời mẫu không được ghi lại.';
 
   @override
   String get tavernInspectSummary => 'Tóm tắt';
@@ -27993,10 +29984,12 @@ class L10nVi extends L10n {
   String get tavernInspectCost => 'Chi phí ước tính';
 
   @override
-  String get tavernInspectCostPeak => 'Theo giá niêm yết của DeepSeek, giờ cao điểm';
+  String get tavernInspectCostPeak =>
+      'Theo giá niêm yết của DeepSeek, giờ cao điểm';
 
   @override
-  String get tavernInspectCostOffPeak => 'Theo giá niêm yết của DeepSeek, giờ thấp điểm (giảm một nửa)';
+  String get tavernInspectCostOffPeak =>
+      'Theo giá niêm yết của DeepSeek, giờ thấp điểm (giảm một nửa)';
 
   @override
   String tavernInspectSegments(int count) {
@@ -28010,7 +30003,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernInspectSegmentsNote => 'Theo thứ tự gửi. Nhấn để xem toàn văn; nhấn giữ để sao chép.';
+  String get tavernInspectSegmentsNote =>
+      'Theo thứ tự gửi. Nhấn để xem toàn văn; nhấn giữ để sao chép.';
 
   @override
   String tavernInspectWorld(int count) {
@@ -28103,7 +30097,8 @@ class L10nVi extends L10n {
   String get tavernImportChats => 'Nhập cuộc trò chuyện';
 
   @override
-  String get tavernImportChatsSubtitle => 'Các tệp .jsonl của SillyTavern, một hoặc vài tệp';
+  String get tavernImportChatsSubtitle =>
+      'Các tệp .jsonl của SillyTavern, một hoặc vài tệp';
 
   @override
   String get tavernOnlyJsonl => 'Chỉ nhập được tệp trò chuyện .jsonl';
@@ -28151,7 +30146,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernLorebookNote => 'Khi một từ khóa xuất hiện trong trò chuyện, mục tương ứng sẽ vào prompt; các mục \'Luôn luôn\' thì vào mọi lúc.';
+  String get tavernLorebookNote =>
+      'Khi một từ khóa xuất hiện trong trò chuyện, mục tương ứng sẽ vào prompt; các mục \'Luôn luôn\' thì vào mọi lúc.';
 
   @override
   String tavernLorebookKeys(String keys) {
@@ -28171,19 +30167,22 @@ class L10nVi extends L10n {
   String get tavernImportFromFile => 'Từ một tệp';
 
   @override
-  String get tavernImportFromFileSubtitle => 'Thẻ, preset, lorebook và nhiều thứ khác, tự nhận diện giúp bạn';
+  String get tavernImportFromFileSubtitle =>
+      'Thẻ, preset, lorebook và nhiều thứ khác, tự nhận diện giúp bạn';
 
   @override
   String get tavernImportFromLink => 'Từ một liên kết';
 
   @override
-  String get tavernImportFromLinkSubtitle => 'Chub, RisuRealm, hoặc liên kết tới tệp thẻ';
+  String get tavernImportFromLinkSubtitle =>
+      'Chub, RisuRealm, hoặc liên kết tới tệp thẻ';
 
   @override
   String get tavernLinkInvalid => 'Đó không phải địa chỉ web';
 
   @override
-  String get tavernLinkFailed => 'Không tải được; kiểm tra kết nối hoặc liên kết';
+  String get tavernLinkFailed =>
+      'Không tải được; kiểm tra kết nối hoặc liên kết';
 
   @override
   String tavernLinkStatus(int status) {
@@ -28191,10 +30190,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernLinkIsPage => 'Đó là trang web, không phải tệp thẻ. Trang Chub và RisuRealm dùng được ngay; nơi khác thì dán liên kết tải .png hoặc .json.';
+  String get tavernLinkIsPage =>
+      'Đó là trang web, không phải tệp thẻ. Trang Chub và RisuRealm dùng được ngay; nơi khác thì dán liên kết tải .png hoặc .json.';
 
   @override
-  String get tavernLinkSiteMissing => 'Trang web không có nhân vật đó; có thể đã bị xóa hoặc ở chế độ riêng tư';
+  String get tavernLinkSiteMissing =>
+      'Trang web không có nhân vật đó; có thể đã bị xóa hoặc ở chế độ riêng tư';
 
   @override
   String get tavernQuickReplies => 'Trả lời nhanh';
@@ -28203,7 +30204,8 @@ class L10nVi extends L10n {
   String get tavernQuickRepliesEmpty => 'Chưa có câu trả lời nhanh nào';
 
   @override
-  String get tavernQuickRepliesNote => 'Hiện trên ô nhập: nhấn để gửi, nhấn giữ để sửa trước khi gửi.';
+  String get tavernQuickRepliesNote =>
+      'Hiện trên ô nhập: nhấn để gửi, nhấn giữ để sửa trước khi gửi.';
 
   @override
   String get tavernQuickReplyAdd => 'Thêm một cái';
@@ -28382,7 +30384,8 @@ class L10nVi extends L10n {
   String get tavernLive2d => 'Mô hình Live2D';
 
   @override
-  String get tavernLive2dSubtitle => 'Thay cho ảnh của thẻ trong bố cục visual novel';
+  String get tavernLive2dSubtitle =>
+      'Thay cho ảnh của thẻ trong bố cục visual novel';
 
   @override
   String get tavernLive2dNone => 'Không có';
@@ -28391,7 +30394,8 @@ class L10nVi extends L10n {
   String get tavernLive2dSet => 'Đã nhập';
 
   @override
-  String get tavernLive2dImported => 'Đã nhập. Chuyển cuộc trò chuyện sang bố cục visual novel để xem cô ấy nhé.';
+  String get tavernLive2dImported =>
+      'Đã nhập. Chuyển cuộc trò chuyện sang bố cục visual novel để xem cô ấy nhé.';
 
   @override
   String get tavernLive2dReplace => 'Thay thế';
@@ -28400,7 +30404,8 @@ class L10nVi extends L10n {
   String get tavernLive2dRemove => 'Xóa mô hình';
 
   @override
-  String get tavernLive2dNoRuntime => 'Chưa có runtime Live2D—thiết lập nhân vật trong Phòng bạn đồng hành hoặc nhập gói đầy đủ trước.';
+  String get tavernLive2dNoRuntime =>
+      'Chưa có runtime Live2D—thiết lập nhân vật trong Phòng bạn đồng hành hoặc nhập gói đầy đủ trước.';
 
   @override
   String get tavernTextSize => 'Cỡ chữ';
@@ -28430,7 +30435,8 @@ class L10nVi extends L10n {
   String get tavernLineLoose => 'Thưa';
 
   @override
-  String get tavernReadingSample => '*Cô ấy đẩy một chiếc cốc đất về phía bạn; ánh lửa nhảy múa trong mắt cô.*\n\n\"Đi đường mãi thế này à? Tuyết không tạnh đêm nay đâu. Nếu còn đi tiếp, đợi trời sáng đã.\"';
+  String get tavernReadingSample =>
+      '*Cô ấy đẩy một chiếc cốc đất về phía bạn; ánh lửa nhảy múa trong mắt cô.*\n\n\"Đi đường mãi thế này à? Tuyết không tạnh đêm nay đâu. Nếu còn đi tiếp, đợi trời sáng đã.\"';
 
   @override
   String get tavernPalette => 'Màu sắc';
@@ -28529,7 +30535,8 @@ class L10nVi extends L10n {
   String get tavernAudioAddTitle => 'Liên kết tới bản nhạc';
 
   @override
-  String get tavernAudioAddNote => 'Dán liên kết trực tiếp tới tệp âm thanh (mp3, ogg...) để thêm vào danh sách nhạc nền của cuộc trò chuyện này.';
+  String get tavernAudioAddNote =>
+      'Dán liên kết trực tiếp tới tệp âm thanh (mp3, ogg...) để thêm vào danh sách nhạc nền của cuộc trò chuyện này.';
 
   @override
   String get tavernAudioAddConfirm => 'Thêm';
@@ -28550,13 +30557,15 @@ class L10nVi extends L10n {
   String get tavernStageStateEmpty => 'Thẻ này chưa lưu trạng thái nào';
 
   @override
-  String get tavernStageStateNote => 'Khi thẻ định nghĩa trạng thái, các mối quan hệ, con số và đồ vật sẽ hiện ở đây.';
+  String get tavernStageStateNote =>
+      'Khi thẻ định nghĩa trạng thái, các mối quan hệ, con số và đồ vật sẽ hiện ở đây.';
 
   @override
   String get tavernStageDirectorEmpty => 'Chưa có đạo diễn';
 
   @override
-  String get tavernStageDirectorNote => 'Đạo diễn đọc câu chuyện, để lại gợi ý cho lượt tiếp và đưa ra ba gợi ý ngay trên ô nhập.';
+  String get tavernStageDirectorNote =>
+      'Đạo diễn đọc câu chuyện, để lại gợi ý cho lượt tiếp và đưa ra ba gợi ý ngay trên ô nhập.';
 
   @override
   String get tavernStageTurnNone => 'Chưa có lượt nào để xem';
@@ -28586,10 +30595,12 @@ class L10nVi extends L10n {
   String get tavernLorebooksBound => 'Lorebook được gắn';
 
   @override
-  String get tavernLorebooksBoundCharacter => 'Dùng trong mọi cuộc trò chuyện với nhân vật này';
+  String get tavernLorebooksBoundCharacter =>
+      'Dùng trong mọi cuộc trò chuyện với nhân vật này';
 
   @override
-  String get tavernLorebooksBoundPersona => 'Dùng trong mọi cuộc trò chuyện mà bạn đóng persona này';
+  String get tavernLorebooksBoundPersona =>
+      'Dùng trong mọi cuộc trò chuyện mà bạn đóng persona này';
 
   @override
   String get tavernLorebookForChat => 'Lorebook cho cuộc trò chuyện này';
@@ -28605,13 +30616,16 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernLorebookChatNote => 'Chỉ cuộc trò chuyện này. Cái toàn cục thì bật trong mọi cuộc trò chuyện.';
+  String get tavernLorebookChatNote =>
+      'Chỉ cuộc trò chuyện này. Cái toàn cục thì bật trong mọi cuộc trò chuyện.';
 
   @override
-  String get tavernLorebookCharacterNote => 'Mọi cuộc trò chuyện với nhân vật này đều dùng các lorebook này, cùng với lorebook của riêng thẻ.';
+  String get tavernLorebookCharacterNote =>
+      'Mọi cuộc trò chuyện với nhân vật này đều dùng các lorebook này, cùng với lorebook của riêng thẻ.';
 
   @override
-  String get tavernLorebookPersonaNote => 'Mọi cuộc trò chuyện mà bạn đóng persona này đều dùng các lorebook này.';
+  String get tavernLorebookPersonaNote =>
+      'Mọi cuộc trò chuyện mà bạn đóng persona này đều dùng các lorebook này.';
 
   @override
   String get tavernLorebookPickEmpty => 'Chưa có lorebook nào trong thư viện';
@@ -28623,13 +30637,15 @@ class L10nVi extends L10n {
   String get tavernLorebookMissing => 'Một lorebook đã bị xóa';
 
   @override
-  String get tavernLorebookMissingSubtitle => 'Vẫn được gắn và bị bỏ qua khi trả lời; tắt để gỡ gắn';
+  String get tavernLorebookMissingSubtitle =>
+      'Vẫn được gắn và bị bỏ qua khi trả lời; tắt để gỡ gắn';
 
   @override
   String get tavernPresetOrder => 'Sắp xếp lại';
 
   @override
-  String get tavernPresetOrderNote => 'Kéo tay cầm bên phải để đổi thứ tự. Prompt gửi từ trên xuống; mục đã tắt vẫn giữ nguyên chỗ.';
+  String get tavernPresetOrderNote =>
+      'Kéo tay cầm bên phải để đổi thứ tự. Prompt gửi từ trên xuống; mục đã tắt vẫn giữ nguyên chỗ.';
 
   @override
   String get tavernPresetPromptOff => 'Tắt';
@@ -28659,7 +30675,8 @@ class L10nVi extends L10n {
   String get tavernPrefillReasoning => 'Suy nghĩ';
 
   @override
-  String get tavernPrefillNote => '“Suy nghĩ” chỉ áp dụng khi bật suy nghĩ (không thì vào câu trả lời). Bỏ qua khi đang viết tiếp.';
+  String get tavernPrefillNote =>
+      '“Suy nghĩ” chỉ áp dụng khi bật suy nghĩ (không thì vào câu trả lời). Bỏ qua khi đang viết tiếp.';
 
   @override
   String get tavernPresetPromptEmpty => 'Trống';
@@ -28681,7 +30698,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernDeleteFromUndoable => 'Từ tin nhắn này đến tin nhắn cuối, kèm các câu trả lời thay thế và nhánh. Bạn có thể hoàn tác trong vài giây sau.';
+  String get tavernDeleteFromUndoable =>
+      'Từ tin nhắn này đến tin nhắn cuối, kèm các câu trả lời thay thế và nhánh. Bạn có thể hoàn tác trong vài giây sau.';
 
   @override
   String get tavernUndoFailed => 'Không hoàn tác được';
@@ -28690,13 +30708,16 @@ class L10nVi extends L10n {
   String get tavernShowUsage => 'Hiện mức dùng và chi phí dưới mỗi câu trả lời';
 
   @override
-  String get tavernShowUsageSubtitle => 'Hiện token vào/ra, kèm ước tính chi phí giờ cao điểm/thấp điểm cho DeepSeek';
+  String get tavernShowUsageSubtitle =>
+      'Hiện token vào/ra, kèm ước tính chi phí giờ cao điểm/thấp điểm cho DeepSeek';
 
   @override
   String tavernUsageLine(int input, int output) {
-    final intl.NumberFormat inputNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat inputNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String inputString = inputNumberFormat.format(input);
-    final intl.NumberFormat outputNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat outputNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String outputString = outputNumberFormat.format(output);
 
     return 'Vào $inputString · ra $outputString';
@@ -28704,11 +30725,14 @@ class L10nVi extends L10n {
 
   @override
   String tavernUsageLineCached(int input, int cached, int output) {
-    final intl.NumberFormat inputNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat inputNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String inputString = inputNumberFormat.format(input);
-    final intl.NumberFormat cachedNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat cachedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String cachedString = cachedNumberFormat.format(cached);
-    final intl.NumberFormat outputNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat outputNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String outputString = outputNumberFormat.format(output);
 
     return 'Vào $inputString ($cachedString cache) · ra $outputString';
@@ -28728,7 +30752,8 @@ class L10nVi extends L10n {
   String get tavernCostAlert => 'Nhắc nhở chi phí mỗi lượt';
 
   @override
-  String get tavernCostAlertSubtitle => 'Báo trên ô nhập khi chi phí ước tính của một lượt DeepSeek vượt mức này (mô hình khác không ước tính)';
+  String get tavernCostAlertSubtitle =>
+      'Báo trên ô nhập khi chi phí ước tính của một lượt DeepSeek vượt mức này (mô hình khác không ước tính)';
 
   @override
   String get tavernCostAlertOff => 'Tắt';
@@ -28745,7 +30770,8 @@ class L10nVi extends L10n {
   String get tavernSearchChatHint => 'Một dòng, một từ';
 
   @override
-  String get tavernSearchChatIdle => 'Tìm trong mọi nhánh và tin nhắn ẩn (trừ phần suy nghĩ). Nhấn một kết quả để đọc.';
+  String get tavernSearchChatIdle =>
+      'Tìm trong mọi nhánh và tin nhắn ẩn (trừ phần suy nghĩ). Nhấn một kết quả để đọc.';
 
   @override
   String tavernSearchChatNone(String query) {
@@ -28770,13 +30796,15 @@ class L10nVi extends L10n {
   String get tavernDeleteOneTitle => 'Chỉ xóa tin nhắn này?';
 
   @override
-  String get tavernDeleteOneMessage => 'Các tin nhắn sau nó vẫn ở lại, nối vào tin nhắn trước đó. Không thể hoàn tác.';
+  String get tavernDeleteOneMessage =>
+      'Các tin nhắn sau nó vẫn ở lại, nối vào tin nhắn trước đó. Không thể hoàn tác.';
 
   @override
   String get tavernLorebookAdd => 'Thêm một mục';
 
   @override
-  String get tavernLorebookStart => 'Chưa có lorebook. Thêm một mục để tự đưa nội dung vào khi từ khóa xuất hiện.';
+  String get tavernLorebookStart =>
+      'Chưa có lorebook. Thêm một mục để tự đưa nội dung vào khi từ khóa xuất hiện.';
 
   @override
   String get tavernLorebookEntryNew => 'Mục mới';
@@ -28788,25 +30816,29 @@ class L10nVi extends L10n {
   String get tavernLorebookFieldName => 'Tên mục';
 
   @override
-  String get tavernLorebookFieldNameHelp => 'Chỉ để bạn tự tìm; không gửi cho mô hình.';
+  String get tavernLorebookFieldNameHelp =>
+      'Chỉ để bạn tự tìm; không gửi cho mô hình.';
 
   @override
   String get tavernLorebookFieldKeys => 'Từ khóa';
 
   @override
-  String get tavernLorebookFieldKeysHelp => 'Khi trò chuyện nhắc đến bất kỳ từ nào trong số này, nội dung sẽ vào prompt. Phân cách bằng dấu phẩy.';
+  String get tavernLorebookFieldKeysHelp =>
+      'Khi trò chuyện nhắc đến bất kỳ từ nào trong số này, nội dung sẽ vào prompt. Phân cách bằng dấu phẩy.';
 
   @override
   String get tavernLorebookFieldSecondary => 'Từ khóa phụ';
 
   @override
-  String get tavernLorebookFieldSecondaryHelp => 'Nếu điền, mục này cũng được kiểm tra với các từ khóa đó theo thiết lập bên dưới.';
+  String get tavernLorebookFieldSecondaryHelp =>
+      'Nếu điền, mục này cũng được kiểm tra với các từ khóa đó theo thiết lập bên dưới.';
 
   @override
   String get tavernLorebookFieldContent => 'Nội dung';
 
   @override
-  String get tavernLorebookFieldConstantSubtitle => 'Luôn đưa vào, bất kể có từ khóa hay không';
+  String get tavernLorebookFieldConstantSubtitle =>
+      'Luôn đưa vào, bất kể có từ khóa hay không';
 
   @override
   String get tavernLorebookFieldEnabled => 'Bật';
@@ -28824,7 +30856,8 @@ class L10nVi extends L10n {
   String get tavernLorebookFieldOrder => 'Thứ tự';
 
   @override
-  String get tavernLorebookFieldOrderHelp => 'Số lớn hơn đứng trước và được đưa vào trước.';
+  String get tavernLorebookFieldOrderHelp =>
+      'Số lớn hơn đứng trước và được đưa vào trước.';
 
   @override
   String get tavernLorebookEntryDelete => 'Xóa mục này';
@@ -28835,7 +30868,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernLorebookEntryDeleteMessage => 'Mục này sẽ bị xóa khỏi thẻ vĩnh viễn.';
+  String get tavernLorebookEntryDeleteMessage =>
+      'Mục này sẽ bị xóa khỏi thẻ vĩnh viễn.';
 
   @override
   String get tavernNarrator => 'Người kể chuyện';
@@ -28856,7 +30890,8 @@ class L10nVi extends L10n {
   String get tavernStateVariables => 'Biến';
 
   @override
-  String get tavernStateVariablesNote => 'Các biến do macro như {{setvar}} lưu, tính đến tin nhắn hiện tại. Nhấn một biến để xem hoặc đổi.';
+  String get tavernStateVariablesNote =>
+      'Các biến do macro như {{setvar}} lưu, tính đến tin nhắn hiện tại. Nhấn một biến để xem hoặc đổi.';
 
   @override
   String get tavernData => 'Dữ liệu';
@@ -28865,7 +30900,8 @@ class L10nVi extends L10n {
   String get tavernBackup => 'Sao lưu toàn bộ quán rượu';
 
   @override
-  String get tavernBackupSubtitle => 'Thẻ, cuộc trò chuyện, preset, lorebook, persona và cài đặt, gộp trong một tệp zip';
+  String get tavernBackupSubtitle =>
+      'Thẻ, cuộc trò chuyện, preset, lorebook, persona và cài đặt, gộp trong một tệp zip';
 
   @override
   String get tavernBackingUp => 'Đang sao lưu…';
@@ -28890,7 +30926,8 @@ class L10nVi extends L10n {
   String get tavernRestoreTitle => 'Thay quán rượu này bằng bản sao lưu này?';
 
   @override
-  String get tavernRestoreMessage => 'Thay toàn bộ thẻ, cuộc trò chuyện, preset và cài đặt hiện có (cần thì sao lưu trước). Bản sao lưu hỏng sẽ không đụng đến dữ liệu hiện tại.';
+  String get tavernRestoreMessage =>
+      'Thay toàn bộ thẻ, cuộc trò chuyện, preset và cài đặt hiện có (cần thì sao lưu trước). Bản sao lưu hỏng sẽ không đụng đến dữ liệu hiện tại.';
 
   @override
   String get tavernRestoreAction => 'Khôi phục';
@@ -28921,7 +30958,8 @@ class L10nVi extends L10n {
   String get tavernLoreTestHint => 'Một dòng mà bạn nghĩ sẽ kéo một mục vào';
 
   @override
-  String get tavernLoreTestNote => 'Chỉ thử dòng này và các mục luôn bật (bỏ qua lịch sử, sticky và cooldown). Không gọi mô hình.';
+  String get tavernLoreTestNote =>
+      'Chỉ thử dòng này và các mục luôn bật (bỏ qua lịch sử, sticky và cooldown). Không gọi mô hình.';
 
   @override
   String tavernLoreTestHits(int count) {
@@ -28932,7 +30970,8 @@ class L10nVi extends L10n {
   String get tavernLoreTestNone => 'Dòng này không kéo mục nào vào.';
 
   @override
-  String get tavernLoreTestOverflow => 'Vượt ngân sách lorebook; các mục sau bị bỏ qua.';
+  String get tavernLoreTestOverflow =>
+      'Vượt ngân sách lorebook; các mục sau bị bỏ qua.';
 
   @override
   String tavernLoreTestFailed(String error) {
@@ -28973,10 +31012,12 @@ class L10nVi extends L10n {
   String get tavernBranches => 'Nhánh';
 
   @override
-  String get tavernBranchesNote => 'Mỗi dòng là một nhánh; dòng thụt lề rẽ ra từ cuối dòng trên. Nhấn để chuyển hoặc đổi tên; nhánh không phải hiện tại có thể xóa.';
+  String get tavernBranchesNote =>
+      'Mỗi dòng là một nhánh; dòng thụt lề rẽ ra từ cuối dòng trên. Nhấn để chuyển hoặc đổi tên; nhánh không phải hiện tại có thể xóa.';
 
   @override
-  String get tavernBranchesEmpty => 'Chưa có tin nhắn nào trong cuộc trò chuyện này.';
+  String get tavernBranchesEmpty =>
+      'Chưa có tin nhắn nào trong cuộc trò chuyện này.';
 
   @override
   String tavernBranchCount(int count) {
@@ -29007,7 +31048,8 @@ class L10nVi extends L10n {
   String get tavernBranchNameHint => 'Ví dụ: đường xuống hầm rượu';
 
   @override
-  String get tavernBranchNameCaption => 'Chỉ để bạn tìm lại; để trống để xóa tên.';
+  String get tavernBranchNameCaption =>
+      'Chỉ để bạn tìm lại; để trống để xóa tên.';
 
   @override
   String get tavernBranchSwitched => 'Đã chuyển sang nhánh này';
@@ -29021,7 +31063,8 @@ class L10nVi extends L10n {
   String get tavernCardTheme => 'Dùng giao diện riêng của thẻ';
 
   @override
-  String get tavernCardThemeSubtitle => 'Màu nhấn, màu tên, bố cục và nền do thẻ đặt; tắt thì trang này quyết định';
+  String get tavernCardThemeSubtitle =>
+      'Màu nhấn, màu tên, bố cục và nền do thẻ đặt; tắt thì trang này quyết định';
 
   @override
   String get tavernShelfSort => 'Sắp xếp';
@@ -29045,7 +31088,8 @@ class L10nVi extends L10n {
   String get tavernFavorited => 'Đã yêu thích';
 
   @override
-  String get tavernChatSearchHint => 'Tìm cuộc trò chuyện: nhân vật, tiêu đề, dòng cuối';
+  String get tavernChatSearchHint =>
+      'Tìm cuộc trò chuyện: nhân vật, tiêu đề, dòng cuối';
 
   @override
   String get tavernNoChatMatch => 'Không có cuộc trò chuyện nào khớp';
@@ -29060,13 +31104,15 @@ class L10nVi extends L10n {
   String get tavernCharacterTabSetup => 'Thiết lập';
 
   @override
-  String get tavernCharacterNoDefinition => 'Thẻ này không có định nghĩa hay ghi chú.';
+  String get tavernCharacterNoDefinition =>
+      'Thẻ này không có định nghĩa hay ghi chú.';
 
   @override
   String get tavernNovelIndent => 'Thụt đầu đoạn trong 小说';
 
   @override
-  String get tavernNovelIndentSubtitle => 'Mỗi đoạn bắt đầu lùi vào hai chữ, như trong sách';
+  String get tavernNovelIndentSubtitle =>
+      'Mỗi đoạn bắt đầu lùi vào hai chữ, như trong sách';
 
   @override
   String get tavernShelfSelect => 'Chọn';
@@ -29133,10 +31179,12 @@ class L10nVi extends L10n {
   String get tavernStorageOther => 'Ảnh nền, lorebook, regex và cài đặt';
 
   @override
-  String get tavernStorageNote => 'Chỉ lưu trên thiết bị này—sao lưu toàn bộ quán rượu trước khi đổi máy hoặc gỡ ứng dụng.';
+  String get tavernStorageNote =>
+      'Chỉ lưu trên thiết bị này—sao lưu toàn bộ quán rượu trước khi đổi máy hoặc gỡ ứng dụng.';
 
   @override
-  String get tavernDefaultPresetEmpty => 'Nhập preset trong Thư viện › Preset để chọn cái khác.';
+  String get tavernDefaultPresetEmpty =>
+      'Nhập preset trong Thư viện › Preset để chọn cái khác.';
 
   @override
   String tavernQuickRepliesAdded(int count) {
@@ -29155,7 +31203,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernImportChatNoName => 'Cuộc trò chuyện này không ghi là của ai; hãy nhập từ trang của nhân vật';
+  String get tavernImportChatNoName =>
+      'Cuộc trò chuyện này không ghi là của ai; hãy nhập từ trang của nhân vật';
 
   @override
   String tavernImportChatNoCharacter(String name) {
@@ -29187,28 +31236,33 @@ class L10nVi extends L10n {
   String get tavernIslands => 'Trang web trong tin nhắn';
 
   @override
-  String get tavernIslandsSubtitle => 'Hiện HTML/CSS của thẻ (thanh trạng thái, bảng điều khiển) trong một web view riêng; tắt thì hiện văn bản thuần';
+  String get tavernIslandsSubtitle =>
+      'Hiện HTML/CSS của thẻ (thanh trạng thái, bảng điều khiển) trong một web view riêng; tắt thì hiện văn bản thuần';
 
   @override
   String get tavernSettingsSafety => 'An toàn';
 
   @override
-  String get tavernIslandNoScripts => 'Không chạy tập lệnh của thẻ trong các trang đó';
+  String get tavernIslandNoScripts =>
+      'Không chạy tập lệnh của thẻ trong các trang đó';
 
   @override
   String get tavernSPresetExternal => 'Preset tự tải SPreset riêng';
 
   @override
-  String get tavernSPresetExternalSubtitle => 'Mặc định dùng SPreset có sẵn, không tải script ngoài; bật để dùng SPreset riêng của preset';
+  String get tavernSPresetExternalSubtitle =>
+      'Mặc định dùng SPreset có sẵn, không tải script ngoài; bật để dùng SPreset riêng của preset';
 
   @override
-  String get tavernIslandNoScriptsSubtitle => 'JavaScript của thẻ không chạy; các thanh trạng thái cần nó sẽ đứng im';
+  String get tavernIslandNoScriptsSubtitle =>
+      'JavaScript của thẻ không chạy; các thanh trạng thái cần nó sẽ đứng im';
 
   @override
   String get tavernIslandOffline => 'Giữ các trang đó ngoại tuyến';
 
   @override
-  String get tavernIslandOfflineSubtitle => 'Chỉ ảnh và phông chữ có trong thẻ; không tải gì từ internet';
+  String get tavernIslandOfflineSubtitle =>
+      'Chỉ ảnh và phông chữ có trong thẻ; không tải gì từ internet';
 
   @override
   String get tavernSessionUsage => 'Mức dùng của cuộc trò chuyện này';
@@ -29242,7 +31296,8 @@ class L10nVi extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count câu trả lời dùng mô hình không có trong bảng giá nên không tính vào chi phí',
+      other:
+          '$count câu trả lời dùng mô hình không có trong bảng giá nên không tính vào chi phí',
       one: '1 câu trả lời dùng mô hình không có trong bảng giá nên không tính vào chi phí',
     );
     return '$_temp0';
@@ -29273,7 +31328,8 @@ class L10nVi extends L10n {
   String get tavernBookmarkRemove => 'Bỏ dấu trang';
 
   @override
-  String get tavernBookmarkAdded => 'Đã đánh dấu; xem trong Sân khấu › Cuộc trò chuyện này › Dấu trang';
+  String get tavernBookmarkAdded =>
+      'Đã đánh dấu; xem trong Sân khấu › Cuộc trò chuyện này › Dấu trang';
 
   @override
   String get tavernBookmarkRemoved => 'Đã bỏ dấu trang';
@@ -29282,19 +31338,23 @@ class L10nVi extends L10n {
   String get tavernBookmarksEmpty => 'Chưa có dấu trang nào';
 
   @override
-  String get tavernBookmarksEmptyMessage => 'Nhấn giữ một tin nhắn rồi chọn Đánh dấu';
+  String get tavernBookmarksEmptyMessage =>
+      'Nhấn giữ một tin nhắn rồi chọn Đánh dấu';
 
   @override
-  String get tavernBookmarkGone => 'Dòng đó không còn; dấu trang của nó đã bị xóa';
+  String get tavernBookmarkGone =>
+      'Dòng đó không còn; dấu trang của nó đã bị xóa';
 
   @override
   String get tavernUsageStats => 'Mức sử dụng';
 
   @override
-  String get tavernUsageStatsSubtitle => 'Mỗi cuộc trò chuyện đã dùng bao nhiêu token và tốn khoảng bao nhiêu';
+  String get tavernUsageStatsSubtitle =>
+      'Mỗi cuộc trò chuyện đã dùng bao nhiêu token và tốn khoảng bao nhiêu';
 
   @override
-  String get tavernUsageAllNote => 'Các câu trả lời trên nhánh hiện tại của mọi cuộc trò chuyện, cộng dồn; các câu thay thế không tính';
+  String get tavernUsageAllNote =>
+      'Các câu trả lời trên nhánh hiện tại của mọi cuộc trò chuyện, cộng dồn; các câu thay thế không tính';
 
   @override
   String tavernUsageChatReplies(int count, String completion) {
@@ -29320,10 +31380,12 @@ class L10nVi extends L10n {
   String get tavernRegexTestHint => 'Dán một câu trả lời vào để thử';
 
   @override
-  String get tavernRegexTestNote => 'Chỉ thử quy tắc này trên máy, không tính phạm vi hay công tắc. Không gọi mô hình.';
+  String get tavernRegexTestNote =>
+      'Chỉ thử quy tắc này trên máy, không tính phạm vi hay công tắc. Không gọi mô hình.';
 
   @override
-  String get tavernRegexTestMacros => 'Các macro như {{char}} không được điền ở đây; chúng được giữ nguyên như đã viết.';
+  String get tavernRegexTestMacros =>
+      'Các macro như {{char}} không được điền ở đây; chúng được giữ nguyên như đã viết.';
 
   @override
   String get tavernRegexTestNone => 'Không khớp; văn bản giữ nguyên';
@@ -29339,7 +31401,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernStateNote => 'Tính đến tin nhắn hiện tại. Nhấn một cái để xem hoặc đổi; thay đổi được gửi lại cùng tin nhắn này.';
+  String get tavernStateNote =>
+      'Tính đến tin nhắn hiện tại. Nhấn một cái để xem hoặc đổi; thay đổi được gửi lại cùng tin nhắn này.';
 
   @override
   String get tavernStatePreview => 'Chưa lưu gì; đây là các giá trị ban đầu.';
@@ -29360,10 +31423,12 @@ class L10nVi extends L10n {
   String get tavernStateEditText => 'Văn bản được giữ nguyên như đã viết';
 
   @override
-  String get tavernStateEditJson => 'Viết JSON: một con số, true / false, \"văn bản trong ngoặc kép\", […], {…}';
+  String get tavernStateEditJson =>
+      'Viết JSON: một con số, true / false, \"văn bản trong ngoặc kép\", […], {…}';
 
   @override
-  String get tavernStateEditBad => 'Đó không phải JSON hợp lệ; không có gì thay đổi';
+  String get tavernStateEditBad =>
+      'Đó không phải JSON hợp lệ; không có gì thay đổi';
 
   @override
   String get tavernStateEditSaved => 'Đã đổi';
@@ -29380,7 +31445,8 @@ class L10nVi extends L10n {
   String get tavernDirectorAuto => 'Đạo diễn tự chạy';
 
   @override
-  String get tavernDirectorAutoNote => 'Chỉ cuộc trò chuyện này. Cứ vài lượt mô hình lại được hỏi thêm một lần, tốn hơn một chút.';
+  String get tavernDirectorAutoNote =>
+      'Chỉ cuộc trò chuyện này. Cứ vài lượt mô hình lại được hỏi thêm một lần, tốn hơn một chút.';
 
   @override
   String get tavernDirectorRun => 'Hỏi đạo diễn ngay';
@@ -29401,7 +31467,8 @@ class L10nVi extends L10n {
   String get tavernDirectorNotes => 'Ghi chú của đạo diễn';
 
   @override
-  String get tavernDirectorStale => 'Được nghĩ ra cho một thời điểm trước; giữ lại để đọc.';
+  String get tavernDirectorStale =>
+      'Được nghĩ ra cho một thời điểm trước; giữ lại để đọc.';
 
   @override
   String tavernDirectorFailed(String reason) {
@@ -29417,7 +31484,8 @@ class L10nVi extends L10n {
   String get tavernBranchHere => 'Rẽ nhánh từ đây';
 
   @override
-  String get tavernBranchedHere => 'Quay lại tin nhắn này; phần sau đó được giữ trong Nhánh';
+  String get tavernBranchedHere =>
+      'Quay lại tin nhắn này; phần sau đó được giữ trong Nhánh';
 
   @override
   String get tavernBranchHereFailed => 'Không quay lại được tin nhắn này';
@@ -29437,13 +31505,15 @@ class L10nVi extends L10n {
   String get tavernRuns => 'Nhật ký nền';
 
   @override
-  String get tavernRunsNote => 'Ghi lại thay đổi trạng thái, lần chạy đạo diễn, sự kiện thẻ và bước truyện (mới nhất trước, tối đa 100). Nhấn để xem bản ghi thô.';
+  String get tavernRunsNote =>
+      'Ghi lại thay đổi trạng thái, lần chạy đạo diễn, sự kiện thẻ và bước truyện (mới nhất trước, tối đa 100). Nhấn để xem bản ghi thô.';
 
   @override
   String get tavernRunsEmpty => 'Chưa có gì';
 
   @override
-  String get tavernRunsEmptyMessage => 'Các thay đổi trạng thái và lần chạy đạo diễn sẽ hiện ở đây.';
+  String get tavernRunsEmptyMessage =>
+      'Các thay đổi trạng thái và lần chạy đạo diễn sẽ hiện ở đây.';
 
   @override
   String get tavernRunUser => 'Bạn';
@@ -29511,19 +31581,22 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernStThemeNote => 'Khi chọn màu “ST”, câu trích và *hành động* dùng bảng màu đó (tự chỉnh nếu quá mờ).';
+  String get tavernStThemeNote =>
+      'Khi chọn màu “ST”, câu trích và *hành động* dùng bảng màu đó (tự chỉnh nếu quá mờ).';
 
   @override
   String get tavernStThemeImport => 'Nhập một chủ đề ST';
 
   @override
-  String get tavernStThemeImportNote => 'Lấy màu câu trích, màu chữ nghiêng và CSS tùy chỉnh từ một tệp chủ đề xuất ra từ SillyTavern.';
+  String get tavernStThemeImportNote =>
+      'Lấy màu câu trích, màu chữ nghiêng và CSS tùy chỉnh từ một tệp chủ đề xuất ra từ SillyTavern.';
 
   @override
   String get tavernStThemeCss => 'Dùng CSS tùy chỉnh của nó';
 
   @override
-  String get tavernStThemeCssSubtitle => 'Áp dụng cho canvas toàn trang khi chọn màu “ST”. Tắt nếu bố cục vỡ; màu vẫn giữ.';
+  String get tavernStThemeCssSubtitle =>
+      'Áp dụng cho canvas toàn trang khi chọn màu “ST”. Tắt nếu bố cục vỡ; màu vẫn giữ.';
 
   @override
   String get tavernStThemeRemove => 'Xóa';
@@ -29571,7 +31644,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernPromptRelativeNote => 'Gửi ở vị trí mà thứ tự của preset quy định, như Relative của ST.';
+  String get tavernPromptRelativeNote =>
+      'Gửi ở vị trí mà thứ tự của preset quy định, như Relative của ST.';
 
   @override
   String tavernPromptPlace(int depth) {
@@ -29582,16 +31656,19 @@ class L10nVi extends L10n {
   String get tavernPromptOrder => 'Thứ tự ở độ sâu này';
 
   @override
-  String get tavernPromptOrderNote => 'Khi có nhiều cái cùng một độ sâu, số nhỏ hơn đứng trước (mặc định là 100).';
+  String get tavernPromptOrderNote =>
+      'Khi có nhiều cái cùng một độ sâu, số nhỏ hơn đứng trước (mặc định là 100).';
 
   @override
   String get tavernPromptForbid => 'Không cho thẻ thay thế nó';
 
   @override
-  String get tavernPromptForbidMain => 'Prompt hệ thống riêng của thẻ sẽ không thay thế cái này.';
+  String get tavernPromptForbidMain =>
+      'Prompt hệ thống riêng của thẻ sẽ không thay thế cái này.';
 
   @override
-  String get tavernPromptForbidJailbreak => 'Hướng dẫn sau lịch sử riêng của thẻ sẽ không thay thế cái này.';
+  String get tavernPromptForbidJailbreak =>
+      'Hướng dẫn sau lịch sử riêng của thẻ sẽ không thay thế cái này.';
 
   @override
   String get tavernLoreCommon => 'Chung';
@@ -29654,7 +31731,8 @@ class L10nVi extends L10n {
   String get tavernLibraryBookOpen => 'Các mục';
 
   @override
-  String get tavernLibraryBookNote => 'Thay đổi được ghi ngược vào cuốn sổ này; mọi nơi gắn nó sẽ dùng từ lượt sau.';
+  String get tavernLibraryBookNote =>
+      'Thay đổi được ghi ngược vào cuốn sổ này; mọi nơi gắn nó sẽ dùng từ lượt sau.';
 
   @override
   String get tavernBranchDelete => 'Xóa nhánh này';
@@ -29710,7 +31788,8 @@ class L10nVi extends L10n {
   String get tavernRollFailure => 'Thất bại';
 
   @override
-  String get tavernGameHere => 'Một trò chơi nhỏ đặt ở đây; hiện chưa chơi được';
+  String get tavernGameHere =>
+      'Một trò chơi nhỏ đặt ở đây; hiện chưa chơi được';
 
   @override
   String tavernCanvasReplied(String name) {
@@ -29721,7 +31800,8 @@ class L10nVi extends L10n {
   String get tavernMvuIssues => 'Biến của thẻ này gặp vấn đề';
 
   @override
-  String get tavernMvuUnfinished => 'Biến của tin nhắn này chưa cập nhật xong; nội dung vẫn được giữ';
+  String get tavernMvuUnfinished =>
+      'Biến của tin nhắn này chưa cập nhật xong; nội dung vẫn được giữ';
 
   @override
   String get tavernRegexEdit => 'Sửa quy tắc';
@@ -29730,16 +31810,19 @@ class L10nVi extends L10n {
   String get tavernRegexFieldName => 'Tên';
 
   @override
-  String get tavernRegexFieldFindHelp => 'Viết /pattern/flags, ví dụ /(hi|bye)/gi';
+  String get tavernRegexFieldFindHelp =>
+      'Viết /pattern/flags, ví dụ /(hi|bye)/gi';
 
   @override
-  String get tavernRegexFieldReplaceHelp => '\$1 là nhóm đầu tiên; {{match}} là toàn bộ phần khớp';
+  String get tavernRegexFieldReplaceHelp =>
+      '\$1 là nhóm đầu tiên; {{match}} là toàn bộ phần khớp';
 
   @override
   String get tavernRegexFieldTrim => 'Cắt bỏ trước';
 
   @override
-  String get tavernRegexFieldTrimHelp => 'Mỗi cái một dòng, cắt khỏi phần khớp trước khi thay';
+  String get tavernRegexFieldTrimHelp =>
+      'Mỗi cái một dòng, cắt khỏi phần khớp trước khi thay';
 
   @override
   String get tavernRegexPlacement => 'Áp dụng cho';
@@ -29775,7 +31858,8 @@ class L10nVi extends L10n {
   String get tavernRegexPhaseBoth => 'Cả hai';
 
   @override
-  String get tavernRegexPhaseNote => 'Nội dung: viết lại tin nhắn đã lưu. Hiển thị: chỉ cái bạn thấy. Prompt: chỉ cái gửi cho mô hình.';
+  String get tavernRegexPhaseNote =>
+      'Nội dung: viết lại tin nhắn đã lưu. Hiển thị: chỉ cái bạn thấy. Prompt: chỉ cái gửi cho mô hình.';
 
   @override
   String get tavernRegexMinDepth => 'Từ độ sâu';
@@ -29784,7 +31868,8 @@ class L10nVi extends L10n {
   String get tavernRegexMaxDepth => 'Tới độ sâu';
 
   @override
-  String get tavernRegexDepthHelp => 'Để trống là bất kỳ; 0 là tin nhắn mới nhất';
+  String get tavernRegexDepthHelp =>
+      'Để trống là bất kỳ; 0 là tin nhắn mới nhất';
 
   @override
   String get tavernRegexSubstitute => 'Macro trong mẫu';
@@ -29805,13 +31890,15 @@ class L10nVi extends L10n {
   String get tavernRegexFieldEnabled => 'Dùng quy tắc này';
 
   @override
-  String get tavernRegexSavedIncompatible => 'Đã lưu. Quy tắc này không chạy được ở đây, nên bị bỏ qua';
+  String get tavernRegexSavedIncompatible =>
+      'Đã lưu. Quy tắc này không chạy được ở đây, nên bị bỏ qua';
 
   @override
   String get tavernRegexGone => 'Quy tắc này không còn; quay lại danh sách';
 
   @override
-  String get tavernRegexDeferred => 'Nó dùng macro; có chạy hay không chỉ biết khi nó chạy';
+  String get tavernRegexDeferred =>
+      'Nó dùng macro; có chạy hay không chỉ biết khi nó chạy';
 
   @override
   String get tavernRegexTryDraft => 'Thử theo nội dung đã điền';
@@ -29840,7 +31927,8 @@ class L10nVi extends L10n {
   String get tavernRender => 'Cách hiển thị';
 
   @override
-  String get tavernRenderSubtitle => 'Áp dụng cho trò chuyện riêng với nhân vật này. Thanh trạng thái và kiểu dáng cần web view hoặc canvas; script chỉ chạy trên canvas';
+  String get tavernRenderSubtitle =>
+      'Áp dụng cho trò chuyện riêng với nhân vật này. Thanh trạng thái và kiểu dáng cần web view hoặc canvas; script chỉ chạy trên canvas';
 
   @override
   String get tavernRenderText => 'Văn bản';
@@ -29852,7 +31940,8 @@ class L10nVi extends L10n {
   String get tavernRenderCanvas => 'Canvas';
 
   @override
-  String get tavernCanvasSubtitle => 'Hiện cả cuộc trò chuyện trong một trang web kiểu ST để kiểu dáng phủ qua các tin nhắn và script của thẻ chạy (bật mục chặn script ở trên để tắt). Không dùng trong chế độ visual novel.';
+  String get tavernCanvasSubtitle =>
+      'Hiện cả cuộc trò chuyện trong một trang web kiểu ST để kiểu dáng phủ qua các tin nhắn và script của thẻ chạy (bật mục chặn script ở trên để tắt). Không dùng trong chế độ visual novel.';
 
   @override
   String get tavernCanvasReloaded => 'Trang đã tải lại';
@@ -29861,7 +31950,8 @@ class L10nVi extends L10n {
   String get tavernLowPower => 'Trang tiết kiệm pin';
 
   @override
-  String get tavernLowPowerSubtitle => 'Không làm mờ hay hoạt ảnh lặp trong trang web của thẻ, để điện thoại chạy mượt hơn';
+  String get tavernLowPowerSubtitle =>
+      'Không làm mờ hay hoạt ảnh lặp trong trang web của thẻ, để điện thoại chạy mượt hơn';
 
   @override
   String tavernGroupSpeaking(String name) {
@@ -29874,7 +31964,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernGroupNoSpeakers => 'Không ai nhận lượt này. Nhấn một tên ở trên để họ nói.';
+  String get tavernGroupNoSpeakers =>
+      'Không ai nhận lượt này. Nhấn một tên ở trên để họ nói.';
 
   @override
   String get tavernGroupSpeakNext => 'Để họ nói tiếp';
@@ -29886,7 +31977,8 @@ class L10nVi extends L10n {
   String get tavernGroupMembers => 'Ai có trong nhóm';
 
   @override
-  String get tavernGroupMembersNote => 'Theo thứ tự đã chọn; người đầu tiên làm chủ nhà.';
+  String get tavernGroupMembersNote =>
+      'Theo thứ tự đã chọn; người đầu tiên làm chủ nhà.';
 
   @override
   String get tavernGroupHost => 'Chủ nhà';
@@ -29913,19 +32005,24 @@ class L10nVi extends L10n {
   String get tavernGroupDirector => 'Đạo diễn';
 
   @override
-  String get tavernGroupNaturalNote => 'Như SillyTavern: ai được nhắc tên sẽ nói trước, còn lại theo mức hay nói của từng người.';
+  String get tavernGroupNaturalNote =>
+      'Như SillyTavern: ai được nhắc tên sẽ nói trước, còn lại theo mức hay nói của từng người.';
 
   @override
-  String get tavernGroupListOrderNote => 'Mỗi lượt đi từ đầu danh sách xuống (những người bị tắt tiếng sẽ bị bỏ qua).';
+  String get tavernGroupListOrderNote =>
+      'Mỗi lượt đi từ đầu danh sách xuống (những người bị tắt tiếng sẽ bị bỏ qua).';
 
   @override
-  String get tavernGroupRandomNote => 'Mỗi lượt chọn một người chưa nói kể từ dòng cuối của bạn.';
+  String get tavernGroupRandomNote =>
+      'Mỗi lượt chọn một người chưa nói kể từ dòng cuối của bạn.';
 
   @override
-  String get tavernGroupManualNote => 'Không ai tự nói; nhấn một tên ngay trên ô nhập để họ nói.';
+  String get tavernGroupManualNote =>
+      'Không ai tự nói; nhấn một tên ngay trên ô nhập để họ nói.';
 
   @override
-  String get tavernGroupDirectorNote => 'Đạo diễn chọn người nói tiếp, tùy diễn biến câu chuyện.';
+  String get tavernGroupDirectorNote =>
+      'Đạo diễn chọn người nói tiếp, tùy diễn biến câu chuyện.';
 
   @override
   String get tavernGroupPickTwo => 'Chọn ít nhất hai người';
@@ -29958,7 +32055,8 @@ class L10nVi extends L10n {
   String get tavernGroupSelfResponses => 'Có thể tự trả lời';
 
   @override
-  String get tavernGroupSelfResponsesNote => 'Người vừa nói trước đó có thể nói lại trong lượt này.';
+  String get tavernGroupSelfResponsesNote =>
+      'Người vừa nói trước đó có thể nói lại trong lượt này.';
 
   @override
   String tavernGroupHostNote(String name) {
@@ -29975,13 +32073,15 @@ class L10nVi extends L10n {
   String get tavernGroupTalkativeness => 'Mức hay nói';
 
   @override
-  String get tavernGroupTalkativenessNote => 'Ở lượt tự nhiên, càng cao thì càng dễ được nói.';
+  String get tavernGroupTalkativenessNote =>
+      'Ở lượt tự nhiên, càng cao thì càng dễ được nói.';
 
   @override
   String get tavernGroupHelperModel => 'Mô hình phụ';
 
   @override
-  String get tavernGroupHelperModelNote => 'Hợp cho nhân vật phụ: chế độ tự động dùng Flash trên DeepSeek (không suy nghĩ), các kênh khác dùng mô hình chính.';
+  String get tavernGroupHelperModelNote =>
+      'Hợp cho nhân vật phụ: chế độ tự động dùng Flash trên DeepSeek (không suy nghĩ), các kênh khác dùng mô hình chính.';
 
   @override
   String get tavernGroupMoveUp => 'Di chuyển lên';
@@ -30007,34 +32107,43 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernGroupErrorNotGroup => 'Đây không còn là cuộc trò chuyện nhóm';
+  String get tavernGroupErrorNotGroup =>
+      'Đây không còn là cuộc trò chuyện nhóm';
 
   @override
-  String get tavernGroupErrorCharacterNotFound => 'Thẻ của nhân vật đó không còn';
+  String get tavernGroupErrorCharacterNotFound =>
+      'Thẻ của nhân vật đó không còn';
 
   @override
   String get tavernGroupErrorMemberExists => 'Nhân vật đó đã có trong nhóm';
 
   @override
-  String get tavernGroupErrorMemberNotFound => 'Nhân vật đó không còn trong nhóm';
+  String get tavernGroupErrorMemberNotFound =>
+      'Nhân vật đó không còn trong nhóm';
 
   @override
-  String get tavernGroupErrorInvalidMembers => 'Thành viên không được trùng, và nhóm cần ít nhất một nhân vật';
+  String get tavernGroupErrorInvalidMembers =>
+      'Thành viên không được trùng, và nhóm cần ít nhất một nhân vật';
 
   @override
-  String get tavernGroupErrorInvalidTalkativeness => 'Mức hay nói nằm trong khoảng 0 đến 1';
+  String get tavernGroupErrorInvalidTalkativeness =>
+      'Mức hay nói nằm trong khoảng 0 đến 1';
 
   @override
-  String get tavernGroupErrorInvalidLimit => 'Mỗi vòng ít nhất một thành viên phải nói';
+  String get tavernGroupErrorInvalidLimit =>
+      'Mỗi vòng ít nhất một thành viên phải nói';
 
   @override
-  String get tavernGroupErrorInvalidOrder => 'Thứ tự đó không khớp với thành viên; mở lại và sắp xếp lại';
+  String get tavernGroupErrorInvalidOrder =>
+      'Thứ tự đó không khớp với thành viên; mở lại và sắp xếp lại';
 
   @override
-  String get tavernGroupErrorHostInUse => 'Nhân vật này đang làm chủ nhà của một cuộc trò chuyện nhóm; hãy xóa cuộc đó trước';
+  String get tavernGroupErrorHostInUse =>
+      'Nhân vật này đang làm chủ nhà của một cuộc trò chuyện nhóm; hãy xóa cuộc đó trước';
 
   @override
-  String get tavernGroupErrorInvalidTitle => 'Tên cuộc trò chuyện nhóm không được để trống';
+  String get tavernGroupErrorInvalidTitle =>
+      'Tên cuộc trò chuyện nhóm không được để trống';
 
   @override
   String tavernToolRollUnsettled(String dice) {
@@ -30068,7 +32177,8 @@ class L10nVi extends L10n {
   String get tavernToolMemoryReject => 'Không';
 
   @override
-  String get tavernToolMemoryStaged => 'Sẽ quyết định sau khi lượt này được viết';
+  String get tavernToolMemoryStaged =>
+      'Sẽ quyết định sau khi lượt này được viết';
 
   @override
   String tavernToolMemoryIneligible(String reason) {
@@ -30085,10 +32195,12 @@ class L10nVi extends L10n {
   String get tavernToolMemoryRejected => 'Không nhớ';
 
   @override
-  String get tavernToolMemoryInactive => 'Lượt này không kết thúc bình thường; không nhớ';
+  String get tavernToolMemoryInactive =>
+      'Lượt này không kết thúc bình thường; không nhớ';
 
   @override
-  String get tavernToolMemoryWaiting => 'Quyết định trước của bạn chưa được áp dụng';
+  String get tavernToolMemoryWaiting =>
+      'Quyết định trước của bạn chưa được áp dụng';
 
   @override
   String tavernToolMemoryNotApplied(String reason) {
@@ -30101,7 +32213,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernToolReasonRevision => 'nó đã thay đổi; hãy làm mới và quyết định lại';
+  String get tavernToolReasonRevision =>
+      'nó đã thay đổi; hãy làm mới và quyết định lại';
 
   @override
   String get tavernToolReasonResolved => 'đã quyết định rồi';
@@ -30131,13 +32244,15 @@ class L10nVi extends L10n {
   String get tavernToolPolicyRoll => 'Cho nhân vật gieo xúc xắc';
 
   @override
-  String get tavernToolPolicyRollSubtitle => 'Khi câu trả lời cần gieo, quán rượu sẽ gieo và lưu kết quả';
+  String get tavernToolPolicyRollSubtitle =>
+      'Khi câu trả lời cần gieo, quán rượu sẽ gieo và lưu kết quả';
 
   @override
   String get tavernToolPolicyRemember => 'Cho nhân vật ghi nhớ';
 
   @override
-  String get tavernToolPolicyRememberSubtitle => 'Những gì nhân vật thấy đáng nhớ sẽ vào bộ nhớ, theo cài đặt bên dưới';
+  String get tavernToolPolicyRememberSubtitle =>
+      'Những gì nhân vật thấy đáng nhớ sẽ vào bộ nhớ, theo cài đặt bên dưới';
 
   @override
   String get tavernToolPolicyMode => 'Ghi nhớ';
@@ -30149,10 +32264,12 @@ class L10nVi extends L10n {
   String get tavernToolPolicyModeAuto => 'Tự động';
 
   @override
-  String get tavernToolPolicyDiagnostics => 'Không đọc được một phần của cài đặt này; công cụ tương ứng đang tắt';
+  String get tavernToolPolicyDiagnostics =>
+      'Không đọc được một phần của cài đặt này; công cụ tương ứng đang tắt';
 
   @override
-  String get tavernToolPolicyNote => 'Chỉ áp dụng trên DeepSeek khi tắt suy nghĩ. Có hiệu lực từ lượt sau; thẻ nhân vật có thể tự tắt.';
+  String get tavernToolPolicyNote =>
+      'Chỉ áp dụng trên DeepSeek khi tắt suy nghĩ. Có hiệu lực từ lượt sau; thẻ nhân vật có thể tự tắt.';
 
   @override
   String tavernToolPolicyFailed(String detail) {
@@ -30177,7 +32294,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernChatToolHeld => 'Cái đã bị cài đặt quán rượu tắt vẫn tắt, dù bật ở đây';
+  String get tavernChatToolHeld =>
+      'Cái đã bị cài đặt quán rượu tắt vẫn tắt, dù bật ở đây';
 
   @override
   String tavernInspectRequests(int count) {
@@ -30185,7 +32303,11 @@ class L10nVi extends L10n {
   }
 
   @override
-  String tavernInspectUsageTotals(String prompt, String hit, String completion) {
+  String tavernInspectUsageTotals(
+    String prompt,
+    String hit,
+    String completion,
+  ) {
     return 'Vào $prompt (cache $hit) · ra $completion';
   }
 
@@ -30227,22 +32349,28 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernToolFailBudget => 'Lượt này đã hết số lần gọi công cụ nên dừng ở đây; xúc xắc đã gieo vẫn tính.';
+  String get tavernToolFailBudget =>
+      'Lượt này đã hết số lần gọi công cụ nên dừng ở đây; xúc xắc đã gieo vẫn tính.';
 
   @override
-  String get tavernToolFailBatch => 'Mô hình yêu cầu quá nhiều công cụ cùng lúc; lô đó không được chạy';
+  String get tavernToolFailBatch =>
+      'Mô hình yêu cầu quá nhiều công cụ cùng lúc; lô đó không được chạy';
 
   @override
-  String get tavernToolFailProtocol => 'Lời gọi công cụ của mô hình sai định dạng nên không chạy';
+  String get tavernToolFailProtocol =>
+      'Lời gọi công cụ của mô hình sai định dạng nên không chạy';
 
   @override
-  String get tavernToolFailSnapshot => 'Câu trả lời của mô hình này không tiếp tục được với công cụ, nên dừng ở đây';
+  String get tavernToolFailSnapshot =>
+      'Câu trả lời của mô hình này không tiếp tục được với công cụ, nên dừng ở đây';
 
   @override
-  String get tavernToolFailReceipt => 'Không lưu được kết quả của công cụ; hãy kiểm tra lại lượt này sau';
+  String get tavernToolFailReceipt =>
+      'Không lưu được kết quả của công cụ; hãy kiểm tra lại lượt này sau';
 
   @override
-  String get tavernToolFailAnchor => 'Cuộc trò chuyện đã thay đổi trong lượt này nên không tiếp tục';
+  String get tavernToolFailAnchor =>
+      'Cuộc trò chuyện đã thay đổi trong lượt này nên không tiếp tục';
 
   @override
   String get tavernToolFail => 'Công cụ gặp lỗi';
@@ -30296,7 +32424,8 @@ class L10nVi extends L10n {
   String get tavernChannelEdit => 'Sửa kênh';
 
   @override
-  String get tavernChannelsNote => 'Thêm mọi dịch vụ tương thích OpenAI (relay, OpenRouter, mô hình chạy trên máy). Key chỉ nằm trong bộ nhớ an toàn của điện thoại này. Ước tính chi phí chỉ có DeepSeek; kênh khác chỉ hiện token.';
+  String get tavernChannelsNote =>
+      'Thêm mọi dịch vụ tương thích OpenAI (relay, OpenRouter, mô hình chạy trên máy). Key chỉ nằm trong bộ nhớ an toàn của điện thoại này. Ước tính chi phí chỉ có DeepSeek; kênh khác chỉ hiện token.';
 
   @override
   String get tavernChannelName => 'Tên';
@@ -30305,10 +32434,12 @@ class L10nVi extends L10n {
   String get tavernChannelNameHint => 'Để trống để dùng địa chỉ';
 
   @override
-  String get tavernChannelBaseUrlInvalid => 'Phải bắt đầu bằng http:// hoặc https://';
+  String get tavernChannelBaseUrlInvalid =>
+      'Phải bắt đầu bằng http:// hoặc https://';
 
   @override
-  String get tavernChannelKeyOptional => 'Máy chủ cục bộ không cần khóa có thể để trống';
+  String get tavernChannelKeyOptional =>
+      'Máy chủ cục bộ không cần khóa có thể để trống';
 
   @override
   String get tavernChannelKeyKept => 'Đã lưu một khóa; để trống để giữ lại';
@@ -30325,7 +32456,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernChannelNoModels => 'Dịch vụ này không liệt kê mô hình nào. Hãy gõ tên mô hình.';
+  String get tavernChannelNoModels =>
+      'Dịch vụ này không liệt kê mô hình nào. Hãy gõ tên mô hình.';
 
   @override
   String get tavernChannelModelHint => 'Tên mô hình do nhà cung cấp đưa ra';
@@ -30343,7 +32475,8 @@ class L10nVi extends L10n {
   String get tavernChannelDeepSeekApi => 'Gửi như API của DeepSeek';
 
   @override
-  String get tavernChannelDeepSeekApiNote => 'Bật viết tiếp và Suy nghĩ của DeepSeek—chỉ bật cho DeepSeek hoặc relay chuyển tiếp nguyên dạng.';
+  String get tavernChannelDeepSeekApiNote =>
+      'Bật viết tiếp và Suy nghĩ của DeepSeek—chỉ bật cho DeepSeek hoặc relay chuyển tiếp nguyên dạng.';
 
   @override
   String get tavernChannelDelete => 'Xóa kênh';
@@ -30354,7 +32487,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernChannelDeleteMessage => 'Khóa của nó cũng bị xóa. Nếu đang dùng, DeepSeek sẽ được dùng thay.';
+  String get tavernChannelDeleteMessage =>
+      'Khóa của nó cũng bị xóa. Nếu đang dùng, DeepSeek sẽ được dùng thay.';
 
   @override
   String get tavernChannelCopyFromApp => 'Sao từ các kênh của ứng dụng';
@@ -30363,7 +32497,8 @@ class L10nVi extends L10n {
   String get tavernSetupDeepSeek => 'Nhập DeepSeek API key';
 
   @override
-  String get tavernSetupChannelNote => 'Mô hình bên thứ ba, relay hoặc trên máy của anh';
+  String get tavernSetupChannelNote =>
+      'Mô hình bên thứ ba, relay hoặc trên máy của anh';
 
   @override
   String tavernChannelFromApp(String name) {
@@ -30405,7 +32540,8 @@ class L10nVi extends L10n {
   String get tavernChannelHeaders => 'Tiêu đề yêu cầu (tùy chọn)';
 
   @override
-  String get tavernChannelHeadersNote => 'Mỗi cái một dòng, dạng “Tên: giá trị”. Được giữ trong bộ nhớ an toàn của điện thoại, như khóa.';
+  String get tavernChannelHeadersNote =>
+      'Mỗi cái một dòng, dạng “Tên: giá trị”. Được giữ trong bộ nhớ an toàn của điện thoại, như khóa.';
 
   @override
   String get tavernChannelHeadersInvalid => 'Viết mỗi dòng dạng “Tên: giá trị”';
@@ -30414,13 +32550,15 @@ class L10nVi extends L10n {
   String get tavernAuxiliary => 'Mô hình phụ';
 
   @override
-  String get tavernAuxiliaryNote => 'Dùng cho đạo diễn, chọn người nói trong nhóm và các bí mật';
+  String get tavernAuxiliaryNote =>
+      'Dùng cho đạo diễn, chọn người nói trong nhóm và các bí mật';
 
   @override
   String get tavernAuxiliaryAuto => 'Tự động';
 
   @override
-  String get tavernAuxiliaryAutoNote => 'Theo kênh chính: Flash trên DeepSeek, cùng mô hình ở nơi khác';
+  String get tavernAuxiliaryAutoNote =>
+      'Theo kênh chính: Flash trên DeepSeek, cùng mô hình ở nơi khác';
 
   @override
   String get tavernAuxiliaryDeepSeek => 'DeepSeek Flash';
@@ -30435,7 +32573,8 @@ class L10nVi extends L10n {
   String get tavernDrafts => 'Bản nháp';
 
   @override
-  String get tavernDraftsSubtitle => 'Thay đổi nằm trong bản nháp cho đến khi bạn chọn cái đưa vào bản thật';
+  String get tavernDraftsSubtitle =>
+      'Thay đổi nằm trong bản nháp cho đến khi bạn chọn cái đưa vào bản thật';
 
   @override
   String get tavernDraftsForCard => 'Đổi thẻ này bằng AI';
@@ -30444,10 +32583,12 @@ class L10nVi extends L10n {
   String get tavernDraftsEmpty => 'Chưa có bản nháp nào';
 
   @override
-  String get tavernDraftsEmptyOwn => 'Bắt đầu một bản nháp và bảo AI cách đổi thẻ này.';
+  String get tavernDraftsEmptyOwn =>
+      'Bắt đầu một bản nháp và bảo AI cách đổi thẻ này.';
 
   @override
-  String get tavernDraftsEmptyAll => 'Bắt đầu từ trang của một nhân vật hoặc từ một tệp: nó vẫn là bản nháp, không có gì được nhập.';
+  String get tavernDraftsEmptyAll =>
+      'Bắt đầu từ trang của một nhân vật hoặc từ một tệp: nó vẫn là bản nháp, không có gì được nhập.';
 
   @override
   String get tavernDraftNew => 'Bản nháp mới';
@@ -30464,7 +32605,8 @@ class L10nVi extends L10n {
   String get tavernDraft => 'Bản nháp';
 
   @override
-  String get tavernDraftSubtitle => 'Chưa cái nào trong số này nằm trong bản thật';
+  String get tavernDraftSubtitle =>
+      'Chưa cái nào trong số này nằm trong bản thật';
 
   @override
   String get tavernDraftGone => 'Bản nháp này không còn';
@@ -30532,7 +32674,8 @@ class L10nVi extends L10n {
   String get tavernDraftChecked => 'Đã kiểm tra: không tìm thấy gì';
 
   @override
-  String get tavernDraftCannotApply => 'Bản nháp regex và preset chỉ xem trước, chưa áp dụng được';
+  String get tavernDraftCannotApply =>
+      'Bản nháp regex và preset chỉ xem trước, chưa áp dụng được';
 
   @override
   String tavernDraftApplied(String name) {
@@ -30548,7 +32691,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernDraftUnconfirmed => 'Lần ghi chưa được xác nhận. Đừng lặp lại; kiểm tra lịch sử sau một lát.';
+  String get tavernDraftUnconfirmed =>
+      'Lần ghi chưa được xác nhận. Đừng lặp lại; kiểm tra lịch sử sau một lát.';
 
   @override
   String tavernDraftApplyUnknown(String reason) {
@@ -30567,7 +32711,8 @@ class L10nVi extends L10n {
   String get tavernDraftChangedMeanwhile => 'Bản nháp vừa thay đổi; đã tải lại';
 
   @override
-  String get tavernDraftPending => 'Lần ghi trước chưa được xác nhận; chưa áp dụng lại được';
+  String get tavernDraftPending =>
+      'Lần ghi trước chưa được xác nhận; chưa áp dụng lại được';
 
   @override
   String get tavernDraftDelete => 'Xóa bản nháp';
@@ -30576,7 +32721,8 @@ class L10nVi extends L10n {
   String get tavernDraftDeleteTitle => 'Xóa bản nháp này?';
 
   @override
-  String get tavernDraftDeleteBody => 'Chỉ bản nháp bị xóa; phần đã áp dụng vẫn ở lại.';
+  String get tavernDraftDeleteBody =>
+      'Chỉ bản nháp bị xóa; phần đã áp dụng vẫn ở lại.';
 
   @override
   String get tavernDraftAskHint => 'Đổi cái gì? ví dụ: lời chào ngầu hơn';
@@ -30594,13 +32740,15 @@ class L10nVi extends L10n {
   String get tavernDraftAiRunning => 'Đang làm…';
 
   @override
-  String get tavernDraftAiDone => 'Xong: các thay đổi ở phía trên; hãy chọn và áp dụng';
+  String get tavernDraftAiDone =>
+      'Xong: các thay đổi ở phía trên; hãy chọn và áp dụng';
 
   @override
   String get tavernDraftAiStopped => 'Đã dừng';
 
   @override
-  String get tavernDraftAiConflict => 'Bản nháp đã thay đổi trong lúc đó; AI đã dừng';
+  String get tavernDraftAiConflict =>
+      'Bản nháp đã thay đổi trong lúc đó; AI đã dừng';
 
   @override
   String get tavernDraftAiBudget => 'Đã dùng bốn yêu cầu; dừng ở đây';
@@ -30626,7 +32774,8 @@ class L10nVi extends L10n {
   String get tavernDraftHistoryEmpty => 'Chưa ghi lại phiên bản nào';
 
   @override
-  String get tavernDraftHistoryNote => 'Khôi phục sẽ lưu thành phiên bản mới; các phiên bản sau, ảnh và cuộc trò chuyện vẫn nguyên.';
+  String get tavernDraftHistoryNote =>
+      'Khôi phục sẽ lưu thành phiên bản mới; các phiên bản sau, ảnh và cuộc trò chuyện vẫn nguyên.';
 
   @override
   String tavernDraftVersion(int n) {
@@ -30645,7 +32794,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernDraftRestoreBody => 'Nó sẽ được lưu thành một phiên bản mới.';
+  String get tavernDraftRestoreBody =>
+      'Nó sẽ được lưu thành một phiên bản mới.';
 
   @override
   String tavernDraftRestored(int n) {
@@ -30659,7 +32809,8 @@ class L10nVi extends L10n {
   String get tavernDraftPrompt => 'Prompt với bản nháp';
 
   @override
-  String get tavernDraftPromptSubtitle => 'Những gì lượt tới sẽ gửi với các thay đổi đã chọn; không có gì được gửi thật';
+  String get tavernDraftPromptSubtitle =>
+      'Những gì lượt tới sẽ gửi với các thay đổi đã chọn; không có gì được gửi thật';
 
   @override
   String get tavernDraftPromptFrom => 'Sau cuộc trò chuyện nào';
@@ -30680,10 +32831,12 @@ class L10nVi extends L10n {
   String get tavernDraftPromptComplete => 'Prompt';
 
   @override
-  String get tavernDraftPromptUnsupported => 'Một phần của thẻ này không thể tạo chính xác trong bản xem trước';
+  String get tavernDraftPromptUnsupported =>
+      'Một phần của thẻ này không thể tạo chính xác trong bản xem trước';
 
   @override
-  String get tavernDraftPromptNote => 'Tập lệnh của thẻ không chạy trong bản xem trước.';
+  String get tavernDraftPromptNote =>
+      'Tập lệnh của thẻ không chạy trong bản xem trước.';
 
   @override
   String tavernDraftUsagePartial(String prompt, String completion) {
@@ -30694,10 +32847,12 @@ class L10nVi extends L10n {
   String get tavernDraftTrial => 'Thử ngay';
 
   @override
-  String get tavernDraftTrialSubtitle => 'Vài dòng với bản nháp trong một cuộc trò chuyện riêng; cuộc trò chuyện thật không bị động đến';
+  String get tavernDraftTrialSubtitle =>
+      'Vài dòng với bản nháp trong một cuộc trò chuyện riêng; cuộc trò chuyện thật không bị động đến';
 
   @override
-  String get tavernDraftTrialNote => 'Mô hình thực sự được hỏi và tính phí như bình thường; tối đa bốn dòng.';
+  String get tavernDraftTrialNote =>
+      'Mô hình thực sự được hỏi và tính phí như bình thường; tối đa bốn dòng.';
 
   @override
   String tavernDraftTrialLine(int n) {
@@ -30723,7 +32878,8 @@ class L10nVi extends L10n {
   String get tavernImportFromDeepSeek => 'Mang sang từ DeepSeek';
 
   @override
-  String get tavernImportFromDeepSeekSubtitle => 'Chọn tệp ZIP được xuất trong cài đặt của DeepSeek';
+  String get tavernImportFromDeepSeekSubtitle =>
+      'Chọn tệp ZIP được xuất trong cài đặt của DeepSeek';
 
   @override
   String get tavernDeepSeekTitle => 'Mang cuộc trò chuyện từ DeepSeek sang';
@@ -30758,10 +32914,12 @@ class L10nVi extends L10n {
   String get tavernDeepSeekTaking => 'Đang mang sang…';
 
   @override
-  String get tavernDeepSeekNotExport => 'Đây không phải bản xuất trò chuyện của DeepSeek';
+  String get tavernDeepSeekNotExport =>
+      'Đây không phải bản xuất trò chuyện của DeepSeek';
 
   @override
-  String get tavernDeepSeekNotExportMessage => 'Hãy chọn tệp ZIP mà DeepSeek đưa khi bạn xuất tất cả cuộc trò chuyện';
+  String get tavernDeepSeekNotExportMessage =>
+      'Hãy chọn tệp ZIP mà DeepSeek đưa khi bạn xuất tất cả cuộc trò chuyện';
 
   @override
   String get tavernDeepSeekFailed => 'Không mang được sang; thử lại';
@@ -30783,13 +32941,15 @@ class L10nVi extends L10n {
   String get tavernPacks => 'Gói lối chơi';
 
   @override
-  String get tavernPacksSubtitle => 'Gói có hiệu lực khi được thêm toàn cục, cho một nhân vật hoặc cho một cuộc trò chuyện.';
+  String get tavernPacksSubtitle =>
+      'Gói có hiệu lực khi được thêm toàn cục, cho một nhân vật hoặc cho một cuộc trò chuyện.';
 
   @override
   String get tavernPacksEmpty => 'Chưa có gói lối chơi nào';
 
   @override
-  String get tavernPacksEmptyNote => 'Nhập một tệp .dshpack. Việc nhập chỉ lưu nó lại: không có gì được bật và không có nhân vật nào được tạo.';
+  String get tavernPacksEmptyNote =>
+      'Nhập một tệp .dshpack. Việc nhập chỉ lưu nó lại: không có gì được bật và không có nhân vật nào được tạo.';
 
   @override
   String get tavernPackImport => 'Nhập gói';
@@ -30833,10 +32993,12 @@ class L10nVi extends L10n {
   String get tavernPackForCardSubtitle => 'Dùng cho mọi trò chuyện với thẻ này';
 
   @override
-  String get tavernPackBindingsSubtitle => 'Thay đổi có hiệu lực khi lưu; xem trước để thấy kết quả ghép';
+  String get tavernPackBindingsSubtitle =>
+      'Thay đổi có hiệu lực khi lưu; xem trước để thấy kết quả ghép';
 
   @override
-  String get tavernPackOrderNote => 'Áp dụng từ trên xuống; bản xem trước cho biết gói nào thắng khi xung đột. Chạm một dòng để đổi phiên bản, đổi thứ tự hoặc gán nhân vật.';
+  String get tavernPackOrderNote =>
+      'Áp dụng từ trên xuống; bản xem trước cho biết gói nào thắng khi xung đột. Chạm một dòng để đổi phiên bản, đổi thứ tự hoặc gán nhân vật.';
 
   @override
   String get tavernPackAdd => 'Thêm gói';
@@ -30845,7 +33007,8 @@ class L10nVi extends L10n {
   String get tavernPackUnsaved => 'Chưa lưu';
 
   @override
-  String get tavernPackResetPending => 'Trạng thái một lần sẽ được đặt lại khi lưu';
+  String get tavernPackResetPending =>
+      'Trạng thái một lần sẽ được đặt lại khi lưu';
 
   @override
   String tavernPackCastMappedCount(int n) {
@@ -30888,13 +33051,15 @@ class L10nVi extends L10n {
   String get tavernPackAddGlobal => 'Bật ở mọi nơi';
 
   @override
-  String get tavernPackAddNote => 'Cho một nhân vật hoặc trò chuyện: thêm trên trang nhân vật hoặc bảng sân khấu';
+  String get tavernPackAddNote =>
+      'Cho một nhân vật hoặc trò chuyện: thêm trên trang nhân vật hoặc bảng sân khấu';
 
   @override
   String get tavernPackCast => 'Nhân vật';
 
   @override
-  String get tavernPackCastNote => 'Việc nhập tạo một nhân vật mới; thẻ gốc không bị thay đổi.';
+  String get tavernPackCastNote =>
+      'Việc nhập tạo một nhân vật mới; thẻ gốc không bị thay đổi.';
 
   @override
   String get tavernPackCastFromCard => 'Thẻ nhân vật đầy đủ';
@@ -30908,7 +33073,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernPackCastImportNote => 'Tạo nhân vật mới trong thư viện; đổi phiên bản gói sau này sẽ không ghi đè nhân vật đó.';
+  String get tavernPackCastImportNote =>
+      'Tạo nhân vật mới trong thư viện; đổi phiên bản gói sau này sẽ không ghi đè nhân vật đó.';
 
   @override
   String tavernPackCastImported(String name) {
@@ -30916,7 +33082,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernPackCastNotAdopted => 'Lần này không có nhân vật nào được tạo';
+  String get tavernPackCastNotAdopted =>
+      'Lần này không có nhân vật nào được tạo';
 
   @override
   String tavernPackCastUnknown(String state) {
@@ -30941,7 +33108,8 @@ class L10nVi extends L10n {
   String get tavernPackDeclaration => 'Kiểm tra khai báo';
 
   @override
-  String get tavernPackDeclarationNote => 'Kết quả kiểm tra khi nhập: đã cài không có nghĩa mọi khối đều chạy; phần conditional và opaque tùy ngữ cảnh lúc chạy.';
+  String get tavernPackDeclarationNote =>
+      'Kết quả kiểm tra khi nhập: đã cài không có nghĩa mọi khối đều chạy; phần conditional và opaque tùy ngữ cảnh lúc chạy.';
 
   @override
   String get tavernPackNothingNoted => 'Không có gì để ghi chú';
@@ -30958,13 +33126,15 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernPackWithdrawNote => 'Chặn chọn phiên bản này về sau nhưng không ảnh hưởng chỗ đã gán; tệp và lịch sử vẫn xuất được.';
+  String get tavernPackWithdrawNote =>
+      'Chặn chọn phiên bản này về sau nhưng không ảnh hưởng chỗ đã gán; tệp và lịch sử vẫn xuất được.';
 
   @override
   String get tavernPackPreview => 'Xem trước';
 
   @override
-  String get tavernPackPreviewSubtitle => 'Ghép với các thay đổi hiện tại; không có gì được lưu hay chạy';
+  String get tavernPackPreviewSubtitle =>
+      'Ghép với các thay đổi hiện tại; không có gì được lưu hay chạy';
 
   @override
   String get tavernPackPreviewSources => 'Nguồn';
@@ -30982,19 +33152,24 @@ class L10nVi extends L10n {
   String get tavernPackPreviewState => 'Giá trị hiện tại';
 
   @override
-  String get tavernPackPreviewNote => 'Chỉ đọc: không lưu liên kết, không tạo biến, không gọi mô hình.';
+  String get tavernPackPreviewNote =>
+      'Chỉ đọc: không lưu liên kết, không tạo biến, không gọi mô hình.';
 
   @override
-  String get tavernPackStateUnavailable => 'Trò chuyện này chưa có trạng thái để kiểm tra';
+  String get tavernPackStateUnavailable =>
+      'Trò chuyện này chưa có trạng thái để kiểm tra';
 
   @override
-  String get tavernPackStateNotValidated => 'Lần này không kiểm tra giá trị hiện tại; xem định nghĩa và xung đột';
+  String get tavernPackStateNotValidated =>
+      'Lần này không kiểm tra giá trị hiện tại; xem định nghĩa và xung đột';
 
   @override
-  String get tavernPackStateValid => 'Giá trị hiện tại khớp với định nghĩa đã ghép';
+  String get tavernPackStateValid =>
+      'Giá trị hiện tại khớp với định nghĩa đã ghép';
 
   @override
-  String get tavernPackStateInvalid => 'Giá trị hiện tại không khớp với định nghĩa đã ghép';
+  String get tavernPackStateInvalid =>
+      'Giá trị hiện tại không khớp với định nghĩa đã ghép';
 
   @override
   String get tavernPackStateMissing => 'Trò chuyện này không có giá trị đó';
@@ -31003,10 +33178,12 @@ class L10nVi extends L10n {
   String get tavernPackCardExport => 'Xuất cùng các gói';
 
   @override
-  String get tavernPackCardExportMenuSubtitle => 'Gộp tài nguyên của các gói đã chọn vào thẻ';
+  String get tavernPackCardExportMenuSubtitle =>
+      'Gộp tài nguyên của các gói đã chọn vào thẻ';
 
   @override
-  String get tavernPackCardExportSubtitle => 'Xem trước đã; xuất khi không còn gì chặn';
+  String get tavernPackCardExportSubtitle =>
+      'Xem trước đã; xuất khi không còn gì chặn';
 
   @override
   String get tavernPackExportFormat => 'Định dạng';
@@ -31015,10 +33192,12 @@ class L10nVi extends L10n {
   String get tavernPackExportCopyMedia => 'Bao gồm ảnh của thẻ';
 
   @override
-  String get tavernPackExportFlattenNote => 'Khi gộp vào một thẻ, phạm vi, thứ tự, ngân sách và thời điểm có thể hơi khác.';
+  String get tavernPackExportFlattenNote =>
+      'Khi gộp vào một thẻ, phạm vi, thứ tự, ngân sách và thời điểm có thể hơi khác.';
 
   @override
-  String get tavernPackExportNoResources => 'Các gói đang bật cho thẻ này không có tài nguyên mà thẻ có thể chứa';
+  String get tavernPackExportNoResources =>
+      'Các gói đang bật cho thẻ này không có tài nguyên mà thẻ có thể chứa';
 
   @override
   String get tavernPackExportFindings => 'Xem trước';
@@ -31058,40 +33237,51 @@ class L10nVi extends L10n {
   String get tavernPackInstallMade => 'Cài tại đây';
 
   @override
-  String get tavernPackCommitted => 'Thay đổi đã có hiệu lực, nhưng thông báo sau đó thất bại';
+  String get tavernPackCommitted =>
+      'Thay đổi đã có hiệu lực, nhưng thông báo sau đó thất bại';
 
   @override
-  String get tavernPackVersionConflict => 'ID gói và phiên bản này đã tồn tại với nội dung khác; dùng tên phiên bản mới';
+  String get tavernPackVersionConflict =>
+      'ID gói và phiên bản này đã tồn tại với nội dung khác; dùng tên phiên bản mới';
 
   @override
-  String get tavernPackRevisionConflict => 'Đã thay đổi ở nơi khác. Đã làm mới: hãy thực hiện lại thay đổi này';
+  String get tavernPackRevisionConflict =>
+      'Đã thay đổi ở nơi khác. Đã làm mới: hãy thực hiện lại thay đổi này';
 
   @override
-  String get tavernPackOperationConflict => 'ID của thao tác này đã được dùng; hãy làm lại';
+  String get tavernPackOperationConflict =>
+      'ID của thao tác này đã được dùng; hãy làm lại';
 
   @override
   String get tavernPackVersionNotFound => 'Không tìm thấy phiên bản';
 
   @override
-  String get tavernPackVersionRemoved => 'Phiên bản này đã bị thu hồi và không thể chọn lại';
+  String get tavernPackVersionRemoved =>
+      'Phiên bản này đã bị thu hồi và không thể chọn lại';
 
   @override
-  String get tavernPackTimerConflict => 'Bản nâng cấp đã đổi thiết lập sticky/cooldown: hãy đặt lại trạng thái dùng một lần hoặc thêm một instance mới.';
+  String get tavernPackTimerConflict =>
+      'Bản nâng cấp đã đổi thiết lập sticky/cooldown: hãy đặt lại trạng thái dùng một lần hoặc thêm một instance mới.';
 
   @override
-  String get tavernPackTargetGone => 'Nhân vật, trò chuyện hoặc liên kết không còn';
+  String get tavernPackTargetGone =>
+      'Nhân vật, trò chuyện hoặc liên kết không còn';
 
   @override
-  String get tavernPackAuthorityConflict => 'Nguồn của nhân vật đã đổi; làm mới rồi xác nhận lại';
+  String get tavernPackAuthorityConflict =>
+      'Nguồn của nhân vật đã đổi; làm mới rồi xác nhận lại';
 
   @override
-  String get tavernPackCastUnproven => 'Không xác nhận được nhân vật này được nhập từ gói này';
+  String get tavernPackCastUnproven =>
+      'Không xác nhận được nhân vật này được nhập từ gói này';
 
   @override
-  String get tavernPackCastOtherVersion => 'Nhân vật liên kết đến từ phiên bản khác của gói này';
+  String get tavernPackCastOtherVersion =>
+      'Nhân vật liên kết đến từ phiên bản khác của gói này';
 
   @override
-  String get tavernPackExportChanged => 'Nguồn hoặc tùy chọn xuất đã đổi; xem lại trước';
+  String get tavernPackExportChanged =>
+      'Nguồn hoặc tùy chọn xuất đã đổi; xem lại trước';
 
   @override
   String get tavernScripts => 'Thư viện script';
@@ -31100,7 +33290,8 @@ class L10nVi extends L10n {
   String get tavernScriptsEmpty => 'Chưa có script toàn cục';
 
   @override
-  String get tavernScriptsEmptyMessage => 'Nhập một tệp JSON script từ Tavern Helper; các script được bật sẽ chạy trên toàn bộ trang.';
+  String get tavernScriptsEmptyMessage =>
+      'Nhập một tệp JSON script từ Tavern Helper; các script được bật sẽ chạy trên toàn bộ trang.';
 
   @override
   String get tavernScriptsImport => 'Nhập script';
@@ -31123,7 +33314,8 @@ class L10nVi extends L10n {
   String get tavernScriptsOrder => 'Sắp xếp lại';
 
   @override
-  String get tavernScriptsOrderNote => 'Chúng chạy từ trên xuống. Kéo tay cầm bên phải để di chuyển một script.';
+  String get tavernScriptsOrderNote =>
+      'Chúng chạy từ trên xuống. Kéo tay cầm bên phải để di chuyển một script.';
 
   @override
   String tavernScriptCount(int count) {
@@ -31148,7 +33340,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get tavernScriptDeleteMessage => 'Biến và nút của nó cũng bị xóa theo. Không thể khôi phục lại.';
+  String get tavernScriptDeleteMessage =>
+      'Biến và nút của nó cũng bị xóa theo. Không thể khôi phục lại.';
 
   @override
   String get tavernChatScripts => 'Script';
@@ -31222,37 +33415,43 @@ class L10nVi extends L10n {
   String get updateUpToDate => 'Bạn đang dùng bản mới nhất';
 
   @override
-  String get updateCheckUnavailable => 'Hiện không thể kiểm tra cập nhật. Thử lại sau.';
+  String get updateCheckUnavailable =>
+      'Hiện không thể kiểm tra cập nhật. Thử lại sau.';
 
   @override
   String get updateDownloadInterrupted => 'Tải xuống bị gián đoạn';
 
   @override
-  String get updateDownloadInterruptedMessage => 'Mạng bị ngắt hoặc quá chậm. Thử lại để tiếp tục.';
+  String get updateDownloadInterruptedMessage =>
+      'Mạng bị ngắt hoặc quá chậm. Thử lại để tiếp tục.';
 
   @override
   String get updateDownloadUnavailable => 'Không có liên kết tải xuống';
 
   @override
-  String get updateDownloadUnavailableMessage => 'Thử lại sau, hoặc tải từ trang phát hành.';
+  String get updateDownloadUnavailableMessage =>
+      'Thử lại sau, hoặc tải từ trang phát hành.';
 
   @override
   String get updateChecksumFailed => 'Kiểm tra gói thất bại';
 
   @override
-  String get updateChecksumFailedMessage => 'Tệp không khớp với bản phát hành và đã bị xóa. Thử lại.';
+  String get updateChecksumFailedMessage =>
+      'Tệp không khớp với bản phát hành và đã bị xóa. Thử lại.';
 
   @override
   String get updateChecksumMissing => 'Thiếu thông tin kiểm tra';
 
   @override
-  String get updateChecksumMissingMessage => 'Để an toàn, hãy tải từ trang phát hành để cài.';
+  String get updateChecksumMissingMessage =>
+      'Để an toàn, hãy tải từ trang phát hành để cài.';
 
   @override
   String get updateStorageWriteFailed => 'Không lưu được gói';
 
   @override
-  String get updateStorageWriteFailedMessage => 'Dung lượng có thể đã đầy. Dọn chỗ rồi thử lại.';
+  String get updateStorageWriteFailedMessage =>
+      'Dung lượng có thể đã đầy. Dọn chỗ rồi thử lại.';
 
   @override
   String get updateFreeSpaceRetry => 'Dọn chỗ rồi thử lại.';
@@ -31266,43 +33465,50 @@ class L10nVi extends L10n {
   String get updateSettingsOpenFailed => 'Không mở được cài đặt hệ thống';
 
   @override
-  String get updateSettingsOpenFailedMessage => 'Cho phép “Cài đặt ứng dụng không rõ nguồn gốc” trong Cài đặt → Ứng dụng → DSH Go Enhanced, rồi quay lại để cài.';
+  String get updateSettingsOpenFailedMessage =>
+      'Cho phép “Cài đặt ứng dụng không rõ nguồn gốc” trong Cài đặt → Ứng dụng → DSH Go Enhanced, rồi quay lại để cài.';
 
   @override
   String get updateInstallCancelled => 'Đã hủy cài đặt';
 
   @override
-  String get updateInstallCancelledMessage => 'Gói đã được lưu. Bạn có thể cài bất cứ lúc nào.';
+  String get updateInstallCancelledMessage =>
+      'Gói đã được lưu. Bạn có thể cài bất cứ lúc nào.';
 
   @override
   String get updateInstallUnconfirmed => 'Chưa xác nhận kết quả cài đặt';
 
   @override
-  String get updateInstallUnconfirmedMessage => 'Gói đã được lưu. Kiểm tra các thông báo hệ thống, rồi thử lại hoặc mở bằng trình cài đặt hệ thống.';
+  String get updateInstallUnconfirmedMessage =>
+      'Gói đã được lưu. Kiểm tra các thông báo hệ thống, rồi thử lại hoặc mở bằng trình cài đặt hệ thống.';
 
   @override
   String get updateSignatureMismatch => 'Chữ ký ứng dụng không khớp';
 
   @override
-  String get updateSignatureMismatchMessage => 'Bản đang cài có chữ ký khác (thường là bản thử nghiệm), nên gỡ nó trước khi cài bản cập nhật này.\n\nLưu ý: gỡ cài đặt sẽ xóa toàn bộ trò chuyện, môi trường Linux và cài đặt.';
+  String get updateSignatureMismatchMessage =>
+      'Bản đang cài có chữ ký khác (thường là bản thử nghiệm), nên gỡ nó trước khi cài bản cập nhật này.\n\nLưu ý: gỡ cài đặt sẽ xóa toàn bộ trò chuyện, môi trường Linux và cài đặt.';
 
   @override
   String get updateWrongPackage => 'Đây không phải gói DSH';
 
   @override
-  String get updateWrongPackageMessage => 'Đã tải nhầm tệp và xóa đi. Thử lại sau.';
+  String get updateWrongPackageMessage =>
+      'Đã tải nhầm tệp và xóa đi. Thử lại sau.';
 
   @override
   String get updateDowngradeBlocked => 'Không thể cài phiên bản cũ hơn';
 
   @override
-  String get updateDowngradeBlockedMessage => 'DSH trên máy bạn mới hơn gói này.';
+  String get updateDowngradeBlockedMessage =>
+      'DSH trên máy bạn mới hơn gói này.';
 
   @override
   String get updateIncompatible => 'Không tương thích với máy này';
 
   @override
-  String get updateIncompatibleMessage => 'Phiên bản Android hoặc kiến trúc bộ xử lý mà gói yêu cầu không khớp với máy bạn.';
+  String get updateIncompatibleMessage =>
+      'Phiên bản Android hoặc kiến trúc bộ xử lý mà gói yêu cầu không khớp với máy bạn.';
 
   @override
   String get updatePackageCorrupt => 'Gói bị hỏng';
@@ -31314,13 +33520,15 @@ class L10nVi extends L10n {
   String get updateInstallBlocked => 'Cài đặt bị chặn';
 
   @override
-  String get updateInstallBlockedMessage => 'Hãy cho phép cài đặt trong hộp thoại hệ thống. Nếu bị chặn hẳn (như Xiaomi), thử Shizuku hoặc ADB ngay trên máy trong “Cách cài đặt”; không cần ký lại.';
+  String get updateInstallBlockedMessage =>
+      'Hãy cho phép cài đặt trong hộp thoại hệ thống. Nếu bị chặn hẳn (như Xiaomi), thử Shizuku hoặc ADB ngay trên máy trong “Cách cài đặt”; không cần ký lại.';
 
   @override
   String get updateInstallIncomplete => 'Cài đặt chưa hoàn tất';
 
   @override
-  String get updateInstallIncompleteMessage => 'Thử lại, hoặc tải từ trang phát hành.';
+  String get updateInstallIncompleteMessage =>
+      'Thử lại, hoặc tải từ trang phát hành.';
 
   @override
   String updateBrowserOpenFailed(String host, String path) {
@@ -31344,10 +33552,12 @@ class L10nVi extends L10n {
   String get updateReleaseNotes => 'Có gì mới';
 
   @override
-  String get updateNoReleaseNotes => 'Phiên bản này không có ghi chú phát hành.';
+  String get updateNoReleaseNotes =>
+      'Phiên bản này không có ghi chú phát hành.';
 
   @override
-  String get updateInstallKeepsData => 'DSH Go Enhanced sẽ đóng để cài đặt. Trò chuyện và cài đặt của bạn vẫn giữ nguyên.';
+  String get updateInstallKeepsData =>
+      'DSH Go Enhanced sẽ đóng để cài đặt. Trò chuyện và cài đặt của bạn vẫn giữ nguyên.';
 
   @override
   String get updateNoCompatiblePackage => 'Không có gói cho máy này';
@@ -31361,19 +33571,22 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get updateDownloadInBackgroundNote => 'Tải vẫn tiếp tục sau khi bạn đóng cửa sổ này';
+  String get updateDownloadInBackgroundNote =>
+      'Tải vẫn tiếp tục sau khi bạn đóng cửa sổ này';
 
   @override
   String get updateVerifyingPackage => 'Đang kiểm tra gói…';
 
   @override
-  String get updateVerifyingPackageNote => 'Đang kiểm tra tệp có khớp bản phát hành';
+  String get updateVerifyingPackageNote =>
+      'Đang kiểm tra tệp có khớp bản phát hành';
 
   @override
   String get updateInstalling => 'Đang cài đặt…';
 
   @override
-  String get updateConfirmInstallNote => 'Xác nhận cài đặt trong thông báo hệ thống';
+  String get updateConfirmInstallNote =>
+      'Xác nhận cài đặt trong thông báo hệ thống';
 
   @override
   String get updatePackageDownloaded => 'Đã tải gói';
@@ -31385,7 +33598,8 @@ class L10nVi extends L10n {
   String get updateAllowInstall => 'Cho phép DSH Go Enhanced cài đặt ứng dụng';
 
   @override
-  String get updateAllowInstallMessage => 'Bật “Cài đặt ứng dụng không rõ nguồn gốc” trong cài đặt hệ thống. Quá trình cài sẽ tiếp tục khi bạn quay lại.';
+  String get updateAllowInstallMessage =>
+      'Bật “Cài đặt ứng dụng không rõ nguồn gốc” trong cài đặt hệ thống. Quá trình cài sẽ tiếp tục khi bạn quay lại.';
 
   @override
   String get updateOpenReleasePage => 'Mở trang phát hành';
@@ -31400,7 +33614,8 @@ class L10nVi extends L10n {
   String get updateInstallWithSystem => 'Cài bằng trình cài đặt hệ thống';
 
   @override
-  String get updateSystemInstallerFailed => 'Không mở được trình cài đặt hệ thống';
+  String get updateSystemInstallerFailed =>
+      'Không mở được trình cài đặt hệ thống';
 
   @override
   String get updateExportApk => 'Lưu gói';
@@ -31409,7 +33624,8 @@ class L10nVi extends L10n {
   String get updateExportApkTitle => 'Lưu gói?';
 
   @override
-  String get updateExportApkMessage => 'Sao chép gói đã kiểm tra vào Downloads/DSH-Go để bạn tự ký rồi cài (ví dụ bằng MT Manager).\n\nLưu ý: bản tự ký sẽ khác chữ ký chính thức, nên các lần cập nhật trong ứng dụng sau đó luôn báo chữ ký không khớp và phải ký lại thủ công.\n\nNếu hệ thống chỉ chặn cài đặt (như Xiaomi), thử Shizuku hoặc ADB ngay trên máy trong “Cách cài đặt” trước; không cần ký lại.';
+  String get updateExportApkMessage =>
+      'Sao chép gói đã kiểm tra vào Downloads/DSH-Go để bạn tự ký rồi cài (ví dụ bằng MT Manager).\n\nLưu ý: bản tự ký sẽ khác chữ ký chính thức, nên các lần cập nhật trong ứng dụng sau đó luôn báo chữ ký không khớp và phải ký lại thủ công.\n\nNếu hệ thống chỉ chặn cài đặt (như Xiaomi), thử Shizuku hoặc ADB ngay trên máy trong “Cách cài đặt” trước; không cần ký lại.';
 
   @override
   String updateExportApkDone(String path) {
@@ -31443,7 +33659,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get updateNoPackage => 'Chưa có gói cho bản phát hành này. Xem trang phát hành.';
+  String get updateNoPackage =>
+      'Chưa có gói cho bản phát hành này. Xem trang phát hành.';
 
   @override
   String updateDownloadingPercent(int percent) {
@@ -31457,19 +33674,24 @@ class L10nVi extends L10n {
   String get usageStatsSection => 'Cải thiện DSH Go Enhanced';
 
   @override
-  String get usageStatsFooter => 'Chỉ gồm số lượt dùng tính năng, token và thông tin thiết bị/phiên bản của dsh-go—không có trò chuyện, thẻ nhân vật, tệp hay tài khoản. Không điều khiển Google ML Kit SDK.';
+  String get usageStatsFooter =>
+      'Chỉ gồm số lượt dùng tính năng, token và thông tin thiết bị/phiên bản của dsh-go—không có trò chuyện, thẻ nhân vật, tệp hay tài khoản. Không điều khiển Google ML Kit SDK.';
 
   @override
-  String get usageNoticeBody => 'Không chứa trò chuyện hay thông tin cá nhân.\nTắt bất cứ lúc nào.';
+  String get usageNoticeBody =>
+      'Không chứa trò chuyện hay thông tin cá nhân.\nTắt bất cứ lúc nào.';
 
   @override
-  String get usageUpgradeNotice => 'Mới: thống kê sử dụng ẩn danh để giúp cải thiện DSH Go Enhanced.\nKhông có trò chuyện hay thông tin cá nhân.';
+  String get usageUpgradeNotice =>
+      'Mới: thống kê sử dụng ẩn danh để giúp cải thiện DSH Go Enhanced.\nKhông có trò chuyện hay thông tin cá nhân.';
 
   @override
-  String get usageV4Welcome => 'Tóm tắt tính năng và token mỗi ngày. Không có trò chuyện. Tắt lúc nào cũng được.';
+  String get usageV4Welcome =>
+      'Tóm tắt tính năng và token mỗi ngày. Không có trò chuyện. Tắt lúc nào cũng được.';
 
   @override
-  String get usageV4Notice => 'Tóm tắt mỗi ngày về lượt dùng tính năng, số token và lần thoát bất thường. Không có trò chuyện.';
+  String get usageV4Notice =>
+      'Tóm tắt mỗi ngày về lượt dùng tính năng, số token và lần thoát bất thường. Không có trò chuyện.';
 
   @override
   String get usageUpgradeLearn => 'Tìm hiểu thêm';
@@ -31478,7 +33700,8 @@ class L10nVi extends L10n {
   String get usageUpgradeOff => 'Tắt';
 
   @override
-  String get usageStatsAndroidFooter => 'Gửi thống kê tính năng ẩn danh (không có trò chuyện, tệp hay tài khoản). Khi tắt, Android chỉ đếm lượt hoạt động mỗi ngày.';
+  String get usageStatsAndroidFooter =>
+      'Gửi thống kê tính năng ẩn danh (không có trò chuyện, tệp hay tài khoản). Khi tắt, Android chỉ đếm lượt hoạt động mỗi ngày.';
 
   @override
   String viewArtifactSaved(String value) {
@@ -31561,10 +33784,12 @@ class L10nVi extends L10n {
   String get viewArtifactImageFailed => 'Không thể hiển thị hình ảnh này';
 
   @override
-  String get viewArtifactPhoneOpen => 'Mở bằng một ứng dụng trên điện thoại này';
+  String get viewArtifactPhoneOpen =>
+      'Mở bằng một ứng dụng trên điện thoại này';
 
   @override
-  String get viewArtifactPdfFailed => 'Không mở được tệp PDF này. Thử ứng dụng khác.';
+  String get viewArtifactPdfFailed =>
+      'Không mở được tệp PDF này. Thử ứng dụng khác.';
 
   @override
   String viewArtifactPages(int count) {
@@ -31583,7 +33808,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get viewBalanceInvalidKey => 'Khóa không hợp lệ. Không thể kiểm tra số dư.';
+  String get viewBalanceInvalidKey =>
+      'Khóa không hợp lệ. Không thể kiểm tra số dư.';
 
   @override
   String get viewBalancePrefix => 'Số dư ';
@@ -31604,7 +33830,8 @@ class L10nVi extends L10n {
   String get viewBalanceKeyRequired => 'Nhập khóa API để kiểm tra số dư';
 
   @override
-  String get viewBalanceKeyInvalid => 'Khóa API không hợp lệ. Không thể kiểm tra số dư.';
+  String get viewBalanceKeyInvalid =>
+      'Khóa API không hợp lệ. Không thể kiểm tra số dư.';
 
   @override
   String viewBalancePaid(String value) {
@@ -31632,7 +33859,8 @@ class L10nVi extends L10n {
   String get viewBalanceNoAlert => 'Tắt';
 
   @override
-  String get viewBalanceBannerHidden => 'Đã ẩn cảnh báo số dư cho tới lần mở sau';
+  String get viewBalanceBannerHidden =>
+      'Đã ẩn cảnh báo số dư cho tới lần mở sau';
 
   @override
   String get viewBalanceTurnOff => 'Tắt';
@@ -31980,7 +34208,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get viewUiSkippedItemLabel => 'Cần một chuỗi không rỗng; đã bỏ qua mục';
+  String get viewUiSkippedItemLabel =>
+      'Cần một chuỗi không rỗng; đã bỏ qua mục';
 
   @override
   String viewUiRowLimit(int first, int second) {
@@ -32101,7 +34330,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get viewUiSummaryInvalid => '[Chế độ xem] (lỗi định dạng, không thể hiển thị)';
+  String get viewUiSummaryInvalid =>
+      '[Chế độ xem] (lỗi định dạng, không thể hiển thị)';
 
   @override
   String viewUiSummaryText(String value) {
@@ -32206,25 +34436,29 @@ class L10nVi extends L10n {
   String get viewSuggestWorkspace => 'Khám phá workspace';
 
   @override
-  String get viewSuggestWorkspacePrompt => 'Hãy kiểm tra xem có những tệp và dự án nào trong workspace rồi tóm tắt ngắn gọn cho mình.';
+  String get viewSuggestWorkspacePrompt =>
+      'Hãy kiểm tra xem có những tệp và dự án nào trong workspace rồi tóm tắt ngắn gọn cho mình.';
 
   @override
   String get viewSuggestWordCount => 'Viết một script';
 
   @override
-  String get viewSuggestWordCountPrompt => 'Viết một script Python tìm 20 từ xuất hiện nhiều nhất trong một tệp văn bản, rồi chạy và cho mình xem kết quả.';
+  String get viewSuggestWordCountPrompt =>
+      'Viết một script Python tìm 20 từ xuất hiện nhiều nhất trong một tệp văn bản, rồi chạy và cho mình xem kết quả.';
 
   @override
   String get viewSuggestNode => 'Dự án mới';
 
   @override
-  String get viewSuggestNodePrompt => 'Tạo một dự án Node.js trong workspace với TypeScript và một bài kiểm tra đơn vị tối giản.';
+  String get viewSuggestNodePrompt =>
+      'Tạo một dự án Node.js trong workspace với TypeScript và một bài kiểm tra đơn vị tối giản.';
 
   @override
   String get viewSuggestGit => 'Giải thích Git';
 
   @override
-  String get viewSuggestGitPrompt => 'Dùng một ví dụ cụ thể để giải thích sự khác biệt giữa git rebase và git merge, và khi nào nên dùng từng cái.';
+  String get viewSuggestGitPrompt =>
+      'Dùng một ví dụ cụ thể để giải thích sự khác biệt giữa git rebase và git merge, và khi nào nên dùng từng cái.';
 
   @override
   String get viewSuggestWorkspaceHint => 'Liệt kê tệp và dự án';
@@ -32247,97 +34481,127 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get viewTipSteer => 'Khi đang chạy, nhấn giữ Gửi để điều hướng, xếp hàng hoặc ngắt';
+  String get viewTipSteer =>
+      'Khi đang chạy, nhấn giữ Gửi để điều hướng, xếp hàng hoặc ngắt';
 
   @override
-  String get viewTipMidRun => 'Có thể nhắn tin lúc đang chạy — nó sẽ đọc ở bước tiếp theo';
+  String get viewTipMidRun =>
+      'Có thể nhắn tin lúc đang chạy — nó sẽ đọc ở bước tiếp theo';
 
   @override
-  String get viewTipSlash => 'Gõ / để dùng lệnh: nén ngữ cảnh, đổi mô hình và nhiều tính năng khác';
+  String get viewTipSlash =>
+      'Gõ / để dùng lệnh: nén ngữ cảnh, đổi mô hình và nhiều tính năng khác';
 
   @override
-  String get viewTipMention => 'Gõ @ để tham chiếu một tệp trong workspace hoặc một cuộc trò chuyện khác';
+  String get viewTipMention =>
+      'Gõ @ để tham chiếu một tệp trong workspace hoặc một cuộc trò chuyện khác';
 
   @override
-  String get viewTipReplyMenu => 'Nhấn giữ một phản hồi để sao chép, trích dẫn hoặc tạo lại';
+  String get viewTipReplyMenu =>
+      'Nhấn giữ một phản hồi để sao chép, trích dẫn hoặc tạo lại';
 
   @override
-  String get viewTipEditResend => 'Nhấn giữ tin nhắn của bạn để sửa và gửi lại — bản gốc vẫn giữ nguyên';
+  String get viewTipEditResend =>
+      'Nhấn giữ tin nhắn của bạn để sửa và gửi lại — bản gốc vẫn giữ nguyên';
 
   @override
-  String get viewTipQuote => 'Chọn một phần của phản hồi rồi nhấn Trích dẫn để hỏi riêng về phần đó';
+  String get viewTipQuote =>
+      'Chọn một phần của phản hồi rồi nhấn Trích dẫn để hỏi riêng về phần đó';
 
   @override
-  String get viewTipTitleDetails => 'Nhấn vào tiêu đề cuộc trò chuyện để xem thay đổi, tệp và terminal';
+  String get viewTipTitleDetails =>
+      'Nhấn vào tiêu đề cuộc trò chuyện để xem thay đổi, tệp và terminal';
 
   @override
-  String get viewTipContextRing => 'Vòng tròn cạnh nút Gửi cho biết mức dùng ngữ cảnh — nhấn để xem chi tiết';
+  String get viewTipContextRing =>
+      'Vòng tròn cạnh nút Gửi cho biết mức dùng ngữ cảnh — nhấn để xem chi tiết';
 
   @override
-  String get viewTipDrawerMenu => 'Nhấn giữ một cuộc trò chuyện trong thanh bên để ghim, đổi tên hoặc lưu trữ';
+  String get viewTipDrawerMenu =>
+      'Nhấn giữ một cuộc trò chuyện trong thanh bên để ghim, đổi tên hoặc lưu trữ';
 
   @override
-  String get viewTipSearch => 'Ở những host hỗ trợ, tìm kiếm trò chuyện khớp cả nội dung tin nhắn, không chỉ tiêu đề';
+  String get viewTipSearch =>
+      'Ở những host hỗ trợ, tìm kiếm trò chuyện khớp cả nội dung tin nhắn, không chỉ tiêu đề';
 
   @override
-  String get viewTipSettingsSearch => 'Nhấn giữ Cài đặt trong thanh bên để tìm kiếm cài đặt';
+  String get viewTipSettingsSearch =>
+      'Nhấn giữ Cài đặt trong thanh bên để tìm kiếm cài đặt';
 
   @override
-  String get viewTipQuickPanel => 'Vuốt trái trên một cuộc trò chuyện để mở bảng điều khiển nhanh';
+  String get viewTipQuickPanel =>
+      'Vuốt trái trên một cuộc trò chuyện để mở bảng điều khiển nhanh';
 
   @override
-  String get viewTipFolderNewChat => 'Nhấn giữ một thư mục trong thanh bên để bắt đầu trò chuyện bên trong';
+  String get viewTipFolderNewChat =>
+      'Nhấn giữ một thư mục trong thanh bên để bắt đầu trò chuyện bên trong';
 
   @override
-  String get viewTipSwitchHost => 'Nhấn vào tên host ở cuối thanh bên để chuyển sang DSH trên máy tính của bạn';
+  String get viewTipSwitchHost =>
+      'Nhấn vào tên host ở cuối thanh bên để chuyển sang DSH trên máy tính của bạn';
 
   @override
-  String get viewTipPasteImage => 'Ảnh chụp màn hình và sticker từ bàn phím có thể đưa thẳng vào ô soạn tin';
+  String get viewTipPasteImage =>
+      'Ảnh chụp màn hình và sticker từ bàn phím có thể đưa thẳng vào ô soạn tin';
 
   @override
-  String get viewTipLauncher => 'Nhấn giữ biểu tượng ứng dụng để hỏi bằng giọng nói hoặc bắt đầu trò chuyện mới';
+  String get viewTipLauncher =>
+      'Nhấn giữ biểu tượng ứng dụng để hỏi bằng giọng nói hoặc bắt đầu trò chuyện mới';
 
   @override
-  String get viewTipPetBubble => 'Khi thú cưng hiện bong bóng, nhấn vào để nhảy tới cuộc trò chuyện đang chờ';
+  String get viewTipPetBubble =>
+      'Khi thú cưng hiện bong bóng, nhấn vào để nhảy tới cuộc trò chuyện đang chờ';
 
   @override
-  String get viewTipPetPlay => 'Nhấn vào thú cưng ba lần để cù nó; nhấn giữ để đổi thú khác';
+  String get viewTipPetPlay =>
+      'Nhấn vào thú cưng ba lần để cù nó; nhấn giữ để đổi thú khác';
 
   @override
-  String get viewTipActivityStrip => 'Khi đang chạy, nhấn vào thanh trạng thái để xem toàn bộ truy vết của lượt này';
+  String get viewTipActivityStrip =>
+      'Khi đang chạy, nhấn vào thanh trạng thái để xem toàn bộ truy vết của lượt này';
 
   @override
-  String get viewTipImageZoom => 'Trong trình xem ảnh, chạm hai lần hoặc chụm để phóng to; nhấn giữ để lưu';
+  String get viewTipImageZoom =>
+      'Trong trình xem ảnh, chạm hai lần hoặc chụm để phóng to; nhấn giữ để lưu';
 
   @override
-  String get viewTipQueuedRecall => 'Tin nhắn đang chờ có thể kéo lại vào ô soạn để sửa';
+  String get viewTipQueuedRecall =>
+      'Tin nhắn đang chờ có thể kéo lại vào ô soạn để sửa';
 
   @override
-  String get viewTipKeyboard => 'Với bàn phím: Ctrl+Enter để gửi, nhấn Esc hai lần để dừng';
+  String get viewTipKeyboard =>
+      'Với bàn phím: Ctrl+Enter để gửi, nhấn Esc hai lần để dừng';
 
   @override
-  String get viewTipShareIn => 'Chia sẻ văn bản hoặc hình ảnh từ ứng dụng khác sang DSH Go Enhanced để mở cuộc trò chuyện mới.';
+  String get viewTipShareIn =>
+      'Chia sẻ văn bản hoặc hình ảnh từ ứng dụng khác sang DSH Go Enhanced để mở cuộc trò chuyện mới.';
 
   @override
-  String get viewTipShareSelect => 'Khi chia sẻ cuộc trò chuyện, nhấn giữ và trượt để chọn nhiều tin nhắn cùng lúc';
+  String get viewTipShareSelect =>
+      'Khi chia sẻ cuộc trò chuyện, nhấn giữ và trượt để chọn nhiều tin nhắn cùng lúc';
 
   @override
-  String get viewTipChartDrag => 'Kéo ngang qua biểu đồ trong một phản hồi để đọc từng điểm';
+  String get viewTipChartDrag =>
+      'Kéo ngang qua biểu đồ trong một phản hồi để đọc từng điểm';
 
   @override
-  String get viewTipCopyPath => 'Nhấn giữ một tệp trong thẻ thay đổi để sao chép đường dẫn';
+  String get viewTipCopyPath =>
+      'Nhấn giữ một tệp trong thẻ thay đổi để sao chép đường dẫn';
 
   @override
   String get viewTipCompanion => 'Phòng Companion nằm trong bảng Chuyển Host';
 
   @override
-  String get viewTipAnswerInline => 'Khi AI hỏi bạn điều gì, cứ gõ câu trả lời ngay vào ô soạn tin';
+  String get viewTipAnswerInline =>
+      'Khi AI hỏi bạn điều gì, cứ gõ câu trả lời ngay vào ô soạn tin';
 
   @override
-  String get viewTipWallpaper => 'Có thể kéo, phóng to, làm mờ và chỉnh tối hình nền';
+  String get viewTipWallpaper =>
+      'Có thể kéo, phóng to, làm mờ và chỉnh tối hình nền';
 
   @override
-  String get viewTipModelHere => 'Chọn mô hình, preset và quyền ngay tại đây — chỉ cho cuộc trò chuyện này';
+  String get viewTipModelHere =>
+      'Chọn mô hình, preset và quyền ngay tại đây — chỉ cho cuộc trò chuyện này';
 
   @override
   String get viewNewChatFolder => 'Thư mục';
@@ -32358,7 +34622,8 @@ class L10nVi extends L10n {
   String get viewNewChatChange => 'Thay đổi';
 
   @override
-  String get viewNewChatModesFailed => 'Không thể đặt preset hoặc quyền. Tin nhắn chưa được gửi.';
+  String get viewNewChatModesFailed =>
+      'Không thể đặt preset hoặc quyền. Tin nhắn chưa được gửi.';
 
   @override
   String get viewGreetingMorning => 'Chào buổi sáng';
@@ -32547,7 +34812,8 @@ class L10nVi extends L10n {
   String get viewModelKeyRequired => 'Cần khóa API';
 
   @override
-  String get viewModelProvidersHint => 'Hỗ trợ DeepSeek và các nhà cung cấp mô hình khác';
+  String get viewModelProvidersHint =>
+      'Hỗ trợ DeepSeek và các nhà cung cấp mô hình khác';
 
   @override
   String get viewModelEnterKey => 'Nhập khóa API';
@@ -32571,7 +34837,8 @@ class L10nVi extends L10n {
   String get viewModelSearchEmpty => 'Không có mô hình phù hợp';
 
   @override
-  String get viewContinuePrompt => 'Tiếp tục cuộc trò chuyện được đính kèm ở đây:';
+  String get viewContinuePrompt =>
+      'Tiếp tục cuộc trò chuyện được đính kèm ở đây:';
 
   @override
   String viewContinueRange(int first, int second, int third) {
@@ -32678,13 +34945,15 @@ class L10nVi extends L10n {
   String get viewShareFileHint => 'Phát lại và tiếp tục trong DSH Go Enhanced';
 
   @override
-  String get viewShareWebHint => 'Mở trong mọi trình duyệt, ngay cả khi không có mạng';
+  String get viewShareWebHint =>
+      'Mở trong mọi trình duyệt, ngay cả khi không có mạng';
 
   @override
   String get viewShareMarkdownHint => 'Văn bản thuần, đọc được ở mọi nơi';
 
   @override
-  String get viewShareLinkHint => 'Mã hóa đầu cuối. Máy chủ không thể thấy nội dung của bạn.';
+  String get viewShareLinkHint =>
+      'Mã hóa đầu cuối. Máy chủ không thể thấy nội dung của bạn.';
 
   @override
   String get viewSharePreview => 'Xem trước';
@@ -32813,7 +35082,8 @@ class L10nVi extends L10n {
   String get viewShareProjectQr => 'Mã QR dự án';
 
   @override
-  String get viewShareBrandLine => 'DSH trên điện thoại của bạn · Quét để tải về';
+  String get viewShareBrandLine =>
+      'DSH trên điện thoại của bạn · Quét để tải về';
 
   @override
   String get viewShareBrandLineNoQr => 'DSH trên điện thoại của bạn';
@@ -32998,41 +35268,35 @@ class L10nVi extends L10n {
 
   @override
   String viewScheduleWeekdayName(String day) {
-    String _temp0 = intl.Intl.selectLogic(
-      day,
-      {
-        '1': 'T2',
-        '2': 'T3',
-        '3': 'T4',
-        '4': 'T5',
-        '5': 'T6',
-        '6': 'T7',
-        'other': 'CN',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(day, {
+      '1': 'T2',
+      '2': 'T3',
+      '3': 'T4',
+      '4': 'T5',
+      '5': 'T6',
+      '6': 'T7',
+      'other': 'CN',
+    });
     return '$_temp0';
   }
 
   @override
   String viewReplayDate(String month, int day) {
-    String _temp0 = intl.Intl.selectLogic(
-      month,
-      {
-        '1': 'Th1',
-        '2': 'Th2',
-        '3': 'Th3',
-        '4': 'Th4',
-        '5': 'Th5',
-        '6': 'Th6',
-        '7': 'Th7',
-        '8': 'Th8',
-        '9': 'Th9',
-        '10': 'Th10',
-        '11': 'Th11',
-        '12': 'Th12',
-        'other': '$month',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'Th1',
+      '2': 'Th2',
+      '3': 'Th3',
+      '4': 'Th4',
+      '5': 'Th5',
+      '6': 'Th6',
+      '7': 'Th7',
+      '8': 'Th8',
+      '9': 'Th9',
+      '10': 'Th10',
+      '11': 'Th11',
+      '12': 'Th12',
+      'other': '$month',
+    });
     return '$_temp0 $day';
   }
 
@@ -33163,7 +35427,11 @@ class L10nVi extends L10n {
   }
 
   @override
-  String viewMetricCaptionSemantics(String label, String value, String caption) {
+  String viewMetricCaptionSemantics(
+    String label,
+    String value,
+    String caption,
+  ) {
     return '$label $value, $caption';
   }
 
@@ -33239,7 +35507,8 @@ class L10nVi extends L10n {
   String get viewPreviewBackdrop => 'Đổi nền';
 
   @override
-  String get viewAudioUnsupported => 'Không phát trực tiếp được âm thanh này trên thiết bị.';
+  String get viewAudioUnsupported =>
+      'Không phát trực tiếp được âm thanh này trên thiết bị.';
 
   @override
   String viewZipSummary(int count, String size) {
@@ -33283,7 +35552,8 @@ class L10nVi extends L10n {
   String get viewUiPlotEmpty => 'Không có hàm, điểm hay đánh dấu nào để vẽ';
 
   @override
-  String get viewUiQuizAnswer => 'answer phải trỏ tới một lựa chọn: chỉ số tính từ 0, hoặc nguyên văn nội dung lựa chọn';
+  String get viewUiQuizAnswer =>
+      'answer phải trỏ tới một lựa chọn: chỉ số tính từ 0, hoặc nguyên văn nội dung lựa chọn';
 
   @override
   String viewUiSummaryPlot(String value) {
@@ -33363,7 +35633,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get viewAppUnsupported => 'Ứng dụng mini không chạy được trên thiết bị này, dưới đây là mã nguồn';
+  String get viewAppUnsupported =>
+      'Ứng dụng mini không chạy được trên thiết bị này, dưới đây là mã nguồn';
 
   @override
   String get viewAppStarting => 'Đang khởi động ứng dụng mini';
@@ -33414,7 +35685,8 @@ class L10nVi extends L10n {
   String get viewAppOk => 'OK';
 
   @override
-  String get viewAppLeft => 'Ứng dụng mini đã cố rời khỏi trang của nó, đã được tải lại';
+  String get viewAppLeft =>
+      'Ứng dụng mini đã cố rời khỏi trang của nó, đã được tải lại';
 
   @override
   String get viewChartScatter => 'Biểu đồ phân tán';
@@ -33471,7 +35743,13 @@ class L10nVi extends L10n {
   String get viewChartNoData => 'Không có dữ liệu';
 
   @override
-  String viewChartPointsSemantics(int count, String xLow, String xHigh, String yLow, String yHigh) {
+  String viewChartPointsSemantics(
+    int count,
+    String xLow,
+    String xHigh,
+    String yLow,
+    String yHigh,
+  ) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -33492,7 +35770,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String viewChartHeatSemantics(int rows, int columns, String high, String low) {
+  String viewChartHeatSemantics(
+    int rows,
+    int columns,
+    String high,
+    String low,
+  ) {
     String _temp0 = intl.Intl.pluralLogic(
       rows,
       locale: localeName,
@@ -33520,7 +35803,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String viewChartSummaryHeat(int rows, int columns, String where, String value) {
+  String viewChartSummaryHeat(
+    int rows,
+    int columns,
+    String where,
+    String value,
+  ) {
     return 'Biểu đồ nhiệt $rows×$columns, cao nhất tại $where=$value';
   }
 
@@ -33535,10 +35823,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get viewChartStackedKinds => 'Chỉ bar, hbar và area xếp chồng được, đã bỏ qua stacked';
+  String get viewChartStackedKinds =>
+      'Chỉ bar, hbar và area xếp chồng được, đã bỏ qua stacked';
 
   @override
-  String get viewChartSkippedPoints => 'Cần một mảng điểm, mỗi điểm có x và y, chuỗi dữ liệu này đã bỏ qua';
+  String get viewChartSkippedPoints =>
+      'Cần một mảng điểm, mỗi điểm có x và y, chuỗi dữ liệu này đã bỏ qua';
 
   @override
   String viewChartBadPoints(int count) {
@@ -33579,10 +35869,17 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get viewChartExpectedMatrix => 'Cần một mảng hai chiều: mỗi hàng là một dãy số';
+  String get viewChartExpectedMatrix =>
+      'Cần một mảng hai chiều: mỗi hàng là một dãy số';
 
   @override
-  String viewChartHeatLimit(int max, int maxRows, int maxColumns, int rows, int columns) {
+  String viewChartHeatLimit(
+    int max,
+    int maxRows,
+    int maxColumns,
+    int rows,
+    int columns,
+  ) {
     return 'Biểu đồ nhiệt chứa tối đa $maxRows hàng, $maxColumns cột và $max ô, chỉ vẽ $rows hàng, $columns cột đầu';
   }
 
@@ -33724,7 +36021,14 @@ class L10nVi extends L10n {
   }
 
   @override
-  String viewChartBoxSemantics(String label, String min, String q1, String median, String q3, String max) {
+  String viewChartBoxSemantics(
+    String label,
+    String min,
+    String q1,
+    String median,
+    String q3,
+    String max,
+  ) {
     return '$label: nhỏ nhất $min, Q1 $q1, trung vị $median, Q3 $q3, lớn nhất $max';
   }
 
@@ -33752,7 +36056,15 @@ class L10nVi extends L10n {
   String get viewChartChange => 'Biến động';
 
   @override
-  String viewChartCandleSemantics(int count, String from, String to, String high, String low, String close, String change) {
+  String viewChartCandleSemantics(
+    int count,
+    String from,
+    String to,
+    String high,
+    String low,
+    String close,
+    String change,
+  ) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -33774,7 +36086,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get viewChartExpectedTasks => 'Cần một mảng công việc, mỗi mục có name, start, và end hoặc days';
+  String get viewChartExpectedTasks =>
+      'Cần một mảng công việc, mỗi mục có name, start, và end hoặc days';
 
   @override
   String viewChartBadTasks(int count) {
@@ -33818,7 +36131,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get viewChartExpectedStages => 'Cần một mảng giai đoạn, mỗi mục có label và value';
+  String get viewChartExpectedStages =>
+      'Cần một mảng giai đoạn, mỗi mục có label và value';
 
   @override
   String viewChartNegativeStages(int count) {
@@ -33832,10 +36146,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get viewChartExpectedSteps => 'Cần một mảng các bước, mỗi mục có label và value; đánh dấu mục tổng bằng total: true';
+  String get viewChartExpectedSteps =>
+      'Cần một mảng các bước, mỗi mục có label và value; đánh dấu mục tổng bằng total: true';
 
   @override
-  String get viewChartExpectedBoxes => 'Cần một mảng hộp, mỗi hộp có values, hoặc min, q1, median, q3, max';
+  String get viewChartExpectedBoxes =>
+      'Cần một mảng hộp, mỗi hộp có values, hoặc min, q1, median, q3, max';
 
   @override
   String viewChartBadBoxes(int count) {
@@ -33865,7 +36181,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get viewChartExpectedCandles => 'Cần một mảng nến, mỗi nến có t, o, h, l, c';
+  String get viewChartExpectedCandles =>
+      'Cần một mảng nến, mỗi nến có t, o, h, l, c';
 
   @override
   String viewChartBadCandles(int count) {
@@ -33924,7 +36241,8 @@ class L10nVi extends L10n {
   String get viewFullReset => 'Đặt lại';
 
   @override
-  String get viewFullPlotHint => 'Chụm để thu phóng · kéo để di chuyển · nhấn đúp để đặt lại';
+  String get viewFullPlotHint =>
+      'Chụm để thu phóng · kéo để di chuyển · nhấn đúp để đặt lại';
 
   @override
   String get viewFullChartHint => 'Chụm để thu phóng · vuốt ngang';
@@ -33989,7 +36307,8 @@ class L10nVi extends L10n {
   String get viewTimerAlarmChannel => 'Bộ hẹn giờ';
 
   @override
-  String get viewTimerAlarmOff => 'Thông báo đang tắt nên khi DSH Go chạy nền, bộ hẹn giờ sẽ không nhắc anh khi hết giờ';
+  String get viewTimerAlarmOff =>
+      'Thông báo đang tắt nên khi DSH Go chạy nền, bộ hẹn giờ sẽ không nhắc anh khi hết giờ';
 
   @override
   String get viewTimerAlarmSettings => 'Bật ngay';
@@ -34052,7 +36371,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get viewUiTimerUntil => 'Đếm ngược cần một thời điểm đọc được (ví dụ 2026-12-31T00:00:00+08:00)';
+  String get viewUiTimerUntil =>
+      'Đếm ngược cần một thời điểm đọc được (ví dụ 2026-12-31T00:00:00+08:00)';
 
   @override
   String get viewUiTimerSeconds => 'Bộ hẹn giờ chạy từ 1 giây đến 1 ngày';
@@ -34123,25 +36443,31 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get visitMilestoneFirst => 'Chiếc bong bóng đầu tiên — chào mừng anh đến với biển';
+  String get visitMilestoneFirst =>
+      'Chiếc bong bóng đầu tiên — chào mừng anh đến với biển';
 
   @override
   String get visitMilestone3 => '3 ngày liên tục — cá voi đã nhớ anh rồi';
 
   @override
-  String get visitMilestone7 => 'Cả tuần liền — bờ biển có thêm một gương mặt quen thuộc';
+  String get visitMilestone7 =>
+      'Cả tuần liền — bờ biển có thêm một gương mặt quen thuộc';
 
   @override
-  String get visitMilestone14 => 'Hai tuần không gián đoạn — đến sóng biển cũng nhận ra anh rồi';
+  String get visitMilestone14 =>
+      'Hai tuần không gián đoạn — đến sóng biển cũng nhận ra anh rồi';
 
   @override
-  String get visitMilestone30 => '30 ngày liên tục — đầy cả một tháng bong bóng';
+  String get visitMilestone30 =>
+      '30 ngày liên tục — đầy cả một tháng bong bóng';
 
   @override
-  String get visitMilestone100 => '100 ngày rồi — vùng biển này cũng có một phần của anh';
+  String get visitMilestone100 =>
+      '100 ngày rồi — vùng biển này cũng có một phần của anh';
 
   @override
-  String get visitMilestone365 => 'Cả một năm — cảm ơn anh vì mỗi ngày đều ghé qua';
+  String get visitMilestone365 =>
+      'Cả một năm — cảm ơn anh vì mỗi ngày đều ghé qua';
 
   @override
   String visitTopLine(int count) {
@@ -34156,7 +36482,8 @@ class L10nVi extends L10n {
 
   @override
   String visitStarsLine(int stars) {
-    final intl.NumberFormat starsNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat starsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String starsString = starsNumberFormat.format(stars);
 
     return '$starsString người đã bấm Star trên GitHub';
@@ -34212,28 +36539,36 @@ class L10nVi extends L10n {
   String get voiceModeEngine => 'Mô hình giọng nói';
 
   @override
-  String get voiceModeAutoHint => 'Dùng DeepSeek khi bạn đã đăng nhập hoặc có khóa API, nếu không thì dùng mô hình giọng nói hoặc dịch vụ của máy';
+  String get voiceModeAutoHint =>
+      'Dùng DeepSeek khi bạn đã đăng nhập hoặc có khóa API, nếu không thì dùng mô hình giọng nói hoặc dịch vụ của máy';
 
   @override
-  String get voiceModeSystemHint => 'Dùng dịch vụ nhận diện đã chọn trên máy này';
+  String get voiceModeSystemHint =>
+      'Dùng dịch vụ nhận diện đã chọn trên máy này';
 
   @override
-  String get voiceModeEngineHint => 'Nhận diện giọng nói bằng mô hình giọng nói của engine';
+  String get voiceModeEngineHint =>
+      'Nhận diện giọng nói bằng mô hình giọng nói của engine';
 
   @override
-  String get voiceFallbackStarted => 'Đã chuyển sang mô hình giọng nói. Bạn nói lại nha.';
+  String get voiceFallbackStarted =>
+      'Đã chuyển sang mô hình giọng nói. Bạn nói lại nha.';
 
   @override
-  String get voiceChooseSystem => 'Chọn dịch vụ nhận diện giọng nói trong cài đặt hệ thống';
+  String get voiceChooseSystem =>
+      'Chọn dịch vụ nhận diện giọng nói trong cài đặt hệ thống';
 
   @override
-  String get voiceConfigureEngine => 'Tải mô hình giọng nói trong cài đặt Giọng nói trước';
+  String get voiceConfigureEngine =>
+      'Tải mô hình giọng nói trong cài đặt Giọng nói trước';
 
   @override
-  String get voiceConfigureEither => 'Dịch vụ của máy không khả dụng. Hãy tải mô hình giọng nói trong cài đặt Giọng nói.';
+  String get voiceConfigureEither =>
+      'Dịch vụ của máy không khả dụng. Hãy tải mô hình giọng nói trong cài đặt Giọng nói.';
 
   @override
-  String get voiceErrorNetworkTimeout => 'Nhận diện giọng nói quá giờ. Kiểm tra kết nối nha.';
+  String get voiceErrorNetworkTimeout =>
+      'Nhận diện giọng nói quá giờ. Kiểm tra kết nối nha.';
 
   @override
   String get voiceErrorNetwork => 'Nhận diện giọng nói không kết nối được mạng';
@@ -34242,40 +36577,51 @@ class L10nVi extends L10n {
   String get voiceErrorAudio => 'Ghi âm thất bại. Kiểm tra mic nha.';
 
   @override
-  String get voiceErrorServer => 'Dịch vụ giọng nói hệ thống gặp lỗi. Thử lại sau.';
+  String get voiceErrorServer =>
+      'Dịch vụ giọng nói hệ thống gặp lỗi. Thử lại sau.';
 
   @override
-  String get voiceErrorClient => 'Không khởi động được nhận diện hệ thống. Kiểm tra dịch vụ giọng nói.';
+  String get voiceErrorClient =>
+      'Không khởi động được nhận diện hệ thống. Kiểm tra dịch vụ giọng nói.';
 
   @override
-  String get voiceErrorSpeechTimeout => 'Không nghe thấy tiếng nói. Bạn nói lại nha.';
+  String get voiceErrorSpeechTimeout =>
+      'Không nghe thấy tiếng nói. Bạn nói lại nha.';
 
   @override
   String get voiceErrorNoMatch => 'Nghe chưa rõ. Thử lại nha.';
 
   @override
-  String get voiceErrorBusy => 'Dịch vụ giọng nói hệ thống đang bận. Thử lại sau.';
+  String get voiceErrorBusy =>
+      'Dịch vụ giọng nói hệ thống đang bận. Thử lại sau.';
 
   @override
-  String get voiceErrorPermission => 'Nhập bằng giọng nói cần quyền truy cập mic';
+  String get voiceErrorPermission =>
+      'Nhập bằng giọng nói cần quyền truy cập mic';
 
   @override
-  String get voiceErrorTooManyRequests => 'Quá nhiều yêu cầu nhận diện. Thử lại sau.';
+  String get voiceErrorTooManyRequests =>
+      'Quá nhiều yêu cầu nhận diện. Thử lại sau.';
 
   @override
-  String get voiceErrorDisconnected => 'Dịch vụ giọng nói hệ thống đã ngắt kết nối';
+  String get voiceErrorDisconnected =>
+      'Dịch vụ giọng nói hệ thống đã ngắt kết nối';
 
   @override
-  String get voiceErrorLanguageUnsupported => 'Nhận diện hệ thống không hỗ trợ ngôn ngữ này';
+  String get voiceErrorLanguageUnsupported =>
+      'Nhận diện hệ thống không hỗ trợ ngôn ngữ này';
 
   @override
-  String get voiceErrorLanguageUnavailable => 'Tải ngôn ngữ này trong dịch vụ giọng nói trước';
+  String get voiceErrorLanguageUnavailable =>
+      'Tải ngôn ngữ này trong dịch vụ giọng nói trước';
 
   @override
-  String get voiceErrorSupportCheck => 'Dịch vụ giọng nói không kiểm tra được khả năng nhận diện';
+  String get voiceErrorSupportCheck =>
+      'Dịch vụ giọng nói không kiểm tra được khả năng nhận diện';
 
   @override
-  String get voiceErrorDownloadEvents => 'Dịch vụ giọng nói không báo được tiến độ tải mô hình';
+  String get voiceErrorDownloadEvents =>
+      'Dịch vụ giọng nói không báo được tiến độ tải mô hình';
 
   @override
   String voiceErrorUnknown(int code) {
@@ -34283,7 +36629,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get voiceSettingsFailed => 'Không đọc được cài đặt giọng nói. Thử lại.';
+  String get voiceSettingsFailed =>
+      'Không đọc được cài đặt giọng nói. Thử lại.';
 
   @override
   String get voiceModeSection => 'Nhận diện';
@@ -34292,7 +36639,8 @@ class L10nVi extends L10n {
   String get voiceModelSection => 'Mô hình giọng nói';
 
   @override
-  String get voiceModelFooter => 'Sau khi tải, tiếng Trung, tiếng Anh, tiếng Quảng Đông, tiếng Nhật và tiếng Hàn được nhận diện ngay trên máy; bản ghi âm ở lại trên máy.';
+  String get voiceModelFooter =>
+      'Sau khi tải, tiếng Trung, tiếng Anh, tiếng Quảng Đông, tiếng Nhật và tiếng Hàn được nhận diện ngay trên máy; bản ghi âm ở lại trên máy.';
 
   @override
   String get voiceModelWaiting => 'Có sẵn khi engine đang chạy';
@@ -34331,7 +36679,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get voiceModelWaitingNote => 'Quá trình tải bắt đầu khi engine đang chạy';
+  String get voiceModelWaitingNote =>
+      'Quá trình tải bắt đầu khi engine đang chạy';
 
   @override
   String get voiceModelFailNetwork => 'Không kết nối được nguồn tải';
@@ -34340,7 +36689,8 @@ class L10nVi extends L10n {
   String get voiceModelFailTimeout => 'Quá trình tải không còn tiến triển';
 
   @override
-  String get voiceModelFailCertificate => 'Kết nối bảo mật thất bại; kiểm tra ngày giờ trên máy';
+  String get voiceModelFailCertificate =>
+      'Kết nối bảo mật thất bại; kiểm tra ngày giờ trên máy';
 
   @override
   String get voiceModelFailServer => 'Nguồn tải hiện không khả dụng';
@@ -34380,13 +36730,16 @@ class L10nVi extends L10n {
   String get voiceModelDeleteTitle => 'Xóa mô hình giọng nói?';
 
   @override
-  String get voiceModelDeleteBody => 'Nhập bằng giọng nói sẽ dùng dịch vụ của máy. Bạn có thể tải lại mô hình bất cứ lúc nào.';
+  String get voiceModelDeleteBody =>
+      'Nhập bằng giọng nói sẽ dùng dịch vụ của máy. Bạn có thể tải lại mô hình bất cứ lúc nào.';
 
   @override
-  String get voiceModelDeleteFailed => 'Không xóa được mô hình giọng nói. Thử lại.';
+  String get voiceModelDeleteFailed =>
+      'Không xóa được mô hình giọng nói. Thử lại.';
 
   @override
-  String get voiceModelDeleteStopping => 'Quá trình tải vẫn đang dừng. Xóa lại sau một lát.';
+  String get voiceModelDeleteStopping =>
+      'Quá trình tải vẫn đang dừng. Xóa lại sau một lát.';
 
   @override
   String voiceModelStartedToast(String size) {
@@ -34415,40 +36768,49 @@ class L10nVi extends L10n {
   String get voiceModelNoticePreparing => 'Đang kiểm tra mô hình giọng nói';
 
   @override
-  String get voiceModelNoticeFailed => 'Tải mô hình giọng nói thất bại. Mở ứng dụng để thử lại.';
+  String get voiceModelNoticeFailed =>
+      'Tải mô hình giọng nói thất bại. Mở ứng dụng để thử lại.';
 
   @override
   String get voiceModeDeepseek => 'DeepSeek';
 
   @override
-  String get voiceModeDeepseekHint => 'Trình nhận diện của DeepSeek, thanh toán qua tài khoản đã đăng nhập hoặc khóa API';
+  String get voiceModeDeepseekHint =>
+      'Trình nhận diện của DeepSeek, thanh toán qua tài khoản đã đăng nhập hoặc khóa API';
 
   @override
   String get voiceModeCloud => 'Một dịch vụ đám mây khác';
 
   @override
-  String get voiceModeCloudHint => 'API chuyển giọng sang văn bản tương thích OpenAI, như Whisper hoặc SiliconFlow';
+  String get voiceModeCloudHint =>
+      'API chuyển giọng sang văn bản tương thích OpenAI, như Whisper hoặc SiliconFlow';
 
   @override
   String get voiceCloudSection => 'Dịch vụ nhận diện đám mây';
 
   @override
-  String get voiceCloudFooter => 'Bản ghi âm được gửi tới dịch vụ này. Khóa vẫn nằm trên máy bạn.';
+  String get voiceCloudFooter =>
+      'Bản ghi âm được gửi tới dịch vụ này. Khóa vẫn nằm trên máy bạn.';
 
   @override
-  String get voiceCloudBaseHelper => 'Tới /v1; ứng dụng gọi …/audio/transcriptions';
+  String get voiceCloudBaseHelper =>
+      'Tới /v1; ứng dụng gọi …/audio/transcriptions';
 
   @override
-  String get voiceCloudModelHelper => 'Ví dụ whisper-1 hoặc FunAudioLLM/SenseVoiceSmall';
+  String get voiceCloudModelHelper =>
+      'Ví dụ whisper-1 hoặc FunAudioLLM/SenseVoiceSmall';
 
   @override
-  String get voiceScribeReadFailed => 'Không đọc được cài đặt giọng nói. Hãy thử lại.';
+  String get voiceScribeReadFailed =>
+      'Không đọc được cài đặt giọng nói. Hãy thử lại.';
 
   @override
-  String get voiceScribeSavedReadFailed => 'Đã lưu. Hãy làm mới để xem cài đặt mới nhất.';
+  String get voiceScribeSavedReadFailed =>
+      'Đã lưu. Hãy làm mới để xem cài đặt mới nhất.';
 
   @override
-  String get voiceScribeSaveUnconfirmed => 'Không xác nhận được việc lưu. Hãy làm mới hoặc thử lại.';
+  String get voiceScribeSaveUnconfirmed =>
+      'Không xác nhận được việc lưu. Hãy làm mới hoặc thử lại.';
 
   @override
   String get voiceScribeTitle => 'Cài đặt giọng nói';
@@ -34463,10 +36825,12 @@ class L10nVi extends L10n {
   String get voiceScribeRefresh => 'Làm mới';
 
   @override
-  String get voiceScribeHostChanged => 'Kết nối đã thay đổi. Hãy mở lại để tiếp tục.';
+  String get voiceScribeHostChanged =>
+      'Kết nối đã thay đổi. Hãy mở lại để tiếp tục.';
 
   @override
-  String get voiceScribeUnsupported => 'Cài đặt giọng nói không khả dụng trên kết nối này.';
+  String get voiceScribeUnsupported =>
+      'Cài đặt giọng nói không khả dụng trên kết nối này.';
 
   @override
   String get voiceScribePluginDefault => 'Mặc định';
@@ -34522,22 +36886,26 @@ class L10nVi extends L10n {
   String get wallpaperGuard => 'Giữ chữ dễ đọc';
 
   @override
-  String get wallpaperGuardHint => 'Tắt: độ mờ và độ sáng đi theo thanh trượt chính xác, ở mức 0 bạn sẽ thấy ảnh gốc';
+  String get wallpaperGuardHint =>
+      'Tắt: độ mờ và độ sáng đi theo thanh trượt chính xác, ở mức 0 bạn sẽ thấy ảnh gốc';
 
   @override
-  String get wallpaperGuardMotionHint => 'Khi ảnh động đang chạy, chỉ màu chữ được điều chỉnh; không có lớp nào phủ lên ảnh';
+  String get wallpaperGuardMotionHint =>
+      'Khi ảnh động đang chạy, chỉ màu chữ được điều chỉnh; không có lớp nào phủ lên ảnh';
 
   @override
   String get wallpaperPlay => 'Phát ảnh động';
 
   @override
-  String get wallpaperPlayHint => 'Hiện khung hình đầu tiên khi bật giảm chuyển động';
+  String get wallpaperPlayHint =>
+      'Hiện khung hình đầu tiên khi bật giảm chuyển động';
 
   @override
   String get wallpaperPlayVideo => 'Phát video';
 
   @override
-  String get wallpaperPlayVideoHint => 'Khi bật giảm hiệu ứng hoặc chế độ Nhẹ, chỉ hiện khung hình đầu';
+  String get wallpaperPlayVideoHint =>
+      'Khi bật giảm hiệu ứng hoặc chế độ Nhẹ, chỉ hiện khung hình đầu';
 
   @override
   String get wallpaperVolume => 'Âm thanh video';
@@ -34555,16 +36923,20 @@ class L10nVi extends L10n {
   String get wallpaperPreviewPaused => 'Xem trước · Tạm dừng chuyển động';
 
   @override
-  String get wallpaperPreviewReducedMotion => 'Xem trước · Khung hình đầu (giảm chuyển động)';
+  String get wallpaperPreviewReducedMotion =>
+      'Xem trước · Khung hình đầu (giảm chuyển động)';
 
   @override
-  String get wallpaperPreviewLightweight => 'Xem trước · Khung hình đầu (chế độ Nhẹ)';
+  String get wallpaperPreviewLightweight =>
+      'Xem trước · Khung hình đầu (chế độ Nhẹ)';
 
   @override
-  String get wallpaperFooter => 'Hiện trên màn hình chính, trong trò chuyện và ngăn kéo. Làm sáng áp dụng ở chế độ sáng, Làm tối ở chế độ tối. PNG, JPEG, WebP hoặc GIF, tối đa 15 MB.';
+  String get wallpaperFooter =>
+      'Hiện trên màn hình chính, trong trò chuyện và ngăn kéo. Làm sáng áp dụng ở chế độ sáng, Làm tối ở chế độ tối. PNG, JPEG, WebP hoặc GIF, tối đa 15 MB.';
 
   @override
-  String get wallpaperFooterMedia => 'Dùng cho trang chủ, trong cuộc trò chuyện và ngăn kéo. Hiệu ứng Làm sáng áp dụng ở chế độ sáng, Làm tối áp dụng ở chế độ tối. Ảnh (PNG, JPEG, WebP, GIF) tối đa 15 MB, video MP4 tối đa 30 MB; video sẽ lặp lại, mặc định không bật tiếng';
+  String get wallpaperFooterMedia =>
+      'Dùng cho trang chủ, trong cuộc trò chuyện và ngăn kéo. Hiệu ứng Làm sáng áp dụng ở chế độ sáng, Làm tối áp dụng ở chế độ tối. Ảnh (PNG, JPEG, WebP, GIF) tối đa 15 MB, video MP4 tối đa 30 MB; video sẽ lặp lại, mặc định không bật tiếng';
 
   @override
   String get wallpaperChanged => 'Đã đổi hình nền';
@@ -34606,16 +36978,19 @@ class L10nVi extends L10n {
   String get wallpaperSampleQuestion => 'Thứ Bảy đi biển có ổn không?';
 
   @override
-  String get wallpaperSampleAnswer => 'Ừ. Chiều Thứ Bảy nắng, gió nhẹ, sóng dưới nửa mét — đẹp nhất tuần này.';
+  String get wallpaperSampleAnswer =>
+      'Ừ. Chiều Thứ Bảy nắng, gió nhẹ, sóng dưới nửa mét — đẹp nhất tuần này.';
 
   @override
-  String get wallpaperSampleNote => 'Buổi tối lạnh khá nhanh, nhớ mang theo áo khoác mỏng nha.';
+  String get wallpaperSampleNote =>
+      'Buổi tối lạnh khá nhanh, nhớ mang theo áo khoác mỏng nha.';
 
   @override
   String get wallpaperSampleTool => 'Đã kiểm tra 3 nguồn thời tiết';
 
   @override
-  String get searchKwWallpaper => 'background,hình nền,ảnh nền,nền trò chuyện,nền tùy chỉnh,backdrop,blur,photo,ảnh động,gif,live wallpaper';
+  String get searchKwWallpaper =>
+      'background,hình nền,ảnh nền,nền trò chuyện,nền tùy chỉnh,backdrop,blur,photo,ảnh động,gif,live wallpaper';
 
   @override
   String get webTitle => 'DSH Web';
@@ -34624,13 +36999,15 @@ class L10nVi extends L10n {
   String get webSshAppOnly => 'Liên kết đường hầm SSH chỉ mở trong ứng dụng';
 
   @override
-  String get webRelayUnavailable => 'DSH Web không dùng được qua DSH Remote. Hãy mở trên máy tính đó.';
+  String get webRelayUnavailable =>
+      'DSH Web không dùng được qua DSH Remote. Hãy mở trên máy tính đó.';
 
   @override
   String get webSshHost => 'Máy chủ SSH';
 
   @override
-  String get webLocalAppOnly => 'Liên kết của điện thoại này có token khởi chạy và chỉ mở trong ứng dụng';
+  String get webLocalAppOnly =>
+      'Liên kết của điện thoại này có token khởi chạy và chỉ mở trong ứng dụng';
 
   @override
   String get webEngineStatus => 'Trạng thái engine';
@@ -34651,7 +37028,8 @@ class L10nVi extends L10n {
   String get webStartingSoon => 'DSH Web sẽ sẵn sàng trong chút nữa';
 
   @override
-  String get webStartToOpen => 'Khởi động engine trên điện thoại này để mở DSH Web';
+  String get webStartToOpen =>
+      'Khởi động engine trên điện thoại này để mở DSH Web';
 
   @override
   String get webRestart => 'Khởi động lại';
@@ -34711,31 +37089,39 @@ class L10nVi extends L10n {
   String get webPageNotOpened => 'Không mở được trang';
 
   @override
-  String get webCheckConnection => 'Kiểm tra mạng hoặc trạng thái engine rồi thử lại';
+  String get webCheckConnection =>
+      'Kiểm tra mạng hoặc trạng thái engine rồi thử lại';
 
   @override
-  String get webTargetSessionMissing => 'Không tìm thấy cuộc trò chuyện này trong DSH Web. Bạn đang ở trang chủ.';
+  String get webTargetSessionMissing =>
+      'Không tìm thấy cuộc trò chuyện này trong DSH Web. Bạn đang ở trang chủ.';
 
   @override
   String get webTargetNotLoaded => 'DSH Web chưa tải xong';
 
   @override
-  String get webTargetSettingsMissing => 'Không tìm thấy các cài đặt này. Bạn có thể cần đăng nhập hoặc bật plugin.';
+  String get webTargetSettingsMissing =>
+      'Không tìm thấy các cài đặt này. Bạn có thể cần đăng nhập hoặc bật plugin.';
 
   @override
-  String get webTargetPluginMissing => 'Không tìm thấy plugin này. Có thể nó không có trong hồ sơ này.';
+  String get webTargetPluginMissing =>
+      'Không tìm thấy plugin này. Có thể nó không có trong hồ sơ này.';
 
   @override
-  String get webTargetSidebarFailed => 'Không mở được thanh bên. Hãy mở cuộc trò chuyện này trong DSH Web rồi thử lại.';
+  String get webTargetSidebarFailed =>
+      'Không mở được thanh bên. Hãy mở cuộc trò chuyện này trong DSH Web rồi thử lại.';
 
   @override
-  String get webTargetCordisMissing => 'Không tìm thấy bảng Cordis. Có thể plugin đã bị xóa.';
+  String get webTargetCordisMissing =>
+      'Không tìm thấy bảng Cordis. Có thể plugin đã bị xóa.';
 
   @override
-  String get webTargetNewChatFailed => 'Không bắt đầu được cuộc trò chuyện. Bạn đang ở trang chủ DSH Web.';
+  String get webTargetNewChatFailed =>
+      'Không bắt đầu được cuộc trò chuyện. Bạn đang ở trang chủ DSH Web.';
 
   @override
-  String get webTargetPageFailed => 'Không mở được trang này. Bạn đang ở trang chủ DSH Web.';
+  String get webTargetPageFailed =>
+      'Không mở được trang này. Bạn đang ở trang chủ DSH Web.';
 
   @override
   String webConnectHostFirst(String name) {
@@ -34746,10 +37132,12 @@ class L10nVi extends L10n {
   String get workshopTitle => 'Xưởng';
 
   @override
-  String get workshopSubtitle => 'Giao diện, thú cưng và bạn đồng hành do người khác làm ra. Cài cái bạn thích nhé';
+  String get workshopSubtitle =>
+      'Giao diện, thú cưng và bạn đồng hành do người khác làm ra. Cài cái bạn thích nhé';
 
   @override
-  String get workshopEntrySubtitle => 'Tìm thú cưng và bạn đồng hành do người khác làm ra';
+  String get workshopEntrySubtitle =>
+      'Tìm thú cưng và bạn đồng hành do người khác làm ra';
 
   @override
   String get workshopTabBrowse => 'Duyệt';
@@ -34826,7 +37214,8 @@ class L10nVi extends L10n {
   String get workshopEmptyTitle => 'Chưa có gì ở đây cả';
 
   @override
-  String get workshopEmptyMessage => 'Chưa có ai đăng—bạn là người đầu tiên chia sẻ tác phẩm của mình nhé.';
+  String get workshopEmptyMessage =>
+      'Chưa có ai đăng—bạn là người đầu tiên chia sẻ tác phẩm của mình nhé.';
 
   @override
   String get workshopNoMatchTitle => 'Không tìm thấy';
@@ -34841,7 +37230,8 @@ class L10nVi extends L10n {
   String get workshopNotOpenTitle => 'Xưởng chưa mở cửa';
 
   @override
-  String get workshopNotOpenMessage => 'Phiên bản này chưa kết nối với dịch vụ Xưởng.';
+  String get workshopNotOpenMessage =>
+      'Phiên bản này chưa kết nối với dịch vụ Xưởng.';
 
   @override
   String workshopShowingOlder(String when) {
@@ -34849,7 +37239,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get workshopLocalUnknown => 'Không đọc được mục đã cài trên máy—nhãn “Đã cài” có thể sai.';
+  String get workshopLocalUnknown =>
+      'Không đọc được mục đã cài trên máy—nhãn “Đã cài” có thể sai.';
 
   @override
   String get workshopStatVersion => 'Phiên bản';
@@ -34888,7 +37279,8 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get workshopInstalledWithdrawn => 'Phiên bản bạn đã cài đã bị thu hồi. Nó vẫn chạy tốt; hãy cập nhật nếu có phiên bản mới hơn, nếu không thì nên gỡ bỏ.';
+  String get workshopInstalledWithdrawn =>
+      'Phiên bản bạn đã cài đã bị thu hồi. Nó vẫn chạy tốt; hãy cập nhật nếu có phiên bản mới hơn, nếu không thì nên gỡ bỏ.';
 
   @override
   String get workshopPhasePreparing => 'Đang chuẩn bị…';
@@ -34911,13 +37303,16 @@ class L10nVi extends L10n {
   String get workshopInstallDone => 'Đã cài';
 
   @override
-  String get workshopInstallDonePet => 'Đã cài! Vào trang Thú cưng để đổi sang nó.';
+  String get workshopInstallDonePet =>
+      'Đã cài! Vào trang Thú cưng để đổi sang nó.';
 
   @override
-  String get workshopInstallDoneCompanion => 'Đã cài! Vào Phòng bạn đồng hành là gặp cô ấy.';
+  String get workshopInstallDoneCompanion =>
+      'Đã cài! Vào Phòng bạn đồng hành là gặp cô ấy.';
 
   @override
-  String get workshopInstallDoneTheme => 'Cài xong rồi! Vào trang “Giao diện” là đổi được ngay.';
+  String get workshopInstallDoneTheme =>
+      'Cài xong rồi! Vào trang “Giao diện” là đổi được ngay.';
 
   @override
   String get workshopThemePreviewAction => 'Xem thử giao diện';
@@ -34944,7 +37339,8 @@ class L10nVi extends L10n {
   String get workshopThemePreviewApplyApp => 'Dùng thử trên toàn App';
 
   @override
-  String get workshopThemePreviewApplyHint => 'Chỉ xem thử trong bộ nhớ, không ghi vào thư viện giao diện; thoát bản xem thử sẽ tự khôi phục giao diện hiện tại của anh.';
+  String get workshopThemePreviewApplyHint =>
+      'Chỉ xem thử trong bộ nhớ, không ghi vào thư viện giao diện; thoát bản xem thử sẽ tự khôi phục giao diện hiện tại của anh.';
 
   @override
   String get workshopThemePreviewStop => 'Thoát xem thử';
@@ -34953,16 +37349,20 @@ class L10nVi extends L10n {
   String get workshopThemePreviewInstall => 'Cài ngay';
 
   @override
-  String get workshopThemePreviewActiveBanner => 'Đang xem thử trên toàn App, thoát ra sẽ tự khôi phục';
+  String get workshopThemePreviewActiveBanner =>
+      'Đang xem thử trên toàn App, thoát ra sẽ tự khôi phục';
 
   @override
-  String get workshopInstallDoneRefreshIssue => 'Đã cài, nhưng không làm mới được danh sách. Mở lại trang này để xem.';
+  String get workshopInstallDoneRefreshIssue =>
+      'Đã cài, nhưng không làm mới được danh sách. Mở lại trang này để xem.';
 
   @override
-  String get workshopInstallCancelled => 'Đã hủy. Không có gì trên máy bị thay đổi.';
+  String get workshopInstallCancelled =>
+      'Đã hủy. Không có gì trên máy bị thay đổi.';
 
   @override
-  String get workshopInstallBusy => 'Một lượt cài hoặc gỡ khác vẫn đang chạy. Thử lại khi nó xong.';
+  String get workshopInstallBusy =>
+      'Một lượt cài hoặc gỡ khác vẫn đang chạy. Thử lại khi nó xong.';
 
   @override
   String get workshopReplaceTitle => 'Thay thế cái đang có trên máy?';
@@ -34988,25 +37388,31 @@ class L10nVi extends L10n {
   String get workshopErrorServer => 'Dịch vụ Xưởng đang lỗi. Thử lại sau.';
 
   @override
-  String get workshopErrorRateLimited => 'Quá nhiều yêu cầu. Thử lại sau một lát.';
+  String get workshopErrorRateLimited =>
+      'Quá nhiều yêu cầu. Thử lại sau một lát.';
 
   @override
-  String get workshopErrorBadData => 'Xưởng trả dữ liệu lạ (đã bỏ qua). Thử lại sau.';
+  String get workshopErrorBadData =>
+      'Xưởng trả dữ liệu lạ (đã bỏ qua). Thử lại sau.';
 
   @override
-  String get workshopErrorCatalogChanged => 'Mục này vừa thay đổi. Làm mới rồi xem lại.';
+  String get workshopErrorCatalogChanged =>
+      'Mục này vừa thay đổi. Làm mới rồi xem lại.';
 
   @override
-  String get workshopErrorNotFound => 'Không tìm thấy mục này. Có thể đã bị gỡ.';
+  String get workshopErrorNotFound =>
+      'Không tìm thấy mục này. Có thể đã bị gỡ.';
 
   @override
-  String get workshopErrorWithdrawn => 'Phiên bản này đã bị thu hồi và không thể cài.';
+  String get workshopErrorWithdrawn =>
+      'Phiên bản này đã bị thu hồi và không thể cài.';
 
   @override
   String get workshopErrorMinApp => 'Cập nhật ứng dụng trước rồi cài.';
 
   @override
-  String get workshopErrorUnsupported => 'Bản ứng dụng này chưa hỗ trợ loại mục này.';
+  String get workshopErrorUnsupported =>
+      'Bản ứng dụng này chưa hỗ trợ loại mục này.';
 
   @override
   String get workshopErrorCompanionOff => 'Mục bạn đồng hành hiện đang tắt.';
@@ -35015,25 +37421,30 @@ class L10nVi extends L10n {
   String get workshopErrorUploadOff => 'Xưởng hiện không nhận đăng.';
 
   @override
-  String get workshopErrorNoSpace => 'Không đủ dung lượng trên máy. Dọn chỗ rồi thử lại.';
+  String get workshopErrorNoSpace =>
+      'Không đủ dung lượng trên máy. Dọn chỗ rồi thử lại.';
 
   @override
   String get workshopErrorStorage => 'Không đọc hoặc ghi được tệp trên máy.';
 
   @override
-  String get workshopErrorIntegrity => 'Tệp tải về không qua kiểm tra nên đã bỏ. Thử lại.';
+  String get workshopErrorIntegrity =>
+      'Tệp tải về không qua kiểm tra nên đã bỏ. Thử lại.';
 
   @override
   String get workshopErrorDowngrade => 'Máy đã có bản mới hơn—không hạ cấp.';
 
   @override
-  String get workshopErrorRuntimeMissing => 'Mời một nhân vật trong Phòng bạn đồng hành trước đã, rồi mới cài bạn đồng hành khác.';
+  String get workshopErrorRuntimeMissing =>
+      'Mời một nhân vật trong Phòng bạn đồng hành trước đã, rồi mới cài bạn đồng hành khác.';
 
   @override
-  String get workshopErrorReadersBusy => 'Cô ấy đang được dùng. Thoát Phòng bạn đồng hành hoặc đóng cửa sổ nổi rồi thử lại.';
+  String get workshopErrorReadersBusy =>
+      'Cô ấy đang được dùng. Thoát Phòng bạn đồng hành hoặc đóng cửa sổ nổi rồi thử lại.';
 
   @override
-  String get workshopErrorInstallRecord => 'Bản ghi cài đặt trên máy không khớp—không có gì bị đổi.';
+  String get workshopErrorInstallRecord =>
+      'Bản ghi cài đặt trên máy không khớp—không có gì bị đổi.';
 
   @override
   String get workshopErrorOtherOrigin => 'Mục này được cài từ một Xưởng khác.';
@@ -35042,16 +37453,20 @@ class L10nVi extends L10n {
   String get workshopErrorSignIn => 'Đăng nhập bằng GitHub trước.';
 
   @override
-  String get workshopErrorConsent => 'Cho phép Xưởng xác minh đăng nhập của bạn trước.';
+  String get workshopErrorConsent =>
+      'Cho phép Xưởng xác minh đăng nhập của bạn trước.';
 
   @override
-  String get workshopErrorAccountMismatch => 'Loại tài khoản đang đăng nhập không khớp Xưởng này. Đăng nhập lại nhé.';
+  String get workshopErrorAccountMismatch =>
+      'Loại tài khoản đang đăng nhập không khớp Xưởng này. Đăng nhập lại nhé.';
 
   @override
-  String get workshopErrorAccountDown => 'Chưa xác minh được danh tính qua GitHub. Thử lại sau.';
+  String get workshopErrorAccountDown =>
+      'Chưa xác minh được danh tính qua GitHub. Thử lại sau.';
 
   @override
-  String get workshopErrorPreferences => 'Không lưu được bản ghi trên máy, nên bước này không tiếp tục.';
+  String get workshopErrorPreferences =>
+      'Không lưu được bản ghi trên máy, nên bước này không tiếp tục.';
 
   @override
   String get workshopErrorBusy => 'Bước trước vẫn đang chạy. Một chút nha.';
@@ -35060,7 +37475,8 @@ class L10nVi extends L10n {
   String get workshopErrorCancelled => 'Đã hủy.';
 
   @override
-  String get workshopErrorUnknownResult => 'Không rõ thao tác đó có xong không. Làm mới và kiểm tra trước khi thử lại.';
+  String get workshopErrorUnknownResult =>
+      'Không rõ thao tác đó có xong không. Làm mới và kiểm tra trước khi thử lại.';
 
   @override
   String get workshopErrorGeneric => 'Không được rồi. Thử lại sau.';
@@ -35076,25 +37492,31 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get workshopDisclosureTitle => 'Để Xưởng xác nhận danh tính GitHub của bạn';
+  String get workshopDisclosureTitle =>
+      'Để Xưởng xác nhận danh tính GitHub của bạn';
 
   @override
-  String get workshopDisclosureLead => 'Đăng bài, quản lý bài hoặc báo cáo cần xác minh danh tính. Thông tin đăng nhập GitHub của bạn sẽ được gửi tới dịch vụ Xưởng bên dưới để dịch vụ hỏi GitHub.';
+  String get workshopDisclosureLead =>
+      'Đăng bài, quản lý bài hoặc báo cáo cần xác minh danh tính. Thông tin đăng nhập GitHub của bạn sẽ được gửi tới dịch vụ Xưởng bên dưới để dịch vụ hỏi GitHub.';
 
   @override
   String get workshopDisclosureWorker => 'Xưởng nhận thông tin đăng nhập';
 
   @override
-  String get workshopDisclosureAccount => 'Dịch vụ tài khoản xác nhận danh tính bạn';
+  String get workshopDisclosureAccount =>
+      'Dịch vụ tài khoản xác nhận danh tính bạn';
 
   @override
-  String get workshopDisclosureUse => 'Chỉ gửi khi đăng, quản lý bài hoặc báo cáo. Xưởng chỉ dùng để xác minh danh tính với GitHub—không lưu lại.';
+  String get workshopDisclosureUse =>
+      'Chỉ gửi khi đăng, quản lý bài hoặc báo cáo. Xưởng chỉ dùng để xác minh danh tính với GitHub—không lưu lại.';
 
   @override
-  String get workshopDisclosureKept => 'Thông tin đăng nhập chỉ nằm trên máy này, kèm ghi nhận bạn đã đồng ý hai địa chỉ trên. Địa chỉ nào đổi sẽ hỏi lại.';
+  String get workshopDisclosureKept =>
+      'Thông tin đăng nhập chỉ nằm trên máy này, kèm ghi nhận bạn đã đồng ý hai địa chỉ trên. Địa chỉ nào đổi sẽ hỏi lại.';
 
   @override
-  String get workshopDisclosureStale => 'Địa chỉ vừa thay đổi. Hãy xác nhận những địa chỉ đang hiện.';
+  String get workshopDisclosureStale =>
+      'Địa chỉ vừa thay đổi. Hãy xác nhận những địa chỉ đang hiện.';
 
   @override
   String get workshopDisclosureAccept => 'Đồng ý và tiếp tục';
@@ -35103,19 +37525,22 @@ class L10nVi extends L10n {
   String get workshopDisclosureDecline => 'Để sau';
 
   @override
-  String get workshopDisclosureUnsaved => 'Lần này đồng ý của bạn vẫn có hiệu lực, nhưng không lưu được trên máy. Có thể bạn sẽ được hỏi lại.';
+  String get workshopDisclosureUnsaved =>
+      'Lần này đồng ý của bạn vẫn có hiệu lực, nhưng không lưu được trên máy. Có thể bạn sẽ được hỏi lại.';
 
   @override
   String get workshopSignInTitle => 'Đăng nhập bằng GitHub';
 
   @override
-  String get workshopSignInLead => 'Xưởng dùng GitHub để nhận diện tác giả. Lần này chỉ đọc hồ sơ công khai (tên và ID tài khoản), không đụng tới repo của bạn.';
+  String get workshopSignInLead =>
+      'Xưởng dùng GitHub để nhận diện tác giả. Lần này chỉ đọc hồ sơ công khai (tên và ID tài khoản), không đụng tới repo của bạn.';
 
   @override
   String get workshopSignInPreparing => 'Đang lấy mã từ GitHub…';
 
   @override
-  String get workshopSignInSteps => 'Nhập mã này trên trang xác minh của GitHub và cấp quyền, rồi quay lại đây.';
+  String get workshopSignInSteps =>
+      'Nhập mã này trên trang xác minh của GitHub và cấp quyền, rồi quay lại đây.';
 
   @override
   String get workshopSignInOpen => 'Sao chép và mở GitHub';
@@ -35133,10 +37558,12 @@ class L10nVi extends L10n {
   String get workshopSignInDenied => 'Bạn đã hủy cấp quyền trên GitHub.';
 
   @override
-  String get workshopSignInNetwork => 'Không kết nối được GitHub. Kiểm tra mạng rồi thử lại.';
+  String get workshopSignInNetwork =>
+      'Không kết nối được GitHub. Kiểm tra mạng rồi thử lại.';
 
   @override
-  String get workshopSignInUnconfigured => 'Xưởng này chưa thiết lập đăng nhập GitHub.';
+  String get workshopSignInUnconfigured =>
+      'Xưởng này chưa thiết lập đăng nhập GitHub.';
 
   @override
   String get workshopSignInAgain => 'Lấy mã mới';
@@ -35150,31 +37577,38 @@ class L10nVi extends L10n {
   String get workshopAccountSignOut => 'Đăng xuất';
 
   @override
-  String get workshopAccountSignedOut => 'Đã đăng xuất. Muốn gỡ hẳn quyền thì xóa trong Applications ở cài đặt GitHub.';
+  String get workshopAccountSignedOut =>
+      'Đã đăng xuất. Muốn gỡ hẳn quyền thì xóa trong Applications ở cài đặt GitHub.';
 
   @override
-  String get workshopAccountSignOutFailed => 'Không đăng xuất được. Thử lại sau.';
+  String get workshopAccountSignOutFailed =>
+      'Không đăng xuất được. Thử lại sau.';
 
   @override
   String get workshopInstalledEmptyTitle => 'Chưa có gì từ Workshop';
 
   @override
-  String get workshopInstalledEmptyMessage => 'Thú cưng và bạn đồng hành bạn lấy trong Khám phá sẽ hiện ở đây.';
+  String get workshopInstalledEmptyMessage =>
+      'Thú cưng và bạn đồng hành bạn lấy trong Khám phá sẽ hiện ở đây.';
 
   @override
   String get workshopInstalledEmptyAction => 'Khám phá';
 
   @override
-  String get workshopInstalledLoadFailedTitle => 'Không đọc được danh sách đã cài';
+  String get workshopInstalledLoadFailedTitle =>
+      'Không đọc được danh sách đã cài';
 
   @override
-  String get workshopInstalledLoadStale => 'Không đọc lại được trên điện thoại này. Đang hiện kết quả trước đó.';
+  String get workshopInstalledLoadStale =>
+      'Không đọc lại được trên điện thoại này. Đang hiện kết quả trước đó.';
 
   @override
-  String get workshopInstalledCatalogStale => 'Thông tin cập nhật và thu hồi có thể đã cũ.';
+  String get workshopInstalledCatalogStale =>
+      'Thông tin cập nhật và thu hồi có thể đã cũ.';
 
   @override
-  String get workshopInstalledCatalogUnknown => 'Hiện chưa có thông tin cập nhật và thu hồi.';
+  String get workshopInstalledCatalogUnknown =>
+      'Hiện chưa có thông tin cập nhật và thu hồi.';
 
   @override
   String get workshopInstalledStatusUpdate => 'Có bản cập nhật';
@@ -35189,10 +37623,12 @@ class L10nVi extends L10n {
   String get workshopInstalledStatusNotListed => 'Hiện không có trong Workshop';
 
   @override
-  String get workshopInstalledStatusCompanionOff => 'Các vật phẩm bạn đồng hành đang bị tắt';
+  String get workshopInstalledStatusCompanionOff =>
+      'Các vật phẩm bạn đồng hành đang bị tắt';
 
   @override
-  String get workshopInstalledStatusRewritten => 'Khác với phiên bản cùng số trong Workshop';
+  String get workshopInstalledStatusRewritten =>
+      'Khác với phiên bản cùng số trong Workshop';
 
   @override
   String get workshopInstalledStatusRemoving => 'Đang gỡ cài đặt…';
@@ -35216,40 +37652,52 @@ class L10nVi extends L10n {
   String get workshopInstalledIssueOther => 'Có vấn đề với vật phẩm này';
 
   @override
-  String get workshopInstalledNoteBroken => 'Gói này bị hỏng và có thể không hoạt động.';
+  String get workshopInstalledNoteBroken =>
+      'Gói này bị hỏng và có thể không hoạt động.';
 
   @override
-  String get workshopInstalledNoteUnreadable => 'Không đọc được các tệp của gói này.';
+  String get workshopInstalledNoteUnreadable =>
+      'Không đọc được các tệp của gói này.';
 
   @override
-  String get workshopInstalledNoteRecord => 'Bản ghi cài đặt của nó không khớp.';
+  String get workshopInstalledNoteRecord =>
+      'Bản ghi cài đặt của nó không khớp.';
 
   @override
-  String get workshopInstalledNoteOther => 'Có vấn đề với vật phẩm này và không đọc được thêm gì nữa.';
+  String get workshopInstalledNoteOther =>
+      'Có vấn đề với vật phẩm này và không đọc được thêm gì nữa.';
 
   @override
-  String get workshopInstalledNoteUntrusted => 'Không thể tin cậy bản ghi cài đặt của nó, nên không thể gỡ từ đây.';
+  String get workshopInstalledNoteUntrusted =>
+      'Không thể tin cậy bản ghi cài đặt của nó, nên không thể gỡ từ đây.';
 
   @override
-  String get workshopInstalledNoteOtherOrigin => 'Vật phẩm này từ một Workshop khác, nên không thể kiểm tra cập nhật ở đây.';
+  String get workshopInstalledNoteOtherOrigin =>
+      'Vật phẩm này từ một Workshop khác, nên không thể kiểm tra cập nhật ở đây.';
 
   @override
-  String get workshopInstalledNoteNotListed => 'Workshop hiện không liệt kê nó. Bản sao trên điện thoại này không bị ảnh hưởng.';
+  String get workshopInstalledNoteNotListed =>
+      'Workshop hiện không liệt kê nó. Bản sao trên điện thoại này không bị ảnh hưởng.';
 
   @override
-  String get workshopInstalledNoteRewritten => 'Phiên bản cùng số trong Workshop có nội dung khác. Bản sao trên điện thoại này không bị thay đổi.';
+  String get workshopInstalledNoteRewritten =>
+      'Phiên bản cùng số trong Workshop có nội dung khác. Bản sao trên điện thoại này không bị thay đổi.';
 
   @override
-  String get workshopInstalledNoteMinApp => 'Phiên bản hiện có trong Workshop cần một ứng dụng mới hơn.';
+  String get workshopInstalledNoteMinApp =>
+      'Phiên bản hiện có trong Workshop cần một ứng dụng mới hơn.';
 
   @override
-  String get workshopInstalledNoteUnavailable => 'Hiện không thể cài đặt phiên bản đang có trong Workshop.';
+  String get workshopInstalledNoteUnavailable =>
+      'Hiện không thể cài đặt phiên bản đang có trong Workshop.';
 
   @override
-  String get workshopInstalledNoteGone => 'Vật phẩm này không còn trên điện thoại nữa.';
+  String get workshopInstalledNoteGone =>
+      'Vật phẩm này không còn trên điện thoại nữa.';
 
   @override
-  String get workshopInstalledNoteUnread => 'Hiện không đọc được các bản ghi cài đặt trên điện thoại. Đây là nội dung vừa nãy.';
+  String get workshopInstalledNoteUnread =>
+      'Hiện không đọc được các bản ghi cài đặt trên điện thoại. Đây là nội dung vừa nãy.';
 
   @override
   String workshopInstalledRemoveFailed(String reason) {
@@ -35274,16 +37722,20 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get workshopInstalledRemoveMessage => 'Thao tác này xóa bản sao trên điện thoại. Để dùng lại, hãy lấy lại từ Workshop.';
+  String get workshopInstalledRemoveMessage =>
+      'Thao tác này xóa bản sao trên điện thoại. Để dùng lại, hãy lấy lại từ Workshop.';
 
   @override
-  String get workshopInstalledRemoveNoReinstall => 'Workshop hiện không liệt kê nó, nên bạn có thể không lấy lại được.';
+  String get workshopInstalledRemoveNoReinstall =>
+      'Workshop hiện không liệt kê nó, nên bạn có thể không lấy lại được.';
 
   @override
-  String get workshopInstalledRemovedRefreshIssue => 'Đã gỡ cài đặt nhưng không làm mới được danh sách. Kéo xuống để làm mới.';
+  String get workshopInstalledRemovedRefreshIssue =>
+      'Đã gỡ cài đặt nhưng không làm mới được danh sách. Kéo xuống để làm mới.';
 
   @override
-  String get workshopInstalledRemovedLocalIssue => 'Đã gỡ cài đặt nhưng một số chỗ chưa cập nhật theo. Mở lại ứng dụng để đồng bộ.';
+  String get workshopInstalledRemovedLocalIssue =>
+      'Đã gỡ cài đặt nhưng một số chỗ chưa cập nhật theo. Mở lại ứng dụng để đồng bộ.';
 
   @override
   String get workshopInstalledDismissFailure => 'Đã hiểu';
@@ -35292,13 +37744,15 @@ class L10nVi extends L10n {
   String get workshopInstalledShareSetup => 'Chia sẻ setup của anh';
 
   @override
-  String get workshopInstalledShareSetupHint => 'Đóng gói tác phẩm Workshop đã cài và plugin thành một mã chia sẻ';
+  String get workshopInstalledShareSetupHint =>
+      'Đóng gói tác phẩm Workshop đã cài và plugin thành một mã chia sẻ';
 
   @override
   String get workshopMinePublish => 'Gửi';
 
   @override
-  String get workshopMinePublishHint => 'Sẽ hiện trong Khám phá sau khi được duyệt';
+  String get workshopMinePublishHint =>
+      'Sẽ hiện trong Khám phá sau khi được duyệt';
 
   @override
   String get workshopMineCreatorStats => 'Thống kê tác phẩm';
@@ -35313,16 +37767,19 @@ class L10nVi extends L10n {
   String get workshopMineCreatorLikes => 'Tổng lượt thích';
 
   @override
-  String get workshopMineSignInTitle => 'Các bài gửi thuộc về một tài khoản GitHub';
+  String get workshopMineSignInTitle =>
+      'Các bài gửi thuộc về một tài khoản GitHub';
 
   @override
-  String get workshopMineSignInMessage => 'Đăng nhập để xem những gì bạn đã gửi.';
+  String get workshopMineSignInMessage =>
+      'Đăng nhập để xem những gì bạn đã gửi.';
 
   @override
   String get workshopMineConsentTitle => 'Thêm một bước nữa';
 
   @override
-  String get workshopMineConsentMessage => 'Workshop xác minh danh tính của bạn qua đăng nhập GitHub. Đồng ý để xem các bài đã gửi.';
+  String get workshopMineConsentMessage =>
+      'Workshop xác minh danh tính của bạn qua đăng nhập GitHub. Đồng ý để xem các bài đã gửi.';
 
   @override
   String get workshopMineConsentAction => 'Xem chi tiết';
@@ -35331,7 +37788,8 @@ class L10nVi extends L10n {
   String get workshopMineEmptyTitle => 'Chưa có bài gửi nào';
 
   @override
-  String get workshopMineEmptyMessage => 'Làm thú cưng hay bạn đồng hành? Gửi lên để người khác dùng thử.';
+  String get workshopMineEmptyMessage =>
+      'Làm thú cưng hay bạn đồng hành? Gửi lên để người khác dùng thử.';
 
   @override
   String get workshopMineEmptyFiltered => 'Không có bài nào ở trạng thái này';
@@ -35340,7 +37798,8 @@ class L10nVi extends L10n {
   String get workshopMineLoadFailed => 'Không tải được các bài đã gửi';
 
   @override
-  String get workshopMineStale => 'Không lấy được dữ liệu mới nhất. Đang hiện dữ liệu đã tải trước đó.';
+  String get workshopMineStale =>
+      'Không lấy được dữ liệu mới nhất. Đang hiện dữ liệu đã tải trước đó.';
 
   @override
   String get workshopMineLoadMore => 'Tải thêm';
@@ -35367,10 +37826,12 @@ class L10nVi extends L10n {
   String get workshopMineRefreshOne => 'Làm mới bài này';
 
   @override
-  String get workshopMineAboutPending => 'Đã gửi và chờ duyệt. Sẽ hiện trong Khám phá sau khi được duyệt.';
+  String get workshopMineAboutPending =>
+      'Đã gửi và chờ duyệt. Sẽ hiện trong Khám phá sau khi được duyệt.';
 
   @override
-  String get workshopMineAboutApproved => 'Đã duyệt. Việc nó có đang công khai hay không là do mục Khám phá hiển thị.';
+  String get workshopMineAboutApproved =>
+      'Đã duyệt. Việc nó có đang công khai hay không là do mục Khám phá hiển thị.';
 
   @override
   String get workshopMineAboutRejected => 'Không được duyệt.';
@@ -35379,7 +37840,8 @@ class L10nVi extends L10n {
   String get workshopMineAboutWithdrawn => 'Đã rút. Không thể hoàn tác.';
 
   @override
-  String get workshopMineAboutDraft => 'Tệp chưa tải xong nên chưa được đưa vào duyệt.';
+  String get workshopMineAboutDraft =>
+      'Tệp chưa tải xong nên chưa được đưa vào duyệt.';
 
   @override
   String get workshopMineReviewReason => 'Lời nhắn của người duyệt';
@@ -35388,7 +37850,8 @@ class L10nVi extends L10n {
   String get workshopMineWithdrawReason => 'Lý do rút bài';
 
   @override
-  String get workshopMineWithdrawReasonHint => 'Ví dụ: gửi nhầm tệp, muốn chỉnh lại trước';
+  String get workshopMineWithdrawReasonHint =>
+      'Ví dụ: gửi nhầm tệp, muốn chỉnh lại trước';
 
   @override
   String get workshopMineCreatedAt => 'Đã gửi';
@@ -35397,13 +37860,15 @@ class L10nVi extends L10n {
   String get workshopMineUpdatedAt => 'Cập nhật lần cuối';
 
   @override
-  String get workshopMineDetailStale => 'Không làm mới được bài này. Đang hiện trạng thái đã tải trước đó.';
+  String get workshopMineDetailStale =>
+      'Không làm mới được bài này. Đang hiện trạng thái đã tải trước đó.';
 
   @override
   String get workshopMineAccountChanged => 'Tài khoản đã thay đổi';
 
   @override
-  String get workshopMineAccountChangedMessage => 'Bài gửi này thuộc tài khoản trước và không còn được hiển thị.';
+  String get workshopMineAccountChangedMessage =>
+      'Bài gửi này thuộc tài khoản trước và không còn được hiển thị.';
 
   @override
   String get workshopMineWithdraw => 'Rút bài';
@@ -35426,13 +37891,15 @@ class L10nVi extends L10n {
   String get workshopMineWithdrawDone => 'Đã rút bài gửi';
 
   @override
-  String get workshopMineWithdrawUnknown => 'Chưa chắc đã rút được hay chưa. Kiểm tra kết quả trước; đừng rút lại ngay.';
+  String get workshopMineWithdrawUnknown =>
+      'Chưa chắc đã rút được hay chưa. Kiểm tra kết quả trước; đừng rút lại ngay.';
 
   @override
   String get workshopMineWithdrawQuery => 'Kiểm tra kết quả';
 
   @override
-  String get workshopMineWithdrawStill => 'Bài này chưa được rút. Bạn có thể rút lại nếu vẫn muốn.';
+  String get workshopMineWithdrawStill =>
+      'Bài này chưa được rút. Bạn có thể rút lại nếu vẫn muốn.';
 
   @override
   String get workshopMineWithdrawReconciled => 'Giờ bài này đã được rút.';
@@ -35446,10 +37913,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get workshopMineReasonBadChars => 'Trong đó có ký tự không được phép. Xóa rồi thử lại.';
+  String get workshopMineReasonBadChars =>
+      'Trong đó có ký tự không được phép. Xóa rồi thử lại.';
 
   @override
-  String get workshopMineReasonRejected => 'Lý do này không được chấp nhận. Sửa lại rồi thử.';
+  String get workshopMineReasonRejected =>
+      'Lý do này không được chấp nhận. Sửa lại rồi thử.';
 
   @override
   String workshopReportTarget(String title, String version) {
@@ -35460,10 +37929,12 @@ class L10nVi extends L10n {
   String get workshopReportReason => 'Lý do';
 
   @override
-  String get workshopReportReasonHint => 'Có vấn đề gì, ví dụ vi phạm bản quyền hoặc nội dung không phù hợp';
+  String get workshopReportReasonHint =>
+      'Có vấn đề gì, ví dụ vi phạm bản quyền hoặc nội dung không phù hợp';
 
   @override
-  String get workshopReportNote => 'Người duyệt sẽ xem báo cáo này. Việc báo cáo không tự động gỡ bài.';
+  String get workshopReportNote =>
+      'Người duyệt sẽ xem báo cáo này. Việc báo cáo không tự động gỡ bài.';
 
   @override
   String get workshopReportSubmit => 'Gửi báo cáo';
@@ -35481,13 +37952,15 @@ class L10nVi extends L10n {
   String get workshopReportSignInMessage => 'Đăng nhập để gửi báo cáo.';
 
   @override
-  String get workshopReportConsentMessage => 'Workshop xác minh danh tính qua đăng nhập GitHub. Đồng ý để gửi báo cáo.';
+  String get workshopReportConsentMessage =>
+      'Workshop xác minh danh tính qua đăng nhập GitHub. Đồng ý để gửi báo cáo.';
 
   @override
   String get workshopReportUnknownTitle => 'Không chắc báo cáo đã tới chưa';
 
   @override
-  String get workshopReportUnknownMessage => 'Báo cáo trước có thể đã được nhận, cũng có thể không, và không có cách nào kiểm tra. Gửi lại có thể tạo báo cáo trùng.';
+  String get workshopReportUnknownMessage =>
+      'Báo cáo trước có thể đã được nhận, cũng có thể không, và không có cách nào kiểm tra. Gửi lại có thể tạo báo cáo trùng.';
 
   @override
   String workshopReportUnknownOther(String id, String version) {
@@ -35504,25 +37977,31 @@ class L10nVi extends L10n {
   String get workshopPublishClosedTitle => 'Xưởng hiện không nhận bài gửi';
 
   @override
-  String get workshopPublishClosedMessage => 'Những gì bạn đã gửi vẫn nằm trong mục Đã đăng.';
+  String get workshopPublishClosedMessage =>
+      'Những gì bạn đã gửi vẫn nằm trong mục Đã đăng.';
 
   @override
   String get workshopPublishSignInTitle => 'Đăng nhập GitHub trước đã';
 
   @override
-  String get workshopPublishSignInMessage => 'Xưởng dùng tài khoản GitHub để biết ai đang gửi bài.';
+  String get workshopPublishSignInMessage =>
+      'Xưởng dùng tài khoản GitHub để biết ai đang gửi bài.';
 
   @override
-  String get workshopPublishProfileTitle => 'Chưa đọc được tài khoản GitHub của bạn';
+  String get workshopPublishProfileTitle =>
+      'Chưa đọc được tài khoản GitHub của bạn';
 
   @override
-  String get workshopPublishProfileMessage => 'Cần thông tin tài khoản của bạn trước khi gửi bài.';
+  String get workshopPublishProfileMessage =>
+      'Cần thông tin tài khoản của bạn trước khi gửi bài.';
 
   @override
-  String get workshopPublishCheckFailedTitle => 'Không đọc được hồ sơ lần gửi trước';
+  String get workshopPublishCheckFailedTitle =>
+      'Không đọc được hồ sơ lần gửi trước';
 
   @override
-  String get workshopPublishCheckLocked => 'Để tránh gửi trùng, cần đọc được hồ sơ lần trước rồi mới bắt đầu bài mới.';
+  String get workshopPublishCheckLocked =>
+      'Để tránh gửi trùng, cần đọc được hồ sơ lần trước rồi mới bắt đầu bài mới.';
 
   @override
   String get workshopPublishWaitingPrevious => 'Bước trước vẫn đang hoàn tất.';
@@ -35534,40 +38013,51 @@ class L10nVi extends L10n {
   String get workshopPublishCompanionCurrent => 'Bạn đồng hành hiện tại';
 
   @override
-  String get workshopPublishSourcesEmptyTitle => 'Không có gì trên điện thoại để gửi';
+  String get workshopPublishSourcesEmptyTitle =>
+      'Không có gì trên điện thoại để gửi';
 
   @override
-  String get workshopPublishSourcesEmptyMessage => 'Gửi một theme, thú cưng pixel hoặc bạn đồng hành có sẵn, hoặc chọn thẳng một tệp ZIP.';
+  String get workshopPublishSourcesEmptyMessage =>
+      'Gửi một theme, thú cưng pixel hoặc bạn đồng hành có sẵn, hoặc chọn thẳng một tệp ZIP.';
 
   @override
   String get workshopPublishFromFile => 'Chọn một tệp';
 
   @override
-  String get workshopPublishFromFileHint => 'ZIP theme, thú cưng hoặc bạn đồng hành; không cần import trước';
+  String get workshopPublishFromFileHint =>
+      'ZIP theme, thú cưng hoặc bạn đồng hành; không cần import trước';
 
   @override
-  String get workshopPublishTitleEnHelper => 'Tùy chọn; dùng tên tiếng Trung nếu để trống';
+  String get workshopPublishTitleEnHelper =>
+      'Tùy chọn; dùng tên tiếng Trung nếu để trống';
 
   @override
-  String get workshopPublishAuthorHelper => 'Tùy chọn; dùng tên người dùng GitHub nếu để trống';
+  String get workshopPublishAuthorHelper =>
+      'Tùy chọn; dùng tên người dùng GitHub nếu để trống';
 
   @override
-  String get workshopPublishLicenseHelper => 'Tùy chọn — mặc định là Quyền của tác giả';
+  String get workshopPublishLicenseHelper =>
+      'Tùy chọn — mặc định là Quyền của tác giả';
 
   @override
-  String get workshopPublishSourcesIssue => 'Không đọc được những thứ có thể gửi từ điện thoại này.';
+  String get workshopPublishSourcesIssue =>
+      'Không đọc được những thứ có thể gửi từ điện thoại này.';
 
   @override
-  String get workshopPublishThemesIssue => 'Không đọc được các gói theme trên điện thoại này.';
+  String get workshopPublishThemesIssue =>
+      'Không đọc được các gói theme trên điện thoại này.';
 
   @override
-  String get workshopPublishPetsIssue => 'Không đọc được các thú cưng pixel trên điện thoại này.';
+  String get workshopPublishPetsIssue =>
+      'Không đọc được các thú cưng pixel trên điện thoại này.';
 
   @override
-  String get workshopPublishCompanionIssue => 'Không đọc được bạn đồng hành trên điện thoại này.';
+  String get workshopPublishCompanionIssue =>
+      'Không đọc được bạn đồng hành trên điện thoại này.';
 
   @override
-  String get workshopPublishNoCompanion => 'Điện thoại này chưa có bạn đồng hành. Mời một bạn trong Phòng bạn đồng hành trước nhé.';
+  String get workshopPublishNoCompanion =>
+      'Điện thoại này chưa có bạn đồng hành. Mời một bạn trong Phòng bạn đồng hành trước nhé.';
 
   @override
   String get workshopPublishSectionSource => 'Thứ cần gửi';
@@ -35591,7 +38081,8 @@ class L10nVi extends L10n {
   String get workshopPublishId => 'ID bài gửi';
 
   @override
-  String get workshopPublishIdHelper => 'Tùy chọn — để trống sẽ tự tạo. Chỉ chữ thường, chữ số và dấu gạch ngang.';
+  String get workshopPublishIdHelper =>
+      'Tùy chọn — để trống sẽ tự tạo. Chỉ chữ thường, chữ số và dấu gạch ngang.';
 
   @override
   String get workshopPublishAuthor => 'Tác giả';
@@ -35603,7 +38094,8 @@ class L10nVi extends L10n {
   String get workshopPublishSourceLink => 'Liên kết nguồn';
 
   @override
-  String get workshopPublishSourceHelper => 'Tùy chọn; dùng trang GitHub của bạn nếu để trống. Bắt đầu bằng https://';
+  String get workshopPublishSourceHelper =>
+      'Tùy chọn; dùng trang GitHub của bạn nếu để trống. Bắt đầu bằng https://';
 
   @override
   String get workshopPublishSectionAbout => 'Giới thiệu (tùy chọn)';
@@ -35612,7 +38104,8 @@ class L10nVi extends L10n {
   String get workshopPublishCategory => 'Danh mục';
 
   @override
-  String get workshopPublishCategoryHelper => 'Không bắt buộc — giúp mọi người dễ tìm tác phẩm của anh theo danh mục';
+  String get workshopPublishCategoryHelper =>
+      'Không bắt buộc — giúp mọi người dễ tìm tác phẩm của anh theo danh mục';
 
   @override
   String get workshopPublishTags => 'Thẻ';
@@ -35633,7 +38126,8 @@ class L10nVi extends L10n {
   String get workshopPublishBadTitle => 'Nhập tên, tối đa 120 ký tự';
 
   @override
-  String get workshopPublishBadId => 'Chỉ chữ thường, chữ số và dấu gạch ngang, tối đa 40 ký tự';
+  String get workshopPublishBadId =>
+      'Chỉ chữ thường, chữ số và dấu gạch ngang, tối đa 40 ký tự';
 
   @override
   String get workshopPublishBadVersion => 'Ghi phiên bản kiểu 1.0.0';
@@ -35654,10 +38148,12 @@ class L10nVi extends L10n {
   String get workshopPublishBadCategory => 'Hãy chọn một danh mục hợp lệ';
 
   @override
-  String get workshopPublishBadTags => 'Tối đa 8 thẻ, mỗi thẻ 32 ký tự, không trùng lặp';
+  String get workshopPublishBadTags =>
+      'Tối đa 8 thẻ, mỗi thẻ 32 ký tự, không trùng lặp';
 
   @override
-  String get workshopPublishBadRights => 'Xác nhận bạn có quyền chia sẻ thứ này trước đã';
+  String get workshopPublishBadRights =>
+      'Xác nhận bạn có quyền chia sẻ thứ này trước đã';
 
   @override
   String get workshopPublishFiles => 'Tệp trong gói';
@@ -35669,7 +38165,8 @@ class L10nVi extends L10n {
   String get workshopPublishRights => 'Tôi xác nhận có quyền chia sẻ thứ này';
 
   @override
-  String get workshopPublishReviewNote => 'Bài gửi sẽ được duyệt trước, đạt mới hiện công khai.';
+  String get workshopPublishReviewNote =>
+      'Bài gửi sẽ được duyệt trước, đạt mới hiện công khai.';
 
   @override
   String get workshopPublishSubmit => 'Gửi bài';
@@ -35699,7 +38196,8 @@ class L10nVi extends L10n {
   String get workshopPublishApprovedTitle => 'Bài gửi này đã được duyệt';
 
   @override
-  String get workshopPublishApprovedMessage => 'Xem mục Duyệt để biết đã lên chưa.';
+  String get workshopPublishApprovedMessage =>
+      'Xem mục Duyệt để biết đã lên chưa.';
 
   @override
   String get workshopPublishRejectedTitle => 'Bài gửi này không được duyệt';
@@ -35719,22 +38217,27 @@ class L10nVi extends L10n {
   String get workshopPublishAgainMessage => 'Sửa rồi gửi lại.';
 
   @override
-  String get workshopPublishRecordKept => 'Kết quả đã được xác nhận, nhưng không xóa được hồ sơ trên điện thoại này.';
+  String get workshopPublishRecordKept =>
+      'Kết quả đã được xác nhận, nhưng không xóa được hồ sơ trên điện thoại này.';
 
   @override
-  String get workshopPublishLeftovers => 'Không dọn được các tệp tạm trên điện thoại này.';
+  String get workshopPublishLeftovers =>
+      'Không dọn được các tệp tạm trên điện thoại này.';
 
   @override
   String get workshopPublishPendingTitle => 'Một bài gửi chưa hoàn tất';
 
   @override
-  String get workshopPublishPendingMessage => 'Lần gửi trước chưa xong. Tiếp tục sẽ gửi tiếp đúng bài đó, không tạo bài trùng.';
+  String get workshopPublishPendingMessage =>
+      'Lần gửi trước chưa xong. Tiếp tục sẽ gửi tiếp đúng bài đó, không tạo bài trùng.';
 
   @override
-  String get workshopPublishPendingLocked => 'Thông tin của bài đang tạm khóa, không sửa hay đổi được. Xử lý xong sự cố thì tiếp tục gửi.';
+  String get workshopPublishPendingLocked =>
+      'Thông tin của bài đang tạm khóa, không sửa hay đổi được. Xử lý xong sự cố thì tiếp tục gửi.';
 
   @override
-  String get workshopPublishPendingUnsent => 'Bài này chưa gửi đi. Xử lý xong thì tiếp tục, hoặc quay lại sửa thông tin hay chọn mục khác.';
+  String get workshopPublishPendingUnsent =>
+      'Bài này chưa gửi đi. Xử lý xong thì tiếp tục, hoặc quay lại sửa thông tin hay chọn mục khác.';
 
   @override
   String get workshopPublishEditUnsent => 'Quay lại sửa';
@@ -35743,7 +38246,8 @@ class L10nVi extends L10n {
   String get workshopPublishUnknownTitle => 'Không rõ đã gửi chưa';
 
   @override
-  String get workshopPublishUnknownMessage => 'Xưởng không phản hồi nên chưa rõ kết quả.\n\n“Kiểm tra kết quả” sẽ hỏi đúng bài gửi này: đã nhận thì không gửi trùng, chưa nhận thì gửi tiếp.';
+  String get workshopPublishUnknownMessage =>
+      'Xưởng không phản hồi nên chưa rõ kết quả.\n\n“Kiểm tra kết quả” sẽ hỏi đúng bài gửi này: đã nhận thì không gửi trùng, chưa nhận thì gửi tiếp.';
 
   @override
   String get workshopPublishContinue => 'Tiếp tục';
@@ -35758,19 +38262,23 @@ class L10nVi extends L10n {
   String get workshopPublishErrorInvalid => 'Cài vài thông tin cho đúng đã.';
 
   @override
-  String get workshopPublishErrorMismatch => 'Gói không khớp thông tin bạn nhập. Thử lại.';
+  String get workshopPublishErrorMismatch =>
+      'Gói không khớp thông tin bạn nhập. Thử lại.';
 
   @override
   String get workshopPublishErrorPending => 'Hoàn tất bài gửi đang dở trước.';
 
   @override
-  String get workshopPublishErrorTooLarge => 'Gói vượt giới hạn kích thước của Xưởng.';
+  String get workshopPublishErrorTooLarge =>
+      'Gói vượt giới hạn kích thước của Xưởng.';
 
   @override
-  String get workshopPublishErrorMetadata => 'Thông tin chưa qua kiểm tra của Xưởng. Sửa rồi thử lại.';
+  String get workshopPublishErrorMetadata =>
+      'Thông tin chưa qua kiểm tra của Xưởng. Sửa rồi thử lại.';
 
   @override
-  String get workshopPublishErrorNotReady => 'Chưa sẵn sàng. Thử lại sau một lát.';
+  String get workshopPublishErrorNotReady =>
+      'Chưa sẵn sàng. Thử lại sau một lát.';
 
   @override
   String get workshopPublishErrorAgain => 'Hiện không thể gửi lại.';
@@ -35791,10 +38299,12 @@ class L10nVi extends L10n {
   String get workshopPublishCoverPick => 'Chọn ảnh bìa';
 
   @override
-  String get workshopPublishCoverHelper => 'Hỗ trợ JPEG, PNG, WebP và nhiều định dạng khác, sẽ được chỉnh kích thước trước khi tải lên. Không có ảnh thì hiện chữ cái đầu của tên.';
+  String get workshopPublishCoverHelper =>
+      'Hỗ trợ JPEG, PNG, WebP và nhiều định dạng khác, sẽ được chỉnh kích thước trước khi tải lên. Không có ảnh thì hiện chữ cái đầu của tên.';
 
   @override
-  String get workshopPublishCoverGenerating => 'Đang tạo ảnh bìa. Bạn cũng có thể tự chọn.';
+  String get workshopPublishCoverGenerating =>
+      'Đang tạo ảnh bìa. Bạn cũng có thể tự chọn.';
 
   @override
   String get workshopPublishCoverChosen => 'Ảnh bìa bài gửi';
@@ -35806,16 +38316,20 @@ class L10nVi extends L10n {
   String get workshopPublishCoverRemove => 'Xóa';
 
   @override
-  String get workshopPublishCoverBadSize => 'Ảnh này rỗng hoặc lớn hơn 32 MB. Thử ảnh khác.';
+  String get workshopPublishCoverBadSize =>
+      'Ảnh này rỗng hoặc lớn hơn 32 MB. Thử ảnh khác.';
 
   @override
-  String get workshopPublishCoverBadPng => 'Ảnh này bị lỗi hoặc ở định dạng không hỗ trợ. Thử ảnh khác.';
+  String get workshopPublishCoverBadPng =>
+      'Ảnh này bị lỗi hoặc ở định dạng không hỗ trợ. Thử ảnh khác.';
 
   @override
-  String get workshopPublishCoverBadDimensions => 'Ảnh này quá nhiều pixel. Giảm kích thước rồi chọn lại.';
+  String get workshopPublishCoverBadDimensions =>
+      'Ảnh này quá nhiều pixel. Giảm kích thước rồi chọn lại.';
 
   @override
-  String get workshopPublishCoverUnreadable => 'Không đọc được ảnh này. Thử ảnh khác.';
+  String get workshopPublishCoverUnreadable =>
+      'Không đọc được ảnh này. Thử ảnh khác.';
 
   @override
   String get workshopPublishReviewPreviewIdle => 'Khung đứng yên đầu tiên';
@@ -35824,16 +38338,20 @@ class L10nVi extends L10n {
   String get workshopPublishReviewPreviewNone => 'Không có xem trước';
 
   @override
-  String get workshopPublishErrorPreviewPet => 'Khung của thú cưng này lớn hơn 512 px nên không có xem trước. Tắt xem trước để gửi bình thường.';
+  String get workshopPublishErrorPreviewPet =>
+      'Khung của thú cưng này lớn hơn 512 px nên không có xem trước. Tắt xem trước để gửi bình thường.';
 
   @override
-  String get workshopPublishErrorPreviewConflict => 'Gói bạn đồng hành này đã có preview.png. Bỏ ảnh bìa để gửi như bình thường.';
+  String get workshopPublishErrorPreviewConflict =>
+      'Gói bạn đồng hành này đã có preview.png. Bỏ ảnh bìa để gửi như bình thường.';
 
   @override
-  String get workshopPublishErrorPreviewMissing => 'Không tìm thấy ảnh xem trước. Chọn lại hoặc gửi mà không kèm ảnh.';
+  String get workshopPublishErrorPreviewMissing =>
+      'Không tìm thấy ảnh xem trước. Chọn lại hoặc gửi mà không kèm ảnh.';
 
   @override
-  String get workshopPublishErrorPreviewUnsupported => 'Xưởng hiện không nhận xem trước. Gửi bình thường không có xem trước nhé.';
+  String get workshopPublishErrorPreviewUnsupported =>
+      'Xưởng hiện không nhận xem trước. Gửi bình thường không có xem trước nhé.';
 
   @override
   String get workshopPublishLetGo => 'Bỏ hồ sơ này';
@@ -35852,10 +38370,12 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get workshopPublishLetGoFacts => 'Xưởng không được báo hủy: nếu đã nhận thì bài vẫn ở mục Đã đăng; nếu chưa nhận thì bạn phải gửi lại (mà nếu thật ra đã tới thì sẽ thành hai bài).';
+  String get workshopPublishLetGoFacts =>
+      'Xưởng không được báo hủy: nếu đã nhận thì bài vẫn ở mục Đã đăng; nếu chưa nhận thì bạn phải gửi lại (mà nếu thật ra đã tới thì sẽ thành hai bài).';
 
   @override
-  String get workshopPublishLetGoFactsKnown => 'Xưởng không được báo hủy — kết quả giữ nguyên và bài gửi vẫn nằm trong mục Đã đăng.';
+  String get workshopPublishLetGoFactsKnown =>
+      'Xưởng không được báo hủy — kết quả giữ nguyên và bài gửi vẫn nằm trong mục Đã đăng.';
 
   @override
   String get workshopPublishLetGoConfirm => 'Bỏ';
@@ -35864,10 +38384,12 @@ class L10nVi extends L10n {
   String get workshopPublishLetGoDone => 'Đã bỏ hồ sơ trên điện thoại này';
 
   @override
-  String get workshopPublishLetGoStale => 'Hồ sơ vừa thay đổi. Nhấn lại để xác nhận.';
+  String get workshopPublishLetGoStale =>
+      'Hồ sơ vừa thay đổi. Nhấn lại để xác nhận.';
 
   @override
-  String get workshopPublishLetGoUnsupported => 'Phiên bản này không thể bỏ hồ sơ ở đây.';
+  String get workshopPublishLetGoUnsupported =>
+      'Phiên bản này không thể bỏ hồ sơ ở đây.';
 
   @override
   String get workspaceRecoveryTitle => 'Khôi phục chỉ mục workspace';
@@ -35879,35 +38401,44 @@ class L10nVi extends L10n {
   String get workspaceRecoveryDisable => 'Dùng lại chỉ mục gốc';
 
   @override
-  String get workspaceRecoveryHint => 'Chỉ trên máy này: chuyển sang một chỉ mục khôi phục riêng khi chỉ mục workspace chính gặp lỗi.';
+  String get workspaceRecoveryHint =>
+      'Chỉ trên máy này: chuyển sang một chỉ mục khôi phục riêng khi chỉ mục workspace chính gặp lỗi.';
 
   @override
-  String get workspaceRecoveryActive => 'Đang dùng chỉ mục khôi phục (cả chỉ mục gốc và chỉ mục khôi phục đều được giữ).';
+  String get workspaceRecoveryActive =>
+      'Đang dùng chỉ mục khôi phục (cả chỉ mục gốc và chỉ mục khôi phục đều được giữ).';
 
   @override
   String get workspaceRecoveryWorking => 'Đang xử lý…';
 
   @override
-  String get workspaceRecoveryEnableBody => 'Khởi động lại engine cục bộ trên một chỉ mục khôi phục riêng. Chỉ mục gốc, cuộc trò chuyện, plugin và thông tin đăng nhập không bị đụng đến.\n\nLần đầu sẽ dựng lại danh sách từ các thư mục hiện có: tên, thứ tự và trạng thái lưu trữ cũ không được kế thừa, thư mục trống hoặc không còn có thể không hiện. Nhóm cục bộ và ghim vẫn giữ.\n\nLưu ý: cách này lách qua lỗi chứ không sửa chỉ mục gốc.';
+  String get workspaceRecoveryEnableBody =>
+      'Khởi động lại engine cục bộ trên một chỉ mục khôi phục riêng. Chỉ mục gốc, cuộc trò chuyện, plugin và thông tin đăng nhập không bị đụng đến.\n\nLần đầu sẽ dựng lại danh sách từ các thư mục hiện có: tên, thứ tự và trạng thái lưu trữ cũ không được kế thừa, thư mục trống hoặc không còn có thể không hiện. Nhóm cục bộ và ghim vẫn giữ.\n\nLưu ý: cách này lách qua lỗi chứ không sửa chỉ mục gốc.';
 
   @override
-  String get workspaceRecoveryDisableBody => 'Khởi động lại engine cục bộ trên chỉ mục gốc; lỗi trước đó có thể quay lại.\n\nChỉ mục khôi phục và các cuộc trò chuyện tạo trong lúc khôi phục vẫn giữ, nhưng hai chỉ mục không đồng bộ. Cuộc trò chuyện mới có thể không hiện ở chỉ mục gốc; bạn chuyển lại bất cứ lúc nào.';
+  String get workspaceRecoveryDisableBody =>
+      'Khởi động lại engine cục bộ trên chỉ mục gốc; lỗi trước đó có thể quay lại.\n\nChỉ mục khôi phục và các cuộc trò chuyện tạo trong lúc khôi phục vẫn giữ, nhưng hai chỉ mục không đồng bộ. Cuộc trò chuyện mới có thể không hiện ở chỉ mục gốc; bạn chuyển lại bất cứ lúc nào.';
 
   @override
   String get workspaceRecoveryEnableStart => 'Bật và khởi động lại';
 
   @override
-  String get workspaceRecoveryDisableStart => 'Dùng chỉ mục gốc và khởi động lại';
+  String get workspaceRecoveryDisableStart =>
+      'Dùng chỉ mục gốc và khởi động lại';
 
   @override
-  String get workspaceRecoveryUnavailable => 'Bản này chưa hỗ trợ khôi phục chỉ mục. Kiểm tra engine cục bộ hoặc cập nhật ứng dụng.';
+  String get workspaceRecoveryUnavailable =>
+      'Bản này chưa hỗ trợ khôi phục chỉ mục. Kiểm tra engine cục bộ hoặc cập nhật ứng dụng.';
 
   @override
-  String get workspaceRecoveryRestartIncomplete => 'Đã đổi chế độ, nhưng engine chưa dừng xong. Đợi engine dừng hẳn rồi khởi động lại.';
+  String get workspaceRecoveryRestartIncomplete =>
+      'Đã đổi chế độ, nhưng engine chưa dừng xong. Đợi engine dừng hẳn rồi khởi động lại.';
 
   @override
-  String get workspaceRecoverySaveFailed => 'Không lưu được chế độ chỉ mục; engine chưa được khởi động lại. Kiểm tra trạng thái và nhật ký engine.';
+  String get workspaceRecoverySaveFailed =>
+      'Không lưu được chế độ chỉ mục; engine chưa được khởi động lại. Kiểm tra trạng thái và nhật ký engine.';
 
   @override
-  String get workspaceRecoveryFailed => 'Thao tác chưa xong. Kiểm tra trạng thái và nhật ký engine; trang này cho biết chế độ đang dùng.';
+  String get workspaceRecoveryFailed =>
+      'Thao tác chưa xong. Kiểm tra trạng thái và nhật ký engine; trang này cho biết chế độ đang dùng.';
 }
