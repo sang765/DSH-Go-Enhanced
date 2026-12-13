@@ -34,13 +34,31 @@ class _RefusingClient implements HttpClient {
 }
 
 class _RefusingRequest implements HttpClientRequest {
+  Uri? _uri;
+
   @override
   dynamic noSuchMethod(Invocation invocation) {
     final name = invocation.memberName.toString();
     var base = name.startsWith('Symbol("') ? name.substring(8, name.length - 2) : name;
     if (base.endsWith('=')) return null;
-    if (base == 'close' || base == 'done') return Future<HttpClientResponse>.value(_RefusingResponse());
-    if (base == 'abort') return Future<void>.value();
+    switch (base) {
+      case 'headers':
+        return _RefusingHeaders();
+      case 'uri':
+        return _uri ??= Uri.parse('http://127.0.0.1:9/');
+      case 'method':
+        return 'POST';
+      case 'persistentConnection':
+      case 'followRedirects':
+        return true;
+      case 'contentLength':
+        return null;
+      case 'close':
+      case 'done':
+        return Future<HttpClientResponse>.value(_RefusingResponse());
+      case 'abort':
+        return Future<void>.value();
+    }
     return null;
   }
 }
