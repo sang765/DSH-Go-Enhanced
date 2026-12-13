@@ -141,7 +141,7 @@ void main() {
         // filtering; it is an action, not a workspace result.
         expect(
           rows
-              .where((row) => row.subtitle != null && row.onTap != null && row.title != l10n.remoteWorkspaceClone)
+              .where((row) => row.subtitle != null && row.onTap != null && row.title != appL10n.remoteWorkspaceClone)
               .map((row) => row.title),
           expected,
           reason: query,
