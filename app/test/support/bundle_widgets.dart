@@ -14,7 +14,8 @@ HttpOverrides? _http;
 
 class _RefusingClient implements HttpClient {
   /// Configuration setters run while the app wires its transport and teardown
-  /// closes the client; only the requests themselves are refused.
+  /// closes the client; requests answer 400 at once, so the caller's request
+  /// deadline timer is cancelled instead of left pending.
   static const _configurable = {'connectionTimeout', 'idleTimeout', 'autoUncompress', 'maxConnectionsPerHost', 'userAgent'};
 
   @override
@@ -23,9 +24,56 @@ class _RefusingClient implements HttpClient {
     var base = name.startsWith('Symbol("') ? name.substring(8, name.length - 2) : name;
     if (base.endsWith('=')) base = base.substring(0, base.length - 1);
     if (invocation.isSetter && _configurable.contains(base)) return null;
-    if (!invocation.isSetter && base == 'close') return null;
+    if (invocation.isMethod) {
+      if (base == 'close') return Future<void>.value();
+      if (base == 'openUrl') return Future<HttpClientRequest>.value(_RefusingRequest());
+    }
     throw StateError('HTTP requests are refused in widget tests');
   }
+}
+
+class _RefusingRequest implements HttpClientRequest {
+  @override
+  dynamic noSuchMethod(Invocation invocation) {
+    final name = invocation.memberName.toString();
+    var base = name.startsWith('Symbol("') ? name.substring(8, name.length - 2) : name;
+    if (base.endsWith('=')) return null;
+    if (base == 'close') return Future<HttpClientResponse>.value(_RefusingResponse());
+    throw StateError('HTTP requests are refused in widget tests');
+  }
+}
+
+class _RefusingResponse extends Stream<List<int>> implements HttpClientResponse {
+  @override
+  int get statusCode => 400;
+
+  @override
+  String get reasonPhrase => 'refused in widget tests';
+
+  @override
+  HttpHeaders get headers => _RefusingHeaders();
+
+  @override
+  StreamSubscription<List<int>> listen(
+    void Function(List<int> data)? onData, {
+    Function? onError,
+    void Function()? onDone,
+    bool? cancelOnError,
+  }) => const Stream<List<int>>.empty().listen(onData, onError: onError, onDone: onDone, cancelOnError: cancelOnError);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) {
+    final name = invocation.memberName.toString();
+    var base = name.startsWith('Symbol("') ? name.substring(8, name.length - 2) : name;
+    if (base == 'cast') return Stream<List<int>>.empty();
+    if (base.endsWith('=')) return null;
+    throw StateError('HTTP requests are refused in widget tests');
+  }
+}
+
+class _RefusingHeaders implements HttpHeaders {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
 }
 
 void _freshBinding() {
