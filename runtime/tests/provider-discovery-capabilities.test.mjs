@@ -54,6 +54,7 @@ async function fixture(t) {
   const ctx = {
     fiber: { entry: { options: { id: 'llm-pi-ai' } } },
     inject() {},
+    reflect: { provide() {} },
     on() { return () => {}; },
     get(name) { return name === 'credentials' ? { resolve: async () => ({ value: 'fixture-key' }) } : undefined; },
     waterfall(_name, _request, value) { return value; },

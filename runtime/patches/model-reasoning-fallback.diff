@@ -82,11 +82,11 @@
 -* belongs: describing what a model can do must not fail because a deployment
 -* asked it for something it cannot.
 +* The level this exact model can actually take. A configured level the model
-+* does not support falls back to the model's own default, so a saved selection
-+* cannot take the provider offline: `resolveModel` builds the model catalog,
-+* and a catalog that fails hides every model on the route, including the ones
-+* that do support the level. The request path resolves through the same
-+* helper, so the catalog and the dispatch agree.
++* does not support falls back to a preferred level, so a saved selection cannot
++* take the provider offline: `resolveModel` builds the model catalog, and a
++* catalog that fails hides every model on the route, including the ones that
++* do support the level. The request path resolves through the same helper, so
++* the catalog and the dispatch agree.
  * @param model - the resolved model descriptor.
 -* @param effort - the profile's configured level.
 -* @returns the level when this model supports it, otherwise undefined.
@@ -114,12 +114,14 @@
  	return getSupportedThinkingLevels(model).find((level) => level === "off");
  }
 -/** Validate an explicit Harness/profile effort without invoking pi-ai's clamp. */
-+/** Resolve an explicit Harness/profile effort without invoking pi-ai's clamp. */
- function resolveReasoningLevel(model, effort) {
+-function resolveReasoningLevel(model, effort) {
 -	if (effort === void 0) return void 0;
 -	if (getSupportedThinkingLevels(model).some((level) => level === effort)) return effort;
 -	throw new LlmError(`pi-ai provider "${model.provider}" model "${model.id}" does not support reasoning effort "${effort}"`, "UNSUPPORTED_REASONING_EFFORT");
-+	return resolveSupportedReasoningLevel(model, effort, void 0);
++/** Resolve an explicit Harness/profile effort without invoking pi-ai's clamp. */
++function resolveReasoningLevel(model, effort, fallback) {
++	if (effort === void 0 && fallback === void 0) return void 0;
++	return resolveSupportedReasoningLevel(model, effort, fallback);
  }
  /**
  * Selectable reasoning efforts for one model, or nothing at all.
