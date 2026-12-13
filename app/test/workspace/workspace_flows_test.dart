@@ -137,9 +137,6 @@ void main() {
         await tester.enterText(search, query);
         await tester.pump();
         final rows = tester.widgetList<ListPageRow>(find.byType(ListPageRow));
-        // TEMP diagnostic for the merge branch.
-        // ignore: avoid_print
-        print('DIAG drawer query=<$query> rows=${[for (final r in rows) '${r.title}|${r.subtitle}']}');
         // The fork's clone-repository action row keeps its hint subtitle while
         // filtering; it is an action, not a workspace result.
         expect(

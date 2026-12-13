@@ -7,7 +7,6 @@
 
 import 'package:dsh_app/state/chat_reveal.dart';
 import 'package:dsh_app/state/chat_state.dart';
-import 'package:dsh_app/state/features_state.dart';
 import 'package:dsh_app/state/sessions_state.dart';
 import 'package:dsh_app/ui/chat/chat_screen.dart';
 import 'package:dsh_app/ui/features/feature_format.dart' show formatWhen;
@@ -44,17 +43,7 @@ Future<ProviderContainer> _pump(WidgetTester tester, ChatState state, {List<Over
   usePhoneView(tester);
   mockClipboard(tester);
   final harness = ChatHarness(session: 's1', states: {'s1': state});
-  await tester.pumpWidget(testApp(const ChatScreen(), overrides: [
-    ...harness.overrides,
-    // TEMP diagnostic for the merge branch: the fork's chat screen watches the
-    // session's skills; upstream's does not reach the real connection here.
-    skillsProvider('s1').overrideWith((ref) async {
-      // ignore: avoid_print
-      print('DIAG skills read for s1');
-      return null;
-    }),
-    ...overrides,
-  ]));
+  await tester.pumpWidget(testApp(const ChatScreen(), overrides: [...harness.overrides, ...overrides]));
   await pumpFrames(tester);
   return _container(tester);
 }
