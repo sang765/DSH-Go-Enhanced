@@ -157,6 +157,12 @@ class FakeChatController extends ChatController {
     Future<bool> Function(String requestId)? beforeDeliver,
     bool Function()? deliveryAllowed,
   }) async {
+    // TEMP diagnostic for the merge branch: trace where a truncated
+    // 'first\n'-style send originates from.
+    if (text.startsWith('first') && text.length < 12) {
+      // ignore: avoid_print
+      print('DIAG first-send stack: mode=$mode verbatim=$verbatim\n$StackTrace.current');
+    }
     sent.add(text);
     sentAttachments.add(attachments);
     sentModes.add(mode);
