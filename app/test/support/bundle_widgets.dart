@@ -13,9 +13,19 @@ void bundledWidgets(String path, void Function() body) => bundled(path, body, fr
 HttpOverrides? _http;
 
 class _RefusingClient implements HttpClient {
+  /// Configuration setters run while the app wires its transport; only the
+  /// requests themselves are refused.
+  static const _configurable = {'connectionTimeout', 'idleTimeout', 'autoUncompress', 'maxConnectionsPerHost', 'userAgent'};
+
   @override
-  dynamic noSuchMethod(Invocation invocation) =>
-      throw StateError('HTTP requests are refused in widget tests');
+  dynamic noSuchMethod(Invocation invocation) {
+    if (invocation.isSetter) {
+      final name = invocation.memberName.toString();
+      final base = name.startsWith('Symbol("') ? name.substring(8, name.length - 3) : name;
+      if (_configurable.contains(base)) return null;
+    }
+    throw StateError('HTTP requests are refused in widget tests');
+  }
 }
 
 void _freshBinding() {
