@@ -135,5 +135,6 @@
   "searchKwUsageStats": "thống kê,statistics,stats,dữ liệu sử dụng,usage data,analytics,telemetry,ẩn danh,anonymous,quyền riêng tư,privacy,dữ liệu,data",
   "searchKwQuickPanel": "vuốt,swipe,vuốt sang trái,left swipe,phím tắt,shortcuts,cử chỉ,gesture,bảng điều khiển nhanh,quick panel,truy cập nhanh,quick access",
   "searchNeedsSlimShown": "Đã thu gọn ở chế độ đơn giản",
-  "searchKwSlimMode": "đơn giản,gọn gàng,ẩn,thu gọn,quá nhiều tính năng,cồng kềnh,companion,phòng,tavern,pet,đảo cá voi,cộng đồng,diễn đàn"
+  "searchKwSlimMode": "đơn giản,gọn gàng,ẩn,thu gọn,quá nhiều tính năng,cồng kềnh,companion,phòng,tavern,pet,đảo cá voi,cộng đồng,diễn đàn",
+  "searchKwPetFade": "mờ,dần mờ,trong suốt,lúc nào cũng rõ"
 }

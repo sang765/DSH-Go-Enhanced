@@ -80,5 +80,11 @@
   "voiceCloudSection": "Dịch vụ nhận diện đám mây",
   "voiceCloudFooter": "Bản ghi âm được gửi tới dịch vụ này. Khóa vẫn nằm trên máy bạn.",
   "voiceCloudBaseHelper": "Tới /v1; ứng dụng gọi …/audio/transcriptions",
-  "voiceCloudModelHelper": "Ví dụ whisper-1 hoặc FunAudioLLM/SenseVoiceSmall"
+  "voiceCloudModelHelper": "Ví dụ whisper-1 hoặc FunAudioLLM/SenseVoiceSmall",
+  "voiceRemoteHint": "Bản ghi âm sẽ gửi tới máy chủ từ xa hiện tại, do mô hình trên máy chủ hoặc dịch vụ đám mây nhận dạng",
+  "voiceRemoteNotReady": "Nhận dạng giọng nói của máy chủ từ xa chưa sẵn sàng, hãy kiểm tra cài đặt giọng nói hoặc đổi cách nhận dạng",
+  "voiceRemoteUnavailable": "Máy chủ này không hỗ trợ hoặc chưa bật nhận dạng giọng nói",
+  "voiceRemoteFooter": "Tải mô hình trên máy chủ hay đổi dịch vụ nhận dạng mặc định sẽ không chuyển cách nhận dạng ở trên.",
+  "voiceRemoteCloud": "Dịch vụ đám mây",
+  "voiceRemoteUse": "Đặt làm mặc định"
 }

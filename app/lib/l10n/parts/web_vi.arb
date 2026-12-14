@@ -40,5 +40,6 @@
   "webTargetCordisMissing": "Không tìm thấy bảng Cordis. Có thể plugin đã bị xóa.",
   "webTargetNewChatFailed": "Không bắt đầu được cuộc trò chuyện. Bạn đang ở trang chủ DSH Web.",
   "webTargetPageFailed": "Không mở được trang này. Bạn đang ở trang chủ DSH Web.",
-  "webConnectHostFirst": "Kết nối với “{name}” để mở DSH Web"
+  "webConnectHostFirst": "Kết nối với “{name}” để mở DSH Web",
+  "webTargetTabMissing": "Không tìm thấy thẻ này, có thể tiện ích của nó chưa bật"
 }

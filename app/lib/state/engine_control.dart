@@ -140,6 +140,25 @@ abstract final class EngineControl {
     return changed;
   }
 
+  /// Disables enabled third-party bundles in profile `web`, then starts in normal mode.
+  static Future<List<String>> disableThirdPartyPlugins(ProviderContainer container) async {
+    final status = container.read(localRuntimeProvider).status;
+    final busy =
+        status.phase == RuntimePhase.running ||
+        status.phase == RuntimePhase.starting ||
+        status.phase == RuntimePhase.stopping;
+    final safeRunning =
+        status.inSafeMode && status.phase == RuntimePhase.running && container.read(operatingSystemProvider) != 'ohos';
+    if (busy && !safeRunning && !await stopAndWait(container)) {
+      throw PlatformException(code: 'runtime_not_stopped');
+    }
+    final disabled = await container.read(runtimeBridgeProvider).disableThirdPartyPlugins();
+    if (!await _restart(container, mode: EngineMode.normal)) {
+      throw PlatformException(code: 'runtime_not_stopped_after_recovery');
+    }
+    return disabled;
+  }
+
   /// Stops the engine when it is up, and waits for the phase to settle.
   /// False when the stop did not finish in time (native cleanup may still be
   /// running; recovery rechecks ownership on the next write).

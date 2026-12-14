@@ -723,5 +723,18 @@
   "phoneInterruptionCorrupt": "Thao tác trước có thể đã chạy. Tạo lại chỉ sửa bản ghi hỏng này, không chạy lại thao tác nào.",
   "phoneInterruptionRebuild": "Tạo lại bản ghi",
   "phoneAutoDismissTitle": "Tự đóng pop-up",
-  "phoneAutoDismissSummary": "Trong lúc chờ trang, tự chạm các nút như “Bỏ qua”, “Để sau” hay “Đã hiểu”, không cần gọi model."
+  "phoneAutoDismissSummary": "Trong lúc chờ trang, tự chạm các nút như “Bỏ qua”, “Để sau” hay “Đã hiểu”, không cần gọi model.",
+  "phoneFailureDisableThirdParty": "Tắt tiện ích bên thứ ba",
+  "phoneSafeDisableThirdPartyTitle": "Tắt tiện ích bên thứ ba và khởi động lại ở chế độ thường?",
+  "phoneSafeDisableThirdPartyStart": "Tắt và khởi động lại",
+  "phoneSafeDisableThirdPartyNone": "Hiện không có tiện ích bên thứ ba nào đang bật",
+  "phoneSafeDisableThirdPartyIntro": "Sẽ gỡ các tiện ích bên thứ ba này khỏi danh sách đang bật, rồi khởi động lại ở chế độ thường:",
+  "phoneSafeDisableThirdPartyNote": "Không gỡ cài tiện ích, không xoá hội thoại hay cài đặt; có thể bật lại bất cứ lúc nào trong trình quản lý tiện ích.",
+  "phoneSafeDisableThirdPartyStarting": "Đã tắt tiện ích bên thứ ba, đang khởi động ở chế độ thường…",
+  "phoneSafeDisableThirdPartyReopening": "Đã tắt tiện ích bên thứ ba, đang mở lại ứng dụng để có hiệu lực…",
+  "phoneSafeDisableThirdPartyFailed": "Không tắt được tiện ích bên thứ ba",
+  "phoneSafeDisableThirdPartySettings": "Tắt tiện ích bên thứ ba và khởi động lại",
+  "phoneSafeDisableThirdPartySettingsHint": "Tắt {count} tiện ích bên thứ ba đang bật và khởi động lại ở chế độ thường, không gỡ cài, không xoá hội thoại",
+  "phoneInterruptionNoticeTitle": "Nhiệm vụ điều khiển điện thoại lần trước bị gián đoạn giữa chừng",
+  "phoneInterruptionUnknownAction": "Không ghi nhận thao tác cụ thể"
 }

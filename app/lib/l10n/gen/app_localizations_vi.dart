@@ -3204,6 +3204,12 @@ class L10nVi extends L10n {
   String get botsPetAlways => 'Luôn luôn';
 
   @override
+  String get botsPetFadeIdle => 'Mờ đi khi rảnh';
+
+  @override
+  String get botsPetFadeIdleHint => 'Khi không có việc, thú cưng và bạn đồng hành sẽ mờ bớt để đừng che màn hình';
+
+  @override
   String get botsPetOverlayShows => 'Hiện trong cửa sổ nổi';
 
   @override
@@ -4167,6 +4173,10 @@ class L10nVi extends L10n {
   String get chatRegeneratedInNewChat => 'Đã tạo lại trong cuộc trò chuyện mới';
 
   @override
+  String get chatRegenerateQueueUnknown =>
+      'Không xác nhận được tin nhắn đang xếp hàng đã sang hội thoại mới hay chưa. Nội dung đã đưa lại vào ô nhập, kiểm tra rồi gửi lại nhé';
+
+  @override
   String get chatOpenedInNewChatReattach => 'Đã mở trong cuộc trò chuyện mới. Thêm lại tệp đính kèm.';
 
   @override
@@ -4842,6 +4852,27 @@ class L10nVi extends L10n {
   String get chatCommandCompactionCancelled => 'Đã hủy nén';
 
   @override
+  String get chatCommandCompactionRunning => 'Đang nén ngữ cảnh…';
+
+  @override
+  String get chatCommandCompactionCancelling => 'Đang huỷ nén, chờ máy chủ xác nhận…';
+
+  @override
+  String get chatCommandCompactionUnconfirmed => 'Chưa xác nhận được trạng thái nén';
+
+  @override
+  String get chatCommandCompactionPrevious => 'Kết quả lần trước chưa xác nhận, hãy xem lại hội thoại trước';
+
+  @override
+  String get chatCommandCompactionCheck => 'Tra cứu trạng thái';
+
+  @override
+  String get chatCommandCompactionResume => 'Tiếp tục';
+
+  @override
+  String get chatCommandCompactionStorage => 'Không lưu được yêu cầu nén, chưa gửi đi';
+
+  @override
   String get chatCommandCompactionBusy => 'Đang bận. Thử nén lại sau.';
 
   @override
@@ -5487,6 +5518,169 @@ class L10nVi extends L10n {
 
   @override
   String get chatTimelineMsgUserNote => 'Lời nhắn của người dùng';
+
+  @override
+  String get chatTimelineChronicle => 'Dòng thời gian';
+
+  @override
+  String get chatTimelineChronicleAll => 'Tất cả';
+
+  @override
+  String get chatTimelineChronicleReports => 'Báo cáo định kỳ';
+
+  @override
+  String get chatTimelineChronicleMilestones => 'Tiến triển công việc';
+
+  @override
+  String get chatTimelineChronicleDiscussions => 'Trao đổi';
+
+  @override
+  String get chatTimelineChronicleEmpty => 'Chưa có ghi nhận nào ở đây';
+
+  @override
+  String chatTimelineCalls(int count) {
+    return '$count lượt gọi';
+  }
+
+  @override
+  String chatTimelineMoved(int count) {
+    return 'Đẩy tiến $count công việc';
+  }
+
+  @override
+  String chatTimelineHiatus(String span) {
+    return 'Tạm dừng $span';
+  }
+
+  @override
+  String chatTimelineShowMore(int count) {
+    return 'Mở thêm $count mục';
+  }
+
+  @override
+  String get chatTimelineShowLess => 'Thu gọn';
+
+  @override
+  String get chatTimelineReadMore => 'Xem toàn bộ';
+
+  @override
+  String get chatTimelineChildReports => 'Tổng hợp cấp dưới';
+
+  @override
+  String chatTimelineInspectRollup(String levels) {
+    return 'Xem tổng hợp cấp dưới ($levels)';
+  }
+
+  @override
+  String get chatTimelineAwaitingReply => 'Đang chờ DSH trả lời';
+
+  @override
+  String get chatTimelineOpenDetails => 'Chi tiết';
+
+  @override
+  String get chatTimelineHistory => 'Lịch sử tiến triển';
+
+  @override
+  String get chatTimelineRelatedReports => 'Báo cáo liên quan';
+
+  @override
+  String get chatTimelineSubtasks => 'Công việc con';
+
+  @override
+  String get chatTimelineDescription => 'Mô tả';
+
+  @override
+  String get chatTimelineDetailsText => 'Ghi nhận chi tiết';
+
+  @override
+  String get chatTimelineLatestNote => 'Ghi chú mới nhất';
+
+  @override
+  String get chatTimelineUnits => 'Khối lượng hoàn thành';
+
+  @override
+  String get chatTimelineWeight => 'Trọng số';
+
+  @override
+  String get chatTimelineMode => 'Cách thực hiện';
+
+  @override
+  String get chatTimelineSerial => 'Lần lượt thực hiện';
+
+  @override
+  String get chatTimelineParallel => 'Cùng lúc';
+
+  @override
+  String get chatTimelineCreated => 'Tạo lúc';
+
+  @override
+  String get chatTimelineLastUpdate => 'Cập nhật lúc';
+
+  @override
+  String get chatTimelineActiveWindow => 'Khoảng hoạt động';
+
+  @override
+  String get chatTimelineCoverage => 'Phạm vi bao phủ';
+
+  @override
+  String get chatTimelineWorked => 'Thời gian làm việc';
+
+  @override
+  String chatTimelineWorkedFor(String span) {
+    return 'Đã làm $span';
+  }
+
+  @override
+  String get chatTimelineToolCalls => 'Gọi công cụ';
+
+  @override
+  String get chatTimelineCadence => 'Chu kỳ';
+
+  @override
+  String get chatTimelineProgressLines => 'Tiến độ';
+
+  @override
+  String get chatTimelineWindowTasks => 'Công việc đã đẩy tiến trong khoảng này';
+
+  @override
+  String chatTimelineAllNotes(int count) {
+    return 'Tất cả $count lượt trao đổi';
+  }
+
+  @override
+  String chatTimelineReportError(String error) {
+    return 'Báo cáo gần nhất chưa viết xong: $error';
+  }
+
+  @override
+  String get chatTimelineGone => 'Mục này không còn trong dòng thời gian';
+
+  @override
+  String chatTimelineRenamed(String title) {
+    return 'Khi đó tên là 「$title」';
+  }
+
+  @override
+  String get chatTimelineMsgReport => 'Báo cáo';
+
+  @override
+  String get chatTimelineMsgProgress => 'Tiến độ';
+
+  @override
+  String get chatTimelineMsgUncertain => 'Điều chưa chắc chắn';
+
+  @override
+  String get chatTimelineMsgUserActions => 'Bạn có thể làm';
+
+  @override
+  String chatTimelineSpanDays(int days, int hours) {
+    return '$days ngày $hours giờ';
+  }
+
+  @override
+  String chatTimelineSpanDaysOnly(int days) {
+    return '$days ngày';
+  }
 
   @override
   String get chatRetrying => 'Đang thử lại…';
@@ -9603,6 +9797,10 @@ class L10nVi extends L10n {
   String get engineProvidersUnsupported => 'Máy chủ này không hỗ trợ provider tùy chỉnh';
 
   @override
+  String get engineProvidersUnavailableBody =>
+      'Máy chủ không cung cấp cài đặt kênh tuỳ chỉnh. Nguyên nhân thường gặp là tiện ích mô hình không khởi động được, ví dụ cấu hình mô hình nhập vào có sai; hoặc DSH trên máy chủ thấp hơn 0.2.1. Hãy sang trang tiện ích xem tiện ích nào chưa nạp được, hoặc khởi động lại engine rồi thử lại.';
+
+  @override
   String get engineProvidersNotConfiguredHere => 'Chưa cấu hình trên máy chủ này';
 
   @override
@@ -10017,6 +10215,37 @@ class L10nVi extends L10n {
     String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count cài đặt', one: '1 cài đặt');
     return '$_temp0';
   }
+
+  @override
+  String get engineGeneralFoldedReplies => 'Phản hồi hiển thị khi thu gọn';
+
+  @override
+  String get engineGeneralFoldedAll => 'Tất cả phản hồi';
+
+  @override
+  String get engineGeneralFoldedFinal => 'Chỉ câu trả lời cuối';
+
+  @override
+  String get engineGeneralParallelUploads => 'Số tệp tải lên cùng lúc';
+
+  @override
+  String get enginePersonaTitle => 'Nhân cách';
+
+  @override
+  String get enginePersonaPrefix => 'Tiền tố nhân cách';
+
+  @override
+  String get enginePersonaSuffix => 'Hậu tố nhân cách';
+
+  @override
+  String get enginePersonaFooter =>
+      'Thêm vào đầu và cuối prompt hệ thống, có hiệu lực từ lượt hội thoại sau. Có thể dùng ngoặc kép đôi để tham chiếu biến; viết sai tên biến lượt này sẽ lỗi.';
+
+  @override
+  String get engineActionCards => 'Gợi ý cá nhân hoá';
+
+  @override
+  String get engineActionCardsHint => 'Hiện thẻ gợi ý dưới phần trả lời';
 
   @override
   String get featuresCordisSubtitle => 'Plugin động · Được xóa khi engine khởi động lại';
@@ -11352,6 +11581,10 @@ class L10nVi extends L10n {
   @override
   String get feelStreamHapticsHint =>
       'Cảm theo từng phần câu trả lời: chữ thì nhẹ, đoạn mới đậm hơn, code giòn hơn, mỗi lần công cụ bắt đầu và kết thúc có một cái chạm';
+
+  @override
+  String get feelStreamHapticsCoarse =>
+      'Cơ rung của máy này không đủ mịn, hàng rung nhẹ liên tục sẽ hoà thành tiếng ù đều, nên chỉ giữ rung ở lúc chạm, chuyển và hoàn tất';
 
   @override
   String get feelSounds => 'Âm thanh giao diện';
@@ -14221,6 +14454,415 @@ class L10nVi extends L10n {
   String get marketReactionFun => 'Vui nhộn thú vị';
 
   @override
+  String get mcpAddTitle => 'Thêm máy chủ MCP';
+
+  @override
+  String get mcpImport => 'Nhập từ Codex / Claude Code';
+
+  @override
+  String get mcpOff => 'Đã tắt';
+
+  @override
+  String get mcpUnrecognized => 'Không nhận ra cấu hình này, chỉ có thể sửa trên máy chủ';
+
+  @override
+  String get mcpNotEditable => 'Máy chủ này do connector cung cấp, không thể sửa ở đây';
+
+  @override
+  String get mcpEnableFailed => 'Chưa mở được tiện ích connector';
+
+  @override
+  String get mcpUnsupported => 'DSH trên máy chủ này chưa quản lý được máy chủ MCP ở đây';
+
+  @override
+  String get mcpChangedElsewhere => 'Máy chủ này vừa bị sửa nơi khác, đóng rồi mở lại để sửa';
+
+  @override
+  String get mcpConflict => 'Danh sách máy chủ vừa thay đổi, hãy thử lại';
+
+  @override
+  String get mcpSignIn => 'Đăng nhập';
+
+  @override
+  String get mcpNameHint => 'Chữ cái, số, - hoặc _, tối đa 32 ký tự';
+
+  @override
+  String get mcpNameFixed => 'Không đổi được tên sau khi lưu';
+
+  @override
+  String get mcpNameRequired => 'Hãy điền tên';
+
+  @override
+  String get mcpTransport => 'Cách kết nối';
+
+  @override
+  String get mcpTransportHttp => 'Địa chỉ từ xa';
+
+  @override
+  String get mcpTransportStdio => 'Lệnh cục bộ';
+
+  @override
+  String get mcpCommandHelp => 'Lệnh chạy trên máy chủ với quyền của bạn, không nằm trong sandbox';
+
+  @override
+  String get mcpUrl => 'Địa chỉ';
+
+  @override
+  String get mcpUrlRequired => 'Hãy điền địa chỉ máy chủ';
+
+  @override
+  String get mcpHeaders => 'Header yêu cầu';
+
+  @override
+  String get mcpHeaderAdd => 'Thêm header';
+
+  @override
+  String get mcpCommand => 'Lệnh';
+
+  @override
+  String get mcpCommandRequired => 'Hãy điền lệnh';
+
+  @override
+  String mcpArg(int index) {
+    return 'Tham số $index';
+  }
+
+  @override
+  String get mcpArgAdd => 'Thêm tham số';
+
+  @override
+  String get mcpEnv => 'Biến môi trường';
+
+  @override
+  String get mcpEnvAdd => 'Thêm biến môi trường';
+
+  @override
+  String get mcpCwd => 'Thư mục làm việc';
+
+  @override
+  String get mcpCwdHint => 'Để trống sẽ dùng thư mục mặc định của máy chủ';
+
+  @override
+  String get mcpRowValue => 'Giá trị';
+
+  @override
+  String get mcpRowSecret => 'Mật khoá';
+
+  @override
+  String get mcpRowSecretHelp =>
+      'Giá trị đánh dấu mật khoá lưu vào kho thông tin xác thực của máy chủ, cấu hình chỉ giữ tham chiếu';
+
+  @override
+  String get mcpSecretKept => 'Đã lưu; để trống là giữ nguyên';
+
+  @override
+  String get mcpAuth => 'Xác thực';
+
+  @override
+  String get mcpAuthNone => 'Không';
+
+  @override
+  String get mcpAuthToken => 'Token';
+
+  @override
+  String get mcpToken => 'Bearer token';
+
+  @override
+  String get mcpTokenRequired => 'Hãy điền token';
+
+  @override
+  String get mcpClientId => 'Client ID (tuỳ chọn)';
+
+  @override
+  String get mcpScope => 'Scope (tuỳ chọn)';
+
+  @override
+  String get mcpOAuthHelp => 'Sau khi lưu và mở, đăng nhập ngay trên trang này';
+
+  @override
+  String get mcpInheritedNote => 'Máy chủ này do tiện ích thêm vào, có thể sửa hoặc tắt, không thể xoá';
+
+  @override
+  String get mcpDelete => 'Xoá máy chủ';
+
+  @override
+  String mcpDeleteTitle(String name) {
+    return 'Xoá 「$name」?';
+  }
+
+  @override
+  String get mcpDeleteBody => 'Mật khoá đã lưu và quyền OAuth của nó sẽ bị xoá cùng';
+
+  @override
+  String get mcpProblemNameInvalid => 'Tên chỉ dùng chữ cái, số, - và _, tối đa 32 ký tự';
+
+  @override
+  String get mcpProblemNameTaken => 'Đã có máy chủ trùng tên (hoa/thường, - và _ không tính là khác)';
+
+  @override
+  String get mcpProblemUrlInvalid => 'Địa chỉ phải bắt đầu bằng http:// hoặc https://';
+
+  @override
+  String get mcpProblemRowKeyMissing => 'Mỗi dòng phải có tên';
+
+  @override
+  String get mcpProblemRowKeyReserved => 'Tên không được là __jsExpr';
+
+  @override
+  String get mcpProblemRowKeyDuplicate => 'Có dòng trùng tên (hoa/thường, - và _ không tính là khác)';
+
+  @override
+  String get mcpProblemRowSecretMissing => 'Dòng đánh dấu mật khoá phải điền giá trị';
+
+  @override
+  String get mcpProblemAuthorizationHeader => 'Khi dùng token hoặc OAuth, đừng thêm header Authorization nữa';
+
+  @override
+  String get mcpProblemNameOAuth => 'Khi dùng OAuth, tên chỉ dùng chữ thường, số và -, bắt đầu bằng chữ cái';
+
+  @override
+  String get mcpImportTitle => 'Nhập máy chủ MCP';
+
+  @override
+  String get mcpImportNote =>
+      'Chỉ mang theo tên cùng địa chỉ hoặc lệnh; header, token, OAuth và biến môi trường hãy vào máy chủ cài sau khi nhập';
+
+  @override
+  String mcpImportMissing(String path) {
+    return 'Không có tệp này: $path';
+  }
+
+  @override
+  String mcpImportUnreadable(String path) {
+    return 'Không đọc được tệp này: $path';
+  }
+
+  @override
+  String get mcpImportEmpty => 'Bên trong không có máy chủ MCP nào';
+
+  @override
+  String mcpImportAction(int count) {
+    return 'Nhập $count máy chủ';
+  }
+
+  @override
+  String mcpImportDone(int count) {
+    return 'Đã nhập $count máy chủ';
+  }
+
+  @override
+  String get mcpImportDisabled => 'Trong công cụ gốc nó đang tắt';
+
+  @override
+  String mcpImportProject(String project) {
+    return 'Chỉ dự án $project';
+  }
+
+  @override
+  String get mcpImportImported => 'Đã nhập';
+
+  @override
+  String get mcpImportSkipped => 'Chưa nhập: cấu hình lại vừa đổi sau khi đọc';
+
+  @override
+  String mcpImportFailedItem(String message) {
+    return 'Chưa xong: $message';
+  }
+
+  @override
+  String get mcpBlockedAppEntry => 'Do ứng dụng Codex cung cấp, chỉ chạy được trong Codex';
+
+  @override
+  String get mcpBlockedTemplate => 'Chứa biểu thức \${…} mà DSH không giữ lại được';
+
+  @override
+  String get mcpBlockedDirectory => 'Thư mục dự án của nó không còn tồn tại';
+
+  @override
+  String mcpBlockedTransport(String detail) {
+    return 'Không hỗ trợ cách kết nối $detail';
+  }
+
+  @override
+  String mcpBlockedEnvironment(String detail) {
+    return 'Chạy trong môi trường Codex $detail, không phải trên máy chủ này';
+  }
+
+  @override
+  String mcpBlockedEntry(String detail) {
+    return 'Mục cấu hình $detail bị thiếu hoặc không dùng được';
+  }
+
+  @override
+  String mcpBlockedNameTaken(String detail) {
+    return 'Trùng tên với máy chủ có sẵn 「$detail」';
+  }
+
+  @override
+  String get mcpBlockedDraft => 'DSH không nhận mục cấu hình này:';
+
+  @override
+  String get connectorsOfficial => 'Connector chính thức';
+
+  @override
+  String get connectorFeishu => 'Feishu';
+
+  @override
+  String get connectorWecom => 'WeCom';
+
+  @override
+  String get connectorDingtalk => 'DingTalk';
+
+  @override
+  String get connectorTencentMeeting => 'Tencent Meeting';
+
+  @override
+  String get connectorTencentDocs => 'Tencent Docs';
+
+  @override
+  String get connectorFeishuHint => 'Dùng tài liệu, tin nhắn Feishu và các tính năng đã uỷ quyền trong hội thoại';
+
+  @override
+  String get connectorWecomHint => 'Dùng tài liệu, lịch, họp, việc cần làm và tin nhắn WeCom trong hội thoại';
+
+  @override
+  String get connectorDingtalkHint =>
+      'Dùng lịch, việc cần làm, tài liệu, bảng AI, nhóm chat và danh bạ DingTalk trong hội thoại';
+
+  @override
+  String get connectorTencentMeetingHint =>
+      'Dùng cuộc họp, bản ghi, biên bản và báo cáo họp của Tencent Meeting trong hội thoại';
+
+  @override
+  String get connectorNotionHint => 'Dùng trang, cơ sở dữ liệu Notion và nội dung đã uỷ quyền khác trong hội thoại';
+
+  @override
+  String get connectorTencentDocsHint => 'Dùng nội dung Tencent Docs mà bạn có quyền trong hội thoại';
+
+  @override
+  String get connectorLinearHint => 'Dùng issue, dự án và bình luận Linear trong hội thoại';
+
+  @override
+  String connectorStillRemoving(String title) {
+    return '「$title」 đang được gỡ, hãy đợi gỡ xong rồi cài';
+  }
+
+  @override
+  String get mcpHostAdd => 'Thêm vào cài đặt máy chủ';
+
+  @override
+  String get mcpHostAddHint => 'Có thể đặt cách nạp công cụ, thời hạn chờ và tự kết nối lại';
+
+  @override
+  String get mcpHostHint => 'Máy chủ MCP ghi trong cài đặt máy chủ, thay đổi có hiệu lực ngay.';
+
+  @override
+  String get mcpHostPlainValues =>
+      'Header và biến môi trường lưu nguyên văn trong cài đặt máy chủ, không vào kho mật khoá; token hãy dùng 「Thêm máy chủ MCP」.';
+
+  @override
+  String get mcpHeaderLines => 'Mỗi dòng một mục, tên: giá trị';
+
+  @override
+  String get mcpArgs => 'Tham số';
+
+  @override
+  String get mcpArgLines => 'Mỗi dòng một tham số';
+
+  @override
+  String get mcpEnvLines => 'Mỗi dòng một mục, tên=giá trị';
+
+  @override
+  String get mcpToolLoading => 'Nạp công cụ';
+
+  @override
+  String get mcpToolLoadingEager => 'Nạp tất cả lúc khởi động';
+
+  @override
+  String get mcpToolLoadingOnDemand => 'Nạp khi dùng tới';
+
+  @override
+  String get mcpToolLoadingHint =>
+      'Máy chủ nhiều công cụ hợp với 「Nạp khi dùng tới」: mô hình ban đầu chỉ thấy danh mục, dùng tới mới lấy.';
+
+  @override
+  String get mcpTimeouts => 'Thời hạn chờ (giây)';
+
+  @override
+  String get mcpDefaultsHint => 'Để trống sẽ dùng giá trị mờ trong khung.';
+
+  @override
+  String get mcpTimeoutToolCall => 'Mỗi lần gọi công cụ';
+
+  @override
+  String get mcpTimeoutStartup => 'Khởi động';
+
+  @override
+  String get mcpTimeoutClose => 'Đóng';
+
+  @override
+  String get mcpReconnect => 'Tự kết nối lại';
+
+  @override
+  String get mcpReconnectOn => 'Tự kết nối lại sau khi đứt';
+
+  @override
+  String get mcpReconnectAttempts => 'Số lần thử lại tối đa';
+
+  @override
+  String get mcpReconnectFirst => 'Lần chờ đầu (giây)';
+
+  @override
+  String get mcpReconnectLongest => 'Chờ dài nhất (giây)';
+
+  @override
+  String get mcpUseOAuth => 'Đăng nhập bằng OAuth';
+
+  @override
+  String get mcpHostOAuthHelp =>
+      'Ở đây chỉ sửa tuỳ chọn OAuth. Muốn đăng nhập trong ứng dụng, hãy thêm máy chủ này bằng 「Thêm máy chủ MCP」';
+
+  @override
+  String get mcpOAuthRequestTimeout => 'Hạn chờ yêu cầu (giây)';
+
+  @override
+  String get mcpOAuthWait => 'Chờ uỷ quyền (giây)';
+
+  @override
+  String get mcpOpenAuthorization => 'Mở trang uỷ quyền';
+
+  @override
+  String get mcpHostInherited => 'Máy chủ này đến từ cấu hình mặc định của máy chủ, có thể sửa hoặc tắt, không thể xoá';
+
+  @override
+  String get mcpHostDeleteBody => 'Nó sẽ bị xoá khỏi cài đặt máy chủ; quyền OAuth đã lưu không bị ảnh hưởng';
+
+  @override
+  String get mcpWholeNumber => 'Số lần thử lại phải là số nguyên dương';
+
+  @override
+  String get mcpPositiveSeconds => 'Thời gian phải là số giây lớn hơn 0';
+
+  @override
+  String get mcpSecondsTooLong => 'Thời gian quá dài, tối đa khoảng 24 ngày';
+
+  @override
+  String get mcpAdvanced => 'Nâng cao';
+
+  @override
+  String get mcpAdvancedHint => 'Nạp công cụ, thời hạn chờ và tự kết nối lại';
+
+  @override
+  String get mcpAdvancedUnavailable =>
+      'Hiện không sửa được các mục này: máy chủ không chạy, hoặc máy chủ này chưa hỗ trợ.';
+
+  @override
+  String get mcpAdvancedReadOnly => 'Trên máy chủ này, các cài đặt này chỉ xem được, không sửa trong ứng dụng.';
+
+  @override
+  String get mcpReconnectOrder => 'Lần chờ đầu không được dài hơn lần chờ dài nhất';
+
+  @override
   String get mediaGenerateTile => 'Tạo';
 
   @override
@@ -16255,6 +16897,9 @@ class L10nVi extends L10n {
   String get phoneFailureRestore => 'Khôi phục cấu hình';
 
   @override
+  String get phoneFailureDisableThirdParty => 'Tắt tiện ích bên thứ ba';
+
+  @override
   String get phoneFailureEnterSafe => 'Vào Chế độ an toàn';
 
   @override
@@ -16317,6 +16962,35 @@ class L10nVi extends L10n {
   @override
   String get phoneSafeRestoreNote =>
       'Không gỡ plugin nào và không cần mạng. Plugin đã tắt có thể bật lại bất cứ lúc nào.';
+
+  @override
+  String get phoneSafeDisableThirdPartyTitle => 'Tắt tiện ích bên thứ ba và khởi động lại ở chế độ thường?';
+
+  @override
+  String get phoneSafeDisableThirdPartyStart => 'Tắt và khởi động lại';
+
+  @override
+  String get phoneSafeDisableThirdPartyNone => 'Hiện không có tiện ích bên thứ ba nào đang bật';
+
+  @override
+  String get phoneSafeDisableThirdPartyIntro =>
+      'Sẽ gỡ các tiện ích bên thứ ba này khỏi danh sách đang bật, rồi khởi động lại ở chế độ thường:';
+
+  @override
+  String get phoneSafeDisableThirdPartyNote =>
+      'Không gỡ cài tiện ích, không xoá hội thoại hay cài đặt; có thể bật lại bất cứ lúc nào trong trình quản lý tiện ích.';
+
+  @override
+  String get phoneSafeDisableThirdPartyStarting => 'Đã tắt tiện ích bên thứ ba, đang khởi động ở chế độ thường…';
+
+  @override
+  String get phoneSafeDisableThirdPartyReopening => 'Đã tắt tiện ích bên thứ ba, đang mở lại ứng dụng để có hiệu lực…';
+
+  @override
+  String get phoneSafeDisableThirdPartyFailed => 'Không tắt được tiện ích bên thứ ba';
+
+  @override
+  String get phoneSafeDisableThirdPartySettings => 'Tắt tiện ích bên thứ ba và khởi động lại';
 
   @override
   String get phoneSafeLeaveTitle => 'Quay lại chế độ thường?';
@@ -16421,6 +17095,11 @@ class L10nVi extends L10n {
   String phoneLogLineCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count dòng', one: '1 dòng');
     return '$_temp0';
+  }
+
+  @override
+  String phoneSafeDisableThirdPartySettingsHint(int count) {
+    return 'Tắt $count tiện ích bên thứ ba đang bật và khởi động lại ở chế độ thường, không gỡ cài, không xoá hội thoại';
   }
 
   @override
@@ -17081,6 +17760,12 @@ class L10nVi extends L10n {
 
   @override
   String get phoneInterruptionRebuild => 'Tạo lại bản ghi';
+
+  @override
+  String get phoneInterruptionNoticeTitle => 'Nhiệm vụ điều khiển điện thoại lần trước bị gián đoạn giữa chừng';
+
+  @override
+  String get phoneInterruptionUnknownAction => 'Không ghi nhận thao tác cụ thể';
 
   @override
   String phoneInterruptionHint(int count) {
@@ -22365,6 +23050,81 @@ class L10nVi extends L10n {
   String get execHostRunHereEmpty => 'Chạy tại đây';
 
   @override
+  String get execHostLocalPhone => 'Chiếc điện thoại này';
+
+  @override
+  String get execHostLocalPhoneHint => 'Lệnh và đọc ghi tệp đều thực hiện trên điện thoại này';
+
+  @override
+  String get execHostEmptyTitle => 'Chưa có máy nào dùng để thực thi';
+
+  @override
+  String get execHostEmptyRemote =>
+      'Viết một mục Host vào ~/.ssh/config trên máy đang chạy DSH, máy đó sẽ xuất hiện ở đây.';
+
+  @override
+  String get execHostEmptyLocal =>
+      'Các máy thêm trong mục 「Điều khiển từ xa」 sẽ hiện ở đây. Sau khi chọn, lệnh chạy trên máy đó, hội thoại vẫn nằm trên điện thoại.';
+
+  @override
+  String get execHostAdd => 'Thêm máy';
+
+  @override
+  String execHostConnecting(String host) {
+    return 'Đang kết nối $host…';
+  }
+
+  @override
+  String get execHostPreparing => 'Lần kết nối đầu cần chuẩn bị môi trường thực thi trên máy này, có thể mất nửa phút';
+
+  @override
+  String get execHostHome => 'Thư mục gốc';
+
+  @override
+  String get execHostEnterPath => 'Nhập đường dẫn';
+
+  @override
+  String get execHostPathHint => 'Đường dẫn đầy đủ';
+
+  @override
+  String execHostHiddenCount(int count) {
+    return 'Còn $count thư mục ẩn';
+  }
+
+  @override
+  String get execHostShowHidden => 'Hiện';
+
+  @override
+  String get execHostErrNoFolder => 'Không có thư mục này trên máy';
+
+  @override
+  String get execHostErrUnknownHost => 'Máy này không còn trong danh sách chọn được';
+
+  @override
+  String get execHostErrRefused => 'Hội thoại này hiện không thể đổi nơi thực thi';
+
+  @override
+  String get execHostErrHostKey => 'Vân tay máy chủ của máy này không khớp với đã ghi, chưa kết nối';
+
+  @override
+  String get execHostErrAuth => 'Đăng nhập bị từ chối, kiểm tra tên người dùng và khoá';
+
+  @override
+  String get execHostErrNoHost => 'Không tìm thấy máy này, kiểm tra địa chỉ';
+
+  @override
+  String get execHostErrConnRefused => 'Máy này từ chối kết nối, xác nhận dịch vụ SSH đang mở';
+
+  @override
+  String get execHostErrNetwork => 'Không kết nối được máy này, kiểm tra mạng';
+
+  @override
+  String get execHostErrPrepare => 'Chưa chuẩn bị được môi trường thực thi trên máy này';
+
+  @override
+  String get execHostErrUnavailable => 'Không kết nối được máy này';
+
+  @override
   String get remotePairEntry => 'Ghép máy tính bằng cách quét mã';
 
   @override
@@ -22949,6 +23709,9 @@ class L10nVi extends L10n {
   String get searchKwPetDisplayWhen => 'hiển thị thú cưng,pet display,khi nào hiện,when to show';
 
   @override
+  String get searchKwPetFade => 'mờ,dần mờ,trong suốt,lúc nào cũng rõ';
+
+  @override
   String get searchKwPetOverlayShows =>
       'bạn đồng hành nổi,floating companion,bạn trong phòng,room companion,thú cưng pixel,pixel pet,live2d';
 
@@ -23284,6 +24047,11 @@ class L10nVi extends L10n {
   @override
   String get backupUnknown =>
       'Chưa rõ kết quả khôi phục (không tự thử lại). Kết nối lại máy chủ đích để kiểm tra, hoặc xem trực tiếp bên đó.';
+
+  @override
+  String backupPartial(String id) {
+    return 'Máy chủ đích đã tạo hội thoại (ID: $id) nhưng lịch sử có thể chưa đầy đủ. Hãy kiểm tra trước, đừng nhập trùng.';
+  }
 
   @override
   String backupFailed(String code) {
@@ -33910,6 +34678,27 @@ class L10nVi extends L10n {
   String get voiceModeEngineHint => 'Nhận diện giọng nói bằng mô hình giọng nói của engine';
 
   @override
+  String get voiceRemoteHint =>
+      'Bản ghi âm sẽ gửi tới máy chủ từ xa hiện tại, do mô hình trên máy chủ hoặc dịch vụ đám mây nhận dạng';
+
+  @override
+  String get voiceRemoteNotReady =>
+      'Nhận dạng giọng nói của máy chủ từ xa chưa sẵn sàng, hãy kiểm tra cài đặt giọng nói hoặc đổi cách nhận dạng';
+
+  @override
+  String get voiceRemoteUnavailable => 'Máy chủ này không hỗ trợ hoặc chưa bật nhận dạng giọng nói';
+
+  @override
+  String get voiceRemoteFooter =>
+      'Tải mô hình trên máy chủ hay đổi dịch vụ nhận dạng mặc định sẽ không chuyển cách nhận dạng ở trên.';
+
+  @override
+  String get voiceRemoteCloud => 'Dịch vụ đám mây';
+
+  @override
+  String get voiceRemoteUse => 'Đặt làm mặc định';
+
+  @override
   String get voiceFallbackStarted => 'Đã chuyển sang mô hình giọng nói. Bạn nói lại nha.';
 
   @override
@@ -34433,6 +35222,9 @@ class L10nVi extends L10n {
   String webConnectHostFirst(String name) {
     return 'Kết nối với “$name” để mở DSH Web';
   }
+
+  @override
+  String get webTargetTabMissing => 'Không tìm thấy thẻ này, có thể tiện ích của nó chưa bật';
 
   @override
   String get workshopTitle => 'Xưởng';

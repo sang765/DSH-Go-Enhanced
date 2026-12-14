@@ -18,6 +18,7 @@ test/chat/turn_landing_test.dart
 test/chat/turn_settle_test.dart
 test/companion/companion_session_tools_test.dart
 test/engine/engine_screen_actions_test.dart
+test/phone/operator/phone_operator_bridge_test.dart
 test/plugins/native/composer_strip_lifecycle_test.dart
 test/providers/provider_model_test.dart
 test/runtime/runtime_controller_test.dart

@@ -8,6 +8,7 @@ import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/connection_state.dart';
 import '../../state/drawer_view_state.dart';
@@ -237,7 +238,7 @@ class _WorkspaceSheetState extends ConsumerState<WorkspaceSheet> {
                         count: counts[w.workspaceId] ?? 0,
                         selected: selected == w.workspaceId,
                         onTap: () => pick(w.workspaceId),
-                        onLongPress: () => showWorkspaceActions(context, w),
+                        onLongPress: feelPress(() => showWorkspaceActions(context, w)),
                       ),
                   ],
                 ),
