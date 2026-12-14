@@ -176,11 +176,13 @@ class DshClient {
     MuxOptions muxOptions = const MuxOptions(),
     bool backgroundSessionLists = false,
     bool backgroundLists = false,
+    bool? allowFileUploads,
   }) : this.withCarrier(
          DshHttpCarrier(connection),
          muxOptions: muxOptions,
          backgroundSessionLists: backgroundSessionLists,
          backgroundLists: backgroundLists,
+         allowFileUploads: allowFileUploads,
        );
 
   /// Any carrier. Nothing connects until the first call or [DshMux.ready].
@@ -189,8 +191,14 @@ class DshClient {
     MuxOptions muxOptions = const MuxOptions(),
     this.backgroundSessionLists = false,
     this.backgroundLists = false,
-  }) : rpc = DshRpc(carrier),
+    bool? allowFileUploads,
+  }) : allowFileUploadsOverride = allowFileUploads,
+       rpc = DshRpc(carrier),
        mux = DshMux(carrier, options: muxOptions);
+
+  /// When non-null, [supportsFileUpload] answers with this regardless of the
+  /// carrier; hosts that do not accept pasted-text files set it to false.
+  final bool? allowFileUploadsOverride;
 
   /// Builds a connection, logs in when a token is given (otherwise uses
   /// [cookie]) and waits for the first ready mux generation.
@@ -301,6 +309,7 @@ class DshClient {
 
   /// Receipt staging or the current connection's workspace upload protocol.
   bool get supportsFileUpload =>
+      allowFileUploadsOverride ??
       supportsEndpoint('fileUploads/upload') ||
       (carrier is WorkspaceUploadCarrier && (carrier as WorkspaceUploadCarrier).supportsWorkspaceUpload);
 

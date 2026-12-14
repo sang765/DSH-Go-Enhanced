@@ -176,8 +176,12 @@ void main() {
   testWidgets('fullscreen blocks send shortcuts and platform back just folds the draft', (tester) async {
     usePhoneView(tester);
     mockClipboard(tester);
+    // A committed multi-line IME update reads as a paste to the fork's
+    // long-paste watcher; this suite exercises the fullscreen draft itself,
+    // so the fake host refuses file staging and the draft stays text.
     final harness = ChatHarness(
       session: 's1',
+      pasteStaging: false,
       settings: const AppSettings(loaded: true, apiKey: testKey, hardwareEnterSends: true),
     );
     await tester.pumpWidget(testApp(const ChatScreen(), overrides: harness.overrides));
