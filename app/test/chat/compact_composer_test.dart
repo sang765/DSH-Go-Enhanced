@@ -185,14 +185,12 @@ void main() {
     final field = find.byType(TextField);
     await tester.showKeyboard(field);
     await pumpFrames(tester);
-    // TEMP diagnostic for the merge branch: trace every shortening of the
-    // controller around the fold.
+    // TEMP diagnostic for the merge branch: log every value change with its
+    // stack between the fullscreen open and the fold.
     tester.widget<TextField>(field).controller!.addListener(() {
       final value = tester.widget<TextField>(field).controller!.text;
-      if (value.startsWith('first') && value.length < 12) {
-        // ignore: avoid_print
-        print('DIAG controller=<$value> len=${value.length}\n${StackTrace.current}');
-      }
+      // ignore: avoid_print
+      print('DIAG value=<${value.length <= 24 ? value : '${value.substring(0, 24)}…(${value.length} chars)'}>\n${StackTrace.current}');
     });
     await tester.longPress(find.byType(AttachButton));
     await pumpFrames(tester);
