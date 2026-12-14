@@ -757,39 +757,42 @@ class _ComposerState extends ConsumerState<Composer> with SingleTickerProviderSt
                 ),
               ),
             );
-            final field = animateText && !fullscreen
-                ? Stack(
-                    children: [
-                      editor,
-                      Positioned.fill(
-                        child: IgnorePointer(
-                          child: AnimatedComposerText(
-                            controller: widget.controller,
-                            style: textStyle ?? const TextStyle(fontSize: _fontSize, height: _lineHeight),
-                            textPad: textPad,
-                            maxLines: widget.maxLines,
-                            textDirection: Directionality.of(context),
-                            scrollOffset: _textScroll.hasClients ? _textScroll.offset : 0,
-                            cursorColor: theme.colorScheme.primary,
-                            letterDuration: Duration(milliseconds: textPrefs.speed),
-                            slideDistance: textPrefs.slide,
-                            deleteMode: textPrefs.delete,
-                            cursorMode: textPrefs.cursor,
-                            animateLetters: textPrefs.letters,
-                            slideUp: textPrefs.slideUp,
-                            unblur: textPrefs.unblur,
-                            pop: textPrefs.pop,
-                            tilt: textPrefs.tilt,
-                            trailEnabled: textPrefs.trail,
-                            cursorSpeed: textPrefs.cursorSpeed,
-                            popStrength: textPrefs.popStrength,
-                            tiltStrength: textPrefs.tiltStrength,
-                          ),
-                        ),
+            // The field must keep the same element across the fullscreen
+            // flip: swapping a bare editor for a Stack here disposes the
+            // EditableTextState and drops the input connection, so the next
+            // IME update lands nowhere. The overlay just hides instead.
+            final field = Stack(
+              children: [
+                editor,
+                if (animateText && !fullscreen)
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: AnimatedComposerText(
+                        controller: widget.controller,
+                        style: textStyle ?? const TextStyle(fontSize: _fontSize, height: _lineHeight),
+                        textPad: textPad,
+                        maxLines: widget.maxLines,
+                        textDirection: Directionality.of(context),
+                        scrollOffset: _textScroll.hasClients ? _textScroll.offset : 0,
+                        cursorColor: theme.colorScheme.primary,
+                        letterDuration: Duration(milliseconds: textPrefs.speed),
+                        slideDistance: textPrefs.slide,
+                        deleteMode: textPrefs.delete,
+                        cursorMode: textPrefs.cursor,
+                        animateLetters: textPrefs.letters,
+                        slideUp: textPrefs.slideUp,
+                        unblur: textPrefs.unblur,
+                        pop: textPrefs.pop,
+                        tilt: textPrefs.tilt,
+                        trailEnabled: textPrefs.trail,
+                        cursorSpeed: textPrefs.cursorSpeed,
+                        popStrength: textPrefs.popStrength,
+                        tiltStrength: textPrefs.tiltStrength,
                       ),
-                    ],
-                  )
-                : editor;
+                    ),
+                  ),
+              ],
+            );
             if (fullscreen) {
               // Reparent the keyed editor in this frame: no second input connection or draft.
               return FullscreenDraft(
