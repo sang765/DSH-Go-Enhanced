@@ -27,5 +27,6 @@
   "backupOnPhone": "Bản sao lưu trên điện thoại này",
   "backupEmpty": "Chưa có bản sao lưu nào. Chúng chỉ nằm trên điện thoại này, gỡ ứng dụng là mất.",
   "backupRestore": "Khôi phục vào workspace hiện tại",
-  "backupDeleteConfirm": "Xóa bản sao lưu trên máy này và bản ghi khôi phục của nó? Trò chuyện trên máy chủ vẫn an toàn."
+  "backupDeleteConfirm": "Xóa bản sao lưu trên máy này và bản ghi khôi phục của nó? Trò chuyện trên máy chủ vẫn an toàn.",
+  "backupPartial": "Máy chủ đích đã tạo hội thoại (ID: {id}) nhưng lịch sử có thể chưa đầy đủ. Hãy kiểm tra trước, đừng nhập trùng."
 }

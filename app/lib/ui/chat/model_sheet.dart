@@ -17,6 +17,7 @@ import '../../l10n/l10n.dart';
 import '../../state/models_state.dart';
 import '../../state/settings_state.dart';
 import '../common/app_sheet.dart';
+import '../common/edge_fade.dart';
 import '../common/empty_view.dart';
 import '../common/fluid_bits.dart';
 import '../common/pressable.dart';
@@ -713,6 +714,14 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
             mainAxisSize: MainAxisSize.min,
             children: [
               SheetTitleBar(catalog == null ? l10n.viewModelSelect : readListHeading(l10n.viewModelSelect, view.status)),
+              // A failing provider counts: a transient catalog failure gets a
+              // retry right in the sheet instead of an empty list.
+              if (active && catalog != null && !view.readOnly && officialCatalogUnavailable(catalog))
+                TextButton.icon(
+                  onPressed: () => ref.invalidate(modelCatalogProvider),
+                  icon: const Icon(AppIcons.retry),
+                  label: Text('OpenAI · ${l10n.engineSubscriptionModelsFailed} · ${l10n.commonRetry}'),
+                ),
               body,
               if (picking && widget.confirmSelection && _selection != null && resolvedModelSelection(catalog, _selection!) == null)
                 Padding(
@@ -947,16 +956,18 @@ class _ChannelBar extends StatelessWidget {
         final rowHeight = MediaQuery.textScalerOf(context).scale(height);
         return SizedBox(
           height: rowHeight,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: inset),
-            itemCount: groups.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 8),
-            itemBuilder: (context, i) => _ChannelChip(
-              label: groups[i].name,
-              selected: groups[i].id == shown,
-              style: style,
-              onTap: () => onChanged(groups[i].id),
+          child: HorizontalEdgeFade(
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: inset),
+              itemCount: groups.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 8),
+              itemBuilder: (context, i) => _ChannelChip(
+                label: groups[i].name,
+                selected: groups[i].id == shown,
+                style: style,
+                onTap: () => onChanged(groups[i].id),
+              ),
             ),
           ),
         );

@@ -46,7 +46,6 @@
   "engineAccountOpenDeepSeekNext": "Đang mở trang đăng nhập DeepSeek",
   "engineAccountFinishInBrowser": "Hoàn tất đăng nhập trong trình duyệt của bạn",
   "engineAccountReturnToDsh": "Quay lại DSH Go Enhanced sau khi đăng nhập",
-
   "engineAccountFinishingSignIn": "Đang hoàn tất đăng nhập",
   "engineAccountSavingSignIn": "Đang lưu thông tin đăng nhập",
   "engineAccountAwaitingResult": "Vẫn đang chờ đăng nhập",
@@ -392,5 +391,16 @@
   "engineFieldEditOnWeb": "Sửa mục này trên web",
   "engineSettingsHostChanged": "Máy chủ đã thay đổi. Hãy mở lại cài đặt này để chỉnh sửa.",
   "engineSecretTargetChanged": "Trường này đã thay đổi. Hãy mở lại để chỉnh sửa.",
-  "engineSettingsGroupCount": "{count, plural, =1{1 cài đặt} other{{count} cài đặt}}"
+  "engineSettingsGroupCount": "{count, plural, =1{1 cài đặt} other{{count} cài đặt}}",
+  "engineProvidersUnavailableBody": "Máy chủ không cung cấp cài đặt kênh tuỳ chỉnh. Nguyên nhân thường gặp là tiện ích mô hình không khởi động được, ví dụ cấu hình mô hình nhập vào có sai; hoặc DSH trên máy chủ thấp hơn 0.2.1. Hãy sang trang tiện ích xem tiện ích nào chưa nạp được, hoặc khởi động lại engine rồi thử lại.",
+  "engineGeneralFoldedReplies": "Phản hồi hiển thị khi thu gọn",
+  "engineGeneralFoldedAll": "Tất cả phản hồi",
+  "engineGeneralFoldedFinal": "Chỉ câu trả lời cuối",
+  "engineGeneralParallelUploads": "Số tệp tải lên cùng lúc",
+  "enginePersonaTitle": "Nhân cách",
+  "enginePersonaPrefix": "Tiền tố nhân cách",
+  "enginePersonaSuffix": "Hậu tố nhân cách",
+  "enginePersonaFooter": "Thêm vào đầu và cuối prompt hệ thống, có hiệu lực từ lượt hội thoại sau. Có thể dùng ngoặc kép đôi để tham chiếu biến; viết sai tên biến lượt này sẽ lỗi.",
+  "engineActionCards": "Gợi ý cá nhân hoá",
+  "engineActionCardsHint": "Hiện thẻ gợi ý dưới phần trả lời"
 }

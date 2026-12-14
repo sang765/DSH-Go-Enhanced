@@ -196,9 +196,7 @@ class BundleTile extends ConsumerWidget {
         !readOnly &&
         !ref.read(pluginListViewProvider).readOnly &&
         (ref.read(installedPluginsProvider).value?.any((b) => identical(b, bundle)) ?? false);
-    // A plugin may ship both zh and en text. Pick the one the app is using;
-    // LocalizedText falls back on its own when that language is missing.
-    final summary = bundle.summary(locale);
+    final summary = bundle.summary(ref.watch(nativeLocaleProvider));
     final switchable = bundle.readOnlyReason == null && (bundle.installed || bundle.optional);
     final running = job?.isActive ?? false;
     // The official market's entry: a newer pinned version, or this one withdrawn.

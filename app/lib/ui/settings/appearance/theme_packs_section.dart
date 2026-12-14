@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../../feel/feel.dart';
 import '../../../l10n/l10n.dart';
 import '../../../state/appearance_state.dart';
 import '../../../state/artifacts.dart' show filesChannelProvider;
@@ -487,10 +488,13 @@ class _ThemePackRow extends StatelessWidget {
                 : english
                 ? 'More actions'
                 : '更多操作',
-            onSelected: (action) => switch (action) {
-              _PackMenuAction.customize => onCustomize(),
-              _PackMenuAction.exportZip => onExport(),
-              _PackMenuAction.delete => onDelete?.call(),
+            onSelected: (action) {
+              Feel.tick();
+              return switch (action) {
+                _PackMenuAction.customize => onCustomize(),
+                _PackMenuAction.exportZip => onExport(),
+                _PackMenuAction.delete => onDelete?.call(),
+              };
             },
             itemBuilder: (_) => [
               PopupMenuItem(
