@@ -84,6 +84,18 @@ class LongPasteWatcher {
     }
   }
 
+  /// A whole-value replacement from code that is not [put]'s own write — a
+  /// restored draft, which the mention controller parses before setting the
+  /// value — must not read as a paste either.
+  void edit(void Function() change) {
+    _suppressed++;
+    try {
+      change();
+    } finally {
+      _suppressed--;
+    }
+  }
+
   void _changed() {
     final next = _input.value;
     final before = _last;

@@ -2,12 +2,10 @@
   "@@locale": "vi",
   "iosSaveToFiles": "Lưu vào Tệp",
   "iosFilesFolderHint": "Thư mục DSH Go Enhanced trong ứng dụng Tệp",
-
   "iosSavingToFiles": "Đang lưu vào Tệp…",
   "iosCommandExportDescription": "Xuất toàn bộ lịch sử trò chuyện này thành ZIP để chia sẻ hoặc lưu vào Tệp",
   "iosEnableBanners": "Bật thông báo dạng banner trong Cài đặt nếu không thấy hiện",
   "iosNotificationSettingsFailed": "Không mở được cài đặt hệ thống. Bật thông báo trong Cài đặt → DSH Go Enhanced → Thông báo.",
-
   "iosVoiceSystemHint": "Dùng nhận dạng giọng nói của hệ thống",
   "iosVoiceAllowSystem": "Cho phép nhận dạng giọng nói trong Cài đặt",
   "iosPluginsPermissionLocalThirdParty": "Chạy với quyền của DSH: đọc/ghi tệp, chạy lệnh và đọc khóa API, không bị giới hạn bởi sandbox.\n\nBên thứ ba; DSH chưa kiểm duyệt.",
@@ -121,5 +119,11 @@
   "iosPetPipErrorClosed": "Picture-in-picture đã bị đóng",
   "iosPetPipErrorOther": "Picture-in-picture đã dừng ({code})",
   "iosPetPipChoosePetHint": "Chọn trong cài đặt thú cưng",
-  "iosPetPipReopen": "Chuẩn bị lại picture-in-picture"
+  "iosPetPipReopen": "Chuẩn bị lại picture-in-picture",
+  "iosPhoneLinkDdiMount": "Gắn kết",
+  "iosPhoneLinkDdiMountedHint": "Developer disk image đã được gắn trên iPhone này.",
+  "iosPhoneLinkDdiCachedHint": "Ảnh đã được cache trên máy. Kết nối LocalDevVPN rồi chạm Gắn kết để Apple cá nhân hoá và gắn.",
+  "iosPhoneLinkDdiDownloadOnly": "Tải về cache trước",
+  "iosPhoneLinkDdiDownloadOnlyHint": "Không cần LocalDevVPN. Hãy tải khi mạng truy cập được GitHub, rồi chuyển sang LocalDevVPN để gắn.",
+  "iosPhoneLinkDdiDownload": "Tải xuống"
 }

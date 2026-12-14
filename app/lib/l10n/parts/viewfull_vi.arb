@@ -1,0 +1,10 @@
+{
+  "@@locale": "vi",
+  "viewFullOpen": "Xem toàn màn hình",
+  "viewFullReset": "Đặt lại",
+  "viewFullPlotHint": "Chụm để thu phóng · kéo để di chuyển · nhấn đúp để đặt lại",
+  "viewFullChartHint": "Chụm để thu phóng · vuốt ngang",
+  "viewFullChart": "Biểu đồ",
+  "viewFullPlot": "Đồ thị hàm số",
+  "viewFullTable": "Bảng"
+}

@@ -160,7 +160,13 @@
   "botsDuplicateHint": "Cùng cài đặt, cuộc trò chuyện và bộ nhớ mới",
   "botsDuplicateNamed": "Nhân bản {name}?",
   "botsDuplicateBody": "Bot mới giữ nguyên công việc, hướng dẫn và cài đặt mô hình, bắt đầu với cuộc trò chuyện và bộ nhớ cá nhân mới, và lấy tên từ máy chủ. Khi có mô hình, nó sẽ mở đầu bằng lời chào.",
-  "@botsDuplicateNamed": {"placeholders": {"name": {"type": "String"}}},
+  "@botsDuplicateNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "botsChooseModelStart": "Chọn mô hình để bắt đầu",
   "botsNoChats": "Chưa có cuộc trò chuyện nào",
   "botsUnreadCount": "{count, plural, =1{1 chưa đọc} other{{count} chưa đọc}}",
@@ -267,7 +273,7 @@
   "botsPluginCatalogFailed": "Không mở được danh mục plugin",
   "botsTapRetry": "Nhấn để thử lại",
   "botsFeaturedPlugins": "Plugin nổi bật",
-  "botsPluginSource": "Thông tin plugin từ dshfind",
+  "botsPluginSource": "Thông tin plugin từ {source}",
   "botsPromptIdeas": "Thử cái này",
   "botsUpdates": "Tính năng mới",
   "botsLink": "liên kết",
@@ -448,5 +454,13 @@
   "botsMobileUnsupportedTitle": "DS Bot chưa có trên điện thoại",
   "botsMobileApiRequired": "Hiện hãy dùng trong DSH Web",
   "botsMobileApiMissing": "Chưa có trên điện thoại. Hiện hãy dùng trong DSH Web.",
-  "botsCreationConnectionChanged": "Kết nối đã thay đổi. Mở lại biểu mẫu này để tạo trên máy chủ hiện tại."
+  "botsCreationConnectionChanged": "Kết nối đã thay đổi. Mở lại biểu mẫu này để tạo trên máy chủ hiện tại.",
+  "botsTeamModeOff": "Cuộc trò chuyện này chưa bật chế độ nhóm",
+  "botsTeamModeHint": "Khi bật, agent chính có thể tuyển thêm đồng đội chia nhau việc, mọi người cùng dùng chung một bảng nhiệm vụ.",
+  "botsTeamModeKept": "Đồng đội và nhiệm vụ trước đó vẫn còn nguyên.",
+  "botsTeamModeOn": "Bật chế độ nhóm",
+  "botsTeamModeTurnOff": "Tắt chế độ nhóm",
+  "botsTeamModeOffDone": "Đã tắt chế độ nhóm, đồng đội và nhiệm vụ vẫn còn nguyên",
+  "botsTeamModeFailed": "Chưa chuyển được, anh thử lại nhé",
+  "botsTeamModeUnsupported": "Kết nối này chưa thể chuyển chế độ nhóm"
 }

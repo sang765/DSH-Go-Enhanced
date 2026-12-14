@@ -69,7 +69,7 @@
  		model: options.model,
 --- a/node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js
 +++ b/node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js
-@@ -1835,27 +1835,32 @@
+@@ -2046,20 +2046,27 @@
  	};
  }
  /**
@@ -82,16 +82,17 @@
 -* belongs: describing what a model can do must not fail because a deployment
 -* asked it for something it cannot.
 +* The level this exact model can actually take. A configured level the model
-+* does not support falls back to its own default, so a saved selection cannot
++* does not support falls back to a preferred level, so a saved selection cannot
 +* take the provider offline: `resolveModel` builds the model catalog, and a
 +* catalog that fails hides every model on the route, including the ones that
-+* do support the level. The argument is the route default, the same fallback
-+* the request path uses, so the catalog and the dispatch agree.
++* do support the level. The request path resolves through the same helper, so
++* the catalog and the dispatch agree.
  * @param model - the resolved model descriptor.
- * @param effort - the profile's configured level, if any.
+-* @param effort - the profile's configured level.
 -* @returns the level when this model supports it, otherwise undefined.
 -*/
-+* @param fallback - the route default used when the level is unavailable.
++* @param effort - the configured level, if any.
++* @param fallback - a level preferred when [effort] is unavailable.
 +* @returns a level this model supports, or undefined for the provider default.
 +*/
 +function resolveSupportedReasoningLevel(model, effort, fallback) {
@@ -100,18 +101,23 @@
 +	if (fallback !== void 0 && supported.some((level) => level === fallback)) return fallback;
 +	return supported.find((level) => level === "medium") ?? supported.find((level) => level !== "off");
 +}
-+/** Describe the level a request will actually use, so the catalog and dispatch agree. */
++/** Describe the level a request will actually use, so the catalog and the dispatch agree. */
  function describableReasoningLevel(model, effort) {
- 	if (effort === void 0) return void 0;
 -	return getSupportedThinkingLevels(model).some((level) => level === effort) ? effort : void 0;
--}
++	if (effort === void 0) return void 0;
++	return resolveSupportedReasoningLevel(model, effort, effort);
+ }
+ /**
+ * The level a request that names no effort runs at, when the profile
+@@ -2073,11 +2080,10 @@
+ function impliedReasoningLevel(model) {
+ 	return getSupportedThinkingLevels(model).find((level) => level === "off");
+ }
 -/** Validate an explicit Harness/profile effort without invoking pi-ai's clamp. */
 -function resolveReasoningLevel(model, effort) {
 -	if (effort === void 0) return void 0;
 -	if (getSupportedThinkingLevels(model).some((level) => level === effort)) return effort;
 -	throw new LlmError(`pi-ai provider "${model.provider}" model "${model.id}" does not support reasoning effort "${effort}"`, "UNSUPPORTED_REASONING_EFFORT");
-+	return resolveSupportedReasoningLevel(model, effort, effort);
-+}
 +/** Resolve an explicit Harness/profile effort without invoking pi-ai's clamp. */
 +function resolveReasoningLevel(model, effort, fallback) {
 +	if (effort === void 0 && fallback === void 0) return void 0;
@@ -119,12 +125,3 @@
  }
  /**
  * Selectable reasoning efforts for one model, or nothing at all.
-@@ -2124,7 +2129,7 @@
- 				...options,
- 				tools: [ANTHROPIC_TOOL_UPDATE_PLACEHOLDER, ...tools]
- 			} : options;
--			const reasoning = resolveReasoningLevel(model, options.reasoningEffort ?? profile.reasoning);
-+			const reasoning = resolveReasoningLevel(model, options.reasoningEffort ?? profile.reasoning, profile.reasoning);
- 			const screenContext = auxiliary === void 0 ? void 0 : companionScreenContext(options, profile, auxiliary.image);
- 			const apiKey = await this.config.resolveApiKey(options.provider, profile);
- 			const consumer = new AbortController();

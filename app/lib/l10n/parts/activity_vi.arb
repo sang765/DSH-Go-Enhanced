@@ -449,5 +449,6 @@
   "activityTipIosPhoneControl": "Điều khiển điện thoại dùng kết nối dev cục bộ",
   "activityTipOhosSystemActions": "Thao tác hệ thống mở ứng dụng giúp bạn",
   "activityTipOhosLinux": "Bật Linux trong Cài đặt để chạy dòng lệnh",
-  "activityTipOhosWidget": "Ghim thẻ Bạn đồng hành ra màn hình chính"
+  "activityTipOhosWidget": "Ghim thẻ Bạn đồng hành ra màn hình chính",
+  "activityStepIncomplete": "Kết quả chưa đủ"
 }

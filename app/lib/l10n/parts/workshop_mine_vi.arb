@@ -94,5 +94,9 @@
       }
     }
   },
-  "workshopReportUnknownAgain": "Đã hiểu, viết lại đi"
+  "workshopReportUnknownAgain": "Đã hiểu, viết lại đi",
+  "workshopMineCreatorStats": "Thống kê tác phẩm",
+  "workshopMineCreatorWorks": "Tác phẩm đã duyệt",
+  "workshopMineCreatorDownloads": "Tổng lượt cài",
+  "workshopMineCreatorLikes": "Tổng lượt thích"
 }

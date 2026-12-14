@@ -264,6 +264,10 @@ dependencies {
     // MIT: self-signed adb client cert. The same jdk15to18 family libadb-android
     // pulls in (bcprov-jdk15to18:1.81); adding jdk18on next to it duplicates every class.
     implementation("org.bouncycastle:bcpkix-jdk15to18:1.81")
+    // bcpkix's POM declares bcutil as the range [1.81,1.82); Gradle then has to
+    // fetch maven-metadata.xml for it, which the mirrors serve intermittently.
+    // Pin the version so resolution never depends on range metadata.
+    implementation("org.bouncycastle:bcutil-jdk15to18:1.81")
     implementation("androidx.webkit:webkit:1.15.0") // Apache-2.0: web islands' force dark (webview_flutter's own version)
     // Apache-2.0: the app's clips (launch/LaunchClipPlugin.kt). Its one-item repeat buffers the
     // next round before the seam, so a video wallpaper loops without a pause; MediaPlayer's didn't.

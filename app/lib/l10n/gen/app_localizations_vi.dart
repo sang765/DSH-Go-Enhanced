@@ -1132,6 +1132,9 @@ class L10nVi extends L10n {
   String get activityStepSuccess => 'Thành công';
 
   @override
+  String get activityStepIncomplete => 'Kết quả chưa đủ';
+
+  @override
   String get activityStepNeedsPermission => 'Cần quyền';
 
   @override
@@ -3075,7 +3078,9 @@ class L10nVi extends L10n {
   String get botsFeaturedPlugins => 'Plugin nổi bật';
 
   @override
-  String get botsPluginSource => 'Thông tin plugin từ dshfind';
+  String botsPluginSource(String source) {
+    return 'Thông tin plugin từ $source';
+  }
 
   @override
   String get botsPromptIdeas => 'Thử cái này';
@@ -3692,6 +3697,31 @@ class L10nVi extends L10n {
 
   @override
   String get botsCreationConnectionChanged => 'Kết nối đã thay đổi. Mở lại biểu mẫu này để tạo trên máy chủ hiện tại.';
+
+  @override
+  String get botsTeamModeOff => 'Cuộc trò chuyện này chưa bật chế độ nhóm';
+
+  @override
+  String get botsTeamModeHint =>
+      'Khi bật, agent chính có thể tuyển thêm đồng đội chia nhau việc, mọi người cùng dùng chung một bảng nhiệm vụ.';
+
+  @override
+  String get botsTeamModeKept => 'Đồng đội và nhiệm vụ trước đó vẫn còn nguyên.';
+
+  @override
+  String get botsTeamModeOn => 'Bật chế độ nhóm';
+
+  @override
+  String get botsTeamModeTurnOff => 'Tắt chế độ nhóm';
+
+  @override
+  String get botsTeamModeOffDone => 'Đã tắt chế độ nhóm, đồng đội và nhiệm vụ vẫn còn nguyên';
+
+  @override
+  String get botsTeamModeFailed => 'Chưa chuyển được, anh thử lại nhé';
+
+  @override
+  String get botsTeamModeUnsupported => 'Kết nối này chưa thể chuyển chế độ nhóm';
 
   @override
   String get brandXiaomi => 'Xiaomi / Redmi';
@@ -5095,6 +5125,9 @@ class L10nVi extends L10n {
   String get chatNoOutput => 'Không có đầu ra';
 
   @override
+  String get chatSearchIncomplete => 'Không đọc được một số thư mục nên kết quả có thể chưa đầy đủ';
+
+  @override
   String get chatToolDeclined => 'Lời gọi công cụ này đã bị từ chối';
 
   @override
@@ -5251,6 +5284,222 @@ class L10nVi extends L10n {
   @override
   String chatArtifactSemantics(String name, String description) {
     return '$name, $description';
+  }
+
+  @override
+  String get chatTimeline => 'Dòng thời gian';
+
+  @override
+  String chatTimelineSemantics(String title, String percent) {
+    return 'Dòng thời gian: $title, hoàn thành $percent';
+  }
+
+  @override
+  String get chatTimelineTasks => 'Tác vụ';
+
+  @override
+  String get chatTimelineReports => 'Báo cáo';
+
+  @override
+  String get chatTimelineEmpty => 'Chưa có cây tác vụ';
+
+  @override
+  String chatTimelineBlockedBy(String reason) {
+    return 'Bị chặn: $reason';
+  }
+
+  @override
+  String get chatTimelineUncertain => 'Còn chưa chắc chắn';
+
+  @override
+  String get chatTimelineForYou => 'Cần anh làm';
+
+  @override
+  String get chatTimelineDone => 'Hoàn thành';
+
+  @override
+  String get chatTimelineActive => 'Đang chạy';
+
+  @override
+  String get chatTimelinePending => 'Chưa bắt đầu';
+
+  @override
+  String get chatTimelineBlocked => 'Bị chặn';
+
+  @override
+  String chatTimelineReportMinutes(int minutes) {
+    return '$minutes phút';
+  }
+
+  @override
+  String chatTimelineReportHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(hours, locale: localeName, other: '$hours giờ', one: '1 giờ');
+    return '$_temp0';
+  }
+
+  @override
+  String get chatTimelineNow => 'Đang làm';
+
+  @override
+  String chatTimelineUpdated(String when) {
+    return 'cập nhật $when';
+  }
+
+  @override
+  String chatTimelineShare(String percent) {
+    return '$percent của nhóm';
+  }
+
+  @override
+  String chatTimelineTaskCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count tác vụ', one: '1 tác vụ');
+    return '$_temp0';
+  }
+
+  @override
+  String get chatTimelineAsk => 'Cần anh xử lý';
+
+  @override
+  String get chatTimelinePaused => 'Đã tạm dừng';
+
+  @override
+  String get chatTimelinePause => 'Tạm dừng';
+
+  @override
+  String get chatTimelineResume => 'Tiếp tục';
+
+  @override
+  String get chatTimelinePausePlan => 'Tạm dừng toàn bộ kế hoạch';
+
+  @override
+  String get chatTimelineResumePlan => 'Tiếp tục toàn bộ kế hoạch';
+
+  @override
+  String get chatTimelinePauseHint => 'DSH sẽ dừng tại điểm an toàn và giữ lại toàn bộ tiến trình đã làm';
+
+  @override
+  String get chatTimelineResumeHint => 'DSH sẽ tiếp tục công việc từ nơi đã dừng';
+
+  @override
+  String get chatTimelineDiscuss => 'Nhắn';
+
+  @override
+  String get chatTimelineDiscussHint => 'Lời nhắn được lưu vào dòng thời gian; DSH sẽ đọc và phản hồi tại điểm an toàn';
+
+  @override
+  String get chatTimelinePriority => 'Ưu tiên';
+
+  @override
+  String get chatTimelinePriorityNone => 'Không';
+
+  @override
+  String get chatTimelineActions => 'Thao tác khác';
+
+  @override
+  String chatTimelineAbout(String title) {
+    return 'Về “$title”';
+  }
+
+  @override
+  String get chatTimelineNoteHint => 'Anh muốn DSH biết điều gì…';
+
+  @override
+  String get chatTimelineNoteSend => 'Gửi';
+
+  @override
+  String get chatTimelineYou => 'Anh';
+
+  @override
+  String get chatTimelineAsked => 'Đã báo cho DSH; nó sẽ xử lý tại điểm an toàn';
+
+  @override
+  String get chatTimelineNoted => 'Đã gửi lời nhắn cho DSH';
+
+  @override
+  String get chatTimelineSavedOnly => 'Đã lưu vào dòng thời gian nhưng chưa báo được cho DSH; anh có thể nhắn lại sau';
+
+  @override
+  String get chatTimelineUnavailable => 'Host này không thể đổi dòng thời gian từ điện thoại';
+
+  @override
+  String get chatTimelineEditFailed => 'Chưa sửa được; anh thử lại nhé';
+
+  @override
+  String get chatTimelineReceiptWaiting => 'Đang chờ DSH';
+
+  @override
+  String get chatTimelineReceiptSending => 'Đang gửi';
+
+  @override
+  String get chatTimelineReceiptUnknown => 'Có thể chưa tới';
+
+  @override
+  String get chatTimelineOutcomeApplied => 'Đã xử lý';
+
+  @override
+  String get chatTimelineOutcomeCompleted => 'Đã hoàn thành';
+
+  @override
+  String get chatTimelineOutcomeAnswered => 'Đã phản hồi';
+
+  @override
+  String get chatTimelineOutcomeUnavailable => 'Không xử lý được';
+
+  @override
+  String get chatTimelineOutcomeSuperseded => 'Đã bị thay bằng yêu cầu mới hơn';
+
+  @override
+  String get chatTimelineMsgControls => 'Điều khiển công việc';
+
+  @override
+  String get chatTimelineMsgNotes => 'Thảo luận';
+
+  @override
+  String get chatTimelineMsgTask => 'Tác vụ';
+
+  @override
+  String get chatTimelineMsgPlan => 'Kế hoạch';
+
+  @override
+  String get chatTimelineMsgLatest => 'Cập nhật mới nhất';
+
+  @override
+  String get chatTimelineMsgDetails => 'Chi tiết';
+
+  @override
+  String get chatTimelineMsgReference => 'Tham chiếu phản hồi';
+
+  @override
+  String get chatTimelineMsgPause =>
+      'Tại điểm an toàn, tạm dừng các tác vụ đang chạy hoặc chưa bắt đầu trong phạm vi này và ghi lại lý do. Giữ nguyên tiến trình đã lưu và trạng thái bị chặn hiện có. Nếu còn công việc khác theo yêu cầu, hãy tiếp tục xử lý; nếu không thì kết thúc lượt.';
+
+  @override
+  String get chatTimelineMsgResume =>
+      'Tiếp tục công việc trong phạm vi đã chọn, giữ nguyên tiến trình. Kiểm tra các phụ thuộc bị chặn trước, rồi đặt một tác vụ lá đủ điều kiện thành đang chạy.';
+
+  @override
+  String get chatTimelineMsgControlReply =>
+      'Ghi lại các thay đổi trạng thái tác vụ, rồi dùng tham chiếu phản hồi với timeline_reply để báo kết quả hoặc trở ngại.';
+
+  @override
+  String get chatTimelineMsgNoteRequest =>
+      'Tại điểm an toàn, xử lý lời nhắn của người dùng; dùng tham chiếu phản hồi với timeline_reply để lưu kết quả, rồi tiếp tục công việc đang làm.';
+
+  @override
+  String get chatTimelineMsgUserNote => 'Lời nhắn của người dùng';
+
+  @override
+  String get chatRetrying => 'Đang thử lại…';
+
+  @override
+  String get chatContinuing => 'Đang tiếp tục…';
+
+  @override
+  String get chatHtmlPage => 'Trang web';
+
+  @override
+  String chatHtmlFixMessage(String title, String errors) {
+    return 'Trang web “$title” gặp lỗi khi chạy:\n$errors\nVui lòng sửa rồi đưa lại HTML đầy đủ.';
   }
 
   @override
@@ -5671,6 +5920,15 @@ class L10nVi extends L10n {
   String get companionLogHalf => 'Nhật ký nửa màn hình';
 
   @override
+  String get companionOrbFrameHint => 'Kéo để di chuyển cô ấy, chụm hai ngón để thu phóng';
+
+  @override
+  String get companionOrbFrameReset => 'Đặt lại';
+
+  @override
+  String get companionOrbFrameDone => 'Xong';
+
+  @override
   String get companionMenuHistory => 'Xem lịch sử trò chuyện';
 
   @override
@@ -5771,6 +6029,26 @@ class L10nVi extends L10n {
   @override
   String get companionGreetStargazer =>
       'Oa, thấy ngôi sao bạn thắp cho DSH Go rồi! Có ánh sáng của bạn dẫn đường, biển sâu chẳng tối chút nào.';
+
+  @override
+  String companionGreetWorkshopLikes(int total) {
+    return 'Tin vui nè! Tác phẩm Workshop của anh đã nhận $total lượt thích rồi — mọi người đều mê lắm.';
+  }
+
+  @override
+  String companionGreetWorkshopLikesWork(String title, int total) {
+    return 'Tin vui nè! “$title” của anh đã nhận $total lượt thích rồi — mọi người đều mê lắm.';
+  }
+
+  @override
+  String companionGreetWorkshopDownloads(int total) {
+    return 'Wow, tác phẩm Workshop của anh đã được mọi người cài tới $total lần rồi, đỉnh thật!';
+  }
+
+  @override
+  String companionGreetWorkshopDownloadsWork(String title, int total) {
+    return 'Wow, “$title” của anh đã được mọi người cài tới $total lần rồi, đỉnh thật!';
+  }
 
   @override
   String get companionWake => 'Mm... mình không ngủ đâu. Chỉ nhắm mắt nghỉ một chút thôi.';
@@ -11634,6 +11912,12 @@ class L10nVi extends L10n {
   String get hubSessionLoadEarlier => 'Tải các lượt trước đó';
 
   @override
+  String get hubSessionShowInChat => 'Xem trong trò chuyện';
+
+  @override
+  String get hubSessionShowSteps => 'Xem các bước';
+
+  @override
   String get hubSessionError => 'Lỗi';
 
   @override
@@ -12424,6 +12708,17 @@ class L10nVi extends L10n {
   String get easterEggBadgeVoyagerHint => 'Gợi ý: Mở chimneys.ai ở trên, hoặc thêm một máy chủ từ xa';
 
   @override
+  String get easterEggBadgeWorkshopTitle => 'Nhà sáng tạo Workshop';
+
+  @override
+  String get easterEggBadgeWorkshopDesc =>
+      'Tác phẩm workshop của anh đã được đăng tải, chia sẻ cho nhiều thuyền trưởng hơn rồi';
+
+  @override
+  String get easterEggBadgeWorkshopHint =>
+      'Gợi ý: Xuất bản một tác phẩm được duyệt trên workshop để thắp sáng dấu ấn nhà sáng tạo';
+
+  @override
   String get stargazerBadgeTitle => 'Người ngắm sao';
 
   @override
@@ -12657,10 +12952,34 @@ class L10nVi extends L10n {
   String get whaleIslandPosterSaveFailed => 'Chưa lưu được — thử chia sẻ qua hệ thống xem sao';
 
   @override
-  String get whaleIslandPosterSubtitle => '1 trong 829.440 mô hình độc nhất · Bản đánh số';
+  String get whaleIslandPosterUnlitHint => 'Bản xem thử · Gửi Star trên GitHub để khắc số của bạn';
 
   @override
-  String get whaleIslandPosterUnlitHint => 'Bản xem thử · Gửi Star trên GitHub để khắc số của bạn';
+  String get whaleIslandCardUnnumbered => 'Đảo Cá Voi · Chưa đánh số';
+
+  @override
+  String get whaleIslandCardPalette => 'Bảng màu thẻ';
+
+  @override
+  String get whaleIslandCardVerseCreamStudio => 'Ánh nắng chiều rơi lên tấm toan,\nkhông có gì phải vội cả.';
+
+  @override
+  String get whaleIslandCardVerseMidnightGalaxy => 'Đêm đã rất khuya,\nngôi sao và ngọn đèn vẫn còn thức.';
+
+  @override
+  String get whaleIslandCardVerseForestLetter => 'Lá thư mới viết được một nửa,\ncây ngoài cửa sổ lại thêm xanh.';
+
+  @override
+  String get whaleIslandCardVerseSunsetAmber => 'Khi mặt trời xuống núi,\ncăn nhà lại sáng đèn lên.';
+
+  @override
+  String get whaleIslandCardVerseDeepseaCabin => 'Ngoài khoang là biển sâu thẳm,\ntrong khoang là ngọn đèn thật ấm.';
+
+  @override
+  String get whaleIslandCardVerseSakuraLoft => 'Trà nguội được một nửa,\nhoa vẫn còn rơi.';
+
+  @override
+  String get whaleIslandPosterSubtitle => '1 trong 829.440 mô hình độc nhất · Bản đánh số';
 
   @override
   String whaleIslandGithubIdTag(int id) {
@@ -12879,7 +13198,27 @@ class L10nVi extends L10n {
   String get iosPhoneLinkDdiPrepare => 'Chuẩn bị';
 
   @override
+  String get iosPhoneLinkDdiMount => 'Gắn kết';
+
+  @override
   String get iosPhoneLinkDdiMounted => 'Đã mount';
+
+  @override
+  String get iosPhoneLinkDdiMountedHint => 'Developer disk image đã được gắn trên iPhone này.';
+
+  @override
+  String get iosPhoneLinkDdiCachedHint =>
+      'Ảnh đã được cache trên máy. Kết nối LocalDevVPN rồi chạm Gắn kết để Apple cá nhân hoá và gắn.';
+
+  @override
+  String get iosPhoneLinkDdiDownloadOnly => 'Tải về cache trước';
+
+  @override
+  String get iosPhoneLinkDdiDownloadOnlyHint =>
+      'Không cần LocalDevVPN. Hãy tải khi mạng truy cập được GitHub, rồi chuyển sang LocalDevVPN để gắn.';
+
+  @override
+  String get iosPhoneLinkDdiDownload => 'Tải xuống';
 
   @override
   String get iosPhoneLinkWorking => 'Đang xử lý…';
@@ -13758,6 +14097,128 @@ class L10nVi extends L10n {
   String marketCombinedCount(int count) {
     return '$count plugin';
   }
+
+  @override
+  String get marketViewOfficial => 'Chợ plugin DSH Go';
+
+  @override
+  String get marketViewCommunity => 'Danh mục cộng đồng';
+
+  @override
+  String get marketAllCategories => 'Tất cả phân loại';
+
+  @override
+  String get marketResetFilters => 'Đặt lại bộ lọc';
+
+  @override
+  String get marketNoFilteredPlugins => 'Không có plugin nào khớp bộ lọc';
+
+  @override
+  String get marketSourcePro => 'DSH Market Pro';
+
+  @override
+  String get marketSourceDshfind => 'dshfind';
+
+  @override
+  String get marketSwitchSource => 'Chuyển nguồn';
+
+  @override
+  String get marketSourceNotePro =>
+      'Danh mục cộng đồng bên thứ ba do Bruce Van duy trì theo giấy phép MIT, không phải dịch vụ chính thức của DSH Go; việc được liệt kê không đồng nghĩa với đã kiểm tra an toàn.';
+
+  @override
+  String get marketSourceNoteDshfind =>
+      'Danh mục cộng đồng bên thứ ba đến từ dshfind, không phải dịch vụ chính thức của DSH Go; việc được liệt kê không đồng nghĩa với đã kiểm tra an toàn.';
+
+  @override
+  String get marketOfficialEmpty => 'Chợ plugin chính thức chưa có plugin nào';
+
+  @override
+  String get marketTagsTitle => 'Nhãn';
+
+  @override
+  String get marketFeaturesTitle => 'Tương thích với DSH Go';
+
+  @override
+  String get marketFeatureNativeSlots => 'Slot gốc';
+
+  @override
+  String get marketFeatureNativeCards => 'Thẻ gốc';
+
+  @override
+  String get marketFeatureMedia => 'Tạo media';
+
+  @override
+  String get marketFeatureSettingsPage => 'Trang cài đặt gốc';
+
+  @override
+  String get marketGitBadge => 'Git';
+
+  @override
+  String get marketGitInstallNote => 'Plugin này đến từ kho Git, khi cài cần kết nối GitHub.';
+
+  @override
+  String get marketSortLabel => 'Sắp xếp';
+
+  @override
+  String get marketSortDefault => 'Mặc định';
+
+  @override
+  String get marketSortTrending => 'Thịnh hành';
+
+  @override
+  String get marketSortDownloads => 'Cài nhiều nhất';
+
+  @override
+  String get marketSortLikes => 'Thích nhiều nhất';
+
+  @override
+  String get marketSortNewest => 'Mới nhất';
+
+  @override
+  String get marketStatsDownloads => 'Lượt cài';
+
+  @override
+  String get marketStatsLikes => 'Lượt thích';
+
+  @override
+  String get marketLikeAction => 'Thích';
+
+  @override
+  String get marketLikedAction => 'Đã thích';
+
+  @override
+  String get marketLikeRateLimited => 'Thao tác quá nhiều, anh thử lại sau nhé';
+
+  @override
+  String get marketLikeFailed => 'Chưa lưu được, anh thử lại sau nhé';
+
+  @override
+  String get marketReactionsTitle => 'Mọi người nghĩ sao';
+
+  @override
+  String get marketReactionsHint => 'Chọn tối đa 2';
+
+  @override
+  String get marketReactionsLimitNotice => 'Chỉ chọn được tối đa 2 nhãn đánh giá';
+
+  @override
+  String get marketReactionStable => 'Ổn định đáng tin';
+
+  @override
+  String get marketReactionAdapted => 'Tương thích cực tốt';
+
+  @override
+  String get marketReactionUseful => 'Hữu ích hiệu quả';
+
+  @override
+  String get marketReactionCute => 'Nhìn xinh hẳn';
+
+  @override
+  String get marketReactionPolished => 'Tinh tế từng chi tiết';
+
+  @override
+  String get marketReactionFun => 'Vui nhộn thú vị';
 
   @override
   String get mediaGenerateTile => 'Tạo';
@@ -18150,9 +18611,9 @@ class L10nVi extends L10n {
   String get pluginsAll => 'Tất cả';
 
   @override
-  String pluginsMarketCount(int count) {
+  String pluginsMarketCount(int count, String source) {
     String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count plugin', one: '1 plugin');
-    return '$_temp0 · từ dshfind';
+    return '$_temp0 · từ $source';
   }
 
   @override
@@ -19145,6 +19606,134 @@ class L10nVi extends L10n {
 
   @override
   String get pluginsReadmeOriginal => 'Bản gốc';
+
+  @override
+  String get pluginsWorkshopSection => 'Sản phẩm workshop';
+
+  @override
+  String pluginsWorkshopCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sản phẩm workshop',
+      one: '1 sản phẩm workshop',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pluginsWorkshopNotFound => 'Không thấy trong workshop';
+
+  @override
+  String get pluginsWorkshopUnavailable => 'Hiện không cài được từ workshop';
+
+  @override
+  String get pluginsWorkshopNeedHostForPlugins => 'Cần kết nối host có thể cài plugin';
+
+  @override
+  String get pluginsWorkshopShareTitle => 'Chia sẻ setup';
+
+  @override
+  String get pluginsWorkshopShareDefaultName => 'Setup của anh';
+
+  @override
+  String get pluginsWorkshopShareNameHint => 'Tên bộ sưu tập (không bắt buộc)';
+
+  @override
+  String get pluginsWorkshopKindPet => 'Thú cưng pixel';
+
+  @override
+  String get pluginsWorkshopKindCompanion => 'Bạn đồng hành';
+
+  @override
+  String get pluginsWorkshopKindTheme => 'Gói giao diện';
+
+  @override
+  String get pluginsWorkshopInstallFailed => 'Không cài được từ workshop';
+
+  @override
+  String get connectorsTitle => 'Connector và MCP';
+
+  @override
+  String get connectorsEntrySubtitle => 'Tài khoản connector chính thức và máy chủ MCP trên host';
+
+  @override
+  String get connectorsHint =>
+      'Tài khoản connector chính thức đăng nhập, và các máy chủ MCP đang chạy trên host. Bật/tắt connector trong plugin DSH Official.';
+
+  @override
+  String get connectorsAccounts => 'Tài khoản';
+
+  @override
+  String get connectorsServers => 'Máy chủ MCP';
+
+  @override
+  String get connectorsEmpty => 'Chưa có connector hay máy chủ MCP nào';
+
+  @override
+  String get connectorsEmptyHint =>
+      'Bật connector chính thức như Feishu, DingTalk, Notion trong plugin, hoặc thêm máy chủ MCP vào cấu hình host';
+
+  @override
+  String get connectorsFailed => 'Chưa thành công, anh thử lại nhé';
+
+  @override
+  String get connectorsActions => 'Thao tác khác';
+
+  @override
+  String get connectorsProbe => 'Kiểm tra kết nối';
+
+  @override
+  String get connectorsRestart => 'Khởi động lại';
+
+  @override
+  String get connectorsStateConnected => 'Đã kết nối';
+
+  @override
+  String get connectorsStateConnecting => 'Đang kết nối';
+
+  @override
+  String get connectorsStateAuthorize => 'Cần cấp quyền';
+
+  @override
+  String get connectorsStateFailed => 'Có lỗi';
+
+  @override
+  String get connectorsStateStopped => 'Đã dừng';
+
+  @override
+  String get connectorsRemoved => 'Đã xóa khỏi cấu hình, chưa dọn dẹp xong';
+
+  @override
+  String connectorsProbeOk(int ms) {
+    return 'Kết nối được, mất $ms ms';
+  }
+
+  @override
+  String get connectorsProbeFailed => 'Không kết nối được';
+
+  @override
+  String connectorsTools(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count công cụ', one: '1 công cụ');
+    return '$_temp0';
+  }
+
+  @override
+  String get connectorsToolsTruncated => 'Công cụ quá nhiều, chỉ liệt kê một phần';
+
+  @override
+  String connectorsStateTools(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã kết nối · $count công cụ',
+      one: 'Đã kết nối · 1 công cụ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get connectorsStateCredentials => 'Thiếu thông tin xác thực';
 
   @override
   String get plugslotsSurfaceComposerTools => 'Công cụ bảng dấu cộng';
@@ -21535,6 +22124,247 @@ class L10nVi extends L10n {
       'compact slim lite history rút gọn lịch sử công cụ truyền tải băng thông từ xa remote';
 
   @override
+  String get devicesTitle => 'Thiết bị đã đăng nhập';
+
+  @override
+  String get devicesHint =>
+      'Điện thoại, máy tính và trình duyệt đã đăng nhập vào host này. Thiết bị nào anh không nhận ra thì có thể cho nó đăng xuất.';
+
+  @override
+  String get devicesEntryHint => 'Xem thiết bị nào đang kết nối với host này';
+
+  @override
+  String get devicesLoadFailed => 'Không đọc được danh sách thiết bị';
+
+  @override
+  String get devicesUnavailable => 'Host này không cung cấp danh sách thiết bị';
+
+  @override
+  String get devicesThisDevice => 'Thiết bị hiện tại';
+
+  @override
+  String get devicesOnline => 'Trực tuyến';
+
+  @override
+  String devicesLastSignIn(String when) {
+    return 'Đăng nhập $when';
+  }
+
+  @override
+  String get devicesInsecure => 'Chưa mã hóa';
+
+  @override
+  String get devicesKindPhone => 'Điện thoại';
+
+  @override
+  String get devicesKindDesktop => 'Ứng dụng máy tính';
+
+  @override
+  String get devicesKindBrowser => 'Trình duyệt';
+
+  @override
+  String get devicesKindOther => 'Thiết bị khác';
+
+  @override
+  String get devicesSignOut => 'Đăng xuất';
+
+  @override
+  String devicesSignOutTitle(String name) {
+    return 'Cho “$name” đăng xuất?';
+  }
+
+  @override
+  String get devicesSignOutBody => 'Nó sẽ phải đăng nhập lại mới kết nối được với host này.';
+
+  @override
+  String devicesSignedOut(String name) {
+    return '“$name” đã đăng xuất';
+  }
+
+  @override
+  String devicesSignOutUnconfirmed(String name) {
+    return 'Không xác nhận được “$name” đã đăng xuất hoàn toàn; một số phiên đăng nhập có thể đã bị thu hồi, anh xem lại sau nhé';
+  }
+
+  @override
+  String get devicesSignOutNotFound => 'Không tìm thấy thiết bị này; có thể nó đã đăng xuất rồi';
+
+  @override
+  String get devicesSignOutInProgress => 'Đang đăng xuất; anh xem lại sau chút nhé';
+
+  @override
+  String get devicesSignOutUnsupported => 'Cách đăng nhập của thiết bị này không thể thu hồi từ xa';
+
+  @override
+  String get devicesSignOutFailed => 'Không đăng xuất được; anh thử lại nhé';
+
+  @override
+  String get dsImportTitle => 'Nhập cuộc trò chuyện từ DeepSeek';
+
+  @override
+  String dsImportHint(int max) {
+    return 'Lịch sử trò chuyện trong DeepSeek sẽ được nhập vào workspace này, mỗi trò chuyện thành một phiên, tối đa $max đoạn mỗi lần.';
+  }
+
+  @override
+  String get dsImportUnavailable => 'Host này không hỗ trợ nhập cuộc trò chuyện từ DeepSeek';
+
+  @override
+  String get dsImportFromAccount => 'Từ tài khoản DeepSeek đã đăng nhập trên host';
+
+  @override
+  String get dsImportFromAccountHint =>
+      'Host sẽ nhờ DeepSeek đóng gói bản xuất, rồi tải về và nhập vào; có thể phải đợi vài phút';
+
+  @override
+  String get dsImportFromArchive => 'Chọn file ZIP đã xuất';
+
+  @override
+  String get dsImportFromArchiveHint =>
+      'Là file lấy từ mục “Xuất tất cả cuộc trò chuyện” trong phần cài đặt của DeepSeek';
+
+  @override
+  String get dsImportStarting => 'Đang bắt đầu…';
+
+  @override
+  String get dsImportExporting => 'DeepSeek đang chuẩn bị xuất dữ liệu…';
+
+  @override
+  String dsImportDownloading(String received, String total) {
+    return 'Đang tải bản xuất $received / $total MB';
+  }
+
+  @override
+  String dsImportProgress(int done, int total) {
+    return 'Đang nhập $done / $total';
+  }
+
+  @override
+  String get dsImportKeepsWritten =>
+      'Nếu anh hủy giữa chừng hoặc mất kết nối, các cuộc trò chuyện đã nhập vẫn được giữ lại';
+
+  @override
+  String dsImportDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cuộc trò chuyện',
+      one: '1 cuộc trò chuyện',
+    );
+    return 'Đã nhập $_temp0';
+  }
+
+  @override
+  String dsImportSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cuộc trò chuyện không nhập được',
+      one: '1 cuộc trò chuyện không nhập được',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dsImportOmitted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cuộc trò chuyện nữa vượt giới hạn nên chưa được nhập',
+      one: '1 cuộc trò chuyện nữa vượt giới hạn nên chưa được nhập',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dsImportOpen => 'Mở đoạn đầu tiên';
+
+  @override
+  String get dsImportCancelled => 'Đã hủy; các cuộc trò chuyện đã nhập vẫn được giữ lại';
+
+  @override
+  String get dsImportInterrupted => 'Mất kết nối; các cuộc trò chuyện đã nhập vẫn được giữ lại, anh có thể nhập lại';
+
+  @override
+  String get dsImportFailed => 'Nhập thất bại; anh thử lại nhé';
+
+  @override
+  String get dsImportBusy => 'Trên host đã có một lần nhập khác đang chạy; anh thử lại sau nhé';
+
+  @override
+  String get dsImportSignedOut =>
+      'Host chưa đăng nhập tài khoản DeepSeek, hoặc tài khoản này không có cuộc trò chuyện nào';
+
+  @override
+  String get dsImportExportTimeout => 'DeepSeek xuất dữ liệu quá lâu chưa xong; anh thử lại sau nhé';
+
+  @override
+  String get dsImportExportFailed => 'Không lấy được bản xuất từ DeepSeek; anh thử lại sau nhé';
+
+  @override
+  String get dsImportTooLarge => 'File quá lớn, vượt quá giới hạn host cho phép';
+
+  @override
+  String get dsImportNotExport => 'Đây không phải file ZIP xuất từ DeepSeek, hoặc file đã bị hỏng';
+
+  @override
+  String get dsImportEmpty => 'Bản xuất không có cuộc trò chuyện nào';
+
+  @override
+  String get dsImportNoWorkspace => 'Workspace này không còn tồn tại';
+
+  @override
+  String get dsImportPhaseExport => 'Xuất';
+
+  @override
+  String get dsImportPhaseDownload => 'Tải về';
+
+  @override
+  String get dsImportPhaseWrite => 'Ghi';
+
+  @override
+  String get dsImportWriting => 'Đang ghi các phiên';
+
+  @override
+  String get devicesSignOutShort => 'Đăng xuất';
+
+  @override
+  String get execHostTitle => 'Chạy trên';
+
+  @override
+  String get execHostLocal => 'Host này';
+
+  @override
+  String get execHostLocalHint => 'Lệnh và việc đọc ghi file đều diễn ra trên máy đang chạy DSH';
+
+  @override
+  String get execHostHint =>
+      'Xác định lệnh và việc đọc ghi file của phiên này diễn ra trên máy nào. Host từ xa kết nối qua SSH: chọn host trước, rồi chọn thư mục.';
+
+  @override
+  String get execHostPickFolder => 'Chọn một thư mục';
+
+  @override
+  String get execHostFailed => 'Chưa đổi được; anh thử lại nhé';
+
+  @override
+  String get execHostListFailed => 'Không đọc được các thư mục trên host này';
+
+  @override
+  String get execHostNoFolders => 'Không có thư mục con ở đây';
+
+  @override
+  String get execHostTruncated => 'Thư mục quá nhiều; chỉ hiển thị một phần';
+
+  @override
+  String execHostRunHere(String folder) {
+    return 'Chạy trong “$folder”';
+  }
+
+  @override
+  String get execHostRunHereEmpty => 'Chạy tại đây';
+
+  @override
   String get remotePairEntry => 'Ghép máy tính bằng cách quét mã';
 
   @override
@@ -22324,6 +23154,13 @@ class L10nVi extends L10n {
       'vuốt,swipe,vuốt sang trái,left swipe,phím tắt,shortcuts,cử chỉ,gesture,bảng điều khiển nhanh,quick panel,truy cập nhanh,quick access';
 
   @override
+  String get searchNeedsSlimShown => 'Đã thu gọn ở chế độ đơn giản';
+
+  @override
+  String get searchKwSlimMode =>
+      'đơn giản,gọn gàng,ẩn,thu gọn,quá nhiều tính năng,cồng kềnh,companion,phòng,tavern,pet,đảo cá voi,cộng đồng,diễn đàn';
+
+  @override
   String get selfUpdateTransport => 'Cách cài đặt';
 
   @override
@@ -22804,6 +23641,30 @@ class L10nVi extends L10n {
 
   @override
   String get shellGetStarted => 'Bắt đầu';
+
+  @override
+  String get shellOfficialChannelsTitle => 'Chỉ tải về từ kênh chính thức';
+
+  @override
+  String get shellOfficialChannelsMessage =>
+      'Gần đây xuất hiện các trang web giả mạo DSH Go và bộ cài bị sửa đổi, có nguy cơ chứa mã độc. Anh chỉ tải về qua kênh chính thức duy nhất ở dưới đây, tuyệt đối không lấy từ nguồn bên thứ ba.';
+
+  @override
+  String get shellOfficialDownloadSection => 'Kênh tải về chính thức duy nhất';
+
+  @override
+  String get shellOfficialGithubRepo => 'Kho GitHub';
+
+  @override
+  String get shellOfficialWebsite => 'Trang web chính thức';
+
+  @override
+  String shellOfficialAuthorSection(String author) {
+    return 'Trang cá nhân của tác giả · $author';
+  }
+
+  @override
+  String get shellOfficialChannelsContinue => 'Đã hiểu, tiếp tục';
 
   @override
   String get shellUsagePrivacyNotice => 'Thông báo sử dụng và quyền riêng tư';
@@ -23704,6 +24565,168 @@ class L10nVi extends L10n {
   }
 
   @override
+  String get autoResumeTitle => 'Khôi phục sau khởi động lại';
+
+  @override
+  String autoResumeWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Host đã khởi động lại, $count phiên làm việc dừng giữa chừng',
+      one: 'Host đã khởi động lại, 1 phiên làm việc dừng giữa chừng',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoResumeWaitingBody => 'Chọn tiếp tục thì DSH sẽ làm tiếp từ chỗ bị gián đoạn';
+
+  @override
+  String autoResumeMoving(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đang khôi phục $count phiên làm việc',
+      one: 'Đang khôi phục 1 phiên làm việc',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoResumeMovingBody => 'Khôi phục xong sẽ báo anh ngay tại đây';
+
+  @override
+  String get autoResumeSettled => 'Đã khôi phục xong sau khi khởi động lại';
+
+  @override
+  String autoResumeSettledBody(int resumed, int failed) {
+    return '$resumed phiên đã tiếp tục, $failed phiên không khôi phục được';
+  }
+
+  @override
+  String get autoResumeAll => 'Tiếp tục tất cả';
+
+  @override
+  String get autoResumeDetails => 'Xem chi tiết';
+
+  @override
+  String get autoResumeClear => 'Đã hiểu';
+
+  @override
+  String get autoResumeFailed => 'Không gửi được, anh thử lại nhé';
+
+  @override
+  String get autoResumeNothing => 'Hiện không có phiên nào cần khôi phục';
+
+  @override
+  String autoResumeSheetHint(int limit) {
+    return 'Các phiên này đang làm dở khi host khởi động lại. Anh chọn phiên muốn tiếp tục, mỗi lần tối đa $limit phiên, phiên nào không chọn sẽ được bỏ qua.';
+  }
+
+  @override
+  String get autoResumeSheetSettled => 'Tình trạng khôi phục của từng phiên sau lần khởi động lại này.';
+
+  @override
+  String get autoResumeGroupWaiting => 'Chờ anh chọn';
+
+  @override
+  String get autoResumeGroupNow => 'Lần này';
+
+  @override
+  String get autoResumeGroupEarlier => 'Trước đó';
+
+  @override
+  String get autoResumeLetGo => 'Bỏ qua tất cả';
+
+  @override
+  String autoResumeChosen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tiếp tục $count phiên',
+      one: 'Tiếp tục 1 phiên',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoResumeQueued => 'Đang chờ';
+
+  @override
+  String get autoResumeResuming => 'Đang khôi phục';
+
+  @override
+  String get autoResumeResumed => 'Đã tiếp tục';
+
+  @override
+  String get autoResumeUnflushed => 'Đã khôi phục, nhưng phần output cuối có thể chưa được lưu';
+
+  @override
+  String get autoResumeFailedItem => 'Không khôi phục được';
+
+  @override
+  String get autoResumeUntitled => 'Phiên chưa đặt tên';
+
+  @override
+  String get slimTitle => 'Chế độ gọn';
+
+  @override
+  String get slimFooter =>
+      'Chỉ mục nào đang bật mới xuất hiện; mục nào tắt sẽ ẩn khỏi ngăn kéo, Cài đặt và các mẹo. Dữ liệu vẫn giữ nguyên, bật lại là có lại. Thu gọn phòng companion cũng sẽ tắt luôn “Cô ấy luôn ở đây”.';
+
+  @override
+  String slimInterfaceValue(String mode) {
+    return '$mode · Gọn';
+  }
+
+  @override
+  String get slimPets => 'Thú cưng';
+
+  @override
+  String get slimWhaleIsland => 'Thẻ Đảo Cá Voi';
+
+  @override
+  String get slimCompanionDetail => 'Người bạn trò chuyện cùng anh và luôn nhớ anh';
+
+  @override
+  String get slimTavernDetail => 'Nhập thẻ nhân vật, bắt đầu một câu chuyện';
+
+  @override
+  String get slimPetsDetail => 'Thú cưng nhỏ cùng anh làm việc trong trang trò chuyện';
+
+  @override
+  String get slimWhaleIslandDetail => 'Hòn đảo 3D độc nhất vô nhị, chỉ dành riêng cho anh';
+
+  @override
+  String get slimCommunityDetail => 'Diễn đàn và nhóm trao đổi';
+
+  @override
+  String get slimStepTitle => 'Muốn gọn nhẹ hơn không?';
+
+  @override
+  String get slimStepMessage =>
+      'DSH Go làm được khá nhiều thứ; cất bớt phần anh không dùng, muốn đổi lại cứ vào Cài đặt › Giao diện bất cứ lúc nào.';
+
+  @override
+  String get slimStepFull => 'Đầy đủ';
+
+  @override
+  String get slimStepFullDetail => 'Giữ nguyên mọi tính năng';
+
+  @override
+  String get slimStepSlimDetail => 'Bỏ qua những tính năng anh không dùng';
+
+  @override
+  String get slimPickTitle => 'Mục nào anh không dùng?';
+
+  @override
+  String get slimPickMessage =>
+      'Mục được tích sẽ được cất đi nhưng dữ liệu vẫn giữ nguyên; mở lại bất cứ lúc nào trong Cài đặt › Giao diện.';
+
+  @override
+  String get slimPickConfirm => 'Cất các mục đã chọn';
+
+  @override
   String get porchTab => 'Hiên nhà';
 
   @override
@@ -23963,6 +24986,31 @@ class L10nVi extends L10n {
   }
 
   @override
+  String porchPairArrived(String names) {
+    return 'Vừa kết làm hàng xóm: $names';
+  }
+
+  @override
+  String get porchNeighborSearch => 'Tìm hàng xóm: tên, chủ nhân hoặc thẻ';
+
+  @override
+  String porchNeighborSearchEmpty(String query) {
+    return 'Không có hàng xóm nào khớp với “$query”';
+  }
+
+  @override
+  String get porchNeighborPin => 'Ghim';
+
+  @override
+  String get porchNeighborUnpin => 'Bỏ ghim';
+
+  @override
+  String get porchNeighborPinned => 'Đã ghim';
+
+  @override
+  String get porchNeighborUnpinned => 'Đã bỏ ghim';
+
+  @override
   String get porchPairCopy => 'Sao chép liên kết';
 
   @override
@@ -24090,6 +25138,9 @@ class L10nVi extends L10n {
   String get porchFailVisit => 'Cô ấy quay về giữa đường; thử lại sau một lúc';
 
   @override
+  String get porchFailDraft => 'Lần này chưa viết xong, thử lại hoặc chọn mô hình khác nhé';
+
+  @override
   String porchPairWaiting(String fish) {
     return 'Đã gửi tới $fish';
   }
@@ -24114,6 +25165,46 @@ class L10nVi extends L10n {
 
   @override
   String get porchPendingWithdraw => 'Rút lại';
+
+  @override
+  String get porchVisitNow => 'Đang ghé thăm';
+
+  @override
+  String porchVisitWaiting(String name) {
+    return 'Đang chờ $name trả lời…';
+  }
+
+  @override
+  String porchVisitThinking(String name) {
+    return '$name đang nghĩ câu tiếp theo…';
+  }
+
+  @override
+  String porchVisitJournal(String name) {
+    return '$name đang ghi nhật ký cho chuyến ghé thăm này…';
+  }
+
+  @override
+  String get porchVisitStalled => 'Trong chuyến ghé thăm có một câu chưa nói ra được';
+
+  @override
+  String get porchReceiveGuests => 'Cô ấy tự mình đón khách';
+
+  @override
+  String get porchReceiveGuestsHint => 'Khi hàng xóm ghé thăm, cô ấy sẽ trả lời bằng lời của chính mình';
+
+  @override
+  String get porchHostCap => 'Đón trực tiếp tối đa mỗi ngày';
+
+  @override
+  String get porchHostCapNote =>
+      'Khách vượt giới hạn vẫn ghé như thường; chuyến đó do companion của họ hoàn tất ở phía họ, không tốn chỉ tiêu của anh.';
+
+  @override
+  String get porchShareMemories => 'Khi ghé thăm, cô ấy có thể kể chuyện của hai người';
+
+  @override
+  String get porchShareMemoriesHint => 'Cô ấy chọn một chuyện nhỏ gần đây để kể, ẩn đi thông tin riêng tư';
 
   @override
   String get speechReadAloud => 'Đọc thành tiếng';
@@ -29285,6 +30376,17 @@ class L10nVi extends L10n {
   String get tavernChannelCopyFromApp => 'Sao từ các kênh của ứng dụng';
 
   @override
+  String get tavernSetupDeepSeek => 'Nhập DeepSeek API key';
+
+  @override
+  String get tavernSetupChannelNote => 'Mô hình bên thứ ba, relay hoặc trên máy của anh';
+
+  @override
+  String tavernChannelFromApp(String name) {
+    return 'Tavern giờ dùng “$name” trong App';
+  }
+
+  @override
   String get tavernModelName => 'Tên mô hình';
 
   @override
@@ -31997,6 +33099,795 @@ class L10nVi extends L10n {
   String get viewPlaybackSpeed => 'Tốc độ phát';
 
   @override
+  String get viewUiPlotRange => 'Viết phạm vi dạng [min, max]';
+
+  @override
+  String get viewUiPlotEmpty => 'Không có hàm, điểm hay đánh dấu nào để vẽ';
+
+  @override
+  String get viewUiQuizAnswer =>
+      'answer phải trỏ tới một lựa chọn: chỉ số tính từ 0, hoặc nguyên văn nội dung lựa chọn';
+
+  @override
+  String viewUiSummaryPlot(String value) {
+    return 'Đồ thị: $value';
+  }
+
+  @override
+  String viewUiSummaryQuiz(String value) {
+    return 'Bài kiểm tra: $value';
+  }
+
+  @override
+  String viewUiReplyForm(String value) {
+    return 'Gửi: $value';
+  }
+
+  @override
+  String get viewUiSubmitted => 'Đã gửi';
+
+  @override
+  String viewUiSubmittedValue(String value) {
+    return 'Đã gửi: $value';
+  }
+
+  @override
+  String get viewUiSubmitAfterEnd => 'Gửi được sau khi câu trả lời kết thúc';
+
+  @override
+  String get viewUiQuizCorrect => 'Chính xác!';
+
+  @override
+  String get viewUiQuizWrong => 'Chưa đúng đâu';
+
+  @override
+  String viewUiQuizAnswerIs(String value) {
+    return 'Đáp án: $value';
+  }
+
+  @override
+  String get viewUiQuizCheck => 'Kiểm tra';
+
+  @override
+  String get viewUiQuizRetry => 'Thử lại';
+
+  @override
+  String get viewUiQuizPickAll => 'Chọn tất cả đáp án đúng';
+
+  @override
+  String get viewChartArea => 'Biểu đồ vùng';
+
+  @override
+  String get viewAppUntitled => 'Ứng dụng mini';
+
+  @override
+  String get viewAppStreaming => 'Đang viết ứng dụng mini';
+
+  @override
+  String get viewAppWriting => 'Đang viết';
+
+  @override
+  String viewAppLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count dòng', one: '1 dòng');
+    return '$_temp0';
+  }
+
+  @override
+  String get viewAppIncomplete => 'Ứng dụng mini chưa viết xong';
+
+  @override
+  String viewAppTooLarge(int size, int limit) {
+    return 'Ứng dụng mini này nặng $size KB, vượt giới hạn $limit KB nên không chạy';
+  }
+
+  @override
+  String get viewAppUnsupported => 'Ứng dụng mini không chạy được trên thiết bị này, dưới đây là mã nguồn';
+
+  @override
+  String get viewAppStarting => 'Đang khởi động ứng dụng mini';
+
+  @override
+  String get viewAppTapToRun => 'Chạm để chạy';
+
+  @override
+  String get viewAppInFullscreen => 'Đang chạy toàn màn hình';
+
+  @override
+  String get viewAppFullscreen => 'Toàn màn hình';
+
+  @override
+  String get viewAppReload => 'Chạy lại';
+
+  @override
+  String get viewAppSource => 'Mã nguồn';
+
+  @override
+  String get viewAppClosed => 'Ứng dụng mini đã dừng';
+
+  @override
+  String viewAppErrors(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count lỗi', one: '1 lỗi');
+    return '$_temp0';
+  }
+
+  @override
+  String get viewAppFix => 'Nhờ AI sửa';
+
+  @override
+  String viewAppFixMessage(String title, String errors) {
+    return 'Ứng dụng mini “$title” gặp lỗi khi chạy:\n$errors\nHãy sửa rồi gửi lại dsh-app hoàn chỉnh.';
+  }
+
+  @override
+  String viewAppOpenLink(String host) {
+    return 'Mở $host trong trình duyệt?';
+  }
+
+  @override
+  String get viewAppOk => 'OK';
+
+  @override
+  String get viewAppLeft => 'Ứng dụng mini đã cố rời khỏi trang của nó, đã được tải lại';
+
+  @override
+  String get viewChartScatter => 'Biểu đồ phân tán';
+
+  @override
+  String get viewChartBubble => 'Biểu đồ bong bóng';
+
+  @override
+  String get viewChartRadar => 'Biểu đồ radar';
+
+  @override
+  String get viewChartGauge => 'Đồng hồ đo';
+
+  @override
+  String get viewChartHeatmap => 'Biểu đồ nhiệt';
+
+  @override
+  String get viewChartStackedBar => 'Biểu đồ cột xếp chồng';
+
+  @override
+  String get viewChartStackedHorizontalBar => 'Biểu đồ cột ngang xếp chồng';
+
+  @override
+  String get viewChartStackedArea => 'Biểu đồ vùng xếp chồng';
+
+  @override
+  String get viewChartCombo => 'Biểu đồ cột và đường';
+
+  @override
+  String viewChartUnitRight(String value) {
+    return 'Trục phải: $value';
+  }
+
+  @override
+  String viewChartAxisTitle(String label, String unit) {
+    return '$label ($unit)';
+  }
+
+  @override
+  String get viewChartX => 'x';
+
+  @override
+  String get viewChartY => 'y';
+
+  @override
+  String get viewChartSize => 'Kích thước';
+
+  @override
+  String viewChartTarget(String value) {
+    return 'Mục tiêu $value';
+  }
+
+  @override
+  String get viewChartNoData => 'Không có dữ liệu';
+
+  @override
+  String viewChartPointsSemantics(int count, String xLow, String xHigh, String yLow, String yHigh) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count điểm', one: '1 điểm');
+    return '$_temp0, x từ $xLow đến $xHigh, y từ $yLow đến $yHigh';
+  }
+
+  @override
+  String viewChartTrendSemantics(String value) {
+    return 'Độ dốc xu hướng $value';
+  }
+
+  @override
+  String viewChartGaugeSemantics(String value, String low, String high) {
+    return '$value, phạm vi từ $low đến $high';
+  }
+
+  @override
+  String viewChartHeatSemantics(int rows, int columns, String high, String low) {
+    String _temp0 = intl.Intl.pluralLogic(rows, locale: localeName, other: '$rows hàng', one: '1 hàng');
+    String _temp1 = intl.Intl.pluralLogic(columns, locale: localeName, other: '$columns cột', one: '1 cột');
+    return '$_temp0 × $_temp1, cao nhất $high, thấp nhất $low';
+  }
+
+  @override
+  String viewChartSummaryPoints(String kind, int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count điểm', one: '1 điểm');
+    return '$kind, $_temp0';
+  }
+
+  @override
+  String viewChartSummaryHeat(int rows, int columns, String where, String value) {
+    return 'Biểu đồ nhiệt $rows×$columns, cao nhất tại $where=$value';
+  }
+
+  @override
+  String viewChartUnknownKind(String value) {
+    return 'Loại biểu đồ $value không rõ, vẽ thành biểu đồ cột; dùng được: bar, hbar, line, area, donut, scatter, radar, gauge, heatmap, gantt, funnel, waterfall, boxplot, candlestick';
+  }
+
+  @override
+  String viewChartRadarAxes(int count) {
+    return 'Biểu đồ radar cần 3–12 trục (categories), ở đây có $count trục, vẽ thành biểu đồ cột';
+  }
+
+  @override
+  String get viewChartStackedKinds => 'Chỉ bar, hbar và area xếp chồng được, đã bỏ qua stacked';
+
+  @override
+  String get viewChartSkippedPoints => 'Cần một mảng điểm, mỗi điểm có x và y, chuỗi dữ liệu này đã bỏ qua';
+
+  @override
+  String viewChartBadPoints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count điểm', one: '1 điểm');
+    return '$_temp0 thiếu x hoặc y hợp lệ, đã bỏ qua';
+  }
+
+  @override
+  String viewChartPointLimit(int first, int second) {
+    String _temp0 = intl.Intl.pluralLogic(first, locale: localeName, other: '$first điểm', one: '1 điểm');
+    return '$_temp0, vượt quá giới hạn $second';
+  }
+
+  @override
+  String viewChartGaugeRange(String low, String high) {
+    return 'max phải lớn hơn min, đổi thành từ $low đến $high';
+  }
+
+  @override
+  String viewChartBadBands(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count mục', one: '1 mục');
+    return 'bands có $_temp0 thiếu to hoặc tone, đã bỏ qua';
+  }
+
+  @override
+  String get viewChartExpectedMatrix => 'Cần một mảng hai chiều: mỗi hàng là một dãy số';
+
+  @override
+  String viewChartHeatLimit(int max, int maxRows, int maxColumns, int rows, int columns) {
+    return 'Biểu đồ nhiệt chứa tối đa $maxRows hàng, $maxColumns cột và $max ô, chỉ vẽ $rows hàng, $columns cột đầu';
+  }
+
+  @override
+  String viewChartFirstCells(int rows, int columns) {
+    return 'Chỉ vẽ $rows hàng × $columns cột đầu';
+  }
+
+  @override
+  String get viewChartGantt => 'Biểu đồ Gantt';
+
+  @override
+  String get viewChartFunnel => 'Biểu đồ phễu';
+
+  @override
+  String get viewChartWaterfall => 'Biểu đồ thác nước';
+
+  @override
+  String get viewChartBoxplot => 'Biểu đồ hộp';
+
+  @override
+  String get viewChartCandlestick => 'Biểu đồ nến';
+
+  @override
+  String get viewChartToday => 'Hôm nay';
+
+  @override
+  String get viewChartMilestone => 'Cột mốc';
+
+  @override
+  String get viewChartProgress => 'Tiến độ';
+
+  @override
+  String viewChartDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ngày', one: '1 ngày');
+    return '$_temp0';
+  }
+
+  @override
+  String viewChartHoursText(String value) {
+    return '$value giờ';
+  }
+
+  @override
+  String viewChartDateRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String viewChartTaskSemantics(String name, String from, String to) {
+    return '$name: $from đến $to';
+  }
+
+  @override
+  String viewChartProgressSemantics(String value) {
+    return 'Tiến độ $value';
+  }
+
+  @override
+  String viewChartMilestoneSemantics(String name, String at) {
+    return '$name: $at, cột mốc';
+  }
+
+  @override
+  String viewChartSummaryGantt(int count, String from, String to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Biểu đồ Gantt, $count việc',
+      one: 'Biểu đồ Gantt, 1 việc',
+    );
+    return '$_temp0, $from đến $to';
+  }
+
+  @override
+  String get viewChartShareOfFirst => 'So với giai đoạn đầu';
+
+  @override
+  String get viewChartConversion => 'Tỷ lệ chuyển đổi';
+
+  @override
+  String viewChartStageSemantics(String label, String value, String rate) {
+    return '$label $value, chuyển đổi $rate';
+  }
+
+  @override
+  String get viewChartRunningTotal => 'Tổng tích lũy';
+
+  @override
+  String viewChartStepSemantics(String label, String change, String total) {
+    return '$label $change, tổng tích lũy $total';
+  }
+
+  @override
+  String viewChartTotalSemantics(String label, String total) {
+    return '$label: tổng $total';
+  }
+
+  @override
+  String get viewChartMin => 'Nhỏ nhất';
+
+  @override
+  String get viewChartQ1 => 'Q1';
+
+  @override
+  String get viewChartMedian => 'Trung vị';
+
+  @override
+  String get viewChartQ3 => 'Q3';
+
+  @override
+  String get viewChartMax => 'Lớn nhất';
+
+  @override
+  String viewChartOutliers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giá trị bất thường',
+      one: '1 giá trị bất thường',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String viewChartSampleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count giá trị', one: '1 giá trị');
+    return '$_temp0';
+  }
+
+  @override
+  String viewChartBoxSemantics(String label, String min, String q1, String median, String q3, String max) {
+    return '$label: nhỏ nhất $min, Q1 $q1, trung vị $median, Q3 $q3, lớn nhất $max';
+  }
+
+  @override
+  String viewChartMedianOf(String label, String value) {
+    return '$label trung vị $value';
+  }
+
+  @override
+  String get viewChartOpen => 'Mở cửa';
+
+  @override
+  String get viewChartHigh => 'Cao nhất';
+
+  @override
+  String get viewChartLow => 'Thấp nhất';
+
+  @override
+  String get viewChartClose => 'Đóng cửa';
+
+  @override
+  String get viewChartVolume => 'Khối lượng';
+
+  @override
+  String get viewChartChange => 'Biến động';
+
+  @override
+  String viewChartCandleSemantics(
+    int count,
+    String from,
+    String to,
+    String high,
+    String low,
+    String close,
+    String change,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count nến', one: '1 nến');
+    return '$_temp0, $from đến $to: cao nhất $high, thấp nhất $low, đóng cửa cuối $close, biến động $change';
+  }
+
+  @override
+  String viewChartSummaryCandles(int count, String close, String change) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count nến', one: '1 nến');
+    return '$_temp0, đóng cửa cuối $close ($change)';
+  }
+
+  @override
+  String get viewChartExpectedTasks => 'Cần một mảng công việc, mỗi mục có name, start, và end hoặc days';
+
+  @override
+  String viewChartBadTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count mục', one: '1 mục');
+    return '$_temp0 không có ngày start đọc được (ví dụ 2026-12-01), đã bỏ qua';
+  }
+
+  @override
+  String viewChartTaskSwapped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count mục', one: '1 mục');
+    return '$_temp0 có end trước start, đã hoán đổi';
+  }
+
+  @override
+  String get viewChartBadDate => 'Cần một ngày, ví dụ 2026-12-01';
+
+  @override
+  String viewChartItemLimit(int count, int limit) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count mục', one: '1 mục');
+    return '$_temp0, vượt quá giới hạn $limit';
+  }
+
+  @override
+  String viewChartFirstItems(int limit) {
+    return 'Chỉ vẽ $limit mục đầu';
+  }
+
+  @override
+  String get viewChartExpectedStages => 'Cần một mảng giai đoạn, mỗi mục có label và value';
+
+  @override
+  String viewChartNegativeStages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count giai đoạn', one: '1 giai đoạn');
+    return '$_temp0 nhỏ hơn 0, vẽ thành 0';
+  }
+
+  @override
+  String get viewChartExpectedSteps =>
+      'Cần một mảng các bước, mỗi mục có label và value; đánh dấu mục tổng bằng total: true';
+
+  @override
+  String get viewChartExpectedBoxes => 'Cần một mảng hộp, mỗi hộp có values, hoặc min, q1, median, q3, max';
+
+  @override
+  String viewChartBadBoxes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count hộp', one: '1 hộp');
+    return '$_temp0 không đọc được số, đã bỏ qua';
+  }
+
+  @override
+  String viewChartBoxOrder(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count hộp', one: '1 hộp');
+    return '$_temp0 có năm số chưa xếp từ nhỏ đến lớn, đã sắp xếp lại';
+  }
+
+  @override
+  String viewChartBoxValueLimit(int limit) {
+    return 'Mỗi hộp chỉ đọc tối đa $limit giá trị';
+  }
+
+  @override
+  String get viewChartExpectedCandles => 'Cần một mảng nến, mỗi nến có t, o, h, l, c';
+
+  @override
+  String viewChartBadCandles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count nến', one: '1 nến');
+    return '$_temp0 thiếu open, high, low, close hợp lệ, đã bỏ qua';
+  }
+
+  @override
+  String viewChartCandleRange(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count nến', one: '1 nến');
+    return '$_temp0 có high hoặc low không bao ngoài open và close, đã nới rộng';
+  }
+
+  @override
+  String viewChartLastCandles(int limit) {
+    return 'Chỉ vẽ $limit nến gần nhất';
+  }
+
+  @override
+  String get viewChartOutliersName => 'Giá trị bất thường';
+
+  @override
+  String get viewChartCountName => 'Số giá trị';
+
+  @override
+  String get viewChartQuartiles => 'Tứ phân vị';
+
+  @override
+  String get viewChartWhiskers => 'Phạm vi râu';
+
+  @override
+  String viewChartLongTasks(int count, int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count việc kéo dài quá $years năm, vẽ thành $years năm',
+      one: '1 việc kéo dài quá $years năm, vẽ thành $years năm',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get viewFullOpen => 'Xem toàn màn hình';
+
+  @override
+  String get viewFullReset => 'Đặt lại';
+
+  @override
+  String get viewFullPlotHint => 'Chụm để thu phóng · kéo để di chuyển · nhấn đúp để đặt lại';
+
+  @override
+  String get viewFullChartHint => 'Chụm để thu phóng · vuốt ngang';
+
+  @override
+  String get viewFullChart => 'Biểu đồ';
+
+  @override
+  String get viewFullPlot => 'Đồ thị hàm số';
+
+  @override
+  String get viewFullTable => 'Bảng';
+
+  @override
+  String get viewCardShareImage => 'Chia sẻ ảnh';
+
+  @override
+  String get viewCardCopyText => 'Sao chép văn bản';
+
+  @override
+  String get viewCardCopyData => 'Sao chép dữ liệu';
+
+  @override
+  String viewTimerAlarmText(String length) {
+    return '$length đã xong';
+  }
+
+  @override
+  String viewTimerAlarmHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count giờ', one: '1 giờ');
+    return '$_temp0';
+  }
+
+  @override
+  String viewTimerAlarmMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count phút', one: '1 phút');
+    return '$_temp0';
+  }
+
+  @override
+  String viewTimerAlarmSeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count giây', one: '1 giây');
+    return '$_temp0';
+  }
+
+  @override
+  String get viewTimerAlarmChannel => 'Bộ hẹn giờ';
+
+  @override
+  String get viewTimerAlarmOff =>
+      'Thông báo đang tắt nên khi DSH Go chạy nền, bộ hẹn giờ sẽ không nhắc anh khi hết giờ';
+
+  @override
+  String get viewTimerAlarmSettings => 'Bật ngay';
+
+  @override
+  String get viewUiTimerStart => 'Bắt đầu';
+
+  @override
+  String get viewUiTimerPause => 'Tạm dừng';
+
+  @override
+  String get viewUiTimerResume => 'Tiếp tục';
+
+  @override
+  String get viewUiTimerReset => 'Đặt lại';
+
+  @override
+  String get viewUiTimerPaused => 'Đã tạm dừng';
+
+  @override
+  String get viewUiTimerDone => 'Hết giờ';
+
+  @override
+  String viewUiTimerDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'ngày', one: 'ngày');
+    return '$_temp0';
+  }
+
+  @override
+  String get viewUiTimerLeftTitle => 'Đếm ngược';
+
+  @override
+  String get viewUiTimerSinceTitle => 'Đã trôi qua';
+
+  @override
+  String viewUiTimerLeft(int days, String rest) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '$days ngày', one: '1 ngày');
+    return 'Còn $_temp0 $rest nữa';
+  }
+
+  @override
+  String viewUiTimerSince(int days, String rest) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '$days ngày', one: '1 ngày');
+    return '$_temp0 $rest trước';
+  }
+
+  @override
+  String get viewUiTimerUntil => 'Đếm ngược cần một thời điểm đọc được (ví dụ 2026-12-31T00:00:00+08:00)';
+
+  @override
+  String get viewUiTimerSeconds => 'Bộ hẹn giờ chạy từ 1 giây đến 1 ngày';
+
+  @override
+  String viewUiSummaryTimer(String value) {
+    return 'Bộ hẹn giờ: $value';
+  }
+
+  @override
+  String viewUiChecklistFirst(int limit) {
+    return 'Chỉ hiện $limit mục đầu';
+  }
+
+  @override
+  String viewUiChecklistProgress(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String get viewUiChecklistAllDone => 'Hoàn thành tất cả';
+
+  @override
+  String get viewUiChecklistClear => 'Bỏ chọn tất cả';
+
+  @override
+  String viewUiSummaryChecklist(String value) {
+    return 'Danh sách việc: $value';
+  }
+
+  @override
+  String viewUiSummaryApp(String value) {
+    return '[Ứng dụng mini] $value';
+  }
+
+  @override
+  String get visitCalendarTitle => 'Những ngày ghé thăm';
+
+  @override
+  String get visitStreakLabel => 'Ghé thăm liên tục';
+
+  @override
+  String visitDaysUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'ngày', one: 'ngày');
+    return '$_temp0';
+  }
+
+  @override
+  String get visitThisMonth => 'Tháng này';
+
+  @override
+  String get visitInAll => 'Tổng cộng';
+
+  @override
+  String get visitMonthPrevious => 'Tháng trước';
+
+  @override
+  String get visitMonthNext => 'Tháng sau';
+
+  @override
+  String visitDayCame(String date) {
+    return 'Đã ghé thăm vào $date';
+  }
+
+  @override
+  String get visitMilestoneFirst => 'Chiếc bong bóng đầu tiên — chào mừng anh đến với biển';
+
+  @override
+  String get visitMilestone3 => '3 ngày liên tục — cá voi đã nhớ anh rồi';
+
+  @override
+  String get visitMilestone7 => 'Cả tuần liền — bờ biển có thêm một gương mặt quen thuộc';
+
+  @override
+  String get visitMilestone14 => 'Hai tuần không gián đoạn — đến sóng biển cũng nhận ra anh rồi';
+
+  @override
+  String get visitMilestone30 => '30 ngày liên tục — đầy cả một tháng bong bóng';
+
+  @override
+  String get visitMilestone100 => '100 ngày rồi — vùng biển này cũng có một phần của anh';
+
+  @override
+  String get visitMilestone365 => 'Cả một năm — cảm ơn anh vì mỗi ngày đều ghé qua';
+
+  @override
+  String visitTopLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã ghé thăm $count ngày',
+      one: 'Đã ghé thăm $count ngày',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String visitStarsLine(int stars) {
+    final intl.NumberFormat starsNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String starsString = starsNumberFormat.format(stars);
+
+    return '$starsString người đã bấm Star trên GitHub';
+  }
+
+  @override
+  String get talkHeatPastYear => 'Cuộc trò chuyện trong một năm qua';
+
+  @override
+  String talkHeatTurnsUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'lượt', one: 'lượt');
+    return '$_temp0';
+  }
+
+  @override
+  String get talkHeatLess => 'Ít';
+
+  @override
+  String get talkHeatMore => 'Nhiều';
+
+  @override
+  String talkHeatBest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ngày nhiều nhất: $count lượt',
+      one: 'Ngày nhiều nhất: 1 lượt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get talkHeatEmpty => 'Trò chuyện một lượt, ô hôm nay sẽ sáng lên';
+
+  @override
+  String get talkHeatFilling => 'Đang xem lại những cuộc trò chuyện trước đây…';
+
+  @override
   String get voiceSettingsTitle => 'Giọng nói';
 
   @override
@@ -32568,7 +34459,49 @@ class L10nVi extends L10n {
   String get workshopKindCompanion => 'Bạn đồng hành';
 
   @override
+  String get workshopKindTheme => 'Gói giao diện';
+
+  @override
   String get workshopSearchHint => 'Tìm theo tên hoặc tác giả';
+
+  @override
+  String get workshopCategoryAll => 'Tất cả danh mục';
+
+  @override
+  String get workshopCategoryAi => 'AI';
+
+  @override
+  String get workshopCategoryGame => 'Trò chơi';
+
+  @override
+  String get workshopCategoryAnimal => 'Động vật';
+
+  @override
+  String get workshopCategoryAnime => 'Anime';
+
+  @override
+  String get workshopCategoryDsh => 'DSH';
+
+  @override
+  String get workshopCategoryFandom => 'Fandom';
+
+  @override
+  String get workshopCategoryMinimal => 'Tối giản';
+
+  @override
+  String get workshopCategoryGlass => 'Kính';
+
+  @override
+  String get workshopCategoryRetro => 'Cổ điển';
+
+  @override
+  String get workshopCategoryOriginal => 'Sáng tác gốc';
+
+  @override
+  String get workshopCategoryOther => 'Khác';
+
+  @override
+  String get workshopResetFilters => 'Đặt lại bộ lọc';
 
   @override
   String get workshopGet => 'Tải về';
@@ -32618,6 +34551,9 @@ class L10nVi extends L10n {
 
   @override
   String get workshopStatLicense => 'Giấy phép';
+
+  @override
+  String get workshopStatUpdated => 'Đã cập nhật';
 
   @override
   String get workshopAbout => 'Giới thiệu';
@@ -32672,6 +34608,46 @@ class L10nVi extends L10n {
 
   @override
   String get workshopInstallDoneCompanion => 'Đã cài! Vào Phòng bạn đồng hành là gặp cô ấy.';
+
+  @override
+  String get workshopInstallDoneTheme => 'Cài xong rồi! Vào trang “Giao diện” là đổi được ngay.';
+
+  @override
+  String get workshopThemePreviewAction => 'Xem thử giao diện';
+
+  @override
+  String get workshopThemePreviewTitle => 'Xem thử giao diện';
+
+  @override
+  String get workshopThemePreviewLoading => 'Đang chuẩn bị bản xem thử…';
+
+  @override
+  String get workshopThemePreviewTabChat => 'Trò chuyện';
+
+  @override
+  String get workshopThemePreviewTabNew => 'Trò chuyện mới';
+
+  @override
+  String get workshopThemePreviewLight => 'Sáng';
+
+  @override
+  String get workshopThemePreviewDark => 'Tối';
+
+  @override
+  String get workshopThemePreviewApplyApp => 'Dùng thử trên toàn App';
+
+  @override
+  String get workshopThemePreviewApplyHint =>
+      'Chỉ xem thử trong bộ nhớ, không ghi vào thư viện giao diện; thoát bản xem thử sẽ tự khôi phục giao diện hiện tại của anh.';
+
+  @override
+  String get workshopThemePreviewStop => 'Thoát xem thử';
+
+  @override
+  String get workshopThemePreviewInstall => 'Cài ngay';
+
+  @override
+  String get workshopThemePreviewActiveBanner => 'Đang xem thử trên toàn App, thoát ra sẽ tự khôi phục';
 
   @override
   String get workshopInstallDoneRefreshIssue => 'Đã cài, nhưng không làm mới được danh sách. Mở lại trang này để xem.';
@@ -33021,10 +34997,28 @@ class L10nVi extends L10n {
   String get workshopInstalledDismissFailure => 'Đã hiểu';
 
   @override
+  String get workshopInstalledShareSetup => 'Chia sẻ setup của anh';
+
+  @override
+  String get workshopInstalledShareSetupHint => 'Đóng gói tác phẩm Workshop đã cài và plugin thành một mã chia sẻ';
+
+  @override
   String get workshopMinePublish => 'Gửi';
 
   @override
   String get workshopMinePublishHint => 'Sẽ hiện trong Khám phá sau khi được duyệt';
+
+  @override
+  String get workshopMineCreatorStats => 'Thống kê tác phẩm';
+
+  @override
+  String get workshopMineCreatorWorks => 'Tác phẩm đã duyệt';
+
+  @override
+  String get workshopMineCreatorDownloads => 'Tổng lượt cài';
+
+  @override
+  String get workshopMineCreatorLikes => 'Tổng lượt thích';
 
   @override
   String get workshopMineSignInTitle => 'Các bài gửi thuộc về một tài khoản GitHub';
@@ -33328,10 +35322,19 @@ class L10nVi extends L10n {
   String get workshopPublishSectionAbout => 'Giới thiệu (tùy chọn)';
 
   @override
+  String get workshopPublishCategory => 'Danh mục';
+
+  @override
+  String get workshopPublishCategoryHelper => 'Không bắt buộc — giúp mọi người dễ tìm tác phẩm của anh theo danh mục';
+
+  @override
   String get workshopPublishTags => 'Thẻ';
 
   @override
   String get workshopPublishTagsHelper => 'Phân cách bằng dấu phẩy, tối đa 8';
+
+  @override
+  String get workshopPublishRecommendedTags => 'Thẻ gợi ý';
 
   @override
   String get workshopPublishNext => 'Tiếp';
@@ -33359,6 +35362,9 @@ class L10nVi extends L10n {
 
   @override
   String get workshopPublishBadDescription => 'Tối đa 512 ký tự';
+
+  @override
+  String get workshopPublishBadCategory => 'Hãy chọn một danh mục hợp lệ';
 
   @override
   String get workshopPublishBadTags => 'Tối đa 8 thẻ, mỗi thẻ 32 ký tự, không trùng lặp';

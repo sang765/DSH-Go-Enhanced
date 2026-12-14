@@ -60,6 +60,8 @@ class AssistantMessage extends StatefulWidget {
     this.chatViewBefore,
     this.chatViewAfter,
     this.footnote,
+    this.onTap,
+    this.stamp,
   });
 
   final AssistantChatItem item;
@@ -88,6 +90,14 @@ class AssistantMessage extends StatefulWidget {
 
   /// 回合脚注(这一轮在这条回复处结束),挂在操作行右端。
   final Widget? footnote;
+
+  /// A tap on the text (not on a link, a block's button, an image); the list
+  /// opens [stamp].
+  final VoidCallback? onTap;
+
+  /// The line under the text that a tap opens (when it was answered, by which
+  /// model), above the actions.
+  final Widget? stamp;
 
   @override
   State<AssistantMessage> createState() => _AssistantMessageState();
@@ -231,11 +241,13 @@ class _AssistantMessageState extends State<AssistantMessage> {
               text: text,
               onQuote: widget.onQuote,
               onMore: () => _menu(text),
+              onTap: widget.onTap,
               live: streaming,
               child: _textAfterThinking ? _FirstTextIn(child: _markdown(text, streaming)) : _markdown(text, streaming),
             ),
           ),
         if (item.interrupted) const _InterruptedMark(),
+        ?widget.stamp,
         if (widget.chatViewAfter case final after?)
           SizedBox(width: double.infinity, child: after),
         // 一轮结束时和输入条上的胶囊同一节奏展开:胶囊收回多少,这里长出

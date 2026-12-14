@@ -1,0 +1,10 @@
+{
+  "@@locale": "vi",
+  "viewTimerAlarmText": "{length} đã xong",
+  "viewTimerAlarmHours": "{count, plural, =1{1 giờ} other{{count} giờ}}",
+  "viewTimerAlarmMinutes": "{count, plural, =1{1 phút} other{{count} phút}}",
+  "viewTimerAlarmSeconds": "{count, plural, =1{1 giây} other{{count} giây}}",
+  "viewTimerAlarmChannel": "Bộ hẹn giờ",
+  "viewTimerAlarmOff": "Thông báo đang tắt nên khi DSH Go chạy nền, bộ hẹn giờ sẽ không nhắc anh khi hết giờ",
+  "viewTimerAlarmSettings": "Bật ngay"
+}

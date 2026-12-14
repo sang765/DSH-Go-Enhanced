@@ -1351,5 +1351,12 @@
   "companionBindSessionUnsupported": "Engine trên máy chủ này quá cũ, chưa gắn lại được cuộc trò chuyện cũ. Cập nhật máy chủ trước nhé.",
   "companionBindSessionInUse": "Cuộc trò chuyện đó đang gắn với một bạn đồng hành khác.",
   "companionBindSessionFailed": "Chưa gắn được cuộc trò chuyện đó. Thử lại sau nhé.",
-  "@@locale": "vi"
+  "@@locale": "vi",
+  "companionOrbFrameHint": "Kéo để di chuyển cô ấy, chụm hai ngón để thu phóng",
+  "companionOrbFrameReset": "Đặt lại",
+  "companionOrbFrameDone": "Xong",
+  "companionGreetWorkshopLikes": "Tin vui nè! Tác phẩm Workshop của anh đã nhận {total} lượt thích rồi — mọi người đều mê lắm.",
+  "companionGreetWorkshopLikesWork": "Tin vui nè! “{title}” của anh đã nhận {total} lượt thích rồi — mọi người đều mê lắm.",
+  "companionGreetWorkshopDownloads": "Wow, tác phẩm Workshop của anh đã được mọi người cài tới {total} lần rồi, đỉnh thật!",
+  "companionGreetWorkshopDownloadsWork": "Wow, “{title}” của anh đã được mọi người cài tới {total} lần rồi, đỉnh thật!"
 }

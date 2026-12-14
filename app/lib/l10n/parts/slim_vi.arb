@@ -1,0 +1,21 @@
+{
+  "@@locale": "vi",
+  "slimTitle": "Chế độ gọn",
+  "slimFooter": "Chỉ mục nào đang bật mới xuất hiện; mục nào tắt sẽ ẩn khỏi ngăn kéo, Cài đặt và các mẹo. Dữ liệu vẫn giữ nguyên, bật lại là có lại. Thu gọn phòng companion cũng sẽ tắt luôn “Cô ấy luôn ở đây”.",
+  "slimInterfaceValue": "{mode} · Gọn",
+  "slimPets": "Thú cưng",
+  "slimWhaleIsland": "Thẻ Đảo Cá Voi",
+  "slimCompanionDetail": "Người bạn trò chuyện cùng anh và luôn nhớ anh",
+  "slimTavernDetail": "Nhập thẻ nhân vật, bắt đầu một câu chuyện",
+  "slimPetsDetail": "Thú cưng nhỏ cùng anh làm việc trong trang trò chuyện",
+  "slimWhaleIslandDetail": "Hòn đảo 3D độc nhất vô nhị, chỉ dành riêng cho anh",
+  "slimCommunityDetail": "Diễn đàn và nhóm trao đổi",
+  "slimStepTitle": "Muốn gọn nhẹ hơn không?",
+  "slimStepMessage": "DSH Go làm được khá nhiều thứ; cất bớt phần anh không dùng, muốn đổi lại cứ vào Cài đặt › Giao diện bất cứ lúc nào.",
+  "slimStepFull": "Đầy đủ",
+  "slimStepFullDetail": "Giữ nguyên mọi tính năng",
+  "slimStepSlimDetail": "Bỏ qua những tính năng anh không dùng",
+  "slimPickTitle": "Mục nào anh không dùng?",
+  "slimPickMessage": "Mục được tích sẽ được cất đi nhưng dữ liệu vẫn giữ nguyên; mở lại bất cứ lúc nào trong Cài đặt › Giao diện.",
+  "slimPickConfirm": "Cất các mục đã chọn"
+}
