@@ -176,8 +176,12 @@ void main() {
   testWidgets('fullscreen blocks send shortcuts and platform back just folds the draft', (tester) async {
     usePhoneView(tester);
     mockClipboard(tester);
+    // A committed multi-line IME update reads as a paste to the fork's
+    // long-paste watcher; this suite exercises the fullscreen draft itself,
+    // so the fake host refuses file staging and the draft stays text.
     final harness = ChatHarness(
       session: 's1',
+      pasteStaging: false,
       settings: const AppSettings(loaded: true, apiKey: testKey, hardwareEnterSends: true),
     );
     await tester.pumpWidget(testApp(const ChatScreen(), overrides: harness.overrides));
@@ -185,13 +189,6 @@ void main() {
     final field = find.byType(TextField);
     await tester.showKeyboard(field);
     await pumpFrames(tester);
-    // TEMP diagnostic for the merge branch: log every value change with its
-    // stack between the fullscreen open and the fold.
-    tester.widget<TextField>(field).controller!.addListener(() {
-      final value = tester.widget<TextField>(field).controller!.text;
-      // ignore: avoid_print
-      print('DIAG value=<${value.length <= 24 ? value : '${value.substring(0, 24)}…(${value.length} chars)'}>\n${StackTrace.current}');
-    });
     await tester.longPress(find.byType(AttachButton));
     await pumpFrames(tester);
     expect(find.byIcon(AppIcons.send), findsNothing);

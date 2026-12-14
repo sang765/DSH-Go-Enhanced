@@ -80,6 +80,13 @@ Widget testApp(Widget home, {Brightness brightness = Brightness.light, List<Over
 /// would use it is overridden.
 final fakeConnection = HostConnection(client: DshClient(DshConnection(Uri.parse('http://127.0.0.1:9'))), isLocal: true);
 
+/// A client whose carrier refuses file staging, so a long IME commit stays in
+/// the composer instead of being converted into a pasted-text attachment.
+final noStagingConnection = HostConnection(
+  client: DshClient(DshConnection(Uri.parse('http://127.0.0.1:9')), allowFileUploads: false),
+  isLocal: true,
+);
+
 final testCatalog = ModelCatalog(
   defaultSelection: const ModelSelection(
     provider: 'deepseek-official',
@@ -391,12 +398,16 @@ final testHostCommands = parseCommandList([
 
 /// Everything ChatScreen reads, overridden with fakes.
 class ChatHarness {
+  /// Whether the fake host accepts pasted-text files. Off for suites that
+  /// drive the composer's IME with long drafts and expect them to stay text.
+  final bool pasteStaging;
   ChatHarness({
     this.session,
     this.states = const {},
     this.connected = true,
     String created = 'new-session',
     this.usage = const {},
+    this.pasteStaging = true,
     this.balance = healthyBalance,
     this.settings = const AppSettings(loaded: true, apiKey: testKey),
     this.catalog,
@@ -435,7 +446,9 @@ class ChatHarness {
   Completer<void>? catalogHold;
 
   List<Override> get overrides => [
-    activeConnectionProvider.overrideWithValue(AsyncData<HostConnection?>(connected ? fakeConnection : null)),
+    activeConnectionProvider.overrideWithValue(
+      AsyncData<HostConnection?>(connected ? (pasteStaging ? fakeConnection : noStagingConnection) : null),
+    ),
     // Local-engine features (account sign-in) read the on-device engine
     // directly; there is no native runtime in tests.
     localConnectionProvider.overrideWith(NoLocalEngine.new),
