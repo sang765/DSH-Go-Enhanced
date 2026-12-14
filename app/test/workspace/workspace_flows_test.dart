@@ -158,7 +158,7 @@ void main() {
       expect(find.text('其他'), findsNothing);
       // Studio stays ahead of Web even though the first Studio row no longer matches.
       await check('/SDCARD/doc', ['博客', 'Launch Pad']);
-      await check('手机存储/DOC', ['博客', 'Launch Pad']);
+      await check('手机内部存储/DOC', ['博客', 'Launch Pad']);
       expect(host.calls, hasLength(calls));
       await tester.tap(find.text('博客'));
       await _settle(tester);
