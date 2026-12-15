@@ -380,5 +380,8 @@
   "statePasteEmpty": "Clipboard không có chữ để dán.",
   "statePasteDenied": "Chưa được phép dán. Nhấn lại nút Dán.",
   "statePasteBusy": "Cửa sổ dán vẫn đang đóng. Hoàn tất hoặc hủy rồi thử lại.",
-  "statePasteFailed": "Không đọc được clipboard. Thử lại hoặc tự nhập."
+  "statePasteFailed": "Không đọc được clipboard. Thử lại hoặc tự nhập.",
+  "stateChatPresetBroken": "Preset hiện tại có tiện ích chưa nạp được",
+  "stateChatPresetMissing": "Không tìm thấy preset hiện tại",
+  "stateChatPresetGone": "Không tìm thấy preset 「{preset}」; tiện ích cung cấp nó có thể đã bị gỡ, hoặc không tương thích với phiên bản engine hiện tại"
 }

@@ -4225,6 +4225,16 @@ class L10nVi extends L10n {
   String get chatCreateFailed => 'Không thể tạo cuộc trò chuyện';
 
   @override
+  String chatPresetFallback(String missing, String used) {
+    return 'Preset 「$missing」 chưa nạp được, hội thoại mới này tạm dùng 「$used」';
+  }
+
+  @override
+  String chatPresetFallbackNoDefault(String used) {
+    return 'Chưa đặt preset mặc định, hội thoại mới này tạm dùng 「$used」';
+  }
+
+  @override
   String get chatSendMode => 'Chế độ gửi';
 
   @override
@@ -26747,6 +26757,17 @@ class L10nVi extends L10n {
 
   @override
   String get stateChatForkUnavailable => 'Không thể phân nhánh ở đây';
+
+  @override
+  String get stateChatPresetBroken => 'Preset hiện tại có tiện ích chưa nạp được';
+
+  @override
+  String get stateChatPresetMissing => 'Không tìm thấy preset hiện tại';
+
+  @override
+  String stateChatPresetGone(String preset) {
+    return 'Không tìm thấy preset 「$preset」; tiện ích cung cấp nó có thể đã bị gỡ, hoặc không tương thích với phiên bản engine hiện tại';
+  }
 
   @override
   String get stateChatImagesTooLarge => 'Hình ảnh quá lớn. Gửi ít hơn mỗi lần.';
