@@ -113,6 +113,15 @@ void main() {
   });
 
   group('RootGate official channels transitions', () {
+    /// The page is a full-height scroll view; a long notice can push the
+    /// button below the fold on a short viewport, so scroll it into reach.
+    Future<void> tapContinue(WidgetTester tester) async {
+      final button = find.byKey(const ValueKey('official-channels-continue'));
+      await tester.ensureVisible(button);
+      await frames(tester);
+      await tester.tap(button);
+    }
+
     testWidgets('fresh install: welcome -> officialChannels -> runtime setup', (tester) async {
       final rig = await pumpGate(tester, prefs: const OnboardingPrefs(loaded: true));
       expect(find.byType(WelcomePage), findsOneWidget);
@@ -124,7 +133,7 @@ void main() {
       expect(rig.prefs.welcomeSeen, isTrue);
       expect(rig.prefs.officialChannelsSeen, isFalse);
 
-      await tester.tap(find.byKey(const ValueKey('official-channels-continue')));
+      await tapContinue(tester);
       await frames(tester);
       expect(find.byType(RuntimeSetupPage), findsOneWidget);
       expect(rig.prefs.officialChannelsSeen, isTrue);
@@ -142,7 +151,7 @@ void main() {
       expect(find.byType(OnboardingStepBar), findsNothing);
       expect(rig.runtime.calls, isEmpty);
 
-      await tester.tap(find.byKey(const ValueKey('official-channels-continue')));
+      await tapContinue(tester);
       await frames(tester);
       expect(find.text('home'), findsOneWidget);
       expect(rig.prefs.officialChannelsSeen, isTrue);
@@ -158,7 +167,7 @@ void main() {
       );
       expect(find.byType(OfficialChannelsPage), findsOneWidget);
 
-      await tester.tap(find.byKey(const ValueKey('official-channels-continue')));
+      await tapContinue(tester);
       await frames(tester);
       expect(find.text('home'), findsOneWidget);
       expect(rig.prefs.officialChannelsSeen, isTrue);
@@ -181,7 +190,7 @@ void main() {
       expect(find.byType(OfficialChannelsPage), findsOneWidget);
       expect(rig.runtime.calls, isEmpty);
 
-      await tester.tap(find.byKey(const ValueKey('official-channels-continue')));
+      await tapContinue(tester);
       await frames(tester);
       expect(find.byType(RuntimeSetupPage), findsOneWidget);
       expect(find.text('DSH 在哪里运行？'), findsNothing);
@@ -197,7 +206,7 @@ void main() {
       expect(find.byType(OfficialChannelsPage), findsOneWidget);
       expect(rig.prefs.setupStep, SetupStep.appearance);
 
-      await tester.tap(find.byKey(const ValueKey('official-channels-continue')));
+      await tapContinue(tester);
       await frames(tester);
       expect(find.byType(AppearanceStepPage), findsOneWidget);
       expect(rig.prefs.setupStep, SetupStep.appearance);
@@ -257,7 +266,8 @@ void main() {
       var continued = 0;
       await pumpPage(tester, onContinue: () => continued++);
 
-      expect(find.text('认准官方下载渠道'), findsOneWidget);
+      expect(find.text('从下方渠道下载 DSH Go Enhanced'), findsOneWidget);
+      expect(find.textContaining('非官方分支'), findsOneWidget);
       expect(find.textContaining('盗版网站'), findsOneWidget);
       expect(find.text('github.com/sang765/DSH-Go-Enhanced'), findsOneWidget);
       expect(find.text('go.chimneys.ai'), findsOneWidget);

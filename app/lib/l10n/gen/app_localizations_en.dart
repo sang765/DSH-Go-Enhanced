@@ -24442,20 +24442,24 @@ class L10nEn extends L10n {
   String get shellGetStarted => 'Start';
 
   @override
-  String get shellOfficialChannelsTitle => 'Download only from official channels';
+  String get shellOfficialChannelsTitle => 'Download DSH Go Enhanced from the channels below';
 
   @override
   String get shellOfficialChannelsMessage =>
-      'Unofficial websites and modified builds posing as DSH Go have appeared and may contain malware. Download only from the official channels below, never from third-party sources.';
+      'Unofficial websites and modified builds posing as DSH Go have appeared and may contain malware. Download DSH Go Enhanced only from the channels below, never from third-party sources.';
 
   @override
-  String get shellOfficialDownloadSection => 'Official download channels';
+  String get shellOfficialDownloadSection => 'DSH Go Enhanced download channels';
+
+  @override
+  String get shellOfficialForkNotice =>
+      'DSH Go Enhanced is an unofficial fork of DSH Go: it is not the original project, but it is completely safe and adds features the original does not have. We hope you will give DSH Go Enhanced a try.';
 
   @override
   String get shellOfficialGithubRepo => 'GitHub repository';
 
   @override
-  String get shellOfficialWebsite => 'Official website';
+  String get shellOfficialWebsite => 'Download site';
 
   @override
   String shellOfficialAuthorSection(String author) {

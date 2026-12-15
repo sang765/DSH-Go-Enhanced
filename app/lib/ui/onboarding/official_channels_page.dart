@@ -49,6 +49,9 @@ class OfficialChannelsPage extends ConsumerWidget {
           child: SettingsSection(
             margin: EdgeInsets.zero,
             title: l10n.shellOfficialDownloadSection,
+            // The fork is not the original project; say so where the channels
+            // are listed, so the notice never reads as an official claim.
+            footer: Text(l10n.shellOfficialForkNotice),
             children: [
               _channelTile(
                 context,

@@ -23225,19 +23225,23 @@ class L10nZh extends L10n {
   String get shellGetStarted => '开始';
 
   @override
-  String get shellOfficialChannelsTitle => '认准官方下载渠道';
+  String get shellOfficialChannelsTitle => '从下方渠道下载 DSH Go Enhanced';
 
   @override
-  String get shellOfficialChannelsMessage => '近期出现冒充 DSH Go 的盗版网站和改版安装包，存在投毒风险。请仅通过下方唯一官方渠道下载，切勿从第三方获取。';
+  String get shellOfficialChannelsMessage => '近期出现冒充 DSH Go 的盗版网站和改版安装包，存在投毒风险。请仅通过下方渠道下载 DSH Go Enhanced，切勿从第三方获取。';
 
   @override
-  String get shellOfficialDownloadSection => '唯一官方下载渠道';
+  String get shellOfficialDownloadSection => 'DSH Go Enhanced 下载渠道';
+
+  @override
+  String get shellOfficialForkNotice =>
+      'DSH Go Enhanced 是 DSH Go 的非官方分支（fork）：它不是原版项目，但完全安全，并提供了原版没有的一些功能。希望你也能试一试 DSH Go Enhanced。';
 
   @override
   String get shellOfficialGithubRepo => 'GitHub 仓库';
 
   @override
-  String get shellOfficialWebsite => '官方网站';
+  String get shellOfficialWebsite => '下载站';
 
   @override
   String shellOfficialAuthorSection(String author) {
