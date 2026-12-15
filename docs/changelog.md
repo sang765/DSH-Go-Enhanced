@@ -1,5 +1,26 @@
 # 更新日志 · Changelog
 
+## 1.9.2-sub.2 · 2026-12-15
+
+### 中文
+
+- **修复：首次启动的下载提示页不再把自己说成官方版本。** 这一页原先把 DSH Go Enhanced 当作 DSH Go 的官方渠道、把镜像站当作官方网站。现在标题和文案只讲本分支自己的下载渠道，防投毒提醒里明确写的是 DSH Go Enhanced。
+- **新增：提示页底部说明这是非官方分支。** 写明 DSH Go Enhanced 是 DSH Go 的非官方 fork，但完全安全，并提供了原版没有的一些功能，也邀请人来试一试。
+- **越南语**：界面里称呼用户统一用「Bạn」（原来是「Anh」和「Bạn」混用）。
+
+### English
+
+- **Fixed: the first-launch download notice no longer presents itself as the official build.** The page treated DSH Go Enhanced as DSH Go's official channel and the mirror as the official website. The title and warning now speak only of this fork's own channels and name DSH Go Enhanced explicitly.
+- **New: the page states at the bottom that this is an unofficial fork.** DSH Go Enhanced is an unofficial fork of DSH Go, completely safe, carrying features the original does not have — with an invitation to try it.
+- **Vietnamese**: the app now addresses the reader as "Bạn" throughout, instead of mixing "Anh" and "Bạn".
+
+### Tiếng Việt
+
+- **Sửa: trang thông báo tải về khi mở lần đầu không còn tự nhận là bản chính thức.** Trước đây trang coi DSH Go Enhanced là kênh chính thức của DSH Go và coi máy chủ gương là trang web chính thức. Tiêu đề và lời cảnh báo giờ chỉ nói về kênh tải của bản fork này và gọi đúng tên DSH Go Enhanced.
+- **Mới: cuối trang ghi rõ đây là bản fork không chính thức.** DSH Go Enhanced là một bản fork không chính thức của DSH Go, hoàn toàn an toàn và có thêm những tính năng mà bản gốc không có, kèm lời mời dùng thử.
+- **Tiếng Việt**: cách gọi người đọc trong ứng dụng đã thống nhất là "Bạn" thay vì lẫn lộn "Anh" và "Bạn".
+
+
 ## 1.9.2-sub.1 · 2026-12-15
 
 ### 中文
