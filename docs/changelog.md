@@ -1,5 +1,38 @@
 # 更新日志 · Changelog
 
+## 1.9.2-sub.1 · 2026-12-15
+
+### 中文
+
+- **引擎升级到 DSH 0.3.0-rc.1**（对应上游 1.9.0–1.9.2）：会话时间线、直连执行主机等新能力都基于这一版。
+- **新增：在应用里管理 MCP 服务器。** 自定义服务器可以新建、编辑、导入（Codex / Claude Code），也能配工具加载方式、超时和断线重连；飞书、企业微信、钉钉、腾讯会议、腾讯文档、Notion、Linear 等官方连接器可以直接在应用里登录和使用。
+- **新增：在别的电脑上执行。** 通过 SSH 添加执行主机后，命令在那台机器上跑，会话还留在手机上。
+- **改进：引擎升级后不再卡在残留锁上**，旧的或被复用的进程号也能安全接管；Android 后台屏清理失败会在下次调用自动恢复；手机任务中断后有清晰提示。
+- **改进：触感反馈按马达档位区分**，连着的轻震不再糊成一片；宠物闲时会变淡、贴边探头，悬浮时结果提醒更醒目。
+- **修复：新建对话不再被失效的默认预设卡住**，失败时可展开原始错误；Windows 远程托管启动改走 Git Bash；远端备份不完整时会明确提示核对。
+- **越南语**：以上所有新界面都补齐了越南语文案。
+
+### English
+
+- **The engine is upgraded to DSH 0.3.0-rc.1** (corresponding to upstream 1.9.0–1.9.2): the session timeline, direct execution hosts and the rest of the new surface build on it.
+- **New: manage MCP servers in the app.** Custom servers can be created, edited and imported (Codex / Claude Code), with tool loading modes, timeouts and reconnect settings; official connectors — Feishu, WeCom, DingTalk, Tencent Meeting, Tencent Docs, Notion, Linear — sign in and work right inside the app.
+- **New: run on other machines.** Add an execution host over SSH and commands run there while the session stays on the phone.
+- **Improved: the engine no longer stalls on leftover locks** after upgrades — stale or reused process numbers are taken over safely; Android background-screen cleanups recover on the next call; interrupted phone tasks now say so clearly.
+- **Improved: haptic feedback follows the motor tier** so repeated light ticks no longer blur together; the pet fades when idle, peeks from edges and its floating result reminders are more visible.
+- **Fixed: a new chat no longer stalls on an unavailable default preset** and can show the raw error; Windows hosted launches go through Git Bash; an incomplete remote backup now asks you to verify before re-importing.
+- **Vietnamese**: every new screen above ships with Vietnamese strings.
+
+### Tiếng Việt
+
+- **Engine nâng cấp lên DSH 0.3.0-rc.1** (tương ứng upstream 1.9.0–1.9.2): dòng thời gian hội thoại, máy thực thi trực tiếp và các tính năng mới khác đều dựa trên bản này.
+- **Mới: quản lý máy chủ MCP ngay trong ứng dụng.** Máy chủ tuỳ chỉnh có thể tạo, sửa, nhập từ Codex / Claude Code, kèm cách nạp công cụ, thời hạn chờ và tự kết nối lại; các connector chính thức — Feishu, WeCom, DingTalk, Tencent Meeting, Tencent Docs, Notion, Linear — đăng nhập và dùng ngay trong ứng dụng.
+- **Mới: thực thi trên máy khác.** Thêm máy thực thi qua SSH để lệnh chạy trên máy đó, còn hội thoại vẫn nằm trên điện thoại.
+- **Cải thiện: engine không còn kẹt vì khoá cũ sau khi nâng cấp** — khoá tồn đọng hoặc PID bị tái dùng đều được tiếp quản an toàn; Android tự khôi phục khi dọn màn hình nền thất bại; nhiệm vụ điều khiển điện thoại bị gián đoạn sẽ báo rõ ràng.
+- **Cải thiện: phản hồi rung theo cấp động cơ**, rung nhẹ liên tục không còn dính thành một tiếng ù; thú cưng mờ đi khi rảnh, thò đầu ở mép màn hình, nhắc kết quả nổi bật hơn khi lơ lửng.
+- **Sửa: hội thoại mới không còn kẹt vì preset mặc định hỏng**, có thể xem lỗi gốc khi thất bại; remote hosted trên Windows chuyển sang Git Bash; bản sao lưu từ xa thiếu dữ liệu sẽ nhắc kiểm tra trước khi nhập lại.
+- **Tiếng Việt**: toàn bộ màn hình mới ở trên đều có sẵn tiếng Việt.
+
+
 每个版本先中文、后英文、再越南语（从 1.4.0-sub.9 起）。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
 ## 1.7.0-sub.8 · 2026-12-10
