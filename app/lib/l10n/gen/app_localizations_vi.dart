@@ -5442,13 +5442,13 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get chatTimelineNoteHint => 'Anh muốn DSH biết điều gì…';
+  String get chatTimelineNoteHint => 'Bạn muốn DSH biết điều gì…';
 
   @override
   String get chatTimelineNoteSend => 'Gửi';
 
   @override
-  String get chatTimelineYou => 'Anh';
+  String get chatTimelineYou => 'Bạn';
 
   @override
   String get chatTimelineAsked => 'Đã báo cho DSH; nó sẽ xử lý tại điểm an toàn';
@@ -24421,20 +24421,24 @@ class L10nVi extends L10n {
   String get shellGetStarted => 'Bắt đầu';
 
   @override
-  String get shellOfficialChannelsTitle => 'Chỉ tải về từ kênh chính thức';
+  String get shellOfficialChannelsTitle => 'Chỉ tải DSH Go Enhanced từ các kênh bên dưới';
 
   @override
   String get shellOfficialChannelsMessage =>
-      'Gần đây xuất hiện các trang web giả mạo DSH Go và bộ cài bị sửa đổi, có nguy cơ chứa mã độc. Anh chỉ tải về qua kênh chính thức duy nhất ở dưới đây, tuyệt đối không lấy từ nguồn bên thứ ba.';
+      'Gần đây xuất hiện các trang web giả mạo DSH Go và bộ cài bị sửa đổi, có nguy cơ chứa mã độc. Bạn chỉ tải DSH Go Enhanced qua các kênh bên dưới, tuyệt đối không lấy từ nguồn bên thứ ba.';
 
   @override
-  String get shellOfficialDownloadSection => 'Kênh tải về chính thức duy nhất';
+  String get shellOfficialDownloadSection => 'Kênh tải DSH Go Enhanced';
+
+  @override
+  String get shellOfficialForkNotice =>
+      'DSH Go Enhanced tuy là một bản fork không chính thức của DSH Go, nhưng lại hoàn toàn an toàn và cung cấp một số tính năng mà DSH Go gốc không có. Mong rằng bạn cũng thử sử dụng DSH Go Enhanced.';
 
   @override
   String get shellOfficialGithubRepo => 'Kho GitHub';
 
   @override
-  String get shellOfficialWebsite => 'Trang web chính thức';
+  String get shellOfficialWebsite => 'Trang tải xuống';
 
   @override
   String shellOfficialAuthorSection(String author) {
@@ -25398,7 +25402,7 @@ class L10nVi extends L10n {
 
   @override
   String autoResumeSheetHint(int limit) {
-    return 'Các phiên này đang làm dở khi host khởi động lại. Anh chọn phiên muốn tiếp tục, mỗi lần tối đa $limit phiên, phiên nào không chọn sẽ được bỏ qua.';
+    return 'Các phiên này đang làm dở khi host khởi động lại. Bạn chọn phiên muốn tiếp tục, mỗi lần tối đa $limit phiên, phiên nào không chọn sẽ được bỏ qua.';
   }
 
   @override

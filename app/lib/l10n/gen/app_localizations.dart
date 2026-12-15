@@ -42784,20 +42784,26 @@ abstract class L10n {
   /// No description provided for @shellOfficialChannelsTitle.
   ///
   /// In zh, this message translates to:
-  /// **'认准官方下载渠道'**
+  /// **'从下方渠道下载 DSH Go Enhanced'**
   String get shellOfficialChannelsTitle;
 
   /// No description provided for @shellOfficialChannelsMessage.
   ///
   /// In zh, this message translates to:
-  /// **'近期出现冒充 DSH Go 的盗版网站和改版安装包，存在投毒风险。请仅通过下方唯一官方渠道下载，切勿从第三方获取。'**
+  /// **'近期出现冒充 DSH Go 的盗版网站和改版安装包，存在投毒风险。请仅通过下方渠道下载 DSH Go Enhanced，切勿从第三方获取。'**
   String get shellOfficialChannelsMessage;
 
   /// No description provided for @shellOfficialDownloadSection.
   ///
   /// In zh, this message translates to:
-  /// **'唯一官方下载渠道'**
+  /// **'DSH Go Enhanced 下载渠道'**
   String get shellOfficialDownloadSection;
+
+  /// No description provided for @shellOfficialForkNotice.
+  ///
+  /// In zh, this message translates to:
+  /// **'DSH Go Enhanced 是 DSH Go 的非官方分支（fork）：它不是原版项目，但完全安全，并提供了原版没有的一些功能。希望你也能试一试 DSH Go Enhanced。'**
+  String get shellOfficialForkNotice;
 
   /// No description provided for @shellOfficialGithubRepo.
   ///
@@ -42808,7 +42814,7 @@ abstract class L10n {
   /// No description provided for @shellOfficialWebsite.
   ///
   /// In zh, this message translates to:
-  /// **'官方网站'**
+  /// **'下载站'**
   String get shellOfficialWebsite;
 
   /// No description provided for @shellOfficialAuthorSection.

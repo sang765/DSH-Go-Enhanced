@@ -257,7 +257,8 @@ void main() {
       var continued = 0;
       await pumpPage(tester, onContinue: () => continued++);
 
-      expect(find.text('认准官方下载渠道'), findsOneWidget);
+      expect(find.text('从下方渠道下载 DSH Go Enhanced'), findsOneWidget);
+      expect(find.textContaining('非官方分支'), findsOneWidget);
       expect(find.textContaining('盗版网站'), findsOneWidget);
       expect(find.text('github.com/sang765/DSH-Go-Enhanced'), findsOneWidget);
       expect(find.text('go.chimneys.ai'), findsOneWidget);
