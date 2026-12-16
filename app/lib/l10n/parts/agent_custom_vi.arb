@@ -1,0 +1,18 @@
+{
+  "@@locale": "vi",
+  "agentCustomTitle": "Agent tùy chỉnh",
+  "agentCustomIntro": "Bất kỳ agent dòng lệnh nào hỗ trợ ACP đều có thể thêm và chạy trên máy chủ này.",
+  "agentCustomEmpty": "Chưa có Agent tùy chỉnh",
+  "agentCustomAdd": "Thêm Agent",
+  "agentCustomAdding": "Đang thêm…",
+  "agentCustomLoadFailed": "Không đọc được Agent tùy chỉnh",
+  "agentCustomPresets": "Thường dùng",
+  "agentCustomCommand": "Lệnh",
+  "agentCustomCommandHelper": "Chạy trên máy chủ, cần cài đặt sẵn ở đó.",
+  "agentCustomRuns": "Sẽ chạy",
+  "agentCustomCopyCommand": "Sao chép lệnh",
+  "agentCustomRemoveTitle": "Xóa「{name}」?",
+  "agentCustomRemoveBody": "Chỉ gỡ khỏi danh sách Agent của máy chủ này, không gỡ cài đặt chương trình.",
+  "agentCustomRemoveFailed": "Không xóa được: {detail}",
+  "agentCustomEntryHint": "Thêm một agent dòng lệnh hỗ trợ ACP"
+}

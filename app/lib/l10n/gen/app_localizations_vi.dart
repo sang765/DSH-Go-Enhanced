@@ -1812,6 +1812,1739 @@ class L10nVi extends L10n {
   String get activityTipOhosWidget => 'Ghim thẻ Bạn đồng hành ra màn hình chính';
 
   @override
+  String get agentApiKeyUseAccount => 'Đăng nhập bằng tài khoản';
+
+  @override
+  String get agentApiKeyAccountSignedIn => 'Đã đăng nhập';
+
+  @override
+  String get agentApiKeyAccountBrowser => 'Đăng nhập tài khoản ChatGPT bằng trình duyệt';
+
+  @override
+  String get agentApiKeyUse => 'Dùng API Key';
+
+  @override
+  String get agentApiKeyClaudeHint =>
+      'Chính thức của Anthropic, hoặc các dịch vụ tương thích như DeepSeek, Kimi, Zhipu';
+
+  @override
+  String get agentApiKeyCodexHint => 'Chính thức của OpenAI, hoặc dịch vụ tương thích với API Responses';
+
+  @override
+  String get agentApiKeyUseGemini => 'Dùng Gemini API Key';
+
+  @override
+  String get agentApiKeyGeminiHint => 'Key được tạo tại Google AI Studio';
+
+  @override
+  String get agentApiKeyGeminiHelper =>
+      'Tạo tại Google AI Studio; chỉ lưu trên máy chủ, sẽ không hiển thị lại sau khi lưu';
+
+  @override
+  String get agentApiKeyNewChatsOnly =>
+      'Sau khi đổi, chỉ các cuộc hội thoại mới mở sẽ dùng; các cuộc hội thoại đang mở không thay đổi.';
+
+  @override
+  String agentApiKeySwitched(String name) {
+    return 'Các cuộc hội thoại mới mở sau đây sẽ dùng API Key của $name';
+  }
+
+  @override
+  String agentApiKeySwitchFailed(String reason) {
+    return 'Không thể chuyển: $reason';
+  }
+
+  @override
+  String agentApiKeyRemoveTitle(String name) {
+    return 'Xóa API Key của $name?';
+  }
+
+  @override
+  String get agentApiKeyRemoveBody =>
+      'Key đã lưu trên máy chủ cũng sẽ bị xóa; các cuộc hội thoại đang mở không bị ảnh hưởng.';
+
+  @override
+  String get agentApiKeyProvider => 'Dịch vụ';
+
+  @override
+  String get agentApiKeyOfficial => 'Chính thức';
+
+  @override
+  String get agentApiKeyCustom => 'Tùy chỉnh';
+
+  @override
+  String get agentApiKeyCustomClaudeHint => 'Địa chỉ tương thích với API Anthropic';
+
+  @override
+  String get agentApiKeyCustomCodexHint => 'Địa chỉ tương thích với API OpenAI Responses';
+
+  @override
+  String get agentApiKeyUrlInvalid =>
+      'Địa chỉ phải bắt đầu bằng https://, không được chứa tài khoản, tham số truy vấn hoặc Key';
+
+  @override
+  String get agentApiKeyMissing => 'Hãy điền API Key';
+
+  @override
+  String get agentApiKeyInvalid => 'Key không được chứa dấu cách hoặc ký tự tiếng Trung';
+
+  @override
+  String get agentApiKeyStaysOnHost => 'Chỉ lưu trên máy chủ, sẽ không hiển thị lại sau khi lưu';
+
+  @override
+  String agentApiKeyReplaces(String tail) {
+    return 'Sẽ thay thế Key đã lưu ($tail)';
+  }
+
+  @override
+  String get agentApiKeyModel => 'Mô hình (tùy chọn)';
+
+  @override
+  String get agentApiKeyModelHint => 'Để trống để dùng mô hình mặc định của dịch vụ';
+
+  @override
+  String get agentApiKeySaving => 'Đang lưu…';
+
+  @override
+  String agentApiKeySaveFailed(String reason) {
+    return 'Không thể lưu: $reason';
+  }
+
+  @override
+  String get agentBackendGroup => 'Engine Agent';
+
+  @override
+  String get agentBackendDsh => 'DSH';
+
+  @override
+  String get agentBackendDshSubtitle => 'Đi kèm DSH Go';
+
+  @override
+  String get agentBackendDetecting => 'Đang phát hiện Agent trên máy chủ này…';
+
+  @override
+  String get agentBackendReady => 'Khả dụng';
+
+  @override
+  String get agentBackendNeedsLogin => 'Cần đăng nhập';
+
+  @override
+  String get agentBackendNotInstalled => 'Chưa cài đặt';
+
+  @override
+  String get agentBackendInstallComponent => 'Nhấn để cài đặt thành phần';
+
+  @override
+  String get agentBackendInstalling => 'Đang cài đặt…';
+
+  @override
+  String agentBackendInstallFailed(String detail) {
+    return 'Cài đặt thất bại: $detail';
+  }
+
+  @override
+  String agentBackendInstalled(String name) {
+    return '$name đã sẵn sàng';
+  }
+
+  @override
+  String get agentBackendStale => 'Phiên bản quá cũ';
+
+  @override
+  String get agentBackendAcp => 'ACP';
+
+  @override
+  String agentBackendHowToInstall(String name) {
+    return 'Cài đặt $name trên máy chủ này';
+  }
+
+  @override
+  String agentBackendLoginHint(String name) {
+    return '$name chưa đăng nhập. Hãy chạy nó trên máy chủ để đăng nhập một lần, hoặc đăng nhập theo hướng dẫn sau khi bắt đầu cuộc trò chuyện.';
+  }
+
+  @override
+  String get agentBackendBusy => 'Tin nhắn trước vẫn đang xử lý, hãy đợi xong rồi gửi tiếp';
+
+  @override
+  String get agentBackendOffline => 'Mất kết nối với máy chủ, đang kết nối lại';
+
+  @override
+  String agentBackendStarting(String name) {
+    return 'Đang khởi động $name…';
+  }
+
+  @override
+  String get agentBackendRunning => 'Đang chạy';
+
+  @override
+  String agentBackendPlaceholder(String name) {
+    return 'Gửi tin nhắn cho $name…';
+  }
+
+  @override
+  String agentBackendEmptyHint(String name) {
+    return 'Cuộc trò chuyện do $name chạy trên máy chủ, rời khỏi đây nó vẫn tiếp tục hoàn thành.';
+  }
+
+  @override
+  String get agentBackendHistory => 'Phiên trước';
+
+  @override
+  String agentBackendHistoryTitle(String name) {
+    return 'Phiên trước của $name';
+  }
+
+  @override
+  String get agentBackendHistoryEmpty => 'Chưa có phiên nào để tiếp tục';
+
+  @override
+  String get agentBackendHistoryFailed => 'Không đọc được phiên trước';
+
+  @override
+  String get agentBackendDetectFailed => 'Phát hiện thất bại, nhấn để thử lại';
+
+  @override
+  String get agentBackendMore => 'Thêm Agent';
+
+  @override
+  String get agentBackendUseAnyway => 'Vẫn dùng';
+
+  @override
+  String get agentOpenTooMany => 'Đã đầy phiên Agent chạy đồng thời trên máy chủ, hãy kết thúc một phiên trước';
+
+  @override
+  String agentOpenNotInstalled(String name) {
+    return 'Máy chủ chưa cài đặt xong $name, hãy cài đặt rồi thử lại';
+  }
+
+  @override
+  String agentOpenSignIn(String name) {
+    return '$name chưa đăng nhập, hãy đăng nhập rồi thử lại';
+  }
+
+  @override
+  String get agentOpenTimeout => 'Máy chủ không phản hồi, hãy thử lại sau';
+
+  @override
+  String get agentSubmitUnsure =>
+      'Không chắc tin nhắn này đã được gửi tới. Hãy kiểm tra trong cuộc trò chuyện, nếu chưa có thì gửi lại';
+
+  @override
+  String get agentProvidersNone => 'Chưa kết nối dịch vụ mô hình nào';
+
+  @override
+  String agentProvidersReadyCount(int count) {
+    return 'Đã kết nối $count dịch vụ';
+  }
+
+  @override
+  String get agentProvidersConnected => 'Đã kết nối';
+
+  @override
+  String get agentProvidersAccounts => 'Đăng nhập bằng tài khoản';
+
+  @override
+  String get agentProvidersPlan => 'Dùng gói bạn đã đăng ký, không tính thêm phí theo mức sử dụng';
+
+  @override
+  String get agentProvidersKeys => 'Dùng API Key';
+
+  @override
+  String agentProvidersAll(int count) {
+    return 'Tất cả nhà cung cấp ($count)';
+  }
+
+  @override
+  String get agentProvidersCustom => 'Địa chỉ tùy chỉnh';
+
+  @override
+  String get agentProvidersCustomHint =>
+      'Điền URL và Key để kết nối dịch vụ tương thích giao diện OpenAI hoặc Anthropic';
+
+  @override
+  String get agentProvidersNote =>
+      'Thông tin đăng nhập và Key đều được lưu trên máy chủ, áp dụng cho cuộc trò chuyện mới';
+
+  @override
+  String get agentProvidersViaAccount => 'Tài khoản';
+
+  @override
+  String get agentProvidersViaHost => 'Do máy chủ cấu hình';
+
+  @override
+  String agentProvidersFromHost(String source) {
+    return 'Từ máy chủ $source';
+  }
+
+  @override
+  String agentProvidersDisconnectTitle(String name) {
+    return 'Ngắt kết nối $name?';
+  }
+
+  @override
+  String get agentProvidersDisconnectBody => 'Thông tin đăng nhập hoặc Key đã lưu trên máy chủ cho nó sẽ bị xóa.';
+
+  @override
+  String agentProvidersUnavailable(String name) {
+    return 'Không đọc được thông tin đăng nhập của $name, hãy cài đặt hoặc cập nhật nó trong trang Agent trước';
+  }
+
+  @override
+  String agentProviderLoginTitle(String name) {
+    return 'Kết nối $name';
+  }
+
+  @override
+  String get agentProviderStarting => 'Đang chuẩn bị…';
+
+  @override
+  String get agentProviderWorking => 'Đang xử lý…';
+
+  @override
+  String get agentProviderOpen => 'Mở trang đăng nhập';
+
+  @override
+  String get agentProviderDeviceHint => 'Mở trang đăng nhập, nhập mã này';
+
+  @override
+  String get agentProviderBrowserHint => 'Hoàn tất đăng nhập trong trình duyệt, rồi quay lại đây';
+
+  @override
+  String get agentProviderPasteHint =>
+      'Sau khi đăng nhập xong, dán vào đây địa chỉ trên thanh địa chỉ trình duyệt hoặc mã do trang web đưa ra';
+
+  @override
+  String agentProviderDone(String name) {
+    return '$name đã kết nối';
+  }
+
+  @override
+  String get agentProviderFailed => 'Không kết nối được';
+
+  @override
+  String get agentEndpointsTitle => 'Địa chỉ tùy chỉnh';
+
+  @override
+  String get agentEndpointsSaved => 'Địa chỉ đã thêm';
+
+  @override
+  String get agentEndpointsAdd => 'Thêm địa chỉ';
+
+  @override
+  String get agentEndpointsEdit => 'Sửa địa chỉ';
+
+  @override
+  String get agentEndpointsHint =>
+      'Dịch vụ tương thích giao diện OpenAI hoặc Anthropic: điền địa chỉ, Key và tên mô hình';
+
+  @override
+  String get agentEndpointsNote =>
+      'Sau khi lưu, mô hình của nó sẽ xuất hiện trong danh sách mô hình của cuộc trò chuyện mới';
+
+  @override
+  String get agentEndpointName => 'Tên';
+
+  @override
+  String get agentEndpointProtocol => 'Loại giao diện';
+
+  @override
+  String get agentEndpointModels => 'Mô hình';
+
+  @override
+  String get agentEndpointModelsHint =>
+      'Tên mô hình trong tài liệu của nhà cung cấp; nhiều tên cách nhau bằng dấu phẩy';
+
+  @override
+  String get agentEndpointModelsMissing => 'Điền ít nhất một tên mô hình';
+
+  @override
+  String agentEndpointSaved(String name) {
+    return 'Đã lưu $name';
+  }
+
+  @override
+  String get modelChannelsTitle => 'Kênh mô hình';
+
+  @override
+  String get modelChannelsSubtitle => 'Chỉ điền Key một lần, các Agent dùng được sẽ dùng chung';
+
+  @override
+  String modelChannelsOf(String name) {
+    return 'Kênh mô hình của $name';
+  }
+
+  @override
+  String get modelChannelsOneHint => 'Cuộc trò chuyện mới dùng tài khoản, hoặc một kênh bên dưới';
+
+  @override
+  String get modelChannelsManyHint => 'Có thể dùng nhiều kênh cùng lúc, chọn mô hình trong cuộc trò chuyện';
+
+  @override
+  String get modelChannelsKeys => 'Kênh API';
+
+  @override
+  String get modelChannelsAdd => 'Thêm kênh';
+
+  @override
+  String get modelChannelsAddHint => 'Điền Key của một nhà cung cấp, hoặc địa chỉ và Key của riêng bạn';
+
+  @override
+  String get modelChannelsUnused => 'Chưa có Agent nào dùng';
+
+  @override
+  String get modelChannelsAccounts => 'Mỗi Agent dùng kênh nào';
+
+  @override
+  String get modelChannelsAccountsNote =>
+      'Đăng nhập tài khoản là riêng của từng bên, không dùng chung; nhấn để đăng nhập hoặc đổi kênh.';
+
+  @override
+  String get modelChannelsAccount => 'Đăng nhập tài khoản';
+
+  @override
+  String get modelChannelsAll => 'Quản lý tất cả kênh';
+
+  @override
+  String get modelChannelsDshHint => 'Kênh và gói đăng ký của riêng DSH';
+
+  @override
+  String modelChannelsRunsOn(String name) {
+    return 'Dùng kênh $name';
+  }
+
+  @override
+  String modelChannelsCount(int count) {
+    return '$count kênh';
+  }
+
+  @override
+  String get modelChannelsLoadFailed => 'Không đọc được kênh mô hình';
+
+  @override
+  String get modelChannelsUnsupported => 'Máy chủ này chưa hỗ trợ kênh mô hình, hãy cập nhật trước';
+
+  @override
+  String get modelChannelAddresses => 'Địa chỉ';
+
+  @override
+  String get modelChannelOfficial => 'Địa chỉ chính thức';
+
+  @override
+  String get modelChannelGeminiUrlHint => 'Để trống để dùng địa chỉ chính thức của Google';
+
+  @override
+  String modelChannelKeyKeep(String tail) {
+    return 'Để trống để giữ Key hiện tại ($tail); điền Key mới sẽ đồng bộ cho Agent đang dùng nó';
+  }
+
+  @override
+  String get modelChannelUsers => 'Dùng cho ai';
+
+  @override
+  String get modelChannelNoUsers => 'Với các mục đã điền, chưa có Agent nào dùng được kênh này';
+
+  @override
+  String get modelChannelSwitches => 'Sau khi bật, cuộc trò chuyện mới của nó sẽ dùng kênh này';
+
+  @override
+  String get modelChannelDshNote => 'DSH tự lưu Key: để bật, trước tiên hãy điền lại Key này ở trên';
+
+  @override
+  String get modelChannelDshNeedsKey => 'Để dùng cho DSH cần điền lại Key này';
+
+  @override
+  String modelChannelGiveFailed(String names) {
+    return 'Đã lưu kênh nhưng không chuyển được cho $names';
+  }
+
+  @override
+  String get modelChannelModelsWait => 'Tự động lấy sau khi điền địa chỉ và Key';
+
+  @override
+  String modelChannelModelsFound(int count) {
+    return 'Tìm thấy $count mô hình, nhấn «Chọn» để chọn mô hình cần dùng';
+  }
+
+  @override
+  String get modelChannelModelsChoose => 'Chọn';
+
+  @override
+  String modelChannelModelsUse(int count) {
+    return 'Dùng $count mô hình này';
+  }
+
+  @override
+  String get modelChannelModelsDefaultHint => 'Mô hình sáng là mô hình mặc định, nhấn mô hình khác để đổi';
+
+  @override
+  String modelChannelModelsManual(String reason) {
+    return 'Không tự lấy được ($reason), bạn có thể điền thủ công tên mô hình, nhiều tên cách nhau bằng dấu phẩy';
+  }
+
+  @override
+  String get modelChannelModelsPick => 'Chọn mô hình cần dùng';
+
+  @override
+  String get modelChannelRemove => 'Xóa kênh';
+
+  @override
+  String get modelChannelRemoveBody => 'Kênh sẽ bị gỡ khỏi các Agent đang dùng, chúng sẽ quay lại đăng nhập tài khoản.';
+
+  @override
+  String get agentSettingsChannels => 'Kênh mô hình';
+
+  @override
+  String get agentOpenGone => 'Phiên này không còn trên máy chủ nữa, hãy mở cuộc trò chuyện mới';
+
+  @override
+  String get agentSessionEnded => 'Phiên này đã dừng trên máy chủ, gửi tin nhắn tiếp sẽ nối lại nó';
+
+  @override
+  String get agentOpeningSession => 'Đang mở phiên';
+
+  @override
+  String get agentAsleep => 'Đã ngủ';
+
+  @override
+  String get agentWaking => 'Đang đánh thức';
+
+  @override
+  String agentLoginTitle(String name) {
+    return 'Đăng nhập $name';
+  }
+
+  @override
+  String get agentLoginChecking => 'Đang kiểm tra trạng thái đăng nhập…';
+
+  @override
+  String agentLoginSignedIn(String name) {
+    return '$name đã đăng nhập trên máy chủ này';
+  }
+
+  @override
+  String get agentLoginStarting => 'Đang lấy mã đăng nhập…';
+
+  @override
+  String get agentLoginEnterCode => 'Đăng nhập trong trình duyệt, rồi nhập mã này';
+
+  @override
+  String get agentLoginTapToCopy => 'Nhấn để sao chép';
+
+  @override
+  String get agentLoginOpenPage => 'Mở trang đăng nhập';
+
+  @override
+  String agentLoginOnHost(String name) {
+    return '$name cần đăng nhập trên máy chủ: chạy lệnh này trong terminal của máy chủ.';
+  }
+
+  @override
+  String get agentLoginBusy => 'Một lượt đăng nhập khác vẫn chưa kết thúc';
+
+  @override
+  String get agentLoginExpired => 'Mã đăng nhập đã hết hạn, hãy thử lại';
+
+  @override
+  String get agentLoginFailed => 'Lần này đăng nhập không được';
+
+  @override
+  String get agentSendSteer => 'Đang ngắt lời';
+
+  @override
+  String get agentQueued => 'Đang xếp hàng';
+
+  @override
+  String agentCompactedTokens(int before, int after) {
+    return 'Đã nén: $before → $after tokens';
+  }
+
+  @override
+  String get agentPlansTitle => 'Kế hoạch';
+
+  @override
+  String get agentPlanOpen => 'Chờ xác nhận';
+
+  @override
+  String get agentRelaysTitle => 'Tin nhắn qua lại';
+
+  @override
+  String get agentRelayMain => 'Agent chính';
+
+  @override
+  String get agentRelaySent => 'Đã gửi';
+
+  @override
+  String get agentRelayDelivered => 'Đã chuyển đến';
+
+  @override
+  String get agentRelayHeld => 'Đang lưu tạm';
+
+  @override
+  String get agentRelayRefused => 'Bị từ chối';
+
+  @override
+  String get agentRelayExpired => 'Đã hết hạn';
+
+  @override
+  String get agentGoalPause => 'Tạm dừng';
+
+  @override
+  String get agentLaneEarlier => 'Nội dung sớm hơn';
+
+  @override
+  String get agentMcpReconnect => 'Kết nối lại';
+
+  @override
+  String get agentMcpEnable => 'Bật';
+
+  @override
+  String get agentMcpDisable => 'Tắt';
+
+  @override
+  String agentMcpActionFailed(String reason) {
+    return 'Không thể hoàn thành: $reason';
+  }
+
+  @override
+  String get agentContextTools => 'Công cụ';
+
+  @override
+  String get agentContextDetail => 'Xem chi tiết';
+
+  @override
+  String agentContextMore(int count) {
+    return '$count mục khác';
+  }
+
+  @override
+  String get agentRunningHintQueue => 'Đang tạo · Sẽ xếp hàng sau khi gửi';
+
+  @override
+  String get agentRunningHintInterrupt => 'Đang tạo · Gửi sẽ ngắt nó';
+
+  @override
+  String get agentRunningHintBusy => 'Đang tạo · Nhấn giữ nút gửi để ngắt';
+
+  @override
+  String get agentPlanReviewTitle => 'Kế hoạch chờ xác nhận';
+
+  @override
+  String get agentPlanReviewExpand => 'Mở rộng tất cả kế hoạch';
+
+  @override
+  String get agentPlanReviewCollapse => 'Thu gọn';
+
+  @override
+  String get agentPlanReviewNoteHint => 'Bạn muốn thay đổi thế nào (có thể bỏ trống)';
+
+  @override
+  String get agentPlanReviewSendNote => 'Tiếp tục lập kế hoạch';
+
+  @override
+  String get agentAuthTitle => 'Cần đăng nhập';
+
+  @override
+  String get agentAuthOpenLink => 'Mở trang đăng nhập';
+
+  @override
+  String get agentAuthInputHint => 'Dán vào đây';
+
+  @override
+  String get agentAuthSubmit => 'Gửi';
+
+  @override
+  String get agentLaneTitle => 'Agent con';
+
+  @override
+  String get agentLaneRunning => 'Đang tiến hành';
+
+  @override
+  String get agentLaneDone => 'Đã hoàn thành';
+
+  @override
+  String get agentLaneFailed => 'Thất bại';
+
+  @override
+  String get agentLaneCancelled => 'Đã dừng';
+
+  @override
+  String get agentLaneUnknown => 'Chờ bắt đầu';
+
+  @override
+  String agentLaneTools(int count) {
+    return '$count lần dùng công cụ';
+  }
+
+  @override
+  String agentLaneTokens(int count) {
+    return '$count tokens';
+  }
+
+  @override
+  String get agentSlashNewHint => 'Bắt đầu cuộc hội thoại mới, cuộc cũ vẫn ở lại máy chủ';
+
+  @override
+  String get agentSlashLoginHint => 'Đăng nhập tài khoản của Agent này';
+
+  @override
+  String get agentSlashClearLabel => 'Xóa sạch';
+
+  @override
+  String get agentSlashLoginLabel => 'Đăng nhập';
+
+  @override
+  String get agentSlashModeHint => 'Chuyển chế độ làm việc của Agent này';
+
+  @override
+  String get agentSlashInitLabel => 'Khởi tạo';
+
+  @override
+  String get agentSlashInitHint => 'Để Agent đọc qua dự án và viết ghi chú cho chính nó';
+
+  @override
+  String get agentSlashContextLabel => 'Ngữ cảnh';
+
+  @override
+  String get agentSlashContextHint => 'Xem ngữ cảnh đã dùng bao nhiêu';
+
+  @override
+  String get agentHandoffTitle => 'Đổi Agent khác tiếp tục';
+
+  @override
+  String get agentHandoffIntro =>
+      'Chọn một Agent để tiếp quản. Nội dung cần mang theo sẽ được cho bạn xem trước, và chỉ gửi đi sau khi bạn xác nhận.';
+
+  @override
+  String get agentHandoffNone => 'Chưa có Agent nào khác khả dụng trên máy chủ này.';
+
+  @override
+  String agentHandoffTo(String name) {
+    return 'Giao cho $name';
+  }
+
+  @override
+  String get agentHandoffPreview =>
+      'Nó sẽ được đặt vào ô nhập của cuộc hội thoại mới như tin nhắn đầu tiên; bạn có thể chỉnh sửa rồi mới gửi.';
+
+  @override
+  String agentHandoffStart(String name) {
+    return 'Bắt đầu trong $name';
+  }
+
+  @override
+  String get agentHandoffBack => 'Chọn cái khác';
+
+  @override
+  String get agentHandoffFailed => 'Không lấy được bản ghi của phiên này, vui lòng thử lại sau.';
+
+  @override
+  String agentHandoffLead(String source) {
+    return 'Chúng tôi đã làm dang dở trong $source trước đó, hãy tiếp tục nhé. Dưới đây là nội dung được ghi lại nguyên văn từ cuộc hội thoại đó:';
+  }
+
+  @override
+  String get agentHandoffGoal => 'Mục tiêu:';
+
+  @override
+  String get agentHandoffAsked => 'Các yêu cầu tôi đã nêu:';
+
+  @override
+  String get agentHandoffDone => 'Đã hoàn thành:';
+
+  @override
+  String get agentHandoffTodo => 'Chưa làm:';
+
+  @override
+  String get agentHandoffFiles => 'Các tệp đã sửa:';
+
+  @override
+  String get agentHandoffChecks => 'Các lệnh đã chạy:';
+
+  @override
+  String agentHandoffExit(int code) {
+    return 'Mã thoát $code';
+  }
+
+  @override
+  String get agentHandoffAsk => 'Hãy xem tình trạng hiện tại trước, rồi cho tôi biết bạn định tiếp tục thế nào.';
+
+  @override
+  String get agentControlModel => 'Mô hình';
+
+  @override
+  String get agentControlMode => 'Chế độ quyền';
+
+  @override
+  String agentControlModeSemantics(String mode) {
+    return 'Chế độ quyền：$mode';
+  }
+
+  @override
+  String get agentControlModeDefault => 'Luôn hỏi Bạn trước khi sửa tệp hoặc chạy lệnh';
+
+  @override
+  String get agentControlModeAcceptEdits => 'Tự động chấp nhận thay đổi tệp, các thao tác khác vẫn hỏi Bạn';
+
+  @override
+  String get agentControlModePlan => 'Chỉ đọc, đưa ra phương án trước, Bạn đồng ý mới bắt tay vào làm';
+
+  @override
+  String get agentControlModeAuto => 'Tự quyết định thao tác nào có thể làm trực tiếp, không chắc mới hỏi Bạn';
+
+  @override
+  String get agentControlModeDontAsk => 'Từ chối mọi thao tác chưa được phép từ trước, không hỏi lại Bạn';
+
+  @override
+  String get agentControlModeBypass => 'Bỏ qua mọi xác nhận quyền, hãy cẩn thận';
+
+  @override
+  String get agentControlModeReadOnly => 'Chỉ được đọc tệp, chạy lệnh và sửa đổi đều cần Bạn đồng ý';
+
+  @override
+  String get agentControlModeWorkspace =>
+      'Có thể sửa trong không gian làm việc, ra ngoài hoặc truy cập mạng cần Bạn đồng ý';
+
+  @override
+  String get agentControlModeFullAccess => 'Không bị giới hạn bởi sandbox, cũng không xin ý kiến lại, hãy cẩn thận';
+
+  @override
+  String get agentControlModeCodexPlan => 'Nghiên cứu và lập kế hoạch trước, giữ nguyên quyền hiện tại';
+
+  @override
+  String get agentControlModeCustom => 'Dùng thiết lập sandbox và phê duyệt trong tệp cấu hình';
+
+  @override
+  String get agentControlCompact => 'Nén ngữ cảnh';
+
+  @override
+  String get agentControlCompactHint =>
+      'Tóm tắt các cuộc trò chuyện trước thành một bản tóm tắt để giải phóng không gian';
+
+  @override
+  String get agentControlCompactTitle => 'Nén ngữ cảnh？';
+
+  @override
+  String get agentControlCompactBody =>
+      'Các cuộc trò chuyện trước sẽ được thay bằng một đoạn tóm tắt, sau đó mô hình chỉ thấy được đoạn tóm tắt này.';
+
+  @override
+  String get agentControlCompactConfirm => 'Nén';
+
+  @override
+  String get agentControlCompacting => 'Đang nén ngữ cảnh…';
+
+  @override
+  String get agentControlLimits => 'Giới hạn sử dụng';
+
+  @override
+  String get agentControlWindowFiveHour => '5 giờ';
+
+  @override
+  String get agentControlWindowWeekly => '7 ngày';
+
+  @override
+  String get agentControlWindowWeeklyOpus => '7 ngày · Opus';
+
+  @override
+  String get agentControlWindowWeeklySonnet => '7 ngày · Sonnet';
+
+  @override
+  String agentControlLimitResets(String time) {
+    return 'Đặt lại lúc $time';
+  }
+
+  @override
+  String agentControlLimitUsed(String window, String percent) {
+    return 'Đã dùng $percent hạn mức $window';
+  }
+
+  @override
+  String agentControlLimitReached(String window) {
+    return 'Đã dùng hết hạn mức $window';
+  }
+
+  @override
+  String get agentControlCost => 'Chi phí phiên này';
+
+  @override
+  String get agentControlAccount => 'Tài khoản';
+
+  @override
+  String get agentControlAccountLoading => 'Đang đọc thông tin tài khoản…';
+
+  @override
+  String get agentControlAccountUnavailable => 'Không đọc được thông tin tài khoản';
+
+  @override
+  String get agentControlAccountOrganization => 'Tổ chức';
+
+  @override
+  String get agentControlAccountPlan => 'Gói đăng ký';
+
+  @override
+  String get agentControlAccountProvider => 'Nhà cung cấp';
+
+  @override
+  String get agentControlAccountSignIn => 'Phương thức đăng nhập';
+
+  @override
+  String get agentControlAccountApiKey => 'Nguồn API Key';
+
+  @override
+  String agentControlInit(String file) {
+    return 'Tạo $file';
+  }
+
+  @override
+  String get agentControlTasks => 'Tác vụ nền';
+
+  @override
+  String agentControlTasksRunning(int count) {
+    return '$count tác vụ nền đang chạy';
+  }
+
+  @override
+  String agentControlTasksEnded(int count) {
+    return '$count tác vụ nền đã kết thúc';
+  }
+
+  @override
+  String get agentControlTaskPending => 'Đang chờ';
+
+  @override
+  String agentControlGoalBudget(String used, String budget) {
+    return 'Đã dùng $used / $budget tokens';
+  }
+
+  @override
+  String get agentControlQueuedDropped => 'Chưa gửi được';
+
+  @override
+  String get agentControlResend => 'Gửi lại';
+
+  @override
+  String get agentAccountViaKey => 'API Key';
+
+  @override
+  String agentAccountViaKeyNamed(String name) {
+    return 'API Key · $name';
+  }
+
+  @override
+  String get agentAccountViaAccount => 'Đăng nhập bằng tài khoản';
+
+  @override
+  String get agentContextSystemPrompt => 'Lời nhắc hệ thống';
+
+  @override
+  String get agentContextSystemTools => 'Công cụ hệ thống';
+
+  @override
+  String get agentContextMcpTools => 'Công cụ MCP';
+
+  @override
+  String get agentContextCustomAgents => 'Agent tùy chỉnh';
+
+  @override
+  String get agentContextMemoryFiles => 'Tệp ghi nhớ';
+
+  @override
+  String get agentContextSkills => 'Kỹ năng';
+
+  @override
+  String get agentContextMessages => 'Tin nhắn';
+
+  @override
+  String get agentContextAutocompact => 'Dự phòng tự nén';
+
+  @override
+  String get agentContextFree => 'Không gian còn lại';
+
+  @override
+  String agentContextDeferred(String name) {
+    return '$name（tải theo nhu cầu）';
+  }
+
+  @override
+  String get agentModelDefault => 'Mô hình mặc định';
+
+  @override
+  String agentModelLater(String name) {
+    return 'Sau khi mở một cuộc trò chuyện, mục này sẽ liệt kê các mô hình và mức độ suy luận mà $name có thể dùng. Trước đó, cuộc trò chuyện mới sẽ dùng thiết lập mặc định của riêng nó.';
+  }
+
+  @override
+  String agentModelOwn(String name) {
+    return '$name không cung cấp mô hình để chọn, dùng thiết lập của riêng nó.';
+  }
+
+  @override
+  String agentImagesUnsupported(String name) {
+    return 'Cuộc trò chuyện $name không nhận được hình ảnh';
+  }
+
+  @override
+  String get agentImagesTooLarge => 'Quá nhiều hoặc quá lớn ảnh, không gửi được cùng lúc, hãy bớt vài tấm rồi gửi lại';
+
+  @override
+  String get agentCustomTitle => 'Agent tùy chỉnh';
+
+  @override
+  String get agentCustomIntro => 'Bất kỳ agent dòng lệnh nào hỗ trợ ACP đều có thể thêm và chạy trên máy chủ này.';
+
+  @override
+  String get agentCustomEmpty => 'Chưa có Agent tùy chỉnh';
+
+  @override
+  String get agentCustomAdd => 'Thêm Agent';
+
+  @override
+  String get agentCustomAdding => 'Đang thêm…';
+
+  @override
+  String get agentCustomLoadFailed => 'Không đọc được Agent tùy chỉnh';
+
+  @override
+  String get agentCustomPresets => 'Thường dùng';
+
+  @override
+  String get agentCustomCommand => 'Lệnh';
+
+  @override
+  String get agentCustomCommandHelper => 'Chạy trên máy chủ, cần cài đặt sẵn ở đó.';
+
+  @override
+  String get agentCustomRuns => 'Sẽ chạy';
+
+  @override
+  String get agentCustomCopyCommand => 'Sao chép lệnh';
+
+  @override
+  String agentCustomRemoveTitle(String name) {
+    return 'Xóa「$name」?';
+  }
+
+  @override
+  String get agentCustomRemoveBody => 'Chỉ gỡ khỏi danh sách Agent của máy chủ này, không gỡ cài đặt chương trình.';
+
+  @override
+  String agentCustomRemoveFailed(String detail) {
+    return 'Không xóa được: $detail';
+  }
+
+  @override
+  String get agentCustomEntryHint => 'Thêm một agent dòng lệnh hỗ trợ ACP';
+
+  @override
+  String get agentHostUse => 'Chạy Agent trên máy tính này';
+
+  @override
+  String get agentHostUseHint =>
+      'Claude, Codex v.v. làm việc trực tiếp trên máy tính, vẫn tiếp tục khi điện thoại ngắt kết nối';
+
+  @override
+  String get agentHostTitle => 'Dịch vụ Agent trên máy tính';
+
+  @override
+  String get agentHostInstalling => 'Đang cài đặt vào máy tính…';
+
+  @override
+  String get agentHostStarting => 'Đang khởi động…';
+
+  @override
+  String get agentHostStopping => 'Đang dừng…';
+
+  @override
+  String get agentHostRemoving => 'Đang gỡ bỏ…';
+
+  @override
+  String agentHostRunning(String version) {
+    return 'Đang chạy · $version';
+  }
+
+  @override
+  String get agentHostUpdating => 'Phiên bản mới đã cài xong, sẽ thay khi Agent rảnh';
+
+  @override
+  String agentHostRolledBack(String version) {
+    return 'Phiên bản mới không khởi động được, tiếp tục dùng $version';
+  }
+
+  @override
+  String get agentHostAutostart => 'Tự khởi động khi bật máy';
+
+  @override
+  String get agentHostAutostartHint => 'Tự chạy sau khi máy tính khởi động lại';
+
+  @override
+  String get agentHostAutostartLogin => 'Khởi động sau khi đăng nhập máy tính, dừng khi đăng xuất';
+
+  @override
+  String get agentHostAutostartUnsupported => 'Máy tính này không hỗ trợ tự khởi động';
+
+  @override
+  String get agentHostAutoUpdate => 'Tự cập nhật';
+
+  @override
+  String get agentHostAutoUpdateHint => 'Theo DSH Go, thay phiên bản mới khi Agent rảnh';
+
+  @override
+  String get agentHostRemove => 'Gỡ khỏi máy tính';
+
+  @override
+  String get agentHostRemoveTitle => 'Gỡ dịch vụ Agent khỏi máy tính?';
+
+  @override
+  String get agentHostRemoveBody =>
+      'Agent đang chạy sẽ dừng, chương trình và tính năng tự khởi động sẽ bị xóa. Lịch sử hội thoại, kênh và cài đặt vẫn ở trên máy tính.';
+
+  @override
+  String get agentHostRemoveAction => 'Gỡ bỏ';
+
+  @override
+  String get agentHostStopTitle => 'Dừng Agent trên máy tính?';
+
+  @override
+  String get agentHostStopBody =>
+      'Vẫn còn Agent đang làm việc, sau khi dừng lượt này sẽ không hoàn tất. Lịch sử hội thoại vẫn được giữ lại.';
+
+  @override
+  String get agentHostStopAction => 'Dừng';
+
+  @override
+  String get agentHostNoNode => 'Không tìm thấy Node.js trên máy tính, hãy cài phiên bản 22 hoặc mới hơn rồi thử lại';
+
+  @override
+  String agentHostOldNode(String version) {
+    return 'Node.js trên máy tính là $version, cần phiên bản 22 hoặc mới hơn';
+  }
+
+  @override
+  String get agentHostNoShell => 'Không thể chạy lệnh trên máy tính';
+
+  @override
+  String get agentHostFailed => 'Không thể chạy dịch vụ Agent trên máy tính';
+
+  @override
+  String agentHostChangeFailed(String reason) {
+    return 'Không thể thay đổi: $reason';
+  }
+
+  @override
+  String get agentInventoryGroup => 'Tiện ích và lệnh';
+
+  @override
+  String get agentInventoryMcp => 'Máy chủ MCP';
+
+  @override
+  String get agentInventorySkills => 'Kỹ năng và subagent';
+
+  @override
+  String get agentInventoryInstructions => 'Tệp lệnh';
+
+  @override
+  String get agentInventoryAll => 'Máy chủ MCP, kỹ năng và tệp lệnh';
+
+  @override
+  String get agentInventoryLater => 'Xem sau khi mở một cuộc hội thoại';
+
+  @override
+  String get agentInventoryUpdateHost => 'Cần cập nhật máy chủ';
+
+  @override
+  String get agentInventoryUpdateHostHint => 'Cập nhật DSH Go trên máy chủ rồi sẽ thấy';
+
+  @override
+  String get agentInventoryFailed => 'Không đọc được';
+
+  @override
+  String agentInventoryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count cái');
+    return '$_temp0';
+  }
+
+  @override
+  String get agentInventoryNone => 'Không có';
+
+  @override
+  String get agentInventoryNoMcp => 'Chưa kết nối máy chủ MCP nào';
+
+  @override
+  String get agentInventoryNoSkills => 'Không có kỹ năng hay subagent';
+
+  @override
+  String get agentInventoryNoInstructions => 'Không có tệp lệnh';
+
+  @override
+  String agentInventoryNote(String name) {
+    return 'Nội dung $name đã tải trong cuộc hội thoại này.';
+  }
+
+  @override
+  String get agentMcpConnected => 'Đã kết nối';
+
+  @override
+  String get agentMcpFailed => 'Kết nối thất bại';
+
+  @override
+  String get agentMcpPending => 'Đang kết nối';
+
+  @override
+  String get agentMcpNeedsAuth => 'Cần đăng nhập';
+
+  @override
+  String get agentMcpDisabled => 'Đã tắt';
+
+  @override
+  String agentMcpTools(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count công cụ');
+    return '$_temp0';
+  }
+
+  @override
+  String get agentScopeProject => 'Dự án';
+
+  @override
+  String get agentScopeUser => 'Người dùng';
+
+  @override
+  String get agentScopeLocal => 'Cục bộ';
+
+  @override
+  String get agentInstructionNew => 'Chưa có, lưu để tạo';
+
+  @override
+  String get agentInstructionPlaceholder => 'Hướng dẫn cho Agent, ví dụ cách xây dựng và quy ước';
+
+  @override
+  String get agentInstructionLoadFailed => 'Không đọc được tệp này';
+
+  @override
+  String agentInstructionSaveFailed(String error) {
+    return 'Không lưu được: $error';
+  }
+
+  @override
+  String get agentSettingsTitle => 'Cài đặt Agent';
+
+  @override
+  String get agentSettingsEntryHint => 'Đăng nhập, API Key và giá trị mặc định cho cuộc trò chuyện mới';
+
+  @override
+  String get agentSettingsSignInGroup => 'Tài khoản và đăng nhập';
+
+  @override
+  String get agentSettingsSignIn => 'Đăng nhập';
+
+  @override
+  String get agentSettingsApi => 'Cấu hình API';
+
+  @override
+  String agentSettingsKeysSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Đã lưu $count Key');
+    return '$_temp0';
+  }
+
+  @override
+  String get agentSettingsDefaults => 'Giá trị mặc định cho cuộc trò chuyện mới';
+
+  @override
+  String get agentSettingsDefaultsUnknown => 'Mô hình, độ sâu suy nghĩ và chế độ quyền';
+
+  @override
+  String get agentSettingsDefaultsLater => 'Có thể chọn sau khi bắt đầu một cuộc trò chuyện';
+
+  @override
+  String agentSettingsDefaultsHint(String name) {
+    return 'Chỉ áp dụng cho các cuộc trò chuyện mở sau này; 「Mặc định」 là dùng cài đặt của riêng $name.';
+  }
+
+  @override
+  String agentSettingsDefaultChoice(String name) {
+    return 'Dùng cài đặt của riêng $name';
+  }
+
+  @override
+  String get agentSettingsUpdate => 'Cập nhật';
+
+  @override
+  String get agentSettingsUpdateHint => 'Phiên bản này đã cũ, hãy cập nhật lên phiên bản tương thích với DSH Go';
+
+  @override
+  String get agentSettingsUpdating => 'Đang cập nhật…';
+
+  @override
+  String get agentSettingsInstall => 'Cài đặt';
+
+  @override
+  String agentSettingsUpdateUnsupported(String name) {
+    return 'Không thể tự động cập nhật $name trên máy chủ này';
+  }
+
+  @override
+  String get agentSettingsGone => 'Agent này không còn trên máy chủ này';
+
+  @override
+  String get agentSettingsUnavailable => 'Máy chủ này không chạy được Agent bên ngoài';
+
+  @override
+  String get agentSignInAccount => 'Đã đăng nhập bằng tài khoản';
+
+  @override
+  String get agentSignInMissing => 'Chưa đăng nhập';
+
+  @override
+  String get agentSignInUnknown => 'Khi cần, cuộc trò chuyện sẽ nhắc đăng nhập';
+
+  @override
+  String get agentSignInMethods => 'Phương thức đăng nhập';
+
+  @override
+  String agentSignInRunOnHost(String command) {
+    return 'Chạy $command trên máy chủ';
+  }
+
+  @override
+  String get agentSignInSwitchAccount => 'Đổi tài khoản';
+
+  @override
+  String get agentSignInSwitchCodex =>
+      'Đăng xuất tài khoản hiện tại trước, rồi đăng nhập tài khoản mới bằng trình duyệt';
+
+  @override
+  String get agentSignInSwitchTitle => 'Đổi tài khoản？';
+
+  @override
+  String agentSignInSwitchBody(String name) {
+    return '$name sẽ đăng xuất tài khoản hiện tại trước; cho đến khi đăng nhập xong tài khoản mới, nó sẽ không có tài khoản nào dùng được trên máy chủ.';
+  }
+
+  @override
+  String get agentSignInSwitchConfirm => 'Đổi tài khoản';
+
+  @override
+  String get agentSignInSwitchOnHost => 'Chạy lệnh này trong terminal của máy chủ để đăng nhập tài khoản khác.';
+
+  @override
+  String get agentSignInTerminal => 'Đăng nhập trong terminal của máy chủ';
+
+  @override
+  String get agentSignInTerminalOnce => 'Đăng nhập một lần, các cuộc trò chuyện sau đều dùng được';
+
+  @override
+  String agentSignInTerminalHint(String name) {
+    return '$name chỉ có thể đăng nhập trên máy chủ: chạy lệnh này trong terminal của máy chủ, làm theo hướng dẫn để đăng nhập rồi mới bắt đầu trò chuyện.';
+  }
+
+  @override
+  String get agentSignInGoogle => 'Đăng nhập bằng tài khoản Google';
+
+  @override
+  String get agentSignInGoogleHint => 'Đăng nhập trong trình duyệt, rồi mang mã xác thực về đây';
+
+  @override
+  String get agentSignInGooglePaste =>
+      'Sau khi đăng nhập trong trình duyệt, hãy sao chép mã xác thực trên trang và quay lại đây';
+
+  @override
+  String get agentSignInGoogleCode => 'Mã xác thực hoặc URL callback';
+
+  @override
+  String get agentSignInGoogleReopen => 'Mở lại trình duyệt';
+
+  @override
+  String get agentSignInGoogleCodeInvalid =>
+      'Có vẻ đây không phải mã xác thực, hãy sao chép chuỗi trên trang và thử lại';
+
+  @override
+  String get agentSignInTerminalRun => 'Chạy lệnh này trong terminal của máy chủ, làm theo hướng dẫn để đăng nhập.';
+
+  @override
+  String get agentSignInDetails => 'Thông tin chi tiết';
+
+  @override
+  String get agentSignInBackToAccount => 'Chuyển lại dùng tài khoản';
+
+  @override
+  String agentSignInBackToAccountHint(String name) {
+    return 'Các cuộc trò chuyện mới dùng chính thông tin đăng nhập của $name';
+  }
+
+  @override
+  String get agentSignInUsesAccount => 'Các cuộc trò chuyện mở sau sẽ đăng nhập bằng tài khoản';
+
+  @override
+  String get agentApiKeysSaved => 'Key đã lưu';
+
+  @override
+  String get agentApiKeysAdd => 'Thêm API Key';
+
+  @override
+  String get agentApiKeysEdit => 'Sửa API Key';
+
+  @override
+  String agentApiKeysUses(String name) {
+    return 'Các cuộc trò chuyện mới dùng $name';
+  }
+
+  @override
+  String get agentApiKeysLoadFailed => 'Không đọc được Key đã lưu';
+
+  @override
+  String get agentApiKeysUnsupported => 'Máy chủ này chưa hỗ trợ API Key, hãy cập nhật DSH Go trên máy chủ rồi thử lại';
+
+  @override
+  String get agentsTitle => 'Agent';
+
+  @override
+  String agentsReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count có sẵn');
+    return '$_temp0';
+  }
+
+  @override
+  String get agentsInUse => 'Đang sử dụng';
+
+  @override
+  String get agentsUse => 'Trò chuyện với nó';
+
+  @override
+  String get agentsNote => 'Các Agent lập trình chạy trên máy chủ này, mỗi cái dùng tài khoản hoặc API Key riêng.';
+
+  @override
+  String get agentsManage => 'Quản lý Agent';
+
+  @override
+  String get agentsManageHint => 'Cài đặt, đăng nhập, API Key và cài đặt mặc định';
+
+  @override
+  String agentsInstallHint(String name) {
+    return 'Cài đặt $name trên máy chủ này';
+  }
+
+  @override
+  String get agentSignInClaude => 'Đăng nhập bằng tài khoản Claude';
+
+  @override
+  String get agentSignInCode => 'Mã xác thực';
+
+  @override
+  String get agentSignInSwitchPaste => 'Đăng nhập tài khoản khác bằng trình duyệt';
+
+  @override
+  String get agentModeAcceptEdits => 'Chấp nhận chỉnh sửa';
+
+  @override
+  String get agentModePlan => 'Chế độ lập kế hoạch';
+
+  @override
+  String get agentModeBypass => 'Bỏ qua quyền';
+
+  @override
+  String get agentModeReadOnly => 'Chỉ đọc';
+
+  @override
+  String get agentModeAuto => 'Tự động';
+
+  @override
+  String get agentModeFullAccess => 'Toàn quyền truy cập';
+
+  @override
+  String get agentControlModeAgyDefault => 'Sửa tệp thì làm luôn, trước khi chạy lệnh sẽ hỏi bạn';
+
+  @override
+  String get agentControlModeAgyAuto => 'Hầu hết thao tác đều làm luôn, thao tác không đảo ngược vẫn sẽ hỏi bạn';
+
+  @override
+  String get agentSettingsDefaultsUnknownModels => 'Mô hình và độ sâu suy nghĩ';
+
+  @override
+  String get agentsAfterInstall =>
+      'Sau khi cài đặt, đăng nhập, cấu hình API Key và đặt mô hình cùng quyền cho cuộc trò chuyện mới tại đây.';
+
+  @override
+  String get agentsPick => 'Chọn Agent';
+
+  @override
+  String get agentLiveTitle => 'Đang chạy';
+
+  @override
+  String get agentLiveWaiting => 'Đang chờ bạn xác nhận';
+
+  @override
+  String get agentLiveIdle => 'Rảnh';
+
+  @override
+  String get agentLiveEnd => 'Kết thúc';
+
+  @override
+  String get agentLiveEndAll => 'Kết thúc tất cả';
+
+  @override
+  String get agentLiveEndSession => 'Kết thúc phiên';
+
+  @override
+  String get agentLiveEndTitle => 'Kết thúc phiên này？';
+
+  @override
+  String agentLiveEndAllTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Kết thúc $count phiên này？');
+    return '$_temp0';
+  }
+
+  @override
+  String get agentLiveEndBody =>
+      'Nó vẫn đang làm việc, sau khi kết thúc lượt này sẽ không hoàn tất. Lịch sử trò chuyện vẫn được giữ lại, sau này gửi tin nhắn có thể tiếp tục.';
+
+  @override
+  String agentLiveEndFailed(String detail) {
+    return 'Không thể kết thúc：$detail';
+  }
+
+  @override
+  String get agentLiveNote =>
+      'Agent chỉ khởi động khi được dùng trong cuộc trò chuyện và tự kết thúc sau một lúc rảnh. Sau khi kết thúc, bản ghi vẫn còn, gửi tin nhắn sẽ tiếp tục với nó.';
+
+  @override
+  String get terminalOpenFailed => 'Hiện không thể mở terminal';
+
+  @override
+  String get terminalRunThere => 'Chạy trong terminal';
+
+  @override
+  String get terminalCommandHint => 'Mở terminal trong thư mục của cuộc trò chuyện này';
+
+  @override
+  String agentLiveIdleFor(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(minutes, locale: localeName, other: 'Rảnh $minutes phút');
+    return '$_temp0';
+  }
+
+  @override
+  String get agentLimitsTitle => 'Chạy và thu hồi';
+
+  @override
+  String get agentLimitsIdle => 'Kết thúc sau bao lâu rảnh';
+
+  @override
+  String get agentLimitsIdleNow => 'Ngay lập tức';
+
+  @override
+  String agentLimitsIdleMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(minutes, locale: localeName, other: '$minutes phút');
+    return '$_temp0';
+  }
+
+  @override
+  String get agentLimitsMax => 'Số lượng chạy đồng thời tối đa';
+
+  @override
+  String get agentLimitsNote =>
+      'Chỉ các phiên đang rảnh và không mở sẽ bị kết thúc; các phiên đang làm việc hoặc chờ bạn xác nhận thì không.';
+
+  @override
+  String agentLimitsFailed(String detail) {
+    return 'Không thể thay đổi：$detail';
+  }
+
+  @override
+  String get agentSlashGroupApp => 'App';
+
+  @override
+  String get agentSlashModelHint => 'Đổi mô hình và độ sâu suy nghĩ';
+
+  @override
+  String get agentSlashDetailsLabel => 'Chi tiết';
+
+  @override
+  String get agentSlashDetailsHint => 'Tiến độ, subagent và các thay đổi';
+
+  @override
+  String get agentSlashHistoryHint => 'Tiếp tục phiên trước';
+
+  @override
+  String get agentCmdCost => 'Chi phí';
+
+  @override
+  String get agentCmdCostHint => 'Xem phiên này đã tốn bao nhiêu';
+
+  @override
+  String get agentCmdUsage => 'Mức sử dụng';
+
+  @override
+  String get agentCmdUsageHint => 'Xem đã dùng bao nhiêu hạn mức';
+
+  @override
+  String get agentCmdReview => 'Rà soát';
+
+  @override
+  String get agentCmdReviewHint => 'Rà soát các thay đổi, tìm vấn đề';
+
+  @override
+  String get agentCmdSecurityReview => 'Rà soát bảo mật';
+
+  @override
+  String get agentCmdSecurityReviewHint => 'Kiểm tra các vấn đề bảo mật trong thay đổi';
+
+  @override
+  String get agentCmdPrComments => 'Bình luận PR';
+
+  @override
+  String get agentCmdPrCommentsHint => 'Đọc các bình luận trên PR';
+
+  @override
+  String get agentCmdMcp => 'MCP';
+
+  @override
+  String get agentCmdMcpHint => 'Xem các máy chủ MCP đã kết nối';
+
+  @override
+  String get agentCmdAgents => 'Subagent';
+
+  @override
+  String get agentCmdAgentsHint => 'Xem các subagent đã được cử đi';
+
+  @override
+  String get agentCmdMemory => 'Bộ nhớ';
+
+  @override
+  String get agentCmdMemoryHint => 'Chỉnh sửa hướng dẫn dài hạn dành cho nó';
+
+  @override
+  String get agentCmdTodos => 'Việc cần làm';
+
+  @override
+  String get agentCmdTodosHint => 'Xem các việc cần làm hiện tại';
+
+  @override
+  String get agentCmdExport => 'Xuất';
+
+  @override
+  String get agentCmdExportHint => 'Xuất cuộc trò chuyện này thành văn bản';
+
+  @override
+  String get agentCmdHooks => 'Hook';
+
+  @override
+  String get agentCmdHooksHint => 'Lệnh tự chạy trước và sau khi gọi công cụ';
+
+  @override
+  String get agentCmdPlugin => 'Tiện ích';
+
+  @override
+  String get agentCmdPluginHint => 'Cài đặt và quản lý tiện ích';
+
+  @override
+  String get agentCmdAddDir => 'Thêm thư mục';
+
+  @override
+  String get agentCmdAddDirHint => 'Cấp cho nó một thư mục khác để truy cập';
+
+  @override
+  String get agentCmdDiff => 'Thay đổi';
+
+  @override
+  String get agentCmdDiffHint => 'Xem các thay đổi chưa được commit trong workspace';
+
+  @override
+  String get agentCmdPlan => 'Kế hoạch';
+
+  @override
+  String get agentCmdPlanHint => 'Đưa ra phương án trước, rồi mới bắt đầu';
+
+  @override
+  String get agentCmdMention => 'Nhắc đến tệp';
+
+  @override
+  String get agentCmdMentionHint => 'Thêm một tệp vào cuộc trò chuyện';
+
+  @override
+  String get agentCmdUndo => 'Hoàn tác';
+
+  @override
+  String get agentCmdUndoHint => 'Hoàn tác các thay đổi ở lượt trước';
+
+  @override
+  String get agentCmdGoal => 'Mục tiêu';
+
+  @override
+  String get agentCmdGoalHint => 'Đặt mục tiêu và làm đến khi hoàn thành';
+
+  @override
+  String get agentCmdSchedule => 'Hẹn giờ';
+
+  @override
+  String get agentCmdScheduleHint => 'Sắp xếp một tác vụ hẹn giờ';
+
+  @override
+  String get agentCmdBrowser => 'Trình duyệt';
+
+  @override
+  String get agentCmdBrowserHint => 'Mở và xem trang web bằng trình duyệt';
+
+  @override
+  String get agentWelcomeStarting => 'Đang khởi động…';
+
+  @override
+  String get agentIntroClaude => 'Agent lập trình do Claude cung cấp';
+
+  @override
+  String get agentIntroCodex => 'Agent lập trình của OpenAI';
+
+  @override
+  String get agentIntroAgy => 'Agent lập trình của Google';
+
+  @override
+  String get agentIntroPi => 'Agent lập trình mã nguồn mở nhẹ';
+
+  @override
+  String get agentTipDetails => 'Chạm vào tiêu đề ở trên để xem tiến độ, sub-agent và các thay đổi';
+
+  @override
+  String get agentTipHistory => 'Các phiên trước ở thanh bên, chỉ cần chạm là tiếp tục được';
+
+  @override
+  String get agentSuggestExplain => 'Giới thiệu dự án này';
+
+  @override
+  String get agentSuggestExplainHint => 'Cấu trúc, điểm vào và cách chạy';
+
+  @override
+  String get agentSuggestExplainPrompt =>
+      'Hãy đọc dự án trong thư mục hiện tại, giới thiệu nó làm gì, mã được tổ chức ra sao, điểm vào ở đâu, và cách chạy trên máy cục bộ.';
+
+  @override
+  String get agentSuggestFix => 'Tìm một bug để sửa';
+
+  @override
+  String get agentSuggestFixHint => 'Tái hiện, sửa rồi xác minh';
+
+  @override
+  String get agentSuggestFixPrompt =>
+      'Hãy tìm một bug có thật trong dự án này: trước tiên nói rõ cách tái hiện, sau đó sửa nó, cuối cùng chạy các test hoặc kiểm tra liên quan để xác nhận đã sửa xong.';
+
+  @override
+  String get agentSuggestTests => 'Thêm vài test';
+
+  @override
+  String get agentSuggestTestsHint => 'Chọn chỗ thiếu test nhất';
+
+  @override
+  String get agentSuggestTestsPrompt =>
+      'Tìm một đoạn logic quan trọng nhất mà lại thiếu test nhất trong dự án này, thêm test cho nó và chạy thành công.';
+
+  @override
+  String get agentSuggestChanges => 'Xem các thay đổi gần đây';
+
+  @override
+  String get agentSuggestChangesHint => 'Các commit và thay đổi cục bộ';
+
+  @override
+  String get agentSuggestChangesPrompt =>
+      'Xem các commit gần đây và những thay đổi chưa commit trong kho này, tóm tắt đang làm gì, chỉ ra những vấn đề rõ ràng.';
+
+  @override
   String get androidShellTitle => 'Android Shell';
 
   @override
@@ -4254,6 +5987,17 @@ class L10nVi extends L10n {
 
   @override
   String get chatQueueHint => 'Gửi sau lượt này';
+
+  @override
+  String get chatDictateMore => 'Nói tiếp';
+
+  @override
+  String get chatDictateMoreHint => 'Thêm lời nói vào bản nháp';
+
+  @override
+  String chatKeyContextSemantics(String percent) {
+    return 'Đã dùng $percent ngữ cảnh';
+  }
 
   @override
   String get chatWithdrawnEditable => 'Đã hoàn tác. Sửa và gửi lại.';
@@ -9411,6 +11155,9 @@ class L10nVi extends L10n {
   String get engineGeneralBusySend => 'Gửi khi AI đang làm việc';
 
   @override
+  String get engineGeneralBusySendHint => 'Hội thoại Agent cũng áp dụng mục này';
+
+  @override
   String get engineGeneralQueueSend => 'Xếp hàng';
 
   @override
@@ -13249,6 +14996,10 @@ class L10nVi extends L10n {
       'Không mở được cài đặt hệ thống. Bật thông báo trong Cài đặt → DSH Go Enhanced → Thông báo.';
 
   @override
+  String get iosRemoteAlertsRequirement =>
+      'Thông báo từ máy chủ từ xa cần giữ App ở tiền cảnh; chuyển sang nền một lát sẽ bị hệ thống tạm dừng. Tác vụ cục bộ có thể tiếp tục chạy nhờ giữ nền.';
+
+  @override
   String get iosVoiceSystemHint => 'Dùng nhận dạng giọng nói của hệ thống';
 
   @override
@@ -13957,6 +15708,36 @@ class L10nVi extends L10n {
   String get liveChipFailed => 'Thất bại';
 
   @override
+  String get liveFocusChipThinking => 'Đang suy nghĩ';
+
+  @override
+  String get liveFocusChipWorking => 'Đang làm việc';
+
+  @override
+  String get liveFocusChipJuggling => 'Đang phối hợp';
+
+  @override
+  String get liveFocusChipSweeping => 'Đang dọn dẹp';
+
+  @override
+  String get liveFocusChipApproval => 'Chờ xác nhận';
+
+  @override
+  String get liveFocusChipQuestion => 'Chờ trả lời';
+
+  @override
+  String get liveFocusChipDone => 'Hoàn tất';
+
+  @override
+  String get liveFocusChipFailed => 'Lỗi';
+
+  @override
+  String get liveApprove => 'Cho phép';
+
+  @override
+  String get liveDecline => 'Từ chối';
+
+  @override
   String get livePublicRunning => 'DSH đang làm việc';
 
   @override
@@ -13991,6 +15772,63 @@ class L10nVi extends L10n {
   @override
   String get liveBlockedText =>
       'Bật hoạt động trực tiếp cho DSH Go Enhanced trong Cài đặt hệ thống (một số máy gọi là “Live Alerts”).';
+
+  @override
+  String get liveBlockedTextXiaomi =>
+      'Vui lòng bật «Hoạt động trực tiếp» hoặc «Thông báo tiêu điểm» (Siêu đảo) cho DSH Go trong cài đặt hệ thống.';
+
+  @override
+  String get liveBlockedTextOppo =>
+      'Vui lòng bật «Fluid Cloud» (Hoạt động trực tiếp) cho DSH Go trong cài đặt hệ thống.';
+
+  @override
+  String get liveBlockedTextHonor =>
+      'Vui lòng bật «Viên nang động» (Hoạt động trực tiếp) cho DSH Go trong cài đặt hệ thống.';
+
+  @override
+  String get liveBlockedTextSamsung =>
+      'Vui lòng bật «Thông báo trực tiếp» (Now Bar) cho DSH Go trong cài đặt hệ thống.';
+
+  @override
+  String get liveChannelBlockedTitle => 'Kênh thông báo Hoạt động trực tiếp đã bị tắt hoặc bị im lặng';
+
+  @override
+  String get liveChannelBlockedText =>
+      'Vui lòng vào cài đặt thông báo của hệ thống để bật kênh «Hoạt động trực tiếp» và đặt mức quan trọng thành Mặc định hoặc cao hơn.';
+
+  @override
+  String get liveFocusBlockedTitle => 'Chưa bật Thông báo tiêu điểm HyperOS';
+
+  @override
+  String get liveFocusBlockedText =>
+      'Vui lòng vào cài đặt thông báo của hệ thống để cấp cho DSH Go quyền «Thông báo tiêu điểm» hoặc «Siêu đảo».';
+
+  @override
+  String get liveDiagBackendAndroid16 => 'Android 16 Live Updates';
+
+  @override
+  String get liveDiagBackendFocus => 'Thông báo tiêu điểm HyperOS';
+
+  @override
+  String get liveDiagBackendBoth => 'Android 16 Live Updates + Thông báo tiêu điểm HyperOS';
+
+  @override
+  String get liveDiagBackendIos => 'ActivityKit Dynamic Island';
+
+  @override
+  String get liveDiagBackendNone => 'Không phát hiện kênh Hoạt động trực tiếp của hệ thống';
+
+  @override
+  String get liveDiagAllowed => 'Đã sẵn sàng';
+
+  @override
+  String get liveDiagChannelMuted => 'Kênh đã bị tắt hoặc bị im lặng';
+
+  @override
+  String get liveDiagPermissionOff => 'Chưa cấp quyền';
+
+  @override
+  String get liveDiagFocusOff => 'Chưa bật Thông báo tiêu điểm';
 
   @override
   String get liveStop => 'Dừng';
@@ -19842,6 +21680,36 @@ class L10nVi extends L10n {
   String get pluginsBackgroundNoDoneAlerts => 'Chạy nền thì không có cảnh báo hoàn tất hay lỗi';
 
   @override
+  String get pluginsFailedNotificationsOff => 'Thông báo「Nhắc lỗi」đã tắt';
+
+  @override
+  String get pluginsBackgroundNoFailedAlerts => 'Khi chạy nền, tác vụ lỗi sẽ không được nhắc';
+
+  @override
+  String get pluginsSendTestNotification => 'Gửi thông báo thử';
+
+  @override
+  String get pluginsSendTestNotificationSubtitle => 'Kiểm tra âm thanh, biểu ngữ và thông báo màn hình khóa';
+
+  @override
+  String get pluginsSendTestAction => 'Thử';
+
+  @override
+  String get pluginsTestNotificationTitle => 'Thông báo thử';
+
+  @override
+  String get pluginsTestNotificationBody => 'Thông báo, âm thanh và biểu ngữ đã hoạt động bình thường';
+
+  @override
+  String get pluginsTestNotificationPublic => 'Thử thông báo DSH';
+
+  @override
+  String get pluginsTestNotificationSent => 'Đã gửi thông báo thử';
+
+  @override
+  String get pluginsTestNotificationBlocked => 'Chưa bật thông báo hệ thống, không thể hiển thị thông báo thử';
+
+  @override
   String get pluginsTurnOn => 'Bật lên';
 
   @override
@@ -23932,6 +25800,10 @@ class L10nVi extends L10n {
   @override
   String get searchKwSlimMode =>
       'đơn giản,gọn gàng,ẩn,thu gọn,quá nhiều tính năng,cồng kềnh,companion,phòng,tavern,pet,đảo cá voi,cộng đồng,diễn đàn';
+
+  @override
+  String get searchKwAgents =>
+      'Agent,Claude,Codex,Antigravity,agy,Agent bên ngoài,đăng nhập Agent,chế độ phân quyền,bỏ qua quyền';
 
   @override
   String get selfUpdateTransport => 'Cách cài đặt';

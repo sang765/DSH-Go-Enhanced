@@ -93,8 +93,6 @@ class ComposerModelPill extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final catalog = ref.watch(currentModelCatalogProvider);
     final effective = selection ?? catalog?.defaultSelection;
     final effort = effective?.reasoningEffort;
@@ -153,6 +151,62 @@ class ComposerModelPill extends ConsumerWidget {
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The model's words at the composer's foot on a phone, as wide as they are;
+/// DSH's model and an external agent's look the same here.
+class ComposerFootPill extends StatelessWidget {
+  const ComposerFootPill({super.key, required this.label, required this.semanticsLabel, required this.onTap});
+
+  final String label;
+  final String semanticsLabel;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Semantics(
+      button: true,
+      label: semanticsLabel,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: Pressable(
+        behavior: HitTestBehavior.translucent,
+        child: InkResponse(
+          key: const ValueKey('composer-model'),
+          onTap: onTap,
+          highlightShape: BoxShape.rectangle,
+          borderRadius: AppShape.radiusLg,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 36),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: ShapeDecoration(color: colors.onSurface.withValues(alpha: 0.06), shape: const StadiumBorder()),
+            // As wide as its words: the row's free space stays between it and the keys.
+            child: Center(
+              widthFactor: 1,
+              heightFactor: 1,
+              child: SmoothSize(
+                duration: AppMotion.of(context, AppMotion.quick),
+                curve: AppMotion.std,
+                alignment: AlignmentDirectional.centerStart,
+                child: TextScramble(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    fontSize: 12.5,
+                    color: colors.onSurface,
+                    fontWeight: FontWeight.w400,
                   ),
                 ),
               ),
@@ -805,10 +859,18 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
                 switchOutCurve: AppMotion.exit,
                 layoutBuilder: (current, previous) =>
                     Stack(alignment: Alignment.topCenter, children: [...previous, ?current]),
-                child: _ModelGrid(
+                child: ModelCardGrid<ModelInfo>(
                   key: ValueKey(shown.id),
-                  models: shown.models,
-                  selected: selected,
+                  entries: [
+                    for (final model in shown.models)
+                      (
+                        value: model,
+                        key: _cardKey(model),
+                        name: shortModelName(model.name),
+                        description: model.description?.trim(),
+                      ),
+                  ],
+                  selected: selected == null ? null : _cardKey(selected),
                   onPick: readOnly ? null : _pickModel,
                 ),
               ),
@@ -892,7 +954,19 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
           SheetSectionLabel(section.name),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: SheetTitleBar.inset),
-            child: _ModelGrid(models: section.models, selected: selected, onPick: readOnly ? null : _pickModel),
+            child: ModelCardGrid<ModelInfo>(
+              entries: [
+                for (final model in section.models)
+                  (
+                    value: model,
+                    key: _cardKey(model),
+                    name: shortModelName(model.name),
+                    description: model.description?.trim(),
+                  ),
+              ],
+              selected: selected == null ? null : _cardKey(selected),
+              onPick: readOnly ? null : _pickModel,
+            ),
           ),
         ],
       ],
@@ -1029,23 +1103,32 @@ class _ChannelChip extends StatelessWidget {
   }
 }
 
-/// 两列等宽的模型卡,同一行等高、间距 12;单数时最后一张占满整行。
-class _ModelGrid extends StatelessWidget {
-  const _ModelGrid({super.key, required this.models, required this.selected, required this.onPick});
+Key _cardKey(ModelInfo model) => ValueKey('${model.provider}\u0000${model.id}');
 
-  final List<ModelInfo> models;
-  final ModelInfo? selected;
-  final ValueChanged<ModelInfo>? onPick;
+/// One card of a [ModelCardGrid]: [name] as shown, [description] its one line.
+typedef ModelCardEntry<T> = ({T value, Key key, String name, String? description});
+
+/// 两列等宽的模型卡,同一行等高、间距 12;单数时最后一张占满整行。An external
+/// agent's model sheet lays out its models with it too.
+class ModelCardGrid<T> extends StatelessWidget {
+  const ModelCardGrid({super.key, required this.entries, required this.selected, required this.onPick});
+
+  final List<ModelCardEntry<T>> entries;
+
+  /// The [ModelCardEntry.key] of the selected card.
+  final Key? selected;
+  final ValueChanged<T>? onPick;
 
   static const gap = 12.0;
 
   @override
   Widget build(BuildContext context) {
-    Widget card(ModelInfo model) => _ModelCard(
-      key: ValueKey('${model.provider}\u0000${model.id}'),
-      model: model,
-      selected: selected?.id == model.id && selected?.provider == model.provider,
-      onTap: onPick == null ? null : () => onPick!(model),
+    Widget card(ModelCardEntry<T> entry) => _ModelCard(
+      key: entry.key,
+      name: entry.name,
+      description: entry.description,
+      selected: entry.key == selected,
+      onTap: onPick == null ? null : () => onPick!(entry.value),
     );
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -1057,7 +1140,7 @@ class _ModelGrid extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              for (var i = 0; i < models.length; i++) ...[if (i > 0) const SizedBox(height: gap), card(models[i])],
+              for (var i = 0; i < entries.length; i++) ...[if (i > 0) const SizedBox(height: gap), card(entries[i])],
             ],
           );
         }
@@ -1078,8 +1161,8 @@ class _ModelGrid extends StatelessWidget {
       var style = _ModelCard.nameStyle(Theme.of(context));
       // As [Text] draws it under the system's bold text.
       if (MediaQuery.boldTextOf(context)) style = style?.merge(const TextStyle(fontWeight: FontWeight.bold));
-      for (final model in models) {
-        painter.text = TextSpan(text: shortModelName(model.name), style: style);
+      for (final entry in entries) {
+        painter.text = TextSpan(text: entry.name, style: style);
         painter.layout(maxWidth: room);
         if (painter.didExceedMaxLines) return false;
       }
@@ -1089,26 +1172,26 @@ class _ModelGrid extends StatelessWidget {
     }
   }
 
-  Widget _pairs(Widget Function(ModelInfo) card) {
+  Widget _pairs(Widget Function(ModelCardEntry<T>) card) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        for (var i = 0; i < models.length; i += 2) ...[
+        for (var i = 0; i < entries.length; i += 2) ...[
           if (i > 0) const SizedBox(height: gap),
-          if (i + 1 < models.length)
+          if (i + 1 < entries.length)
             IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(child: card(models[i])),
+                  Expanded(child: card(entries[i])),
                   const SizedBox(width: gap),
-                  Expanded(child: card(models[i + 1])),
+                  Expanded(child: card(entries[i + 1])),
                 ],
               ),
             )
           else
-            card(models[i]),
+            card(entries[i]),
         ],
       ],
     );
@@ -1118,9 +1201,16 @@ class _ModelGrid extends StatelessWidget {
 /// 一张模型卡:短名(最多两行)+ 一行描述,右上角选择圈。选中时卡面染一层
 /// 很淡的主色、描一圈主色细边、圈里是实心对勾 —— 这一屏唯一的实心主色。
 class _ModelCard extends StatelessWidget {
-  const _ModelCard({super.key, required this.model, required this.selected, required this.onTap});
+  const _ModelCard({
+    super.key,
+    required this.name,
+    required this.description,
+    required this.selected,
+    required this.onTap,
+  });
 
-  final ModelInfo model;
+  final String name;
+  final String? description;
   final bool selected;
   final VoidCallback? onTap;
 
@@ -1136,8 +1226,7 @@ class _ModelCard extends StatelessWidget {
     final colors = theme.colorScheme;
     final dsh = DshColors.of(context);
     final dark = theme.brightness == Brightness.dark;
-    final description = model.description?.trim();
-    final name = shortModelName(model.name);
+    final description = this.description;
     final duration = AppMotion.of(context, AppMotion.quick);
     return Semantics(
       button: true,

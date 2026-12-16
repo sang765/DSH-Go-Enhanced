@@ -198,6 +198,10 @@ class DshClient {
          allowFileUploads: allowFileUploads,
        );
 
+  /// Where this computer's external agents are when a host of their own runs
+  /// them; it answers null when DSH's bridge does.
+  Future<DshConnection?> Function()? agentHost;
+
   /// Any carrier. Nothing connects until the first call or [DshMux.ready].
   DshClient.withCarrier(
     this.carrier, {
