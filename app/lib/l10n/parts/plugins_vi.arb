@@ -431,5 +431,15 @@
   "connectorsTools": "{count, plural, =1{1 công cụ} other{{count} công cụ}}",
   "connectorsToolsTruncated": "Công cụ quá nhiều, chỉ liệt kê một phần",
   "connectorsStateTools": "{count, plural, =1{Đã kết nối · 1 công cụ} other{Đã kết nối · {count} công cụ}}",
-  "connectorsStateCredentials": "Thiếu thông tin xác thực"
+  "connectorsStateCredentials": "Thiếu thông tin xác thực",
+  "pluginsFailedNotificationsOff": "Thông báo「Nhắc lỗi」đã tắt",
+  "pluginsBackgroundNoFailedAlerts": "Khi chạy nền, tác vụ lỗi sẽ không được nhắc",
+  "pluginsSendTestNotification": "Gửi thông báo thử",
+  "pluginsSendTestNotificationSubtitle": "Kiểm tra âm thanh, biểu ngữ và thông báo màn hình khóa",
+  "pluginsSendTestAction": "Thử",
+  "pluginsTestNotificationTitle": "Thông báo thử",
+  "pluginsTestNotificationBody": "Thông báo, âm thanh và biểu ngữ đã hoạt động bình thường",
+  "pluginsTestNotificationPublic": "Thử thông báo DSH",
+  "pluginsTestNotificationSent": "Đã gửi thông báo thử",
+  "pluginsTestNotificationBlocked": "Chưa bật thông báo hệ thống, không thể hiển thị thông báo thử"
 }

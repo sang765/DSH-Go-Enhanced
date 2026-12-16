@@ -1,0 +1,22 @@
+{
+  "@@locale": "vi",
+  "agentWelcomeStarting": "Đang khởi động…",
+  "agentIntroClaude": "Agent lập trình do Claude cung cấp",
+  "agentIntroCodex": "Agent lập trình của OpenAI",
+  "agentIntroAgy": "Agent lập trình của Google",
+  "agentIntroPi": "Agent lập trình mã nguồn mở nhẹ",
+  "agentTipDetails": "Chạm vào tiêu đề ở trên để xem tiến độ, sub-agent và các thay đổi",
+  "agentTipHistory": "Các phiên trước ở thanh bên, chỉ cần chạm là tiếp tục được",
+  "agentSuggestExplain": "Giới thiệu dự án này",
+  "agentSuggestExplainHint": "Cấu trúc, điểm vào và cách chạy",
+  "agentSuggestExplainPrompt": "Hãy đọc dự án trong thư mục hiện tại, giới thiệu nó làm gì, mã được tổ chức ra sao, điểm vào ở đâu, và cách chạy trên máy cục bộ.",
+  "agentSuggestFix": "Tìm một bug để sửa",
+  "agentSuggestFixHint": "Tái hiện, sửa rồi xác minh",
+  "agentSuggestFixPrompt": "Hãy tìm một bug có thật trong dự án này: trước tiên nói rõ cách tái hiện, sau đó sửa nó, cuối cùng chạy các test hoặc kiểm tra liên quan để xác nhận đã sửa xong.",
+  "agentSuggestTests": "Thêm vài test",
+  "agentSuggestTestsHint": "Chọn chỗ thiếu test nhất",
+  "agentSuggestTestsPrompt": "Tìm một đoạn logic quan trọng nhất mà lại thiếu test nhất trong dự án này, thêm test cho nó và chạy thành công.",
+  "agentSuggestChanges": "Xem các thay đổi gần đây",
+  "agentSuggestChangesHint": "Các commit và thay đổi cục bộ",
+  "agentSuggestChangesPrompt": "Xem các commit gần đây và những thay đổi chưa commit trong kho này, tóm tắt đang làm gì, chỉ ra những vấn đề rõ ràng."
+}

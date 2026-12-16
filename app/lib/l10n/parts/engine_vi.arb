@@ -402,5 +402,6 @@
   "enginePersonaSuffix": "Hậu tố nhân cách",
   "enginePersonaFooter": "Thêm vào đầu và cuối prompt hệ thống, có hiệu lực từ lượt hội thoại sau. Có thể dùng ngoặc kép đôi để tham chiếu biến; viết sai tên biến lượt này sẽ lỗi.",
   "engineActionCards": "Gợi ý cá nhân hoá",
-  "engineActionCardsHint": "Hiện thẻ gợi ý dưới phần trả lời"
+  "engineActionCardsHint": "Hiện thẻ gợi ý dưới phần trả lời",
+  "engineGeneralBusySendHint": "Hội thoại Agent cũng áp dụng mục này"
 }

@@ -125,5 +125,6 @@
   "iosPhoneLinkDdiCachedHint": "Ảnh đã được cache trên máy. Kết nối LocalDevVPN rồi chạm Gắn kết để Apple cá nhân hoá và gắn.",
   "iosPhoneLinkDdiDownloadOnly": "Tải về cache trước",
   "iosPhoneLinkDdiDownloadOnlyHint": "Không cần LocalDevVPN. Hãy tải khi mạng truy cập được GitHub, rồi chuyển sang LocalDevVPN để gắn.",
-  "iosPhoneLinkDdiDownload": "Tải xuống"
+  "iosPhoneLinkDdiDownload": "Tải xuống",
+  "iosRemoteAlertsRequirement": "Thông báo từ máy chủ từ xa cần giữ App ở tiền cảnh; chuyển sang nền một lát sẽ bị hệ thống tạm dừng. Tác vụ cục bộ có thể tiếp tục chạy nhờ giữ nền."
 }

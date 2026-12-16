@@ -450,5 +450,8 @@
   "chatTimelineSpanDays": "{days} ngày {hours} giờ",
   "chatTimelineSpanDaysOnly": "{days} ngày",
   "chatPresetFallback": "Preset 「{missing}」 chưa nạp được, hội thoại mới này tạm dùng 「{used}」",
-  "chatPresetFallbackNoDefault": "Chưa đặt preset mặc định, hội thoại mới này tạm dùng 「{used}」"
+  "chatPresetFallbackNoDefault": "Chưa đặt preset mặc định, hội thoại mới này tạm dùng 「{used}」",
+  "chatDictateMore": "Nói tiếp",
+  "chatDictateMoreHint": "Thêm lời nói vào bản nháp",
+  "chatKeyContextSemantics": "Đã dùng {percent} ngữ cảnh"
 }
