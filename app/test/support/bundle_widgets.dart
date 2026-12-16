@@ -101,7 +101,7 @@ void _freshBinding() {
   // Whatever a file left on the global override (a file may clear it too),
   // widget tests never dial out: every request through the global override
   // fails at once, so a bundle cannot hang on real sockets.
-  HttpOverrides.global = _http ??= _WidgetTestHttp(HttpOverrides.current);
+  HttpOverrides.global = _http ??= _WidgetTestHttp();
   binding.platformDispatcher.clearAllTestValues();
   for (final view in binding.platformDispatcher.views) {
     view.reset();
@@ -116,13 +116,9 @@ void _freshBinding() {
 /// tests before then reached their local servers. Here the binding is already
 /// there, so the 400s are kept to widget tests.
 class _WidgetTestHttp extends HttpOverrides {
-  _WidgetTestHttp(this.previous);
-
-  final HttpOverrides? previous;
-
   @override
   HttpClient createHttpClient(SecurityContext? context) =>
       TestWidgetsFlutterBinding.instance.inTest
           ? _RefusingClient()
-          : previous?.createHttpClient(context) ?? super.createHttpClient(context);
+          : super.createHttpClient(context);
 }
