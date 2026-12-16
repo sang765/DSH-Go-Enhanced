@@ -1,5 +1,25 @@
 # 更新日志 · Changelog
 
+## 2.0.0-sub.1 · 2026-12-16
+
+### 中文
+
+- **同步上游 DSH Go 2.0.0（引擎升级到 DSH 0.3.0-rc.2）。** 带来多 Agent 桌面控制台：Claude Code、Codex 与各类 ACP 智能体原生切换，模型渠道与共享 API Key，SSH 一键部署独立 Agent 主机，以及全平台灵动岛与通知刷新。
+- **本分支仍是 DSH Go Enhanced。** 下载提示页明确写着这是非官方 fork、完全安全并带有原版没有的功能；版本号从 `2.0.0-sub.1` 重新计数。
+- **越南语界面继续完整**：新增的 553 条界面字符串已翻译成越南语，覆盖所有新 Agent 面板。
+
+### English
+
+- **Synced upstream DSH Go 2.0.0 (engine upgraded to DSH 0.3.0-rc.2).** Brings the multi-Agent console: native switching between Claude Code, Codex and ACP agents, model channels with shared API keys, one-click SSH deployment of a standalone Agent host, and the refreshed live-activity and notification stack on every platform.
+- **This branch is still DSH Go Enhanced.** The download notice states it is an unofficial fork, completely safe, with features the original does not have; the version counter starts again at `2.0.0-sub.1`.
+- **Vietnamese stays complete**: all 553 new UI strings were translated, covering every new Agent panel.
+
+### Tiếng Việt
+
+- **Đồng bộ DSH Go 2.0.0 từ upstream (engine nâng lên DSH 0.3.0-rc.2).** Mang đến bảng điều khiển đa Agent: chuyển trực tiếp giữa Claude Code, Codex và các ACP Agent, kênh mô hình dùng chung API Key, triển khai Agent host độc lập bằng một thao tác SSH, cùng hệ thống Hoạt động trực tiếp và thông báo mới trên mọi nền tảng.
+- **Nhánh này vẫn là DSH Go Enhanced.** Trang thông báo tải về ghi rõ đây là bản fork không chính thức, hoàn toàn an toàn và có những tính năng bản gốc không có; bộ đếm phiên bản bắt đầu lại từ `2.0.0-sub.1`.
+- **Giao diện tiếng Việt vẫn đầy đủ**: toàn bộ 553 chuỗi giao diện mới đã được dịch, bao gồm mọi bảng Agent mới.
+
 ## 2.0.0 · 2026-12-16
 
 ### 中文
