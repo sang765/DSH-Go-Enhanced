@@ -461,7 +461,7 @@
   "botsTeamModeOn": "Bật chế độ nhóm",
   "botsTeamModeTurnOff": "Tắt chế độ nhóm",
   "botsTeamModeOffDone": "Đã tắt chế độ nhóm, đồng đội và nhiệm vụ vẫn còn nguyên",
-  "botsTeamModeFailed": "Chưa chuyển được, anh thử lại nhé",
+  "botsTeamModeFailed": "Chưa chuyển được, bạn thử lại nhé",
   "botsTeamModeUnsupported": "Kết nối này chưa thể chuyển chế độ nhóm",
   "botsPetFadeIdle": "Mờ đi khi rảnh",
   "botsPetFadeIdleHint": "Khi không có việc, thú cưng và bạn đồng hành sẽ mờ bớt để đừng che màn hình"

@@ -2232,6 +2232,6 @@
     }
   },
   "tavernSetupDeepSeek": "Nhập DeepSeek API key",
-  "tavernSetupChannelNote": "Mô hình bên thứ ba, relay hoặc trên máy của anh",
+  "tavernSetupChannelNote": "Mô hình bên thứ ba, relay hoặc trên máy của bạn",
   "tavernChannelFromApp": "Tavern giờ dùng “{name}” trong App"
 }

@@ -57,6 +57,6 @@
   "workshopInstalledRemovedRefreshIssue": "Đã gỡ cài đặt nhưng không làm mới được danh sách. Kéo xuống để làm mới.",
   "workshopInstalledRemovedLocalIssue": "Đã gỡ cài đặt nhưng một số chỗ chưa cập nhật theo. Mở lại ứng dụng để đồng bộ.",
   "workshopInstalledDismissFailure": "Đã hiểu",
-  "workshopInstalledShareSetup": "Chia sẻ setup của anh",
+  "workshopInstalledShareSetup": "Chia sẻ setup của bạn",
   "workshopInstalledShareSetupHint": "Đóng gói tác phẩm Workshop đã cài và plugin thành một mã chia sẻ"
 }

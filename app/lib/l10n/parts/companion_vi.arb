@@ -1355,8 +1355,8 @@
   "companionOrbFrameHint": "Kéo để di chuyển cô ấy, chụm hai ngón để thu phóng",
   "companionOrbFrameReset": "Đặt lại",
   "companionOrbFrameDone": "Xong",
-  "companionGreetWorkshopLikes": "Tin vui nè! Tác phẩm Workshop của anh đã nhận {total} lượt thích rồi — mọi người đều mê lắm.",
-  "companionGreetWorkshopLikesWork": "Tin vui nè! “{title}” của anh đã nhận {total} lượt thích rồi — mọi người đều mê lắm.",
-  "companionGreetWorkshopDownloads": "Wow, tác phẩm Workshop của anh đã được mọi người cài tới {total} lần rồi, đỉnh thật!",
-  "companionGreetWorkshopDownloadsWork": "Wow, “{title}” của anh đã được mọi người cài tới {total} lần rồi, đỉnh thật!"
+  "companionGreetWorkshopLikes": "Tin vui nè! Tác phẩm Workshop của bạn đã nhận {total} lượt thích rồi — mọi người đều mê lắm.",
+  "companionGreetWorkshopLikesWork": "Tin vui nè! “{title}” của bạn đã nhận {total} lượt thích rồi — mọi người đều mê lắm.",
+  "companionGreetWorkshopDownloads": "Wow, tác phẩm Workshop của bạn đã được mọi người cài tới {total} lần rồi, đỉnh thật!",
+  "companionGreetWorkshopDownloadsWork": "Wow, “{title}” của bạn đã được mọi người cài tới {total} lần rồi, đỉnh thật!"
 }

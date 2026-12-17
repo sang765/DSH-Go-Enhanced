@@ -5457,7 +5457,7 @@ class L10nVi extends L10n {
   String get botsTeamModeOffDone => 'Đã tắt chế độ nhóm, đồng đội và nhiệm vụ vẫn còn nguyên';
 
   @override
-  String get botsTeamModeFailed => 'Chưa chuyển được, anh thử lại nhé';
+  String get botsTeamModeFailed => 'Chưa chuyển được, bạn thử lại nhé';
 
   @override
   String get botsTeamModeUnsupported => 'Kết nối này chưa thể chuyển chế độ nhóm';
@@ -7097,7 +7097,7 @@ class L10nVi extends L10n {
   String get chatTimelineUncertain => 'Còn chưa chắc chắn';
 
   @override
-  String get chatTimelineForYou => 'Cần anh làm';
+  String get chatTimelineForYou => 'Cần bạn làm';
 
   @override
   String get chatTimelineDone => 'Hoàn thành';
@@ -7142,7 +7142,7 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get chatTimelineAsk => 'Cần anh xử lý';
+  String get chatTimelineAsk => 'Cần bạn xử lý';
 
   @override
   String get chatTimelinePaused => 'Đã tạm dừng';
@@ -7201,13 +7201,13 @@ class L10nVi extends L10n {
   String get chatTimelineNoted => 'Đã gửi lời nhắn cho DSH';
 
   @override
-  String get chatTimelineSavedOnly => 'Đã lưu vào dòng thời gian nhưng chưa báo được cho DSH; anh có thể nhắn lại sau';
+  String get chatTimelineSavedOnly => 'Đã lưu vào dòng thời gian nhưng chưa báo được cho DSH; bạn có thể nhắn lại sau';
 
   @override
   String get chatTimelineUnavailable => 'Host này không thể đổi dòng thời gian từ điện thoại';
 
   @override
-  String get chatTimelineEditFailed => 'Chưa sửa được; anh thử lại nhé';
+  String get chatTimelineEditFailed => 'Chưa sửa được; bạn thử lại nhé';
 
   @override
   String get chatTimelineReceiptWaiting => 'Đang chờ DSH';
@@ -7980,22 +7980,22 @@ class L10nVi extends L10n {
 
   @override
   String companionGreetWorkshopLikes(int total) {
-    return 'Tin vui nè! Tác phẩm Workshop của anh đã nhận $total lượt thích rồi — mọi người đều mê lắm.';
+    return 'Tin vui nè! Tác phẩm Workshop của bạn đã nhận $total lượt thích rồi — mọi người đều mê lắm.';
   }
 
   @override
   String companionGreetWorkshopLikesWork(String title, int total) {
-    return 'Tin vui nè! “$title” của anh đã nhận $total lượt thích rồi — mọi người đều mê lắm.';
+    return 'Tin vui nè! “$title” của bạn đã nhận $total lượt thích rồi — mọi người đều mê lắm.';
   }
 
   @override
   String companionGreetWorkshopDownloads(int total) {
-    return 'Wow, tác phẩm Workshop của anh đã được mọi người cài tới $total lần rồi, đỉnh thật!';
+    return 'Wow, tác phẩm Workshop của bạn đã được mọi người cài tới $total lần rồi, đỉnh thật!';
   }
 
   @override
   String companionGreetWorkshopDownloadsWork(String title, int total) {
-    return 'Wow, “$title” của anh đã được mọi người cài tới $total lần rồi, đỉnh thật!';
+    return 'Wow, “$title” của bạn đã được mọi người cài tới $total lần rồi, đỉnh thật!';
   }
 
   @override
@@ -14702,7 +14702,7 @@ class L10nVi extends L10n {
 
   @override
   String get easterEggBadgeWorkshopDesc =>
-      'Tác phẩm workshop của anh đã được đăng tải, chia sẻ cho nhiều thuyền trưởng hơn rồi';
+      'Tác phẩm workshop của bạn đã được đăng tải, chia sẻ cho nhiều thuyền trưởng hơn rồi';
 
   @override
   String get easterEggBadgeWorkshopHint =>
@@ -16269,10 +16269,10 @@ class L10nVi extends L10n {
   String get marketLikedAction => 'Đã thích';
 
   @override
-  String get marketLikeRateLimited => 'Thao tác quá nhiều, anh thử lại sau nhé';
+  String get marketLikeRateLimited => 'Thao tác quá nhiều, bạn thử lại sau nhé';
 
   @override
-  String get marketLikeFailed => 'Chưa lưu được, anh thử lại sau nhé';
+  String get marketLikeFailed => 'Chưa lưu được, bạn thử lại sau nhé';
 
   @override
   String get marketReactionsTitle => 'Mọi người nghĩ sao';
@@ -22197,7 +22197,7 @@ class L10nVi extends L10n {
   String get pluginsWorkshopShareTitle => 'Chia sẻ setup';
 
   @override
-  String get pluginsWorkshopShareDefaultName => 'Setup của anh';
+  String get pluginsWorkshopShareDefaultName => 'Setup của bạn';
 
   @override
   String get pluginsWorkshopShareNameHint => 'Tên bộ sưu tập (không bắt buộc)';
@@ -22238,7 +22238,7 @@ class L10nVi extends L10n {
       'Bật connector chính thức như Feishu, DingTalk, Notion trong plugin, hoặc thêm máy chủ MCP vào cấu hình host';
 
   @override
-  String get connectorsFailed => 'Chưa thành công, anh thử lại nhé';
+  String get connectorsFailed => 'Chưa thành công, bạn thử lại nhé';
 
   @override
   String get connectorsActions => 'Thao tác khác';
@@ -24691,7 +24691,7 @@ class L10nVi extends L10n {
 
   @override
   String get devicesHint =>
-      'Điện thoại, máy tính và trình duyệt đã đăng nhập vào host này. Thiết bị nào anh không nhận ra thì có thể cho nó đăng xuất.';
+      'Điện thoại, máy tính và trình duyệt đã đăng nhập vào host này. Thiết bị nào bạn không nhận ra thì có thể cho nó đăng xuất.';
 
   @override
   String get devicesEntryHint => 'Xem thiết bị nào đang kết nối với host này';
@@ -24746,20 +24746,20 @@ class L10nVi extends L10n {
 
   @override
   String devicesSignOutUnconfirmed(String name) {
-    return 'Không xác nhận được “$name” đã đăng xuất hoàn toàn; một số phiên đăng nhập có thể đã bị thu hồi, anh xem lại sau nhé';
+    return 'Không xác nhận được “$name” đã đăng xuất hoàn toàn; một số phiên đăng nhập có thể đã bị thu hồi, bạn xem lại sau nhé';
   }
 
   @override
   String get devicesSignOutNotFound => 'Không tìm thấy thiết bị này; có thể nó đã đăng xuất rồi';
 
   @override
-  String get devicesSignOutInProgress => 'Đang đăng xuất; anh xem lại sau chút nhé';
+  String get devicesSignOutInProgress => 'Đang đăng xuất; bạn xem lại sau chút nhé';
 
   @override
   String get devicesSignOutUnsupported => 'Cách đăng nhập của thiết bị này không thể thu hồi từ xa';
 
   @override
-  String get devicesSignOutFailed => 'Không đăng xuất được; anh thử lại nhé';
+  String get devicesSignOutFailed => 'Không đăng xuất được; bạn thử lại nhé';
 
   @override
   String get dsImportTitle => 'Nhập cuộc trò chuyện từ DeepSeek';
@@ -24804,7 +24804,7 @@ class L10nVi extends L10n {
 
   @override
   String get dsImportKeepsWritten =>
-      'Nếu anh hủy giữa chừng hoặc mất kết nối, các cuộc trò chuyện đã nhập vẫn được giữ lại';
+      'Nếu bạn hủy giữa chừng hoặc mất kết nối, các cuộc trò chuyện đã nhập vẫn được giữ lại';
 
   @override
   String dsImportDone(int count) {
@@ -24846,23 +24846,23 @@ class L10nVi extends L10n {
   String get dsImportCancelled => 'Đã hủy; các cuộc trò chuyện đã nhập vẫn được giữ lại';
 
   @override
-  String get dsImportInterrupted => 'Mất kết nối; các cuộc trò chuyện đã nhập vẫn được giữ lại, anh có thể nhập lại';
+  String get dsImportInterrupted => 'Mất kết nối; các cuộc trò chuyện đã nhập vẫn được giữ lại, bạn có thể nhập lại';
 
   @override
-  String get dsImportFailed => 'Nhập thất bại; anh thử lại nhé';
+  String get dsImportFailed => 'Nhập thất bại; bạn thử lại nhé';
 
   @override
-  String get dsImportBusy => 'Trên host đã có một lần nhập khác đang chạy; anh thử lại sau nhé';
+  String get dsImportBusy => 'Trên host đã có một lần nhập khác đang chạy; bạn thử lại sau nhé';
 
   @override
   String get dsImportSignedOut =>
       'Host chưa đăng nhập tài khoản DeepSeek, hoặc tài khoản này không có cuộc trò chuyện nào';
 
   @override
-  String get dsImportExportTimeout => 'DeepSeek xuất dữ liệu quá lâu chưa xong; anh thử lại sau nhé';
+  String get dsImportExportTimeout => 'DeepSeek xuất dữ liệu quá lâu chưa xong; bạn thử lại sau nhé';
 
   @override
-  String get dsImportExportFailed => 'Không lấy được bản xuất từ DeepSeek; anh thử lại sau nhé';
+  String get dsImportExportFailed => 'Không lấy được bản xuất từ DeepSeek; bạn thử lại sau nhé';
 
   @override
   String get dsImportTooLarge => 'File quá lớn, vượt quá giới hạn host cho phép';
@@ -24908,7 +24908,7 @@ class L10nVi extends L10n {
   String get execHostPickFolder => 'Chọn một thư mục';
 
   @override
-  String get execHostFailed => 'Chưa đổi được; anh thử lại nhé';
+  String get execHostFailed => 'Chưa đổi được; bạn thử lại nhé';
 
   @override
   String get execHostListFailed => 'Không đọc được các thư mục trên host này';
@@ -26247,7 +26247,7 @@ class L10nVi extends L10n {
 
   @override
   String get shellRuntimeUpgradeBlocked =>
-      'Runtime mới không khớp với hệ Linux đang cài. Dựng lại sẽ thay hệ đó nhưng vẫn giữ trò chuyện, workspace, plugin, cài đặt và skill của anh.';
+      'Runtime mới không khớp với hệ Linux đang cài. Dựng lại sẽ thay hệ đó nhưng vẫn giữ trò chuyện, workspace, plugin, cài đặt và skill của bạn.';
 
   @override
   String get shellRuntimeRebuild => 'Dựng lại và giữ dữ liệu';
@@ -26257,7 +26257,7 @@ class L10nVi extends L10n {
 
   @override
   String get shellRuntimeRebuildBody =>
-      'Thao tác này xoá hệ Linux đang cài rồi cài bản của build này.\n\nGiữ lại: trò chuyện, workspace, plugin, cài đặt, cài đặt giao diện và skill.\nMất: các gói hệ thống anh tự cài (apt, pip vào hệ thống).\n\nTệp của anh ở chỗ khác trong workspace vẫn nguyên.';
+      'Thao tác này xoá hệ Linux đang cài rồi cài bản của build này.\n\nGiữ lại: trò chuyện, workspace, plugin, cài đặt, cài đặt giao diện và skill.\nMất: các gói hệ thống bạn tự cài (apt, pip vào hệ thống).\n\nTệp của bạn ở chỗ khác trong workspace vẫn nguyên.';
 
   @override
   String get shellInstallLogs => 'Nhật ký cài đặt';
@@ -27247,7 +27247,7 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get autoResumeMovingBody => 'Khôi phục xong sẽ báo anh ngay tại đây';
+  String get autoResumeMovingBody => 'Khôi phục xong sẽ báo bạn ngay tại đây';
 
   @override
   String get autoResumeSettled => 'Đã khôi phục xong sau khi khởi động lại';
@@ -27267,7 +27267,7 @@ class L10nVi extends L10n {
   String get autoResumeClear => 'Đã hiểu';
 
   @override
-  String get autoResumeFailed => 'Không gửi được, anh thử lại nhé';
+  String get autoResumeFailed => 'Không gửi được, bạn thử lại nhé';
 
   @override
   String get autoResumeNothing => 'Hiện không có phiên nào cần khôi phục';
@@ -27281,7 +27281,7 @@ class L10nVi extends L10n {
   String get autoResumeSheetSettled => 'Tình trạng khôi phục của từng phiên sau lần khởi động lại này.';
 
   @override
-  String get autoResumeGroupWaiting => 'Chờ anh chọn';
+  String get autoResumeGroupWaiting => 'Chờ bạn chọn';
 
   @override
   String get autoResumeGroupNow => 'Lần này';
@@ -27340,16 +27340,16 @@ class L10nVi extends L10n {
   String get slimWhaleIsland => 'Thẻ Đảo Cá Voi';
 
   @override
-  String get slimCompanionDetail => 'Người bạn trò chuyện cùng anh và luôn nhớ anh';
+  String get slimCompanionDetail => 'Người bạn trò chuyện cùng bạn và luôn nhớ bạn';
 
   @override
   String get slimTavernDetail => 'Nhập thẻ nhân vật, bắt đầu một câu chuyện';
 
   @override
-  String get slimPetsDetail => 'Thú cưng nhỏ cùng anh làm việc trong trang trò chuyện';
+  String get slimPetsDetail => 'Thú cưng nhỏ cùng bạn làm việc trong trang trò chuyện';
 
   @override
-  String get slimWhaleIslandDetail => 'Hòn đảo 3D độc nhất vô nhị, chỉ dành riêng cho anh';
+  String get slimWhaleIslandDetail => 'Hòn đảo 3D độc nhất vô nhị, chỉ dành riêng cho bạn';
 
   @override
   String get slimCommunityDetail => 'Diễn đàn và nhóm trao đổi';
@@ -27359,7 +27359,7 @@ class L10nVi extends L10n {
 
   @override
   String get slimStepMessage =>
-      'DSH Go làm được khá nhiều thứ; cất bớt phần anh không dùng, muốn đổi lại cứ vào Cài đặt › Giao diện bất cứ lúc nào.';
+      'DSH Go làm được khá nhiều thứ; cất bớt phần bạn không dùng, muốn đổi lại cứ vào Cài đặt › Giao diện bất cứ lúc nào.';
 
   @override
   String get slimStepFull => 'Đầy đủ';
@@ -27368,10 +27368,10 @@ class L10nVi extends L10n {
   String get slimStepFullDetail => 'Giữ nguyên mọi tính năng';
 
   @override
-  String get slimStepSlimDetail => 'Bỏ qua những tính năng anh không dùng';
+  String get slimStepSlimDetail => 'Bỏ qua những tính năng bạn không dùng';
 
   @override
-  String get slimPickTitle => 'Mục nào anh không dùng?';
+  String get slimPickTitle => 'Mục nào bạn không dùng?';
 
   @override
   String get slimPickMessage =>
@@ -27852,7 +27852,7 @@ class L10nVi extends L10n {
 
   @override
   String get porchHostCapNote =>
-      'Khách vượt giới hạn vẫn ghé như thường; chuyến đó do companion của họ hoàn tất ở phía họ, không tốn chỉ tiêu của anh.';
+      'Khách vượt giới hạn vẫn ghé như thường; chuyến đó do companion của họ hoàn tất ở phía họ, không tốn chỉ tiêu của bạn.';
 
   @override
   String get porchShareMemories => 'Khi ghé thăm, cô ấy có thể kể chuyện của hai người';
@@ -33044,7 +33044,7 @@ class L10nVi extends L10n {
   String get tavernSetupDeepSeek => 'Nhập DeepSeek API key';
 
   @override
-  String get tavernSetupChannelNote => 'Mô hình bên thứ ba, relay hoặc trên máy của anh';
+  String get tavernSetupChannelNote => 'Mô hình bên thứ ba, relay hoặc trên máy của bạn';
 
   @override
   String tavernChannelFromApp(String name) {
@@ -36367,7 +36367,7 @@ class L10nVi extends L10n {
 
   @override
   String get viewTimerAlarmOff =>
-      'Thông báo đang tắt nên khi DSH Go chạy nền, bộ hẹn giờ sẽ không nhắc anh khi hết giờ';
+      'Thông báo đang tắt nên khi DSH Go chạy nền, bộ hẹn giờ sẽ không nhắc bạn khi hết giờ';
 
   @override
   String get viewTimerAlarmSettings => 'Bật ngay';
@@ -36481,25 +36481,25 @@ class L10nVi extends L10n {
   }
 
   @override
-  String get visitMilestoneFirst => 'Chiếc bong bóng đầu tiên — chào mừng anh đến với biển';
+  String get visitMilestoneFirst => 'Chiếc bong bóng đầu tiên — chào mừng bạn đến với biển';
 
   @override
-  String get visitMilestone3 => '3 ngày liên tục — cá voi đã nhớ anh rồi';
+  String get visitMilestone3 => '3 ngày liên tục — cá voi đã nhớ bạn rồi';
 
   @override
   String get visitMilestone7 => 'Cả tuần liền — bờ biển có thêm một gương mặt quen thuộc';
 
   @override
-  String get visitMilestone14 => 'Hai tuần không gián đoạn — đến sóng biển cũng nhận ra anh rồi';
+  String get visitMilestone14 => 'Hai tuần không gián đoạn — đến sóng biển cũng nhận ra bạn rồi';
 
   @override
   String get visitMilestone30 => '30 ngày liên tục — đầy cả một tháng bong bóng';
 
   @override
-  String get visitMilestone100 => '100 ngày rồi — vùng biển này cũng có một phần của anh';
+  String get visitMilestone100 => '100 ngày rồi — vùng biển này cũng có một phần của bạn';
 
   @override
-  String get visitMilestone365 => 'Cả một năm — cảm ơn anh vì mỗi ngày đều ghé qua';
+  String get visitMilestone365 => 'Cả một năm — cảm ơn bạn vì mỗi ngày đều ghé qua';
 
   @override
   String visitTopLine(int count) {
@@ -37327,7 +37327,7 @@ class L10nVi extends L10n {
 
   @override
   String get workshopThemePreviewApplyHint =>
-      'Chỉ xem thử trong bộ nhớ, không ghi vào thư viện giao diện; thoát bản xem thử sẽ tự khôi phục giao diện hiện tại của anh.';
+      'Chỉ xem thử trong bộ nhớ, không ghi vào thư viện giao diện; thoát bản xem thử sẽ tự khôi phục giao diện hiện tại của bạn.';
 
   @override
   String get workshopThemePreviewStop => 'Thoát xem thử';
@@ -37686,7 +37686,7 @@ class L10nVi extends L10n {
   String get workshopInstalledDismissFailure => 'Đã hiểu';
 
   @override
-  String get workshopInstalledShareSetup => 'Chia sẻ setup của anh';
+  String get workshopInstalledShareSetup => 'Chia sẻ setup của bạn';
 
   @override
   String get workshopInstalledShareSetupHint => 'Đóng gói tác phẩm Workshop đã cài và plugin thành một mã chia sẻ';
@@ -38014,7 +38014,7 @@ class L10nVi extends L10n {
   String get workshopPublishCategory => 'Danh mục';
 
   @override
-  String get workshopPublishCategoryHelper => 'Không bắt buộc — giúp mọi người dễ tìm tác phẩm của anh theo danh mục';
+  String get workshopPublishCategoryHelper => 'Không bắt buộc — giúp mọi người dễ tìm tác phẩm của bạn theo danh mục';
 
   @override
   String get workshopPublishTags => 'Thẻ';
