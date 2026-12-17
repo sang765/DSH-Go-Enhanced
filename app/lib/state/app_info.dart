@@ -5,9 +5,9 @@ import '../update/update_config.dart' show updateMirrorOrigin, updateRepo;
 ///
 /// There is no package_info plugin in the dependency set, so the version is a
 /// constant kept in sync with `pubspec.yaml` (checked by tooling tests). Release builds can
-/// override it with `--dart-define=DSH_APP_VERSION=1.9.2-sub.2+7`.
+/// override it with `--dart-define=DSH_APP_VERSION=2.0.0-sub.2+7`.
 abstract final class AppInfo {
-  static const version = String.fromEnvironment('DSH_APP_VERSION', defaultValue: '2.0.0-sub.1+1');
+  static const version = String.fromEnvironment('DSH_APP_VERSION', defaultValue: '2.0.0-sub.2+1');
 
   /// "1.0.0 (1)" for display.
   static String get displayVersion {

@@ -1,5 +1,19 @@
 # 更新日志 · Changelog
 
+## 2.0.0-sub.2 · 2026-12-17
+
+### 中文
+
+- **越南语界面统一称呼为「Bạn」。** 把界面里仍称呼用户的「Anh」全部改成「Bạn」，与默认的 Mình/Bạn 称呼一致；「tiếng Anh」「hoa anh đào」等正常用语保持不变。
+
+### English
+
+- **Vietnamese UI now addresses the user as "Bạn" throughout.** Every remaining "Anh" user address was replaced with "Bạn", matching the app's default Mình/Bạn voice; legitimate words such as "tiếng Anh" and "hoa anh đào" are unchanged.
+
+### Tiếng Việt
+
+- **Giao diện tiếng Việt thống nhất gọi người dùng là "Bạn".** Toàn bộ chỗ còn gọi "anh" đã được đổi thành "bạn", khớp với cách xưng hô mặc định Mình/Bạn; các từ như "tiếng Anh" và "hoa anh đào" được giữ nguyên.
+
 ## 2.0.0-sub.1 · 2026-12-16
 
 ### 中文
