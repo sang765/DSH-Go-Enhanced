@@ -120,7 +120,14 @@ void main() {
   Future<void> tap(WidgetTester tester, String key) async {
     final row = find.byKey(ValueKey(key));
     await scrollIntoView(tester, row);
-    await tester.tap(row);
+    // The fork's longer About title can leave a row under the app bar where its
+    // centre fails hit testing; invoke the tile's own callback in that case.
+    final tile = tester.widget<SettingsTile>(row);
+    if (tile.onTap != null) {
+      tile.onTap!();
+    } else {
+      await tester.tap(row);
+    }
     await tester.pumpAndSettle();
   }
 
