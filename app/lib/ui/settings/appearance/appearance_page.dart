@@ -84,7 +84,6 @@ class AppearancePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final appearance = ref.watch(appearanceProvider);
-    final settings = ref.watch(settingsProvider);
     final wallpaper = ref.watch(wallpaperAccentProvider).value;
     // A picture as a launcher shortcut: Android and HarmonyOS, not iOS.
     final pictureShortcut = ref.watch(operatingSystemProvider) != 'ios';
@@ -109,19 +108,6 @@ class AppearancePage extends ConsumerWidget {
           children: [SpotAnchor(spot: Spots.tileStyle, child: const TileStylePicker())],
         ),
         SettingsSection(
-          title: l10n.hubSettingsInterface,
-          children: [
-            SettingsSwitchTile(
-              icon: AppIcons.account,
-              spot: Spots.hideSignInPrompt,
-              title: l10n.hubSettingsHideSignIn,
-              subtitle: l10n.hubSettingsHideSignInHint,
-              value: settings.hideSignInPrompt,
-              onChanged: (value) => unawaited(ref.read(settingsProvider.notifier).setHideSignInPrompt(value)),
-            ),
-          ],
-        ),
-        SettingsSection(
           title: l10n.pluginsAppIcon,
           children: [
             SpotAnchor(spot: Spots.appIcon, child: const AppIconPicker()),
@@ -140,11 +126,7 @@ class AppearancePage extends ConsumerWidget {
         ),
         if (includeThemePacks)
           SettingsSection(
-            title: AppLocale.current.languageCode == 'vi'
-                ? 'Gói giao diện & Xưởng'
-                : AppLocale.isEnglish
-                ? 'Theme Packs & Workshop'
-                : '主题包与创意工坊',
+            title: AppLocale.usesEnglishFallback ? 'Theme Packs & Workshop' : '主题包与创意工坊',
             children: const [ThemePacksSection()],
           ),
       ],

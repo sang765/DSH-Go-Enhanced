@@ -2349,6 +2349,339 @@ class L10nVi extends L10n {
   String get agentLoginFailed => 'Lần này đăng nhập không được';
 
   @override
+  String get channelOfficial => 'Đăng nhập chính thức';
+
+  @override
+  String get channelOfficialTitle => 'Đăng nhập chính thức (OAuth)';
+
+  @override
+  String get channelOfficialHint => 'Dùng tài khoản hoặc gói đăng ký riêng của Agent';
+
+  @override
+  String get channelOfficialGroup => 'Đăng nhập chính thức';
+
+  @override
+  String get channelCustomGroup => 'Kênh tùy chỉnh và bên thứ ba';
+
+  @override
+  String get channelOauthSignedIn => 'Đã đăng nhập';
+
+  @override
+  String get channelOauthMissing => 'Chưa đăng nhập';
+
+  @override
+  String get channelOauthUnknown => 'Trạng thái chưa biết';
+
+  @override
+  String get channelInUse => 'Đang sử dụng';
+
+  @override
+  String get channelTransportGateway => 'Cổng';
+
+  @override
+  String get channelTransportGatewayLong => 'Gateway cục bộ (khuyên dùng)';
+
+  @override
+  String get channelTransportDirect => 'Kết nối trực tiếp';
+
+  @override
+  String get channelTransportGatewayHint =>
+      'Chuyển tiếp qua cổng cục bộ của máy chủ: chuyển đổi giữa các giao thức, đổi không cần khởi động lại, có thể đặt chuyển dự phòng';
+
+  @override
+  String get channelTransportDirectHint =>
+      'Ghi địa chỉ và Key trực tiếp vào cấu hình Agent; chỉ dùng cho Agent cùng protocol, chuyển đổi cần khởi động lại phiên';
+
+  @override
+  String get channelTranslated => 'Chuyển dịch giao thức';
+
+  @override
+  String get channelTranslatedNote => 'Được dịch qua cổng cục bộ';
+
+  @override
+  String get channelActions => 'Thêm thao tác';
+
+  @override
+  String get channelEdit => 'Sửa';
+
+  @override
+  String get channelProbe => 'Kiểm tra tốc độ';
+
+  @override
+  String get channelProbeHint => 'Xem hiện có kết nối được không và mất bao lâu';
+
+  @override
+  String get channelProbeTitle => 'Kiểm tra kết nối';
+
+  @override
+  String get channelProbeRun => 'Kiểm tra';
+
+  @override
+  String get channelProbeIdle => 'Thử kết nối trước khi lưu';
+
+  @override
+  String get channelProbing => 'Đang kết nối…';
+
+  @override
+  String get channelProbeOk => 'Kết nối bình thường';
+
+  @override
+  String get channelProbeChat => 'Thử hội thoại';
+
+  @override
+  String channelProbeModels(int count) {
+    return '/models trả về $count mô hình';
+  }
+
+  @override
+  String get channelProbeFailed => 'Không kết nối được';
+
+  @override
+  String channelAddForAgent(String agent) {
+    return 'Điền Key của nhà cung cấp hoặc trạm trung chuyển để đổi đường cho $agent';
+  }
+
+  @override
+  String get channelAgentNote =>
+      'Chuyển kênh qua cổng thì tin nhắn tiếp theo sẽ có hiệu lực; chuyển từ kết nối trực tiếp hoặc đăng nhập chính thức sang thì phiên đang chạy cần khởi động lại mới đổi.';
+
+  @override
+  String get channelAgentSubtitle => 'Đăng nhập chính thức và các kênh bên dưới, chạm để chuyển đổi';
+
+  @override
+  String get channelAllView => 'Tất cả kênh';
+
+  @override
+  String get channelAccountsNote =>
+      'Đăng nhập chính thức là riêng của từng bên, không dùng chung; nhấn vào Agent để xem tất cả lựa chọn.';
+
+  @override
+  String channelProtocolCount(int count) {
+    return '$count protocol';
+  }
+
+  @override
+  String get channelGateway => 'Gateway cục bộ';
+
+  @override
+  String get channelGatewayOff => 'Không chạy · Tự khởi động khi có Agent dùng kênh cổng';
+
+  @override
+  String channelGatewayRoutes(int count) {
+    return '$count tuyến';
+  }
+
+  @override
+  String channelGatewayTranslated(int count) {
+    return 'Đa protocol $count';
+  }
+
+  @override
+  String channelGatewayFailovers(int count) {
+    return 'Chuyển đổi dự phòng $count lần';
+  }
+
+  @override
+  String channelGatewayRequests(int count) {
+    return '$count yêu cầu';
+  }
+
+  @override
+  String get channelGatewayIdle => 'Chưa có Agent nào đi qua cổng';
+
+  @override
+  String channelSwitchedHot(String name) {
+    return 'Đã chuyển sang $name, có hiệu lực ở tin nhắn tiếp theo';
+  }
+
+  @override
+  String channelSwitchedNewChats(String name) {
+    return 'Đã chuyển sang $name, áp dụng cho cuộc hội thoại mới';
+  }
+
+  @override
+  String get channelRestartTitle => 'Các phiên đang diễn ra vẫn dùng đường cũ';
+
+  @override
+  String channelRestartBody(String agent, String name) {
+    return '$agent có phiên đang chạy. Khởi động lại giờ này, chúng sẽ chuyển sang «$name», lịch sử hội thoại và thư mục làm việc đều được giữ lại; hoặc bạn có thể chỉ áp dụng cho phiên mới.';
+  }
+
+  @override
+  String get channelRestartLater => 'Chỉ có hiệu lực với hội thoại mới';
+
+  @override
+  String get channelRestartNow => 'Khởi động lại phiên hiện tại ngay';
+
+  @override
+  String channelRestarted(String name) {
+    return 'Đã khởi động lại phiên, chuyển sang dùng $name';
+  }
+
+  @override
+  String get channelSavedRestartHint =>
+      'Kênh đã được lưu; các phiên đang chạy sẽ chuyển sang kênh này sau khi khởi động lại';
+
+  @override
+  String get channelSheetTitle => 'Chuyển kênh';
+
+  @override
+  String channelSheetTitleOf(String agent) {
+    return '$agent đi đường nào';
+  }
+
+  @override
+  String get channelManage => 'Quản lý và thêm kênh';
+
+  @override
+  String get channelCurrent => 'Kênh hiện tại';
+
+  @override
+  String channelCurrentLabel(String label) {
+    return 'Kênh hiện tại: $label, nhấn để chuyển';
+  }
+
+  @override
+  String get channelSlashLabel => 'Chuyển kênh';
+
+  @override
+  String get channelSlashHint => 'Chuyển đổi giữa đăng nhập chính thức và kênh tùy chỉnh';
+
+  @override
+  String get channelSignInRow => 'Kênh tùy chỉnh / API Key';
+
+  @override
+  String get channelSignInRowHint =>
+      'Trung gian bên thứ ba, trang tổng hợp hoặc Key của bạn, có thể chuyển qua lại với đăng nhập chính thức bất kỳ lúc nào';
+
+  @override
+  String get channelPreset => 'Preset nhanh';
+
+  @override
+  String get channelPresetHint => 'Chạm một lần để điền sẵn địa chỉ và mô hình, mọi thứ đều có thể chỉnh sửa';
+
+  @override
+  String get channelNote => 'Ghi chú (tùy chọn)';
+
+  @override
+  String get channelNoteHint => 'Ví dụ: tài khoản công ty, tính theo mức dùng';
+
+  @override
+  String get channelEndpoints => 'Địa chỉ endpoint';
+
+  @override
+  String channelEndpointOf(String protocol) {
+    return 'Địa chỉ $protocol';
+  }
+
+  @override
+  String get channelEndpointAdd => 'Thêm địa chỉ giao thức khác';
+
+  @override
+  String get channelEndpointAddHint =>
+      'Trang trung gian tổng hợp có thể điền nhiều protocol cùng lúc, cùng một Key dùng lại cho nhiều Agent';
+
+  @override
+  String get channelModelsHint => 'Chạm \"Lấy mô hình\" để lấy từ nhà cung cấp, hoặc thêm thủ công bên dưới';
+
+  @override
+  String get channelModelsFetch => 'Tải mô hình';
+
+  @override
+  String get channelModelsEmpty => 'Chưa có model nào';
+
+  @override
+  String get channelModelTypeHint => 'Thêm tên model thủ công, nhấn Enter để thêm';
+
+  @override
+  String get channelModelAdd => 'Thêm mô hình';
+
+  @override
+  String get channelModelsMissing => 'Cần ít nhất một mô hình: tải về hoặc thêm thủ công';
+
+  @override
+  String get channelNeedsAddressAndKey => 'Hãy điền địa chỉ và Key trước';
+
+  @override
+  String get channelAdvanced => 'Cấu hình nâng cao';
+
+  @override
+  String get channelAdvancedHint =>
+      'Cách kết nối, mô hình phân cấp, header xác thực, chuyển đổi dự phòng, header yêu cầu';
+
+  @override
+  String get channelTransport => 'Cách kết nối';
+
+  @override
+  String get channelSlots => 'Model theo cấp (Claude Code)';
+
+  @override
+  String get channelSlotsHint => 'Claude Code dùng model nào cho từng cấp; để trống dùng model mặc định';
+
+  @override
+  String get channelSlotSubagent => 'Subagent';
+
+  @override
+  String get channelSlotFast => 'Nhanh';
+
+  @override
+  String get channelOauthFromFile => 'Thông tin đăng nhập nằm trong tệp cấu hình cục bộ';
+
+  @override
+  String get channelOauthFromEnv => 'Token đăng nhập lấy từ biến môi trường';
+
+  @override
+  String get channelOauthFromKeychain => 'Thông tin đăng nhập nằm trong móc khóa hệ thống';
+
+  @override
+  String get channelOauthFromCli => 'Trạng thái đăng nhập do CLI báo cáo';
+
+  @override
+  String get channelKeyLost => 'Không tìm thấy Key của kênh này trên máy chủ, vui lòng điền lại';
+
+  @override
+  String get channelKeyLostShort => 'Thiếu API Key';
+
+  @override
+  String get channelAuthHeader => 'Header xác thực';
+
+  @override
+  String get channelAuthAuto => 'Tự động';
+
+  @override
+  String get channelFallback => 'Phương án chuyển dự phòng';
+
+  @override
+  String channelFallbackHint(int count) {
+    return 'Khi kết nối này thất bại, cổng sẽ lần lượt dùng chúng, tối đa $count kết nối';
+  }
+
+  @override
+  String get channelHeaders => 'Header yêu cầu tùy chỉnh';
+
+  @override
+  String get channelHeadersHint => 'Gửi kèm mỗi yêu cầu cho nhà cung cấp';
+
+  @override
+  String get channelExtraEnv => 'Biến môi trường bổ sung';
+
+  @override
+  String get channelExtraEnvHint => 'Đính kèm thêm khi khởi chạy Agent ACP hoặc CLI tùy chỉnh';
+
+  @override
+  String get channelPairAdd => 'Thêm';
+
+  @override
+  String get channelPairValue => 'Giá trị';
+
+  @override
+  String get channelUsers => 'Bật cho những Agent nào';
+
+  @override
+  String get channelUsersNote =>
+      'Agent đang bật sẽ dùng kênh này cho hội thoại mới; khi đi qua cổng, cả Agent khác protocol cũng dùng được.';
+
+  @override
   String get agentSendSteer => 'Đang ngắt lời';
 
   @override
@@ -2570,6 +2903,12 @@ class L10nVi extends L10n {
   String get agentHandoffAsk => 'Hãy xem tình trạng hiện tại trước, rồi cho tôi biết bạn định tiếp tục thế nào.';
 
   @override
+  String get agentAlreadyAllowed => 'Đã được cho phép trên thiết bị khác';
+
+  @override
+  String get agentAlreadyRefused => 'Đã bị từ chối trên một thiết bị khác';
+
+  @override
   String get agentControlModel => 'Mô hình';
 
   @override
@@ -2613,6 +2952,21 @@ class L10nVi extends L10n {
 
   @override
   String get agentControlModeCustom => 'Dùng thiết lập sandbox và phê duyệt trong tệp cấu hình';
+
+  @override
+  String get agentControlModeCodexPhone =>
+      'Điện thoại không có hộp cát, chạy lệnh vẫn sẽ hỏi; để miễn xác nhận hãy chọn «Truy cập đầy đủ»';
+
+  @override
+  String get agentControlModeAsleepHint =>
+      'Hội thoại hiện đang ngủ, chuyển đổi chỉ có hiệu lực sau khi đánh thức hội thoại này';
+
+  @override
+  String get agentControlModeSyntheticNote =>
+      'Hiện máy chủ tự động cho phép quyền công cụ, nhưng việc đặt câu hỏi và xác nhận phương án vẫn do bạn quyết định.';
+
+  @override
+  String get agentControlModeResetBypass => 'Tắt tất cả chế độ cho phép';
 
   @override
   String get agentControlCompact => 'Nén ngữ cảnh';
@@ -3024,6 +3378,106 @@ class L10nVi extends L10n {
   String agentInstructionSaveFailed(String error) {
     return 'Không lưu được: $error';
   }
+
+  @override
+  String get peersToolList => 'Xem có những Agent nào';
+
+  @override
+  String get peersToolSend => 'Gửi cho Agent khác';
+
+  @override
+  String get peersToolWait => 'Chờ phản hồi';
+
+  @override
+  String get peersToolRead => 'Xem cuộc trò chuyện';
+
+  @override
+  String peersAsk(String agent) {
+    return 'Hỏi $agent';
+  }
+
+  @override
+  String peersTell(String agent) {
+    return 'Nhắn cho $agent';
+  }
+
+  @override
+  String get peersReply => 'Trả lời';
+
+  @override
+  String get peersWithdraw => 'Rút lại câu hỏi';
+
+  @override
+  String get peersAsks => 'Hỏi';
+
+  @override
+  String get peersAnswers => 'Trả lời';
+
+  @override
+  String get peersNotes => 'Lời nhắn';
+
+  @override
+  String get peersSilent => 'Không có câu trả lời';
+
+  @override
+  String peersTalk(String agents) {
+    return 'Trao đổi với $agents';
+  }
+
+  @override
+  String peersWaiting(String agents) {
+    return 'Đợi $agents trả lời';
+  }
+
+  @override
+  String peersSays(String agent, String text) {
+    return '$agent: $text';
+  }
+
+  @override
+  String peersReplyTo(String agent) {
+    return 'Trả lời $agent';
+  }
+
+  @override
+  String peersCut(int count, String agent) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Còn $countString ký tự nữa, trong hội thoại với $agent';
+  }
+
+  @override
+  String peersWhole(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Xem bản gốc · $countString ký tự';
+  }
+
+  @override
+  String get peersWorkOpen => 'Đã tạo một nhóm';
+
+  @override
+  String get peersWorkDone => 'Hoàn thành một việc';
+
+  @override
+  String get peersWorkAsk => 'Hãy quyết định';
+
+  @override
+  String get peersWorkDrop => 'Tạm ngưng một việc';
+
+  @override
+  String get peersWorkTake => 'Nhận một việc';
+
+  @override
+  String get peersWorkAdd => 'Liệt kê việc cần làm';
+
+  @override
+  String get peersWorkStep => 'Đã báo cáo tiến độ';
+
+  @override
+  String get peersWorkLook => 'Xem các nhiệm vụ trong nhóm';
 
   @override
   String get agentSettingsTitle => 'Cài đặt Agent';
@@ -6417,6 +6871,17 @@ class L10nVi extends L10n {
   String get chatAllowOnce => 'Cho phép một lần';
 
   @override
+  String get chatAllowSimilar => 'Cho phép loại này';
+
+  @override
+  String chatAllowSimilarRule(String rule) {
+    return 'Cho phép loại này · $rule';
+  }
+
+  @override
+  String get chatAllowSessionBypass => 'Cho phép tất cả trong phiên này';
+
+  @override
   String get chatAllowForChat => 'Cho phép cho cuộc trò chuyện này';
 
   @override
@@ -8259,11 +8724,44 @@ class L10nVi extends L10n {
   String get companionModelProHint => 'Thông minh hơn, nhưng chậm và tốn hơn';
 
   @override
+  String get companionMindOther => 'Model khác';
+
+  @override
+  String get companionMindOtherHint => 'Điền địa chỉ và Key để kết nối với bất kỳ dịch vụ nào';
+
+  @override
+  String get companionMindImages => 'Có thể xem hình ảnh';
+
+  @override
+  String get companionMindImagesHint => 'Sau khi bật, cô ấy có thể giúp bạn xem ảnh trong thư viện';
+
+  @override
+  String get companionMindWorks => 'Đã thông, dùng được rồi.';
+
+  @override
+  String companionMindFailed(String detail) {
+    return 'Thử không thành công: $detail';
+  }
+
+  @override
+  String get companionMindUse => 'Dùng nó';
+
+  @override
   String get companionLightNoKey =>
       'Chế độ nhẹ cần khóa API DeepSeek. Thêm một khóa trong Cài đặt là mình có thể nói chuyện được.';
 
   @override
   String get companionLightBadKey => 'Khóa API có vẻ sai, hoặc đã hết hạn.';
+
+  @override
+  String get companionLightNoModel => 'Không tìm thấy model này ở phía kia, hãy kiểm tra tên model và địa chỉ.';
+
+  @override
+  String get companionLightNoCredit => 'Tài khoản hết số dư rồi, nạp thêm rồi quay lại nhé.';
+
+  @override
+  String get companionLightUnreachable =>
+      'Không kết nối được với phía mô hình, hãy kiểm tra xem mạng và địa chỉ đã đúng chưa.';
 
   @override
   String get companionLightBusy => 'Bên kia đang bận. Nhắc mình lại sau một chút nhé?';
@@ -10534,6 +11032,518 @@ class L10nVi extends L10n {
 
   @override
   String get companionBindSessionFailed => 'Chưa gắn được cuộc trò chuyện đó. Thử lại sau nhé.';
+
+  @override
+  String companionHiveLineDecide(String room, String question) {
+    return 'Bên 「$room」 đang chờ bạn quyết định: $question';
+  }
+
+  @override
+  String companionHiveLineChoose(String room, String question, String options) {
+    return '«$room» đang chờ bạn quyết định: $question ($options)';
+  }
+
+  @override
+  String companionHiveLineAllow(String room, String agent) {
+    return '$agent đang đứng trong 「$room」, chờ Bạn nhấn cho phép, đi xem chứ?';
+  }
+
+  @override
+  String companionHiveLineTrouble(String room, String agent, String reason) {
+    return 'Trong \"$room\", $agent không làm tiếp được: $reason';
+  }
+
+  @override
+  String companionHiveLineStuck(String room, String task) {
+    return '「$room」 đang bị kẹt ở 「$task」, bạn có muốn tôi nhắc một tiếng không?';
+  }
+
+  @override
+  String companionHiveLinePaused(String room) {
+    return '«$room» đã trao đổi qua lại nhiều lần, tạm dừng. Tiếp tục chứ?';
+  }
+
+  @override
+  String companionHiveLineDone(String room, String result) {
+    return '「$room」xong rồi: $result';
+  }
+
+  @override
+  String companionHiveLineDonePlain(String room) {
+    return '\"$room\" xong rồi, đi xem nào?';
+  }
+
+  @override
+  String companionHiveAway(String device) {
+    return '$device chưa kết nối';
+  }
+
+  @override
+  String companionHiveCard(String room, String status) {
+    return 'Nhóm «$room», $status';
+  }
+
+  @override
+  String get companionHiveHelpers => 'Mặc định nhờ ai giúp';
+
+  @override
+  String get companionHiveHelpersAbout =>
+      'Để cô ấy nhờ Agent làm việc; khi không nói rõ muốn gọi ai thì dùng mấy Agent này.';
+
+  @override
+  String get companionHiveHelpersAll => 'Tìm tất cả đã đăng nhập';
+
+  @override
+  String get companionHiveHelpersAllAbout => 'Trên thiết bị đang sử dụng';
+
+  @override
+  String companionHiveHelpersCount(int count) {
+    return '$count người';
+  }
+
+  @override
+  String get companionHiveHelpersNotHere => 'Không có trên thiết bị này';
+
+  @override
+  String get companionHiveHelpersNobody => 'Kết nối thiết bị có Agent thì mới chọn được ở đây.';
+
+  @override
+  String get computerThisComputer => 'Máy tính này';
+
+  @override
+  String computerErrUnknown(String name) {
+    return '$name không còn nhận ra thiết bị này, có thể đã bị xóa trên máy tính. Vui lòng quét lại mã để ghép đôi.';
+  }
+
+  @override
+  String computerErrVersion(String name) {
+    return 'Phiên bản của $name không tương thích với App này, hãy cập nhật cả hai lên phiên bản mới nhất.';
+  }
+
+  @override
+  String computerErrUnreachable(String name) {
+    return 'Không kết nối được với $name. Hãy đảm bảo thiết bị đó đang bật và cùng mạng với thiết bị này.';
+  }
+
+  @override
+  String get computerNoDshTitle =>
+      'Máy tính này không có DSH. Các Agent và Hive vẫn dùng bình thường, còn hội thoại và tệp tin đều cần DSH.';
+
+  @override
+  String get computerDshIdleTitle =>
+      'DSH chưa khởi động. Các Agent và Hive khác vẫn dùng bình thường, hội thoại và tệp cần khởi động nó trước.';
+
+  @override
+  String get computerNoChatsYet => 'Sau khi khởi động DSH, các cuộc hội thoại sẽ được liệt kê ở đây';
+
+  @override
+  String get computerStartDsh => 'Khởi động DSH';
+
+  @override
+  String get computerInstallDsh => 'Cài đặt DSH';
+
+  @override
+  String computerDshFailed(String error) {
+    return 'DSH không khởi động được: $error';
+  }
+
+  @override
+  String get computerSectionTitle => 'Máy tính';
+
+  @override
+  String get computerSectionFooter =>
+      'Máy tính đã cài đặt DSH Go desktop chỉ cần quét mã QR ghép đôi, không cần tài khoản hay SSH.';
+
+  @override
+  String get computerPairEntry => 'Quét mã để ghép đôi máy tính';
+
+  @override
+  String get computerPairSubtitle => 'Quét mã QR do DSH Go hiển thị trên máy tính, hoặc dán liên kết ghép đôi của nó';
+
+  @override
+  String get computerPairAddress => 'Địa chỉ';
+
+  @override
+  String get computerPairHint =>
+      'Chỉ ghép đôi máy tính của bạn: liên kết này cấp cho thiết bị này toàn bộ Agent của máy đó.';
+
+  @override
+  String get computerPairErrNotLink => 'Đây không phải liên kết ghép đôi của máy tính.';
+
+  @override
+  String get computerPairErrExpired => 'Mã ghép đôi đã hết hạn hoặc đã được dùng. Vui lòng tạo lại trên máy tính.';
+
+  @override
+  String get computerPairErrUnreachable =>
+      'Không kết nối được với máy tính này. Hãy đảm bảo máy còn bật và cùng mạng với thiết bị này.';
+
+  @override
+  String get computerPairErrRefused =>
+      'Máy tính này đã từ chối ghép đôi (phiên bản không tương thích hoặc không nhận ra mã).';
+
+  @override
+  String computerRemoveTitle(String name) {
+    return 'Xóa $name?';
+  }
+
+  @override
+  String get computerRemoveBody =>
+      'Sau khi xóa, thiết bị này sẽ không kết nối với nó nữa; muốn nối lại cần ghép đôi lại. Bản ghi trên máy tính sẽ không tự động bị xóa.';
+
+  @override
+  String get computerRemove => 'Gỡ bỏ';
+
+  @override
+  String get computerRename => 'Tên';
+
+  @override
+  String get desktopChats => 'Hội thoại';
+
+  @override
+  String get desktopDevices => 'Thiết bị';
+
+  @override
+  String get desktopAgents => 'Agent';
+
+  @override
+  String get desktopFoldSidebar => 'Thu gọn thanh bên';
+
+  @override
+  String get desktopUnfoldSidebar => 'Mở rộng thanh bên';
+
+  @override
+  String get desktopResizeSidebar => 'Kéo để chỉnh độ rộng thanh bên';
+
+  @override
+  String get desktopMinimize => 'Thu nhỏ';
+
+  @override
+  String get desktopMaximize => 'Tối đa hóa';
+
+  @override
+  String get desktopRestore => 'Khôi phục';
+
+  @override
+  String get desktopClose => 'Đóng';
+
+  @override
+  String get desktopRecent => 'Gần đây';
+
+  @override
+  String get desktopThisComputer => 'Máy tính này';
+
+  @override
+  String get desktopStarting => 'Đang khởi động';
+
+  @override
+  String get desktopFailed => 'Không khởi động được';
+
+  @override
+  String get desktopFailedText => 'Máy chủ của máy tính này không khởi động được';
+
+  @override
+  String desktopDevicesOnline(int count) {
+    return '$count thiết bị trực tuyến';
+  }
+
+  @override
+  String get desktopNoDeviceOnline => 'Không có thiết bị nào trực tuyến';
+
+  @override
+  String get desktopShortcuts => 'Phím tắt';
+
+  @override
+  String get desktopKeySearch => 'Tìm kiếm hội thoại';
+
+  @override
+  String get desktopKeyNewChat => 'Cuộc trò chuyện mới';
+
+  @override
+  String get desktopKeySections => 'Chuyển giữa hội thoại, Hive, thiết bị, Agent';
+
+  @override
+  String get desktopKeySidebar => 'Thu gọn hoặc mở rộng thanh bên';
+
+  @override
+  String get desktopKeySettings => 'Cài đặt';
+
+  @override
+  String get desktopKeyBack => 'Quay lại';
+
+  @override
+  String get desktopKeySend => 'Gửi';
+
+  @override
+  String get desktopKeyNewLine => 'Xuống dòng';
+
+  @override
+  String get desktopKeyHelp => 'Phím tắt';
+
+  @override
+  String get desktopRenameComputer => 'Đổi tên máy tính này';
+
+  @override
+  String get desktopComputerName => 'Tên máy tính';
+
+  @override
+  String get desktopPairTitle => 'Kết nối điện thoại';
+
+  @override
+  String get desktopPairHint => 'Dùng DSH Go trên điện thoại để quét mã';
+
+  @override
+  String desktopPairExpires(String time) {
+    return 'Hết hạn sau $time';
+  }
+
+  @override
+  String get desktopPairExpired => 'Đã hết hạn';
+
+  @override
+  String get desktopPairRenew => 'Đổi cái khác';
+
+  @override
+  String get desktopPairCopy => 'Sao chép liên kết';
+
+  @override
+  String get desktopPaired => 'Đã kết nối';
+
+  @override
+  String get desktopPairAnother => 'Kết nối thêm một máy';
+
+  @override
+  String get desktopDevicesKnown => 'Thiết bị đã kết nối';
+
+  @override
+  String get desktopDevicesKnownHint => 'Chúng có thể thấy các Agent trên máy tính này';
+
+  @override
+  String get desktopDevicesNone => 'Chưa có thiết bị nào';
+
+  @override
+  String get desktopDevicesNoneHint => 'Quét mã bên trái là điện thoại sẽ kết nối';
+
+  @override
+  String get desktopOnline => 'Trực tuyến';
+
+  @override
+  String get desktopAway => 'Ngoại tuyến';
+
+  @override
+  String desktopAwaySince(String ago) {
+    return 'Ngoại tuyến · $ago';
+  }
+
+  @override
+  String get desktopPathLan => 'Mạng cục bộ';
+
+  @override
+  String get desktopPathP2p => 'Kết nối trực tiếp';
+
+  @override
+  String get desktopPathRelay => 'Trung chuyển';
+
+  @override
+  String get desktopRemove => 'Gỡ bỏ';
+
+  @override
+  String desktopRemoveAsk(String name) {
+    return 'Xóa «$name»?';
+  }
+
+  @override
+  String get desktopRemoveText => 'Sẽ ngắt kết nối ngay, muốn nối lại cần quét lại mã';
+
+  @override
+  String get desktopJoin => 'Tham gia máy tính khác';
+
+  @override
+  String get desktopJoinHint => 'Dán liên kết ghép đôi của máy tính đó';
+
+  @override
+  String get desktopJoinAction => 'Tham gia';
+
+  @override
+  String get desktopJoinFailed => 'Không tham gia được, liên kết có thể đã hết hạn';
+
+  @override
+  String get desktopHiveRooms => 'Nhóm';
+
+  @override
+  String get desktopHiveActivity => 'Hoạt động';
+
+  @override
+  String get desktopDshRunning => 'Đang chạy';
+
+  @override
+  String get desktopDshFound => 'Đã tìm thấy';
+
+  @override
+  String get desktopNeedsPart => 'Còn thiếu một thành phần vận hành';
+
+  @override
+  String get desktopWelcome => 'Chào mừng bạn đến với DSH Go';
+
+  @override
+  String get desktopWelcomeText => 'Xem trước những gì có trên máy tính này, rồi kết nối điện thoại';
+
+  @override
+  String get desktopStepComputer => 'Máy tính này';
+
+  @override
+  String get desktopStepPhone => 'Điện thoại';
+
+  @override
+  String get desktopStepStart => 'Bắt đầu';
+
+  @override
+  String get desktopScanTitle => 'Agent trên máy tính này';
+
+  @override
+  String get desktopScanText =>
+      'Cái nào tìm thấy cũng dùng được ngay, cũng có thể làm việc cùng các cái trên điện thoại';
+
+  @override
+  String get desktopScanLooking => 'Đang xem…';
+
+  @override
+  String get desktopCanInstall => 'Có thể cài đặt';
+
+  @override
+  String get desktopSignIn => 'Đăng nhập';
+
+  @override
+  String get desktopNext => 'Tiếp theo';
+
+  @override
+  String get desktopSkip => 'Bỏ qua';
+
+  @override
+  String get desktopStart => 'Bắt đầu';
+
+  @override
+  String get desktopPhoneTitle => 'Kết nối điện thoại';
+
+  @override
+  String get desktopReadyTitle => 'Đã sẵn sàng';
+
+  @override
+  String get desktopReadyText => 'Sau này kết nối điện thoại trong \"Thiết bị\"';
+
+  @override
+  String desktopReadyAgents(int count) {
+    return '$count Agent khả dụng';
+  }
+
+  @override
+  String desktopReadyPhone(String name) {
+    return 'Đã kết nối $name';
+  }
+
+  @override
+  String get desktopTipSteer => 'Khi đang tạo, bấm chuột phải vào nút gửi để xen ý, xếp hàng hoặc ngắt';
+
+  @override
+  String get desktopTipReplyMenu => 'Chuột phải vào câu trả lời của AI để sao chép, trích dẫn hoặc tạo lại';
+
+  @override
+  String get desktopTipEditResend =>
+      'Nhấp chuột phải vào tin nhắn của bạn để chỉnh sửa rồi gửi lại, cuộc trò chuyện gốc không thay đổi';
+
+  @override
+  String get desktopTipDrawerMenu => 'Nhấn chuột phải vào hội thoại trong thanh bên để ghim, đổi tên hoặc lưu trữ';
+
+  @override
+  String get desktopTipCopyPath => 'Trong thẻ thay đổi, bấm chuột phải vào một tệp để sao chép đường dẫn của nó';
+
+  @override
+  String get desktopTipShortcuts => 'Enter để gửi, Shift+Enter để xuống dòng, nhấn Ctrl+/ để xem tất cả phím tắt';
+
+  @override
+  String get desktopTipSearch => 'Nhấn Ctrl+K để tìm cuộc trò chuyện, dùng phím mũi tên chọn rồi nhấn Enter để mở';
+
+  @override
+  String get desktopAgentRunningHintBusy => 'Đang tạo · nhấn chuột phải vào Gửi để ngắt';
+
+  @override
+  String get desktopActivityTipSpeed => 'Bấm chuột phải vào nút capsule để xem tốc độ ra chữ theo thời gian thực';
+
+  @override
+  String get desktopActivityTipSendModes => 'Chuột phải vào nút Gửi để chọn xếp hàng hoặc ngắt';
+
+  @override
+  String get desktopActivityTipFork => 'Nhấp chuột phải vào câu trả lời để phân nhánh hoặc trả lời lại';
+
+  @override
+  String get desktopActivityTipEditResend => 'Nhấn chuột phải vào tin nhắn đã gửi để sửa rồi gửi lại';
+
+  @override
+  String get desktopActivityTipSearch => 'Nhấn Ctrl+K để tìm nhanh hội thoại trước';
+
+  @override
+  String get desktopActivityTipShortcuts => 'Nhấn Ctrl+/ để xem tất cả phím tắt';
+
+  @override
+  String get desktopFirewallMissingTitle => 'Cho phép truy cập mạng nội bộ';
+
+  @override
+  String get desktopFirewallMissingBody =>
+      'Để điện thoại trong cùng Wi-Fi tìm thấy máy tính này, Windows cần cho phép máy chủ DSH Go truy cập mạng riêng. Bạn cần xác nhận một lần.';
+
+  @override
+  String get desktopFirewallMissingAction => 'Cho phép qua tường lửa';
+
+  @override
+  String get desktopFirewallBlockedTitle => 'Tường lửa Windows đang chặn kết nối';
+
+  @override
+  String get desktopFirewallBlockedBody =>
+      'Trong Windows có một quy tắc chặn, nên điện thoại cùng Wi-Fi tạm thời không tìm thấy máy tính này. Sau khi xác nhận, quy tắc sẽ tự động đổi thành quy tắc cho phép mạng riêng.';
+
+  @override
+  String get desktopFirewallBlockedAction => 'Sửa quy tắc tường lửa';
+
+  @override
+  String get desktopFirewallAllowing => 'Đang chờ xác nhận…';
+
+  @override
+  String get desktopFirewallCancelled =>
+      'Đã hủy xác nhận. Máy tính này vẫn dùng bình thường, chỉ là điện thoại tạm thời không kết nối được, có thể thử lại bất cứ lúc nào.';
+
+  @override
+  String get desktopFirewallFailed => 'Không thêm được quy tắc tường lửa, vui lòng thử lại sau.';
+
+  @override
+  String get desktopCloseToTray => 'Thu vào khay khi đóng cửa sổ';
+
+  @override
+  String get desktopCloseToTrayHint =>
+      'Máy chủ tiếp tục chạy nền, có thể mở lại bất kỳ lúc nào từ khay; sau khi đóng, nhấn nút đóng cửa sổ sẽ thoát hẳn';
+
+  @override
+  String get desktopFeelSoundsHint =>
+      'Âm báo khi gửi, khi phản hồi xong hoặc dừng, khi chờ bạn xác nhận, khi đặt câu hỏi, khi lỗi và khi đổi chế độ';
+
+  @override
+  String get desktopEnterSends => 'Nhấn Enter để gửi';
+
+  @override
+  String get desktopEnterSendsHint => 'Khi bật: Enter gửi, Shift+Enter xuống dòng; khi tắt: Ctrl/⌘+Enter gửi.';
+
+  @override
+  String get desktopSoundsSection => 'Âm thanh';
+
+  @override
+  String get desktopWindowTrayOpen => 'Mở';
+
+  @override
+  String get desktopWindowTrayPair => 'Ghép đôi điện thoại';
+
+  @override
+  String get desktopWindowTrayQuit => 'Thoát';
+
+  @override
+  String get desktopWindowTrayTip => 'DSH Go';
 
   @override
   String get automaticDiagnosticsRecover => 'Khôi phục bản ghi cục bộ';
@@ -13871,6 +14881,699 @@ class L10nVi extends L10n {
   String get harmonyPluginVoiceUnavailable => 'Thiết bị này không nghe giúp bạn được';
 
   @override
+  String get hiveTitle => 'Hive';
+
+  @override
+  String get hiveSubtitle => 'Xem Agent đang ở đâu, đang làm gì, rồi thêm vài bạn vào cùng làm';
+
+  @override
+  String get hiveYou => 'Bạn';
+
+  @override
+  String get hiveOnline => 'Trực tuyến';
+
+  @override
+  String get hiveBusy => 'Đang bận';
+
+  @override
+  String get hiveIdle => 'Rảnh';
+
+  @override
+  String get hiveWaitsForYou => 'Chờ bạn quyết định';
+
+  @override
+  String hiveCounts(int devices, int agents, int busy) {
+    return '$devices thiết bị · $agents Agent · $busy đang bận';
+  }
+
+  @override
+  String hiveCountsQuiet(int devices, int agents) {
+    return '$devices thiết bị · $agents Agent';
+  }
+
+  @override
+  String get hiveLastHour => '1 giờ gần đây';
+
+  @override
+  String hiveBackToNow(String time) {
+    return '$time · Về hiện tại';
+  }
+
+  @override
+  String get hiveJustNow => 'Vừa xong';
+
+  @override
+  String hiveSecondsAgo(int count) {
+    return '$count giây trước';
+  }
+
+  @override
+  String hiveMinutesAgo(int count) {
+    return '$count phút trước';
+  }
+
+  @override
+  String hiveHoursAgo(int count) {
+    return '$count giờ trước';
+  }
+
+  @override
+  String hiveDaysAgo(int count) {
+    return '$count ngày trước';
+  }
+
+  @override
+  String hiveClaimed(String task) {
+    return 'Đã nhận \"$task\"';
+  }
+
+  @override
+  String hiveFinished(String task) {
+    return 'Đã hoàn thành 「$task」';
+  }
+
+  @override
+  String hiveGaveBack(String task) {
+    return 'Đã buông «$task»';
+  }
+
+  @override
+  String hiveAsksYou(String question) {
+    return 'Hỏi Bạn: $question';
+  }
+
+  @override
+  String hiveWaitsOn(String task) {
+    return 'Đang chờ bạn: $task';
+  }
+
+  @override
+  String hiveDoing(String agent, String task) {
+    return '$agent đang $task';
+  }
+
+  @override
+  String get hiveAllDone => 'Đã xong hết';
+
+  @override
+  String get hiveNobodyYet => 'Chờ người nhận';
+
+  @override
+  String get hiveStopped => 'Đã dừng';
+
+  @override
+  String hiveNoTasks(String agent) {
+    return '$agent đang xem cách phân công';
+  }
+
+  @override
+  String get hiveNewRoom => 'Tạo nhóm mới';
+
+  @override
+  String get hiveNewRoomHint => 'Bạn muốn làm gì?';
+
+  @override
+  String get hiveNewRoomWho => 'Mời ai tham gia';
+
+  @override
+  String get hiveNewRoomWhere => 'Trong thư mục nào';
+
+  @override
+  String get hiveNewRoomHome => 'Thư mục chính';
+
+  @override
+  String get hiveNewRoomStart => 'Bắt đầu';
+
+  @override
+  String get hiveEmptyTitle => 'Chưa từng làm việc cùng nhau';
+
+  @override
+  String get hiveEmptyText => 'Thêm vài Agent vào một nhóm, nói rõ điều muốn đạt được, chúng sẽ tự phân công.';
+
+  @override
+  String get hiveNoAgents => 'Chưa có Agent nào ở đây';
+
+  @override
+  String get hiveNoAgentsText => 'Kết nối một máy tính, hoặc cài một Agent trong cài đặt, nó sẽ chuyển vào ở đây.';
+
+  @override
+  String hiveSayTo(String name) {
+    return 'Nói với $name…';
+  }
+
+  @override
+  String get hiveEverybody => 'Mọi người';
+
+  @override
+  String get hiveOpenChat => 'Vào hội thoại';
+
+  @override
+  String get hiveNewChatWith => 'Hội thoại mới';
+
+  @override
+  String get hiveFilesAdd => 'Thêm hình ảnh hoặc tệp';
+
+  @override
+  String get hiveFilesPictures => 'Hình ảnh';
+
+  @override
+  String get hiveFilesFiles => 'Tệp';
+
+  @override
+  String hiveFilesTooMany(int count) {
+    return 'Mỗi lần tối đa $count tệp';
+  }
+
+  @override
+  String hiveFilesTooBig(String size) {
+    return 'Những tệp vượt quá $size đã không được thêm';
+  }
+
+  @override
+  String get hiveFilesFailed => 'Không đọc được';
+
+  @override
+  String hiveFilesRemove(String name) {
+    return 'Bỏ $name';
+  }
+
+  @override
+  String get hiveFilesElsewhere => 'Trên một thiết bị khác';
+
+  @override
+  String get hiveFilesOnly => 'Xem tệp đính kèm';
+
+  @override
+  String hiveRecipientKey(String name) {
+    return 'Nói với ai: $name';
+  }
+
+  @override
+  String get roomMembersTitle => 'Thành viên';
+
+  @override
+  String get roomMemberAway => 'Chưa kết nối';
+
+  @override
+  String hiveOpenChatOf(String name) {
+    return 'Vào cuộc hội thoại của $name';
+  }
+
+  @override
+  String get hiveAsksTitle => 'Chờ bạn quyết định';
+
+  @override
+  String hiveAsksMore(int count) {
+    return 'Còn $count tin';
+  }
+
+  @override
+  String hiveAsksApproveAllOnce(int count) {
+    return 'Cho phép tất cả lần này ($count)';
+  }
+
+  @override
+  String get hiveAskWantsLeave => 'Đang chờ bạn cho phép';
+
+  @override
+  String get hiveAskAsksYou => 'Hỏi bạn';
+
+  @override
+  String get hiveAskAllow => 'Cho phép';
+
+  @override
+  String get hiveAskAlways => 'Luôn cho phép';
+
+  @override
+  String get hiveAskDeny => 'Từ chối';
+
+  @override
+  String hiveAskAllowForRoom(String name) {
+    return 'Cho phép $name trong phòng này';
+  }
+
+  @override
+  String get hiveAskRejectWithReason => 'Từ chối và nêu lý do';
+
+  @override
+  String get hiveAskRejectReasonHint => 'Nêu lý do từ chối…';
+
+  @override
+  String get hiveAskOwnWords => 'Trả lời bằng lời của bạn…';
+
+  @override
+  String get hiveAskFailed => 'Không gửi được, thử lại';
+
+  @override
+  String get hiveModeAsk => 'Hỏi mỗi lần';
+
+  @override
+  String get hiveModeAuto => 'Tự động chỉnh sửa';
+
+  @override
+  String get hiveModePlan => 'Kế hoạch';
+
+  @override
+  String get hiveModeReadOnly => 'Chỉ đọc';
+
+  @override
+  String get hiveModeBypass => 'Cho phép tất cả';
+
+  @override
+  String hiveModeSemantics(String name, String mode) {
+    return 'Quyền của $name: $mode';
+  }
+
+  @override
+  String hiveSeatModeTitle(String name) {
+    return 'Quyền của $name';
+  }
+
+  @override
+  String get hiveNewRoomPermissions => 'Quyền của từng thành viên';
+
+  @override
+  String get hiveKeyTooltip => 'Hive';
+
+  @override
+  String hiveKeyRoom(String room) {
+    return 'Về lại nhóm 「$room」';
+  }
+
+  @override
+  String get hiveSend => 'Gửi';
+
+  @override
+  String get hiveClose => 'Đóng';
+
+  @override
+  String hiveExchanged(int count) {
+    return 'Đã trao đổi $count tin';
+  }
+
+  @override
+  String get hiveThisDevice => 'Chiếc trên tay Bạn này';
+
+  @override
+  String get hiveConnected => 'Đã kết nối';
+
+  @override
+  String roomMembers(int agents) {
+    return '$agents Agent và bạn';
+  }
+
+  @override
+  String get roomBoard => 'Bảng công việc';
+
+  @override
+  String roomProgress(int total, int done) {
+    return '$total việc, xong $done việc';
+  }
+
+  @override
+  String get roomNobody => 'Chưa ai nhận';
+
+  @override
+  String get roomYourCall => 'Chờ bạn';
+
+  @override
+  String roomTook(String agent, int minutes) {
+    return '$agent đã dùng $minutes phút';
+  }
+
+  @override
+  String get roomGiveTo => 'Gọi ai làm';
+
+  @override
+  String roomAddTo(String agent) {
+    return 'Nhắn thêm cho $agent…';
+  }
+
+  @override
+  String roomAbout(String task, String text) {
+    return '「$task」$text';
+  }
+
+  @override
+  String roomWhole(int count) {
+    return 'Xem bản gốc · $count ký tự';
+  }
+
+  @override
+  String get roomLess => 'Thu gọn';
+
+  @override
+  String roomWorking(String agent, String task) {
+    return '$agent đang làm $task';
+  }
+
+  @override
+  String get roomPaused => 'Tất cả đã dừng, nói một câu là tiếp tục';
+
+  @override
+  String get roomAddTask => 'Thêm một việc';
+
+  @override
+  String get roomStopAll => 'Dừng tất cả';
+
+  @override
+  String get roomOther => 'Khác…';
+
+  @override
+  String roomFailed(String reason) {
+    return 'Không gửi được: $reason';
+  }
+
+  @override
+  String roomWaitsFor(String task) {
+    return 'Cần chờ «$task»';
+  }
+
+  @override
+  String hiveTrouble(String reason) {
+    return 'Không thể tiếp tục: $reason';
+  }
+
+  @override
+  String get hiveAfresh => 'Cuộc hội thoại cũ không mở được, đã dùng một cuộc mới để tiếp tục';
+
+  @override
+  String get roomNewTask => 'Cần làm gì?';
+
+  @override
+  String roomHeldUp(String agent) {
+    return '$agent đang chờ bạn cho phép một thao tác';
+  }
+
+  @override
+  String hiveStuck(String task) {
+    return 'Dừng ở 「$task」';
+  }
+
+  @override
+  String roomStuck(String task) {
+    return 'Đã dừng ở \"$task\", chỉ cần nói một câu là tiếp tục';
+  }
+
+  @override
+  String hiveStill(int minutes) {
+    return '$minutes phút không có phản hồi';
+  }
+
+  @override
+  String hiveStillWho(String agent, int minutes) {
+    return '$agent đã $minutes phút không có động tĩnh';
+  }
+
+  @override
+  String get hiveHow => 'Làm thế nào';
+
+  @override
+  String get hiveHowSplit => 'Chia việc làm';
+
+  @override
+  String get hiveHowSplitAbout => 'Chia thành nhiều việc, mỗi bạn làm một phần';
+
+  @override
+  String get hiveHowEach => 'Mỗi người tự nghĩ';
+
+  @override
+  String get hiveHowEachAbout => 'Ai cũng trả lời, rồi gộp thành kết luận';
+
+  @override
+  String hiveNewRoomSplit(String agent) {
+    return '$agent xem trước cách phân chia, các Agent khác sẽ nhận việc. Có thể đặt quyền riêng cho từng thành viên và đổi bất cứ lúc nào sau khi vào nhóm.';
+  }
+
+  @override
+  String get hiveNewRoomFirst => 'Ai bắt đầu trước';
+
+  @override
+  String hiveNewRoomSplitWith(String agent, String others) {
+    return '$agent xem trước cách chia việc, $others bắt đầu làm quen cùng lúc, những người khác nhận việc. Có thể đặt quyền riêng cho từng thành viên và thay đổi bất cứ lúc nào sau khi vào nhóm.';
+  }
+
+  @override
+  String hiveNewRoomEach(String agent) {
+    return 'Không thấy nhau, khi ai cũng trả lời xong thì $agent gộp thành một kết luận. Có thể đặt quyền riêng cho từng thành viên.';
+  }
+
+  @override
+  String get hiveNewRoomElsewhere => 'Trên thiết bị khác dùng thư mục cùng tên, nếu không có thì dùng thư mục gốc';
+
+  @override
+  String get hiveAcross => 'Kết nối với các thiết bị khác';
+
+  @override
+  String get hiveAcrossAbout => 'Nhờ điện thoại này chuyển lời: hỏi nhau và vào cùng một nhóm';
+
+  @override
+  String roomAway(String agents) {
+    return 'Thiết bị của $agents chưa kết nối, khi trở lại sẽ tiếp tục làm';
+  }
+
+  @override
+  String get hiveLook => 'Gọi Agent khác xem qua';
+
+  @override
+  String get hiveLookHint => 'Nhờ nó xem độc lập một lượt rồi mang ý kiến về đây';
+
+  @override
+  String get hiveLookFocus => 'Tập trung vào gì? Có thể bỏ trống';
+
+  @override
+  String get hiveLookGo => 'Nhờ nó xem qua';
+
+  @override
+  String hiveLookAsk(String agents) {
+    return 'Nhờ $agents tự xem lại những gì bạn vừa làm. Hãy cho tôi biết chúng góp ý gì, bạn đồng ý điểm nào và đã sửa điểm nào.';
+  }
+
+  @override
+  String hiveLookAskFocus(String agents, String focus) {
+    return 'Nhờ $agents xem độc lập những gì bạn vừa làm, tập trung vào: $focus. Hãy cho tôi biết nó góp ý gì, bạn đồng ý và đã sửa những nào.';
+  }
+
+  @override
+  String hiveViewOf(String agent) {
+    return 'Quan điểm của $agent';
+  }
+
+  @override
+  String hiveThinking(String agents) {
+    return '$agents vẫn đang nghĩ';
+  }
+
+  @override
+  String get roomSee => 'Xem thử';
+
+  @override
+  String get roomSideOpen => 'Chi tiết nhóm';
+
+  @override
+  String roomSideStarted(String ago) {
+    return 'Bắt đầu $ago';
+  }
+
+  @override
+  String get roomSideTasks => 'Nhiệm vụ';
+
+  @override
+  String get roomSideSaid => 'Phát biểu';
+
+  @override
+  String get roomSideTime => 'Thời gian';
+
+  @override
+  String roomSpanMinutes(int minutes) {
+    return '$minutes phút';
+  }
+
+  @override
+  String roomSpanHours(int hours, int minutes) {
+    return '$hours giờ $minutes phút';
+  }
+
+  @override
+  String roomSideSayTo(String agent) {
+    return 'Nói với $agent';
+  }
+
+  @override
+  String get roomSideFiles => 'Hình ảnh và tệp tin';
+
+  @override
+  String get roomSideFolder => 'Thư mục làm việc';
+
+  @override
+  String get roomSideCopyFolder => 'Sao chép thư mục làm việc';
+
+  @override
+  String get roomLiveThinking => 'Đang suy nghĩ…';
+
+  @override
+  String roomLiveBefore(String what) {
+    return 'Vừa nãy: $what';
+  }
+
+  @override
+  String get roomMade => 'Kết quả';
+
+  @override
+  String get roomMadeGone => 'Tệp không còn, hoặc quá lớn, không xem được ở đây';
+
+  @override
+  String get roomMadeNoPreview => 'Không xem được loại tệp này ở đây';
+
+  @override
+  String get hiveNowTitle => 'Đang diễn ra';
+
+  @override
+  String hiveLastHourCount(int count) {
+    return '$count cập nhật';
+  }
+
+  @override
+  String get roomDigestProgress => 'Tiến triển';
+
+  @override
+  String get roomDigestStuck => 'Bị kẹt';
+
+  @override
+  String get roomDigestYours => 'Chờ bạn';
+
+  @override
+  String get roomDigestNothing => 'Chưa có việc nào xong';
+
+  @override
+  String roomDigestSilent(String agent, String task, int minutes) {
+    return '$agent không có động tĩnh ở 「$task」 suốt $minutes phút';
+  }
+
+  @override
+  String roomDigestWaits(String task, String other) {
+    return '\"$task\" đang chờ \"$other\"';
+  }
+
+  @override
+  String get roomChronicleTitle => 'Dòng thời gian';
+
+  @override
+  String roomChronicleGap(String span) {
+    return 'Tạm ngưng $span';
+  }
+
+  @override
+  String roomChronicleSteps(int count) {
+    return 'Đã tiến $count bước';
+  }
+
+  @override
+  String roomChronicleSaid(int count) {
+    return '$count câu nói';
+  }
+
+  @override
+  String roomChronicleMore(int count) {
+    return '$count mục cũ hơn';
+  }
+
+  @override
+  String hiveMsgInRoomToYou(String room) {
+    return 'Nói với bạn trong «$room»';
+  }
+
+  @override
+  String hiveMsgInRoomToAll(String room) {
+    return 'Nói với mọi người trong 「$room」';
+  }
+
+  @override
+  String hiveMsgOpenedRoom(String room) {
+    return 'Đã tạo nhóm \"$room\"';
+  }
+
+  @override
+  String hiveMsgEachAlone(String room) {
+    return 'Trong 「$room」, mỗi bạn tự nghĩ';
+  }
+
+  @override
+  String hiveMsgAssignedInRoom(String room) {
+    return 'Giao nhiệm vụ trong «$room»';
+  }
+
+  @override
+  String hiveMsgAnsweredInRoom(String room) {
+    return 'Trả lời trong 「$room」';
+  }
+
+  @override
+  String get hiveMsgTookOver => 'Đã tiếp quản';
+
+  @override
+  String get hiveMsgCompletedTask => 'Đã hoàn thành';
+
+  @override
+  String get hiveMsgTaskOffer => 'Nhiệm vụ mới';
+
+  @override
+  String get hiveMsgTaskAssigned => 'Giao nhiệm vụ';
+
+  @override
+  String get hiveMsgTaskReminder => 'Tiếp tục nhiệm vụ';
+
+  @override
+  String get hiveMsgTaskRefusedNote => 'Lần trước thao tác không được phép, bạn có thể đổi cách hoặc xác nhận lại';
+
+  @override
+  String get hiveMsgSynthesize => 'Tổng hợp và kiểm tra';
+
+  @override
+  String get hiveMsgFinalReview => 'Hoàn tất tất cả · Rà soát lại';
+
+  @override
+  String get hiveMsgFinalReviewBody =>
+      'Tất cả nhiệm vụ đã hoàn thành, hãy kiểm tra tính nhất quán chung và tóm tắt kết quả.';
+
+  @override
+  String get hiveMsgNotice => 'Tin nhắn Hive';
+
+  @override
+  String get hiveMsgEmptyReply => 'Không có nội dung phản hồi';
+
+  @override
+  String hiveMsgContextTasks(int count) {
+    return '$count nhiệm vụ';
+  }
+
+  @override
+  String hiveMsgContextNews(int count) {
+    return '$count cập nhật';
+  }
+
+  @override
+  String hiveMsgContextRoom(String room) {
+    return 'Nhóm 「$room」';
+  }
+
+  @override
+  String get hiveMsgTaskYours => 'Đang tiến hành';
+
+  @override
+  String hiveMsgTaskDoneBy(String who) {
+    return '$who đã hoàn thành';
+  }
+
+  @override
+  String hiveMsgTaskDoingBy(String who) {
+    return '$who đang thực hiện';
+  }
+
+  @override
+  String get hiveMsgSessionReset => 'Phiên gốc chưa được khôi phục, đã tiếp tục trong phiên mới';
+
+  @override
   String get hostDetailsConnectionType => 'Loại kết nối';
 
   @override
@@ -15860,6 +17563,18 @@ class L10nVi extends L10n {
 
   @override
   String get localeEn => 'English';
+
+  @override
+  String get localeJa => '日本語';
+
+  @override
+  String get localeRu => 'Русский';
+
+  @override
+  String get localeEs => 'Español';
+
+  @override
+  String get localeKo => '한국어';
 
   @override
   String get localeVi => 'Tiếng Việt';
@@ -25275,6 +26990,21 @@ class L10nVi extends L10n {
   String get riskAllowForChatAction => 'Cho phép tất cả';
 
   @override
+  String riskAllowForRoomTitle(String name) {
+    return 'Cho phép $name trong phòng này?';
+  }
+
+  @override
+  String riskAllowForRoomBody(String name) {
+    return 'Các thao tác sau này của $name trong phòng này sẽ được cho qua trực tiếp, có thể đổi lại bất kỳ lúc nào trong quyền thành viên.';
+  }
+
+  @override
+  String riskAllowForRoomAction(String name) {
+    return 'Cho phép $name';
+  }
+
+  @override
   String get riskPetOverlayTitle => 'Hiện lên trên các ứng dụng khác?';
 
   @override
@@ -25713,6 +27443,9 @@ class L10nVi extends L10n {
   String get searchKwChatLogUpload => 'quyền riêng tư,privacy,nhật ký,logs,tải nhật ký,upload logs,telemetry';
 
   @override
+  String get searchKwPairComputer => 'máy tính, quét mã, ghép đôi, desktop, mạng nội bộ';
+
+  @override
   String get searchKwAddSshHost => 'ssh,thêm máy chủ,add host,kết nối máy tính,connect computer';
 
   @override
@@ -25804,6 +27537,10 @@ class L10nVi extends L10n {
   @override
   String get searchKwAgents =>
       'Agent,Claude,Codex,Antigravity,agy,Agent bên ngoài,đăng nhập Agent,chế độ phân quyền,bỏ qua quyền';
+
+  @override
+  String get searchKwAgentChannels =>
+      'kênh tùy chỉnh,kênh bên thứ ba,trung chuyển bên thứ ba,trạm trung chuyển,trạm tổng hợp,API Key,đăng nhập chính thức,OAuth,cổng cục bộ,đổi kênh';
 
   @override
   String get selfUpdateTransport => 'Cách cài đặt';

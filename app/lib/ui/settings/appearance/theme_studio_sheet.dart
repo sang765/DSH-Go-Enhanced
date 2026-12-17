@@ -94,7 +94,8 @@ class _ThemeStudioSheetState extends ConsumerState<ThemeStudioSheet> {
     _resolved = (_previewDark ? buildDarkTheme : buildLightTheme)(
       accent: AppAccent.fromThemePack(draft),
       glassBlur: _glassBlur,
-      glyphLocale: AppLocale.isEnglish ? AppLocale.zhCN : null,
+      glyphLocale: AppLocale.glyphLocaleFor(AppLocale.current),
+      locale: AppLocale.current,
       themePack: draft,
       loadedFonts: {...?_savedFonts, ..._c.fontFamilies},
     );
@@ -149,19 +150,14 @@ class _ThemeStudioSheetState extends ConsumerState<ThemeStudioSheet> {
   }
 
   Future<void> _pickTemplate() async {
-    final english = AppLocale.isEnglish;
-    final vietnamese = AppLocale.current.languageCode == 'vi';
-    final lang = AppLocale.current.languageCode;
+    final english = AppLocale.usesEnglishFallback;
+    final lang = english ? 'en' : 'zh';
     final picked = await showAppSheet<ThemePack>(
       context,
       builder: (sheetContext) => Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SheetHeader(vietnamese
-              ? 'Bắt đầu từ mẫu'
-              : english
-              ? 'Start from a Template'
-              : '切换起手模板'),
+          SheetHeader(english ? 'Start from a Template' : '切换起手模板'),
           Flexible(
             child: ListView(
               shrinkWrap: true,
@@ -173,13 +169,9 @@ class _ThemeStudioSheetState extends ConsumerState<ThemeStudioSheet> {
                     dense: true,
                     shape: RoundedRectangleBorder(borderRadius: AppShape.radiusMd),
                     leading: _TemplateDot(pack: pack),
-                    title: Text(
-                      pack.id == ThemeStudioController.blankTemplate.id
-                          ? studioText('纯净空白', 'Blank Canvas')
-                          : pack.displayName(lang),
-                    ),
-                    subtitle: pack.descriptionIn(lang).isNotEmpty
-                        ? Text(pack.descriptionIn(lang), maxLines: 1, overflow: TextOverflow.ellipsis)
+                    title: Text(pack.displayName(lang)),
+                    subtitle: pack.description.isNotEmpty
+                        ? Text(pack.description, maxLines: 1, overflow: TextOverflow.ellipsis)
                         : null,
                     onTap: () => Navigator.of(sheetContext).pop(pack),
                   ),
@@ -199,7 +191,7 @@ class _ThemeStudioSheetState extends ConsumerState<ThemeStudioSheet> {
       final said = studioProblemText(detail);
       if (said != detail) return said;
     }
-    return themeImportProblemText(error, english: AppLocale.isEnglish);
+    return themeImportProblemText(error, english: AppLocale.usesEnglishFallback);
   }
 
   Future<void> _save() async {
@@ -229,8 +221,7 @@ class _ThemeStudioSheetState extends ConsumerState<ThemeStudioSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final english = AppLocale.isEnglish;
-    final vietnamese = AppLocale.current.languageCode == 'vi';
+    final english = AppLocale.usesEnglishFallback;
     final savedFonts = ref.watch(themeLoadedFontsProvider(widget.initial?.id)).value ?? const <String, String>{};
     if (_resolved == null || !identical(savedFonts, _savedFonts)) {
       _savedFonts = savedFonts;
@@ -248,38 +239,30 @@ class _ThemeStudioSheetState extends ConsumerState<ThemeStudioSheet> {
           ListenableBuilder(
             listenable: _c,
             builder: (context, _) => SheetHeader(
-              vietnamese ? 'Xưởng giao diện' : english ? 'Theme Studio' : '主题工坊创作器',
+              english ? 'Theme Studio' : '主题工坊创作器',
               actions: [
                 SheetIconButton(
                   key: const ValueKey('theme-studio-undo'),
                   icon: AppIcons.restart,
-                  tooltip: vietnamese ? 'Hoàn tác' : english ? 'Undo' : '撤销上一步',
+                  tooltip: english ? 'Undo' : '撤销上一步',
                   onPressed: _c.canUndo ? _c.undo : null,
                 ),
                 SheetIconButton(
                   key: const ValueKey('theme-studio-template'),
                   icon: AppIcons.mediaVary,
-                  tooltip: vietnamese
-                      ? 'Đổi mẫu khởi đầu'
-                      : english
-                      ? 'Switch starter template'
-                      : '切换起手模板',
+                  tooltip: english ? 'Switch starter template' : '切换起手模板',
                   onPressed: () => unawaited(_pickTemplate()),
                 ),
                 SheetIconButton(
                   key: const ValueKey('theme-studio-randomize'),
                   icon: AppIcons.generateMedia,
-                  tooltip: vietnamese
-                      ? 'Cảm hứng ngẫu nhiên'
-                      : english
-                      ? 'Random inspiration'
-                      : '随机灵感风格',
+                  tooltip: english ? 'Random inspiration' : '随机灵感风格',
                   onPressed: _c.randomizeLook,
                 ),
                 SheetIconButton(
                   key: const ValueKey('theme-studio-json'),
                   icon: AppIcons.code,
-                  tooltip: vietnamese ? 'Sửa dạng JSON' : english ? 'Edit as JSON' : '直接编辑 JSON',
+                  tooltip: english ? 'Edit as JSON' : '直接编辑 JSON',
                   onPressed: () => unawaited(_editJson()),
                 ),
               ],
@@ -304,7 +287,7 @@ class _ThemeStudioSheetState extends ConsumerState<ThemeStudioSheet> {
                 for (final (id, zh, en) in _groups)
                   ActionChip(
                     key: ValueKey('theme-studio-jump-$id'),
-                    label: Text(studioText(zh, en)),
+                    label: Text(english ? en : zh),
                     visualDensity: VisualDensity.compact,
                     materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     shape: const StadiumBorder(),
@@ -358,13 +341,7 @@ class _ThemeStudioSheetState extends ConsumerState<ThemeStudioSheet> {
                     FilledButton(
                       key: const ValueKey('theme-studio-save'),
                       onPressed: _saving ? null : () => unawaited(_save()),
-                      child: Text(
-                        vietnamese
-                            ? 'Lưu & áp dụng gói giao diện'
-                            : english
-                            ? 'Save & Apply Theme Pack'
-                            : '保存并启用主题包',
-                      ),
+                      child: Text(english ? 'Save & Apply Theme Pack' : '保存并启用主题包'),
                     ),
                   ],
                 ),
@@ -402,8 +379,7 @@ class _PreviewDock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final english = AppLocale.isEnglish;
-    final vietnamese = AppLocale.current.languageCode == 'vi';
+    final english = AppLocale.usesEnglishFallback;
     final screen = MediaQuery.sizeOf(context).height - MediaQuery.viewPaddingOf(context).top;
     final room = screen - MediaQuery.viewInsetsOf(context).bottom - _reserved;
     if (room < _least) return const SizedBox(height: 4);
@@ -425,24 +401,17 @@ class _PreviewDock extends StatelessWidget {
               spacing: 12,
               children: [
                 StudioChoice<StudioPreviewPage>(
-                  label: vietnamese ? 'Xem trước trang nào' : english ? 'Preview' : '预览哪一页',
+                  label: english ? 'Preview' : '预览哪一页',
                   items: [
-                    (StudioPreviewPage.chat, vietnamese ? 'Trò chuyện' : english ? 'Chat' : '对话'),
-                    (StudioPreviewPage.newChat, vietnamese
-                        ? 'Trò chuyện mới'
-                        : english
-                        ? 'New chat'
-                        : '新对话页'),
+                    (StudioPreviewPage.chat, english ? 'Chat' : '对话'),
+                    (StudioPreviewPage.newChat, english ? 'New chat' : '新对话页'),
                   ],
                   value: page,
                   onChanged: onPage,
                 ),
                 StudioChoice<bool>(
-                  label: vietnamese ? 'Sáng / tối' : english ? 'Appearance' : '明暗',
-                  items: [
-                    (false, vietnamese ? 'Sáng' : english ? 'Light' : '浅色'),
-                    (true, vietnamese ? 'Tối' : english ? 'Dark' : '深色'),
-                  ],
+                  label: english ? 'Appearance' : '明暗',
+                  items: [(false, english ? 'Light' : '浅色'), (true, english ? 'Dark' : '深色')],
                   value: dark,
                   onChanged: onDark,
                 ),

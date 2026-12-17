@@ -212,10 +212,10 @@ const List<(String zh, String en, List<_Token> tokens)> _colorGroups = [
 ];
 
 /// The name the colour list gives [key]; null for a key it has no name for.
-String? studioColorName(String key) {
+String? studioColorName(String key, {required bool english}) {
   for (final (_, _, tokens) in _colorGroups) {
     for (final token in tokens) {
-      if (token.key == key) return studioText(token.zh, token.en);
+      if (token.key == key) return english ? token.en : token.zh;
     }
   }
   return null;
@@ -322,8 +322,7 @@ class _ThemeStudioColorsSheetState extends State<ThemeStudioColorsSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final english = AppLocale.isEnglish;
-    final vietnamese = AppLocale.current.languageCode == 'vi';
+    final english = AppLocale.usesEnglishFallback;
     final theme = Theme.of(context);
     final known = {
       for (final (_, _, tokens) in _colorGroups)
@@ -342,18 +341,12 @@ class _ThemeStudioColorsSheetState extends State<ThemeStudioColorsSheet> {
             final overrides = _dark ? widget.controller.pack.palette.dark : widget.controller.pack.palette.light;
             final hasAny = ThemeColorOverrides.tokenKeys.any((k) => overrides[k] != null);
             return SheetHeader(
-              vietnamese
-                  ? 'Tất cả màu'
-                  : english
-                  ? 'All Colors'
-                  : '全部颜色',
+              english ? 'All Colors' : '全部颜色',
               actions: [
                 SheetIconButton(
                   key: const ValueKey('theme-colors-clear-mode'),
                   icon: AppIcons.clearAll,
-                  tooltip: vietnamese
-                      ? 'Đặt lại toàn bộ tùy chỉnh ${_dark ? 'tối' : 'sáng'}'
-                      : english
+                  tooltip: english
                       ? 'Reset all ${_dark ? 'dark' : 'light'} overrides'
                       : '清空当前${_dark ? '深色' : '浅色'}自定义',
                   onPressed: hasAny ? () => widget.controller.clearColorOverrides(dark: _dark) : null,
@@ -365,10 +358,7 @@ class _ThemeStudioColorsSheetState extends State<ThemeStudioColorsSheet> {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
           child: SegmentedPill<bool>(
-            segments: [
-              PillSegment(false, vietnamese ? 'Sáng' : english ? 'Light' : '浅色'),
-              PillSegment(true, vietnamese ? 'Tối' : english ? 'Dark' : '深色'),
-            ],
+            segments: [PillSegment(false, english ? 'Light' : '浅色'), PillSegment(true, english ? 'Dark' : '深色')],
             selected: _dark,
             onChanged: (dark) => setState(() => _dark = dark),
           ),
@@ -376,9 +366,7 @@ class _ThemeStudioColorsSheetState extends State<ThemeStudioColorsSheet> {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
           child: Text(
-            vietnamese
-                ? 'Màu để trống sẽ theo màu nhấn và chất liệu. Mã xám là màu đang dùng.'
-                : english
+            english
                 ? 'Colours left empty follow the accent and material. The grey value is what is used now.'
                 : '没填的颜色会跟着主色和材质走，灰色的色号就是现在用的。',
             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
@@ -399,7 +387,7 @@ class _ThemeStudioColorsSheetState extends State<ThemeStudioColorsSheet> {
                     Padding(
                       padding: const EdgeInsets.only(top: 16, bottom: 4),
                       child: Text(
-                        studioText(zh, en),
+                        english ? en : zh,
                         style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
                       ),
                     ),
@@ -407,8 +395,8 @@ class _ThemeStudioColorsSheetState extends State<ThemeStudioColorsSheet> {
                       _ColorRow(
                         key: ValueKey('theme-color-row-$mode-${token.key}'),
                         id: '$mode-${token.key}',
-                        name: studioText(token.zh, token.en),
-                        use: studioText(token.useZh, token.useEn),
+                        name: english ? token.en : token.zh,
+                        use: english ? token.useEn : token.useZh,
                         value: overrides[token.key],
                         fallback: _defaultColor(token.key, resolved, pack),
                         onChanged: (argb) => widget.controller.setColor(token.key, argb, dark: _dark),
@@ -448,7 +436,6 @@ class _ColorRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final vietnamese = AppLocale.current.languageCode == 'vi';
     final scheme = theme.colorScheme;
     final shown = value != null ? Color(value!) : fallback;
     return Padding(
@@ -457,7 +444,7 @@ class _ColorRow extends StatelessWidget {
         children: [
           Semantics(
             button: true,
-            label: vietnamese ? 'Chọn $name' : AppLocale.isEnglish ? 'Pick $name' : '选择$name',
+            label: AppLocale.usesEnglishFallback ? 'Pick $name' : '选择$name',
             child: InkResponse(
               key: ValueKey('theme-color-swatch-$id'),
               radius: 22,
@@ -512,11 +499,7 @@ class _ColorRow extends StatelessWidget {
                 ? null
                 : IconButton(
                     key: ValueKey('theme-color-clear-$id'),
-                    tooltip: vietnamese
-                        ? 'Đặt lại mặc định'
-                        : AppLocale.isEnglish
-                        ? 'Follow the default'
-                        : '恢复默认',
+                    tooltip: AppLocale.usesEnglishFallback ? 'Follow the default' : '恢复默认',
                     icon: Icon(AppIcons.clear, size: 18, color: scheme.onSurfaceVariant),
                     onPressed: () => onChanged(null),
                   ),
@@ -552,8 +535,7 @@ class _ColorPickerState extends State<_ColorPicker> {
 
   @override
   Widget build(BuildContext context) {
-    final english = AppLocale.isEnglish;
-    final vietnamese = AppLocale.current.languageCode == 'vi';
+    final english = AppLocale.usesEnglishFallback;
     final theme = Theme.of(context);
     final color = _color.toColor(alpha: _alpha);
     final ink = ThemeData.estimateBrightnessForColor(color) == Brightness.dark && _alpha > 0.5
@@ -562,7 +544,7 @@ class _ColorPickerState extends State<_ColorPicker> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SheetHeader(vietnamese ? 'Chọn màu' : english ? 'Pick a Color' : '选颜色'),
+        SheetHeader(english ? 'Pick a Color' : '选颜色'),
         Flexible(
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
@@ -593,7 +575,7 @@ class _ColorPickerState extends State<_ColorPicker> {
                 ),
                 const SizedBox(height: 6),
                 StudioSlider(
-                  label: vietnamese ? 'Độ sáng' : english ? 'Lightness' : '明暗',
+                  label: english ? 'Lightness' : '明暗',
                   value: _color.l.clamp(0.0, 1.0).toDouble(),
                   min: 0,
                   max: 1,
@@ -603,7 +585,7 @@ class _ColorPickerState extends State<_ColorPicker> {
                   onChanged: (v) => setState(() => _color = _color.copyWith(l: v)),
                 ),
                 StudioSlider(
-                  label: vietnamese ? 'Độ rực' : english ? 'Vividness' : '鲜艳程度',
+                  label: english ? 'Vividness' : '鲜艳程度',
                   value: _color.c.clamp(0.0, 0.32).toDouble(),
                   min: 0,
                   max: 0.32,
@@ -614,7 +596,7 @@ class _ColorPickerState extends State<_ColorPicker> {
                 ),
                 if (widget.opacity)
                   StudioSlider(
-                    label: vietnamese ? 'Độ đục' : english ? 'Opacity' : '不透明度',
+                    label: english ? 'Opacity' : '不透明度',
                     value: _alpha,
                     min: 0,
                     max: 1,
@@ -626,7 +608,7 @@ class _ColorPickerState extends State<_ColorPicker> {
                 const SizedBox(height: 12),
                 FilledButton(
                   onPressed: () => Navigator.of(context).pop(color.toARGB32()),
-                  child: Text(vietnamese ? 'Dùng màu này' : english ? 'Use This Color' : '用这个颜色'),
+                  child: Text(english ? 'Use This Color' : '用这个颜色'),
                 ),
               ],
             ),

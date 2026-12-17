@@ -3,7 +3,6 @@
 
 import '../../../l10n/l10n.dart';
 import 'theme_studio_colors.dart' show studioColorName;
-import 'theme_studio_controls.dart' show studioText;
 
 /// A field's path in theme.json → the name on its control, Chinese then English.
 const _fieldNames = <String, (String, String)>{
@@ -99,26 +98,20 @@ const _fieldNames = <String, (String, String)>{
 };
 
 /// The control's name for [path], or null when no control edits it.
-String? _fieldName(String path) {
-  final vietnamese = AppLocale.current.languageCode == 'vi';
-  String? pick((String, String)? names) => names == null ? null : studioText(names.$1, names.$2);
+String? _fieldName(String path, bool english) {
+  String? pick((String, String)? names) => names == null ? null : (english ? names.$2 : names.$1);
   if (pick(_fieldNames[path]) case final name?) return name;
   for (final (mode, zh, en) in const [('light', '浅色', 'Light'), ('dark', '深色', 'Dark')]) {
     final prefix = 'palette.$mode.';
     if (!path.startsWith(prefix)) continue;
-    final color = studioColorName(path.substring(prefix.length));
-    return color == null ? null : '${studioText(zh, en)} · $color';
+    final color = studioColorName(path.substring(prefix.length), english: english);
+    return color == null ? null : '${english ? en : zh} · $color';
   }
   // One half of a text the pack supplies in two languages.
   for (final (suffix, zh, en) in const [('.zh', '中文', 'Chinese'), ('.en', '英文', 'English')]) {
     if (!path.endsWith(suffix)) continue;
     final base = pick(_fieldNames[path.substring(0, path.length - suffix.length)]);
-    if (base == null) return null;
-    return vietnamese
-        ? '$base (${studioText(zh, en)})'
-        : AppLocale.isEnglish
-        ? '$base ($en)'
-        : '$base（$zh）';
+    return base == null ? null : (english ? '$base ($en)' : '$base（$zh）');
   }
   return null;
 }
@@ -128,52 +121,20 @@ String _plain(String number) => number.replaceFirst(RegExp(r'\.0$'), '');
 /// [message] from the pack parser, said the way the studio's controls are labelled. A message in a form this
 /// does not know comes back as it was.
 String studioProblemText(String message) {
-  final english = AppLocale.isEnglish;
-  final vietnamese = AppLocale.current.languageCode == 'vi';
+  final english = AppLocale.usesEnglishFallback;
   final unknown = RegExp(r'^Unknown theme\.json field: (.+)$').firstMatch(message);
   if (unknown != null) {
-    return vietnamese
-        ? 'Không có trường nào tên "${unknown[1]}".'
-        : english ? 'There is no field called "${unknown[1]}".' : '不认识「${unknown[1]}」这一项。';
+    return english ? 'There is no field called "${unknown[1]}".' : '不认识「${unknown[1]}」这一项。';
   }
   final text = message.startsWith('theme.json ') ? message.substring('theme.json '.length) : message;
   final space = text.indexOf(' ');
   if (space <= 0) return message;
   final path = text.substring(0, space);
   final rule = text.substring(space + 1);
-  final known = _fieldName(path);
+  final known = _fieldName(path, english);
   if (english) return known == null ? message : '$known $rule';
-  final range = RegExp(r'between (\S+) and (\S+)$').firstMatch(rule);
-  final length = RegExp(r'^must be (?:non-empty up to|1 to) (\d+) char').firstMatch(rule);
-  if (vietnamese) {
-    final name = known ?? path;
-    if (rule.startsWith('must be between ') && range != null) {
-      return '$name phải từ ${_plain(range[1]!)} đến ${_plain(range[2]!)}.';
-    }
-    if (rule.startsWith('must be a multiple of 100') && range != null) {
-      return '$name phải là số tròn trăm từ ${range[1]} đến ${range[2]}.';
-    }
-    if (rule.startsWith('is not supported') || rule.startsWith('is not a supported')) {
-      return '$name không được hỗ trợ.';
-    }
-    if (rule == 'is invalid') return '$name không hợp lệ.';
-    if (rule.startsWith('must be #RRGGBB')) return 'Màu của $name phải viết dạng #RRGGBB.';
-    if (rule.contains('or a local ')) return '$name phải là phông có sẵn hoặc tệp phông trong gói.';
-    if (rule.startsWith('must be a local ')) return '$name phải là một tệp trong gói.';
-    if (rule.startsWith('is required when ')) return '$name chưa được điền.';
-    if (rule == 'must be a boolean') return '$name chỉ nhận true hoặc false.';
-    if (rule == 'must be an object' || rule == 'must be a string') return '$name viết sai định dạng.';
-    if (rule == 'needs zh or en') return '$name cần ít nhất một bản tiếng Trung hoặc tiếng Anh.';
-    if (length != null) return '$name phải có từ 1 đến ${length[1]} ký tự.';
-    return switch (path) {
-      'id' => 'ID giao diện chỉ dùng chữ thường, số và dấu gạch nối, tối đa 40 ký tự.',
-      'tags' when rule.contains('unique') => 'Nhãn không được trùng nhau.',
-      'tags' => 'Tối đa 8 nhãn.',
-      'source' => 'Liên kết nguồn phải bắt đầu bằng https://.',
-      _ => message,
-    };
-  }
   final name = '「${known ?? path}」';
+  final range = RegExp(r'between (\S+) and (\S+)$').firstMatch(rule);
   if (rule.startsWith('must be between ') && range != null) {
     return '$name要在 ${_plain(range[1]!)} 到 ${_plain(range[2]!)} 之间。';
   }
@@ -189,6 +150,7 @@ String studioProblemText(String message) {
   if (rule == 'must be a boolean') return '$name只能是 true 或 false。';
   if (rule == 'must be an object' || rule == 'must be a string') return '$name的写法不对。';
   if (rule == 'needs zh or en') return '$name的中文和英文至少要填一个。';
+  final length = RegExp(r'^must be (?:non-empty up to|1 to) (\d+) char').firstMatch(rule);
   if (length != null) return '$name要填 1 到 ${length[1]} 个字。';
   return switch (path) {
     'id' => '主题 ID 只能用小写字母、数字和连字符，最多 40 个字符。',

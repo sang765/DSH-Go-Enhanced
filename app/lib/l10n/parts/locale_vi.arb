@@ -4,5 +4,9 @@
   "localeSystem": "Theo hệ thống",
   "localeZh": "简体中文",
   "localeEn": "English",
-  "localeVi": "Tiếng Việt"
+  "localeVi": "Tiếng Việt",
+  "localeJa": "日本語",
+  "localeRu": "Русский",
+  "localeEs": "Español",
+  "localeKo": "한국어"
 }

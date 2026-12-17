@@ -62,5 +62,9 @@
   "agentModelLater": "Sau khi mở một cuộc trò chuyện, mục này sẽ liệt kê các mô hình và mức độ suy luận mà {name} có thể dùng. Trước đó, cuộc trò chuyện mới sẽ dùng thiết lập mặc định của riêng nó.",
   "agentModelOwn": "{name} không cung cấp mô hình để chọn, dùng thiết lập của riêng nó.",
   "agentImagesUnsupported": "Cuộc trò chuyện {name} không nhận được hình ảnh",
-  "agentImagesTooLarge": "Quá nhiều hoặc quá lớn ảnh, không gửi được cùng lúc, hãy bớt vài tấm rồi gửi lại"
+  "agentImagesTooLarge": "Quá nhiều hoặc quá lớn ảnh, không gửi được cùng lúc, hãy bớt vài tấm rồi gửi lại",
+  "agentControlModeCodexPhone": "Điện thoại không có hộp cát, chạy lệnh vẫn sẽ hỏi; để miễn xác nhận hãy chọn «Truy cập đầy đủ»",
+  "agentControlModeAsleepHint": "Hội thoại hiện đang ngủ, chuyển đổi chỉ có hiệu lực sau khi đánh thức hội thoại này",
+  "agentControlModeSyntheticNote": "Hiện máy chủ tự động cho phép quyền công cụ, nhưng việc đặt câu hỏi và xác nhận phương án vẫn do bạn quyết định.",
+  "agentControlModeResetBypass": "Tắt tất cả chế độ cho phép"
 }

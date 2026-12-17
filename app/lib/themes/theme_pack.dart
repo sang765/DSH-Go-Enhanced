@@ -110,8 +110,8 @@ String? _imageAsset(Object? value, String path) {
   return value as String;
 }
 
-/// Short copy a pack supplies itself. Packs only carry zh and en; English and
-/// Vietnamese read en first, other locales keep the old zh-first fallback.
+/// Short copy a pack supplies itself. Packs only carry zh and en: Chinese
+/// reads zh first and every other locale reads en first.
 @immutable
 class ThemeLocalizedText {
   const ThemeLocalizedText({this.zh, this.en});
@@ -120,7 +120,7 @@ class ThemeLocalizedText {
   final String? en;
 
   String? resolve(String? languageCode) =>
-      languageCode == 'en' || languageCode == 'vi' ? (en ?? zh) : (zh ?? en);
+      languageCode == null || languageCode.startsWith('zh') ? (zh ?? en) : (en ?? zh);
 
   static ThemeLocalizedText? parse(Object? raw, String path, int maxRunes) {
     if (raw == null) return null;
@@ -1559,35 +1559,6 @@ class ThemeEmptyStateSpec {
   );
 }
 
-/// Vietnamese copy for the built-in packs. User packs keep their own text.
-const _viBuiltInText = <String, ({String title, String description, List<String> tags})>{
-  'paper': (
-    title: 'Giấy & Mực',
-    description: 'Hạt giấy mỏng, dấu son đỏ, chữ Song dài và dấu ba chấm giữa các trang sách.',
-    tags: ['giấy', 'đọc', 'serif'],
-  ),
-  'bamboo-celadon': (
-    title: 'Trúc men xanh',
-    description: 'Sắc men lan từ đầu trang, bong bóng lá trúc, câu trả lời viết dọc theo một đốt trúc xanh.',
-    tags: ['phong cách', 'men xanh', 'tao nhã'],
-  ),
-  'terminal-noir': (
-    title: 'Terminal đêm khuya',
-    description: 'Khung góc cắt, lưới tọa độ mờ, chữ monospace đều, mỗi câu có một dấu nhắc lệnh.',
-    tags: ['terminal', 'monospace', 'tối giản'],
-  ),
-  'sakura-card': (
-    title: 'Sổ tay hoa anh đào',
-    description: 'Giấy chấm biểu của sổ tay, bong bóng có đuôi nhỏ, mỗi câu trả lời như một mẩu giấy note dán lên.',
-    tags: ['sổ tay', 'thẻ', 'dịu dàng'],
-  ),
-  'amber-cafe': (
-    title: 'Quán cà phê hổ phách',
-    description: 'Ánh đèn ấm phía trên, nền màu yến mạch, câu trả lời như đoạn viết trên tấm lót cốc.',
-    tags: ['ấm áp', 'thoải mái', 'thẻ'],
-  ),
-};
-
 @immutable
 class ThemePack {
   const ThemePack({
@@ -1636,26 +1607,14 @@ class ThemePack {
   String get publicId => folderPath != null ? publicThemeIdFor(id) : id;
 
   String displayName([String? languageCode]) {
-    if (languageCode == 'vi') {
-      final vi = _viBuiltInText[publicId];
-      if (vi != null) return vi.title;
-      return name;
-    }
-    if (languageCode == 'en' && titleEn != null && titleEn!.trim().isNotEmpty) {
+    if (languageCode != null && !languageCode.startsWith('zh') && titleEn != null && titleEn!.trim().isNotEmpty) {
       return titleEn!.trim();
     }
-    if (languageCode == 'zh' && titleZh != null && titleZh!.trim().isNotEmpty) {
+    if (languageCode != null && languageCode.startsWith('zh') && titleZh != null && titleZh!.trim().isNotEmpty) {
       return titleZh!.trim();
     }
     return name;
   }
-
-  String descriptionIn([String? languageCode]) {
-    if (languageCode == 'vi') return _viBuiltInText[publicId]?.description ?? description;
-    return description;
-  }
-
-  List<String> tagsIn([String? languageCode]) => languageCode == 'vi' ? _viBuiltInText[publicId]?.tags ?? tags : tags;
 
   Set<String> get referencedImages => {
     if (surfaces.backdropImage != null) surfaces.backdropImage!,
