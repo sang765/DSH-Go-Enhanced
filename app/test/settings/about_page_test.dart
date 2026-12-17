@@ -103,6 +103,15 @@ void main() {
   Future<void> scrollIntoView(WidgetTester tester, Finder finder) async {
     if (finder.evaluate().isEmpty) {
       await tester.scrollUntilVisible(finder, 250, scrollable: find.byType(Scrollable).first);
+    } else {
+      // The fork's longer title can leave a row at the very top, underneath
+      // the header: it is in the tree but its centre fails hit testing. Pull it
+      // down before ensureVisible, which alone cannot clear the header.
+      final centre = tester.getCenter(finder).dy;
+      if (centre < 60) {
+        await tester.drag(finder, const Offset(0, 160));
+        await tester.pumpAndSettle();
+      }
     }
     await tester.ensureVisible(finder);
     await tester.pumpAndSettle();
