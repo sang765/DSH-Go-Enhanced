@@ -266,11 +266,7 @@ ReleaseInfo parseUpdateManifest(Object? json, {Uri? base}) {
     tag: tag,
     apks: apks,
     notes: json['notes'] as String? ?? '',
-    notesByLocale: {
-      if (json['notesByLocale'] case final Map byLocale)
-        for (final MapEntry(:key, :value) in byLocale.entries)
-          if (key is String && value is String && value.trim().isNotEmpty) key: value,
-    },
+    notesByLocale: _parseNotesByLocale(json['notesByLocale']),
     title: json['title'] as String?,
     publishedAt: DateTime.tryParse(json['publishedAt'] as String? ?? ''),
     pageUrl: page == null ? null : Uri.tryParse(page),
@@ -289,6 +285,19 @@ Map<String, String> parseSha256Sums(String text) {
   for (final line in text.split('\n')) {
     final m = RegExp(r'^\s*([0-9a-fA-F]{64})\s+\*?(.+?)\s*$').firstMatch(line);
     if (m != null) out[m.group(2)!] = m.group(1)!.toLowerCase();
+  }
+  return out;
+}
+
+/// Accept either `Map<String, String>` or `Map<String, Object?>`: the typed
+/// map from test manifests and the JSON-decoded map are both used.
+Map<String, String> _parseNotesByLocale(Object? raw) {
+  if (raw is! Map) return const {};
+  final out = <String, String>{};
+  for (final entry in raw.entries) {
+    if (entry.key is String && entry.value is String && entry.value.trim().isNotEmpty) {
+      out[entry.key] = entry.value;
+    }
   }
   return out;
 }
