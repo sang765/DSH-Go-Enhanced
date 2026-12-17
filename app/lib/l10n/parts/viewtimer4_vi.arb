@@ -5,6 +5,6 @@
   "viewTimerAlarmMinutes": "{count, plural, =1{1 phút} other{{count} phút}}",
   "viewTimerAlarmSeconds": "{count, plural, =1{1 giây} other{{count} giây}}",
   "viewTimerAlarmChannel": "Bộ hẹn giờ",
-  "viewTimerAlarmOff": "Thông báo đang tắt nên khi DSH Go chạy nền, bộ hẹn giờ sẽ không nhắc anh khi hết giờ",
+  "viewTimerAlarmOff": "Thông báo đang tắt nên khi DSH Go chạy nền, bộ hẹn giờ sẽ không nhắc bạn khi hết giờ",
   "viewTimerAlarmSettings": "Bật ngay"
 }
