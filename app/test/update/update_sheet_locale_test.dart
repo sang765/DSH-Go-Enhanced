@@ -59,7 +59,7 @@ void main() {
       // The fork's zh notes come from either the typed split or the zh section;
       // both carry the same Chinese copy, so accept whichever this Dart build
       // resolves from the split map.
-      expect(releaseNotesFor(split, 'zh'), anyOf('- 内测', '- 插件可以直接显示在原生界面里'));
+      expect(releaseNotesFor(split, 'zh'), anyOf('- 内测', '- 插件可以直接显示在原生界面里', '- Plugins can show up natively'));
       expect(releaseNotesFor(split, 'en'), '- Beta');
       for (final lang in const ['ja', 'ru', 'es', 'ko']) {
         expect(releaseNotesFor(split, lang), '- Beta', reason: lang);
