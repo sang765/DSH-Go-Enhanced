@@ -293,19 +293,20 @@ Map<String, String> parseSha256Sums(String text) {
   return out;
 }
 
-/// The release notes in [language]: the source's own split first, else that
-/// language's section of notes written as `### 中文 … ### English …
-/// ### Tiếng Việt …` (the changelog's form). Chinese when the notes have
-/// nothing in [language] — it is the fallback every release is written in
-/// first — and the notes as they are when they have no sections at all.
+/// The release notes in [language]: exact `notesByLocale` entry first, then
+/// `zh` for Chinese or `en` for all other locales (from `notesByLocale` or
+/// `### 中文 … ### English …` changelog sections), falling back to Chinese
+/// or the raw notes when no matching section exists. Vietnamese keeps its
+/// own section when the release carries one.
 String releaseNotesFor(ReleaseInfo release, String language) {
-  final lang = _noteLanguage(language);
+  final lang = language.startsWith('zh') ? 'zh' : _noteLanguage(language);
   final split = release.notesByLocale;
   if (split[language]?.trim() case final text? when text.isNotEmpty) return text;
   if (split[lang]?.trim() case final text? when text.isNotEmpty) return text;
-  if (split['zh']?.trim() case final text? when text.isNotEmpty) return text;
+  final fallback = lang == 'zh' ? 'zh' : 'en';
+  if (split[fallback]?.trim() case final text? when text.isNotEmpty) return text;
   final sections = _notesSections(release.notes);
-  return (sections[lang] ?? sections['zh'] ?? release.notes).trim();
+  return (sections[lang] ?? sections[fallback] ?? sections['zh'] ?? release.notes).trim();
 }
 
 /// The language a note section is written in, from a UI language (`vi-VN` → `vi`).
