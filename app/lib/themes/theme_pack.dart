@@ -120,7 +120,7 @@ class ThemeLocalizedText {
   final String? en;
 
   String? resolve(String? languageCode) =>
-      languageCode == 'en' || languageCode == 'vi' ? (en ?? zh) : (zh ?? en);
+      languageCode == null || languageCode.startsWith('zh') ? (zh ?? en) : (en ?? zh);
 
   static ThemeLocalizedText? parse(Object? raw, String path, int maxRunes) {
     if (raw == null) return null;

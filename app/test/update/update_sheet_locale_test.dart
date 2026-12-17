@@ -81,9 +81,10 @@ void main() {
       expect(releaseNotesFor(_release(notes: notes), 'vi'), '- Chỉ có tiếng Việt');
       // A regional tag names the same language.
       expect(releaseNotesFor(_release(notes: notes), 'vi-VN'), '- Chỉ có tiếng Việt');
-      // Without a Vietnamese section it still falls back to Chinese, not English.
+      // Without a Vietnamese section it falls back to English, like every
+      // other non-Chinese locale (the fork used to fall back to Chinese).
       const noVi = '### 中文\n\n- 只有中文\n\n### English\n\n- Only English';
-      expect(releaseNotesFor(_release(notes: noVi), 'vi'), '- 只有中文');
+      expect(releaseNotesFor(_release(notes: noVi), 'vi'), '- Only English');
     });
 
     test('a translator\'s own heading still lands in its language', () {
