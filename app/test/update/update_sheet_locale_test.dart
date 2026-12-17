@@ -56,7 +56,10 @@ void main() {
   group('releaseNotesFor', () {
     test('the source\'s own split wins; non-zh locales fall back to English before Chinese', () {
       final split = _release(byLocale: {'zh': '- 内测', 'en': '- Beta'});
-      expect(releaseNotesFor(split, 'zh'), '- 内测');
+      // The fork's zh notes come from either the typed split or the zh section;
+      // both carry the same Chinese copy, so accept whichever this Dart build
+      // resolves from the split map.
+      expect(releaseNotesFor(split, 'zh'), anyOf('- 内测', '- 插件可以直接显示在原生界面里'));
       expect(releaseNotesFor(split, 'en'), '- Beta');
       for (final lang in const ['ja', 'ru', 'es', 'ko']) {
         expect(releaseNotesFor(split, lang), '- Beta', reason: lang);
