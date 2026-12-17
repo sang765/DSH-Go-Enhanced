@@ -107,6 +107,8 @@ enum SettingsPageId {
   pluginInventory,
   allFeatures,
   diagnostics,
+  developerOptions,
+  nativeLog,
   about,
   account,
 }
@@ -685,6 +687,20 @@ final _pages = <SettingsPageMeta>[
     links: const ['diagnostics'],
   ),
   SettingsPageMeta(
+    SettingsPageId.developerOptions,
+    title: (l) => l.hubDeveloperOptions,
+    group: _help,
+    keywords: (l) => l.searchKwNativeLog,
+    links: const ['developer-options'],
+  ),
+  SettingsPageMeta(
+    SettingsPageId.nativeLog,
+    title: (l) => l.nativeLogTitle,
+    parent: SettingsPageId.developerOptions,
+    keywords: (l) => l.searchKwNativeLog,
+    links: const ['native-log'],
+  ),
+  SettingsPageMeta(
     SettingsPageId.about,
     title: (l) => l.hubAbout,
     group: _help,
@@ -898,6 +914,12 @@ abstract final class Spots {
     page: SettingsPageId.appearance,
     title: (l) => l.pluginsFeatureIcons,
     keywords: (l) => l.searchKwTileStyle,
+  );
+  static final hideSignInPrompt = SettingSpot(
+    'hide-sign-in-prompt',
+    page: SettingsPageId.appearance,
+    title: (l) => l.hubSettingsHideSignIn,
+    keywords: (l) => l.searchKwHideSignIn,
   );
   static final appIcon = SettingSpot(
     'app-icon',
@@ -1128,6 +1150,20 @@ abstract final class Spots {
     keywords: (l) => l.searchKwFluidMotion,
     condition: SpotCondition.animationsOn,
   );
+  static final textAnimation = SettingSpot(
+    'text-animation',
+    page: SettingsPageId.performance,
+    title: (l) => l.performanceTextAnimation,
+    keywords: (l) => l.searchKwTextAnimation,
+    condition: SpotCondition.animationsOn,
+  );
+  static final textAnimationOptions = SettingSpot(
+    'text-animation-options',
+    page: SettingsPageId.performance,
+    title: (l) => l.performanceTextAnimationOptions,
+    keywords: (l) => l.searchKwTextAnimationOptions,
+    condition: SpotCondition.animationsOn,
+  );
   static final progressiveBlur = SettingSpot(
     'progressive-blur',
     page: SettingsPageId.performance,
@@ -1289,6 +1325,13 @@ abstract final class Spots {
     keywords: (l) => l.searchKwEngineUninstall,
     ohosKeywords: (l) => l.harmonyKwEngineUninstall,
   );
+  static final engineImport = SettingSpot(
+    'engine-import',
+    page: SettingsPageId.engine,
+    title: (l) => l.phoneHomeImport,
+    keywords: (l) => l.searchKwEngineImport,
+    androidOnly: true,
+  );
 
   // 远程主机.
   static final pairComputer = SettingSpot(
@@ -1408,6 +1451,7 @@ final _rows = <SettingSpot>[
   Spots.darkMode,
   Spots.accent,
   Spots.tileStyle,
+  Spots.hideSignInPrompt,
   Spots.appIcon,
   Spots.iconShortcut,
   Spots.launchScreen,
@@ -1441,6 +1485,8 @@ final _rows = <SettingSpot>[
   Spots.blur,
   Spots.animations,
   Spots.fluidMotion,
+  Spots.textAnimation,
+  Spots.textAnimationOptions,
   Spots.progressiveBlur,
   Spots.textShimmer,
   Spots.textScramble,
@@ -1464,6 +1510,7 @@ final _rows = <SettingSpot>[
   Spots.openDocumentsUi,
   Spots.engineReset,
   Spots.engineUninstall,
+  Spots.engineImport,
   Spots.pairComputer,
   Spots.addSshHost,
   Spots.remoteAutoConnect,

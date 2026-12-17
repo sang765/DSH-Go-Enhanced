@@ -4,8 +4,10 @@
 
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
+import 'package:gpt_markdown/gpt_markdown.dart' show InlinePattern;
 
 import '../../../state/chat_state.dart';
+import '../../../state/compose_inbox.dart' show withoutPastedBlocks;
 import '../../../state/composer_quote.dart' show splitQuote;
 import '../../common/expand_reveal.dart';
 import '../../plugins/native/message_plugin_menu.dart';
@@ -14,11 +16,41 @@ import '../../theme/theme.dart';
 import '../media/generate_header.dart';
 import '../media/media_format.dart' show mediaParamsLine;
 import '../mention/mention_chip.dart';
+import '../mention/mention_syntax.dart' show parseMessageMentions;
+import '../render/markdown_body.dart';
 import '../secret_mask.dart';
 import 'message_actions.dart';
 import 'message_selection.dart';
 import 'quote_chip.dart';
 import 'theme_role_tag.dart';
+
+/// A pasted block with fences, headings or links reads as Markdown instead of
+/// a wall of `**` and ```` ``` ````. Deliberately conservative: ordinary prose,
+/// prompts, commands and code fragments keep the plain bubble.
+final _mdFence = RegExp(r'^[ \t]*(```|~~~)', multiLine: true);
+final _mdHeading = RegExp(r'^#{1,6}\s', multiLine: true);
+final _mdLink = RegExp(r'\[[^\]]+\]\(https?://[^)]+\)');
+bool looksLikeMarkdown(String text) =>
+    _mdFence.hasMatch(text) || _mdHeading.hasMatch(text) || _mdLink.hasMatch(text);
+
+/// Mentions stay chips inside a rendered message; credentials are masked
+/// before the Markdown parser sees them (with `•`, not `*`, so the mask
+/// cannot turn into emphasis).
+final _bubbleMentionPattern = InlinePattern(
+  // A mention starts at a token boundary. The canonical grammar then drops
+  // bare @words and emails — reuse it so the rendered bubble matches the
+  // plain one instead of making every @ into a file chip.
+  pattern: RegExp(r'(?<!\S)@[^\s]+'),
+  builder: (context, match, style) {
+    final tokens = parseMessageMentions(match[0]!);
+    final token = tokens.isEmpty ? null : tokens.first;
+    if (token == null) return TextSpan(text: match[0], style: style);
+    return WidgetSpan(
+      alignment: PlaceholderAlignment.middle,
+      child: MentionChip(kind: token.kind, label: token.label, style: style),
+    );
+  },
+);
 
 /// 用户消息:**右对齐的软气泡**,比页面深一档,像"按进去"的。
 ///
@@ -31,10 +63,9 @@ import 'theme_role_tag.dart';
 /// 以引用块开头的消息(引用追问),引文画在气泡顶部([BubbleQuote]),
 /// 下面是正文;复制、选择文字、编辑拿到的仍是发出去的原文。
 ///
-/// 可识别的凭据(API Key、令牌、私钥、地址里的密码)只在屏幕上遮挡
-/// ([SecretText]);复制、选择文字、编辑拿到的都是原文。已发送的消息每段
-/// 带眼睛可以显示,乐观气泡只遮挡。
-class UserBubble extends StatelessWidget {
+/// 贴进来的 Markdown(代码围栏 / 标题 / 链接)按 [MarkdownBody] 画,旁边有
+/// 「查看原文」切回原样;遮挡凭据、chip @ 和原文操作都不受影响。
+class UserBubble extends StatefulWidget {
   const UserBubble({
     super.key,
     required this.text,
@@ -78,12 +109,19 @@ class UserBubble extends StatelessWidget {
   /// The line under the bubble that a tap opens (when it was sent).
   final Widget? stamp;
 
-  /// What the bubble shows: a generation request without its header.
-  String get _shown => GenerateHeader.parse(text)?.description ?? text;
+  @override
+  State<UserBubble> createState() => _UserBubbleState();
+}
+
+class _UserBubbleState extends State<UserBubble> {
+  /// The person can always flip back to the literal text of this message.
+  bool _raw = false;
+
+  String get _shown => GenerateHeader.parse(widget.text)?.description ?? widget.text;
 
   Future<void> _menu(BuildContext context) async {
-    final onEdit = this.onEdit;
-    final onQuote = this.onQuote;
+    final onEdit = widget.onEdit;
+    final onQuote = widget.onQuote;
     final action = await showMessageMenu(
       context,
       // 菜单顶部的预览也是显示,同样遮挡;预览会把 `**` 当粗体删掉,
@@ -120,8 +158,9 @@ class UserBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final surfaces = DshSurfaces.of(context);
+    final theme = Theme.of(context);
     final themeStyle = DshThemeStyle.of(context);
-    final scheme = Theme.of(context).colorScheme;
+    final scheme = theme.colorScheme;
     final bubbleVariant = themeStyle.components.userBubbleStyle;
     final textColor = switch (bubbleVariant) {
       ThemeUserBubbleStyle.accent => scheme.onPrimaryContainer,
@@ -133,13 +172,22 @@ class UserBubble extends StatelessWidget {
     // A generation request (generation mode's parameter header on the first
     // line): the description is the bubble, the parameters a small line under
     // the bubble; the header itself is for the host's plugin.
-    final generate = GenerateHeader.parse(text);
-    final shown = generate?.description ?? text;
+    final generate = GenerateHeader.parse(widget.text);
+    // The model still gets the full text (and copy/edit keep it in _shown);
+    // only the bubble hides the pasted block, whose file chip is right above.
+    final shown = withoutPastedBlocks(generate?.description ?? widget.text);
     final (:quote, :body) = splitQuote(shown);
-    final interactive = pendingLabel == null;
+    final interactive = widget.pendingLabel == null;
+    final markdown = !_raw && looksLikeMarkdown(body);
     // Long-press selects in place. `@` references draw as chips; text with a
-    // credential stays a plain SecretText.
-    Widget content = ReferenceText(quote == null ? shown : body, style: style, interactive: interactive);
+    // credential stays a plain SecretText. In markdown mode the same two
+    // guarantees come from the masked text and the mention InlinePattern.
+    Widget content = markdown
+        ? MarkdownPatterns(
+            patterns: [_bubbleMentionPattern],
+            child: MarkdownBody(text: maskSecrets(body, mark: '•'), selectable: false),
+          )
+        : ReferenceText(quote == null ? shown : body, style: style, interactive: interactive);
     if (quote != null) {
       content = Column(
         mainAxisSize: MainAxisSize.min,
@@ -193,7 +241,7 @@ class UserBubble extends StatelessWidget {
       onLongPress: () => _menu(context),
       // The padding's taps; the text's come through MessageSelection.
       child: GestureDetector(
-        onTap: onTap,
+        onTap: widget.onTap,
         child: DecoratedBox(
           decoration: bubbleDecoration,
           child: Padding(
@@ -205,8 +253,8 @@ class UserBubble extends StatelessWidget {
                   ),
             child: MessageSelection(
               text: _shown,
-              onQuote: onQuote,
-              onEdit: onEdit,
+              onQuote: widget.onQuote,
+              onEdit: widget.onEdit,
               onMore: () => _menu(context),
               onTap: onTap,
               extraActions: item == null
@@ -225,8 +273,8 @@ class UserBubble extends StatelessWidget {
       ),
     );
 
+    final canToggle = looksLikeMarkdown(body);
     final roleTag = themeStyle.pack == null ? null : themeRoleTag(context, themeStyle, user: true);
-
     return LayoutBuilder(
       builder: (context, constraints) {
         final maxWidth = constraints.maxWidth * (themeStyle.pack == null ? 0.82 : themeStyle.shapes.bubbleMaxWidth);
@@ -238,19 +286,30 @@ class UserBubble extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               ?roleTag,
-              if (attachments case final a?)
+              if (widget.attachments case final a?)
                 ConstrainedBox(
                   constraints: BoxConstraints(maxWidth: maxWidth),
-                  child: pendingLabel == null ? a : Opacity(opacity: 0.72, child: a),
+                  child: widget.pendingLabel == null ? a : Opacity(opacity: 0.72, child: a),
                 ),
-              if (attachments != null && shown.trim().isNotEmpty) const SizedBox(height: 8),
+              if (widget.attachments != null && shown.trim().isNotEmpty) const SizedBox(height: 8),
               if (shown.trim().isNotEmpty)
                 ConstrainedBox(
                   constraints: BoxConstraints(maxWidth: maxWidth),
                   child: AnimatedOpacity(
-                    opacity: pendingLabel == null ? 1 : 0.72,
+                    opacity: widget.pendingLabel == null ? 1 : 0.72,
                     duration: AppMotion.of(context, AppMotion.quick),
                     child: bubble,
+                  ),
+                ),
+              if (canToggle)
+                Padding(
+                  padding: const EdgeInsets.only(top: 2, right: 4),
+                  child: GestureDetector(
+                    onTap: () => setState(() => _raw = !_raw),
+                    child: Text(
+                      _raw ? context.l10n.chatViewMarkdown : context.l10n.chatViewRaw,
+                      style: theme.textTheme.labelSmall?.copyWith(color: DshColors.of(context).textTertiary),
+                    ),
                   ),
                 ),
               if (generate case (:final header, description: _))
@@ -258,14 +317,14 @@ class UserBubble extends StatelessWidget {
                   constraints: BoxConstraints(maxWidth: maxWidth),
                   child: Padding(
                     padding: EdgeInsets.only(
-                      top: shown.trim().isEmpty && attachments == null ? 0 : GenerateParamsLine.gap,
+                      top: shown.trim().isEmpty && widget.attachments == null ? 0 : GenerateParamsLine.gap,
                       right: GenerateParamsLine.inset,
                     ),
                     child: GenerateParamsLine(header: header),
                   ),
                 ),
-              ?stamp,
-              _PendingSlot(label: pendingLabel, icon: pendingIcon, actions: pendingActions),
+              ?widget.stamp,
+              _PendingSlot(label: widget.pendingLabel, icon: widget.pendingIcon, actions: widget.pendingActions),
             ],
           ),
         );
