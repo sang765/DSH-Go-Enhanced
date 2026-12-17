@@ -1641,11 +1641,11 @@ class ThemePack {
       if (vi != null) return vi.title;
       return name;
     }
-    if (languageCode == 'en' && titleEn != null && titleEn!.trim().isNotEmpty) {
-      return titleEn!.trim();
-    }
     if (languageCode != null && languageCode.startsWith('zh') && titleZh != null && titleZh!.trim().isNotEmpty) {
       return titleZh!.trim();
+    }
+    if (languageCode == null || !languageCode.startsWith('zh')) {
+      if (titleEn != null && titleEn!.trim().isNotEmpty) return titleEn!.trim();
     }
     return name;
   }

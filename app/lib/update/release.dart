@@ -267,9 +267,9 @@ ReleaseInfo parseUpdateManifest(Object? json, {Uri? base}) {
     apks: apks,
     notes: json['notes'] as String? ?? '',
     notesByLocale: {
-      if (json['notesByLocale'] case final Map<String, Object?> byLocale)
+      if (json['notesByLocale'] case final Map byLocale)
         for (final MapEntry(:key, :value) in byLocale.entries)
-          if (value is String && value.trim().isNotEmpty) key: value,
+          if (key is String && value is String && value.trim().isNotEmpty) key: value,
     },
     title: json['title'] as String?,
     publishedAt: DateTime.tryParse(json['publishedAt'] as String? ?? ''),

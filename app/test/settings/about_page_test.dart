@@ -101,12 +101,10 @@ void main() {
   }
 
   Future<void> scrollIntoView(WidgetTester tester, Finder finder) async {
-    // The fork's longer app title can leave the star row under the header even
-    // though it is in the tree; bring it fully into view before tapping.
-    await tester.ensureVisible(finder);
     if (finder.evaluate().isEmpty) {
-      await tester.scrollUntilVisible(finder, -200, scrollable: find.byType(Scrollable).first);
+      await tester.scrollUntilVisible(finder, 250, scrollable: find.byType(Scrollable).first);
     }
+    await tester.ensureVisible(finder);
     await tester.pumpAndSettle();
   }
 
