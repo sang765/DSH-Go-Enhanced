@@ -71,6 +71,7 @@ class MergeFixture(unittest.TestCase):
         self.defaults = {
             'zh': '标题',
             'en': 'Title',
+            'vi': 'Tiêu đề',
             'ja': 'タイトル',
             'ru': 'Заголовок',
             'es': 'Título',
@@ -110,6 +111,7 @@ class MergeCliTest(MergeFixture):
     def test_valid_merge_preserves_template_metadata(self):
         self.write('zh', {'title': '{name} 的标题', '@title': {'placeholders': {'name': {'type': 'String'}}}})
         self.write('en', {'title': 'Title for {name}'})
+        self.write('vi', {'title': 'Tiêu đề của {name}'})
         self.write('ja', {'title': '{name}のタイトル'})
         self.write('ru', {'title': 'Заголовок для {name}'})
         self.write('es', {'title': 'Título para {name}'})
@@ -197,6 +199,7 @@ class AdditionalLocaleTest(MergeFixture):
     def test_builtin_russian_locale_supports_slavic_plural_categories(self):
         self.write('zh', {'title': '{n} 个文件', '@title': {'placeholders': {'n': {'type': 'int'}}}})
         self.write('en', {'title': '{n, plural, one{{n} file} other{{n} files}}'})
+        self.write('vi', {'title': '{n} tệp'})
         self.write('ja', {'title': '{n}件のファイル'})
         ru = '{n, plural, one{{n} файл} few{{n} файла} many{{n} файлов} other{{n} файла}}'
         self.write('ru', {'title': ru})

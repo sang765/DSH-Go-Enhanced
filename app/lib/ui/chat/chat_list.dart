@@ -1367,35 +1367,28 @@ class _ChatListState extends ConsumerState<ChatList> with TickerProviderStateMix
   }
 
   Widget _footnote(TurnTrace trace) => Consumer(
-    builder: (context, ref, _) => Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        TurnFootnote(
-          trace: trace,
-          notes: ref.watch(nativeTurnNoteProvider((widget.sessionId, trace.turn))),
-          onTap: () => showTrajectorySheet(context, sessionId: widget.sessionId, turn: trace.turn),
-        ),
-        _chatViewSlot('turn.after', DshGoScope(sessionId: widget.sessionId, turnId: '${trace.turn}')),
-      ],
-    ),
-  Future<void> _secondLook(ChatController chat) async {
-    final ask = await showSecondLookSheet(context, self: 'dsh');
-    if (ask != null) await chat.send(ask);
-  }
-
-  Widget _footnote(TurnTrace trace) => Consumer(
     builder: (context, ref, _) {
       if (ref.watch(uiHiddenProvider(UiHideItem.turnFooter))) return const SizedBox.shrink();
-      return TurnFootnote(
-        trace: trace,
-        showTokens: !ref.watch(uiHiddenProvider(UiHideItem.tokenCount)),
-        notes: ref.watch(nativeTurnNoteProvider((widget.sessionId, trace.turn))),
-        onTap: () => showTrajectorySheet(context, sessionId: widget.sessionId, turn: trace.turn),
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TurnFootnote(
+            trace: trace,
+            showTokens: !ref.watch(uiHiddenProvider(UiHideItem.tokenCount)),
+            notes: ref.watch(nativeTurnNoteProvider((widget.sessionId, trace.turn))),
+            onTap: () => showTrajectorySheet(context, sessionId: widget.sessionId, turn: trace.turn),
+          ),
+          _chatViewSlot('turn.after', DshGoScope(sessionId: widget.sessionId, turnId: '${trace.turn}')),
+        ],
       );
     },
   );
 
+  Future<void> _secondLook(ChatController chat) async {
+    final ask = await showSecondLookSheet(context, self: 'dsh');
+    if (ask != null) await chat.send(ask);
+  }
   Future<void> _branch(AssistantChatItem item) async {
     if (_forkingId != null || _regeneratingId != null) return;
     _clearBuiltRows(() => _forkingId = item.id);

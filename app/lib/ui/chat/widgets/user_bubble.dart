@@ -6,6 +6,7 @@ import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:gpt_markdown/gpt_markdown.dart' show InlinePattern;
 
+import '../../../l10n/l10n.dart';
 import '../../../state/chat_state.dart';
 import '../../../state/compose_inbox.dart' show withoutPastedBlocks;
 import '../../../state/composer_quote.dart' show splitQuote;
@@ -127,7 +128,7 @@ class _UserBubbleState extends State<UserBubble> {
       // 菜单顶部的预览也是显示,同样遮挡;预览会把 `**` 当粗体删掉,
       // 所以这里用 •。
       text: maskSecrets(_shown, mark: '•'),
-      extra: item == null ? const [] : nativeUserMessageMenuGroups(context, item!, text: _shown),
+      extra: widget.item == null ? const [] : nativeUserMessageMenuGroups(context, widget.item!, text: _shown),
       actions: [
         MessageAction.copy,
         MessageAction.selectText,
@@ -256,13 +257,13 @@ class _UserBubbleState extends State<UserBubble> {
               onQuote: widget.onQuote,
               onEdit: widget.onEdit,
               onMore: () => _menu(context),
-              onTap: onTap,
-              extraActions: item == null
+              onTap: widget.onTap,
+              extraActions: widget.item == null
                   ? null
                   : (selected, clearSelection) => nativeSelectionToolbarItems(
                       context,
                       resolveMessageId: (ref, sessionId) =>
-                          ref.read(chatProvider(sessionId).notifier).userMessageId(item!),
+                          ref.read(chatProvider(sessionId).notifier).userMessageId(widget.item!),
                       selected: selected,
                       clearSelection: clearSelection,
                     ),
