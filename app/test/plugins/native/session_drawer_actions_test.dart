@@ -164,6 +164,8 @@ void main() {
 
     await tester.longPress(find.widgetWithText(SessionTile, '后台对话'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const ValueKey('drawer-session-action|toolbox|export')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('drawer-session-action|toolbox|export')));
     await tester.pumpAndSettle();
 
@@ -198,6 +200,8 @@ void main() {
     // Start in-flight invocation on s1.
     await tester.longPress(find.widgetWithText(SessionTile, '当前对话'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const ValueKey('drawer-session-action|toolbox|export')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('drawer-session-action|toolbox|export')));
     await tester.pumpAndSettle();
     expect(bridge.invocations.map((i) => i.scope.sessionId), ['s1']);
@@ -220,6 +224,8 @@ void main() {
     await tester.pumpAndSettle();
     final s2Tile = tester.widget<ListTile>(find.byKey(const ValueKey('drawer-session-action|toolbox|export')));
     expect(s2Tile.enabled, isTrue);
+    await tester.ensureVisible(find.byKey(const ValueKey('drawer-session-action|toolbox|export')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('drawer-session-action|toolbox|export')));
     await tester.pumpAndSettle();
     expect(bridge.invocations.map((i) => i.scope.sessionId), ['s1', 's2']);
@@ -254,6 +260,8 @@ void main() {
     harness.container.read(activeHostProvider.notifier).select(const HostRef.ssh('other'));
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.byKey(const ValueKey('drawer-session-action|toolbox|export')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('drawer-session-action|toolbox|export')));
     await tester.pumpAndSettle();
     expect(bridge.invocations, isEmpty);
@@ -316,6 +324,8 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.longPress(find.widgetWithText(SessionTile, '后台对话'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const ValueKey('drawer-session-action|toolbox|export')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('drawer-session-action|toolbox|export')));
     await tester.pumpAndSettle();

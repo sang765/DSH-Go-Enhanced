@@ -101,9 +101,9 @@ void main() {
   }
 
   Future<void> scrollIntoView(WidgetTester tester, Finder finder) async {
-    if (finder.evaluate().isEmpty) {
-      await tester.scrollUntilVisible(finder, 250, scrollable: find.byType(Scrollable).first);
-    }
+    // The fork's longer app title takes an extra line at 360dp, so the star row
+    // can sit under the header even though it is in the tree. Scroll it clear.
+    await tester.scrollUntilVisible(finder, -200, scrollable: find.byType(Scrollable).first);
     await tester.ensureVisible(finder);
     await tester.pumpAndSettle();
   }
