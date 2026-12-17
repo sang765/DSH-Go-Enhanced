@@ -1644,7 +1644,7 @@ class ThemePack {
     if (languageCode != null && languageCode.startsWith('zh') && titleZh != null && titleZh!.trim().isNotEmpty) {
       return titleZh!.trim();
     }
-    if (languageCode == null || !languageCode.startsWith('zh')) {
+    if (languageCode != null && !languageCode.startsWith('zh')) {
       if (titleEn != null && titleEn!.trim().isNotEmpty) return titleEn!.trim();
     }
     return name;
