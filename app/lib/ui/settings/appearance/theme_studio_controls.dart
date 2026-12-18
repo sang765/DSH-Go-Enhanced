@@ -380,7 +380,7 @@ bool get studioVietnamese => AppLocale.current.languageCode == 'vi';
 /// [zh] as the studio says it in the language the app shows: [en] in English, the dictionary above in
 /// Vietnamese, and [zh] itself in Chinese.
 String studioText(String zh, String en) {
-  if (AppLocale.isEnglish) return en;
+  if (AppLocale.usesEnglishFallback) return en;
   if (AppLocale.current.languageCode == 'vi') return _studioVi[zh] ?? en;
   return zh;
 }

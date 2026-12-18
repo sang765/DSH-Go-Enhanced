@@ -85,7 +85,7 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
 
   Future<void> _importZip() async {
     if (_busy) return;
-    final english = AppLocale.isEnglish;
+    final english = AppLocale.usesEnglishFallback;
     final vietnamese = AppLocale.current.languageCode == 'vi';
     File? zip;
     setState(() => _busy = true);
@@ -138,7 +138,7 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
 
   Future<void> _exportZip(ThemePack pack) async {
     if (_busy) return;
-    final english = AppLocale.isEnglish;
+    final english = AppLocale.usesEnglishFallback;
     final vietnamese = AppLocale.current.languageCode == 'vi';
     setState(() => _busy = true);
     Directory? tempDir;
@@ -184,7 +184,7 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
   }
 
   Future<void> _removePack(ThemePack pack) async {
-    final english = AppLocale.isEnglish;
+    final english = AppLocale.usesEnglishFallback;
     final vietnamese = AppLocale.current.languageCode == 'vi';
     final activeId = ref.read(appearanceProvider).themePackId;
     await ref.read(themeLibraryProvider).remove(pack.id);
@@ -224,7 +224,7 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
       context,
       vietnamese
           ? 'Đã lưu và áp dụng "${saved.displayName('vi')}".'
-          : AppLocale.isEnglish
+          : AppLocale.usesEnglishFallback
           ? 'Saved and applied "${saved.displayName('en')}".'
           : '已保存并启用「${saved.displayName('zh')}」。',
     );
@@ -232,7 +232,7 @@ class _ThemePacksSectionState extends ConsumerState<ThemePacksSection> {
 
   @override
   Widget build(BuildContext context) {
-    final english = AppLocale.isEnglish;
+    final english = AppLocale.usesEnglishFallback;
     final vietnamese = AppLocale.current.languageCode == 'vi';
     final lang = AppLocale.current.languageCode;
     final activeId = ref.watch(appearanceProvider.select((s) => s.themePackId));
@@ -411,7 +411,7 @@ class _ThemePackRow extends StatelessWidget {
             if (pack.typography.readingFont != 'system') pack.typography.readingFont,
             ...pack.tagsIn(languageCode),
           ].join(' · ');
-    final english = languageCode != 'zh';
+    final english = !languageCode.startsWith('zh');
     final vietnamese = languageCode == 'vi';
 
     return ListPageRow(

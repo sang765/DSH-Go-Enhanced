@@ -66,5 +66,7 @@
   "agentHandoffFiles": "Các tệp đã sửa:",
   "agentHandoffChecks": "Các lệnh đã chạy:",
   "agentHandoffExit": "Mã thoát {code}",
-  "agentHandoffAsk": "Hãy xem tình trạng hiện tại trước, rồi cho tôi biết bạn định tiếp tục thế nào."
+  "agentHandoffAsk": "Hãy xem tình trạng hiện tại trước, rồi cho tôi biết bạn định tiếp tục thế nào.",
+  "agentAlreadyAllowed": "Đã được cho phép trên thiết bị khác",
+  "agentAlreadyRefused": "Đã bị từ chối trên một thiết bị khác"
 }

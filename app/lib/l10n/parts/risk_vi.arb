@@ -10,7 +10,6 @@
   "riskAllowForChatAction": "Cho phép tất cả",
   "riskPetOverlayTitle": "Hiện lên trên các ứng dụng khác?",
   "riskPetOverlayBody": "Cho DSH Go Enhanced quyền “Hiện trên ứng dụng khác” trong cài đặt hệ thống để thú cưng hiện được trên các ứng dụng khác.",
-
   "riskPetOverlayAction": "Mở Cài đặt",
   "askAiTooltip": "Hỏi AI",
   "askAiHelpTitle": "Trợ giúp",
@@ -26,5 +25,8 @@
   "askAiQuestionPhoneFiles": "Khi bật “Truy cập tệp điện thoại”, AI có thể đọc và sửa những tệp nào, và tắt tính năng này thế nào?",
   "askAiQuestionAllowForChat": "“Cho phép cho cuộc trò chuyện này” cho phép những gì, và tắt nó thế nào?",
   "askAiQuestionPlugins": "Plugin làm được gì, và cần lưu ý gì với plugin của bên thứ ba?",
-  "askAiQuestionRemote": "Kết nối máy tính hoặc máy chủ của riêng tôi thế nào, và khác gì với chính điện thoại này?"
+  "askAiQuestionRemote": "Kết nối máy tính hoặc máy chủ của riêng tôi thế nào, và khác gì với chính điện thoại này?",
+  "riskAllowForRoomTitle": "Cho phép {name} trong phòng này?",
+  "riskAllowForRoomBody": "Các thao tác sau này của {name} trong phòng này sẽ được cho qua trực tiếp, có thể đổi lại bất kỳ lúc nào trong quyền thành viên.",
+  "riskAllowForRoomAction": "Cho phép {name}"
 }

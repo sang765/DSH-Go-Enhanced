@@ -162,7 +162,7 @@ class ThemeStudioController extends ChangeNotifier {
       id: id,
       name: studioVietnamese
           ? '${base.id == blankTemplate.id ? _t('纯净空白', 'Blank Canvas') : base.displayName('vi')} · Tùy chỉnh'
-          : AppLocale.isEnglish
+          : AppLocale.usesEnglishFallback
           ? '${base.displayName('en')} · Custom'
           : '${base.name} · 自定义',
       description: base.description,
@@ -537,7 +537,7 @@ class ThemeStudioController extends ChangeNotifier {
       final picked = await _pickBounded(const ['png', 'webp', 'gif'], themeImageByteCap);
       if (picked != null) useImage(slot, picked.bytes);
     } on ThemeImportException catch (e) {
-      fail(themeImportProblemText(e, english: AppLocale.isEnglish));
+      fail(themeImportProblemText(e, english: AppLocale.usesEnglishFallback));
     } on Object {
       fail(_t('读取图片失败。', 'Could not read the image.'));
     }
@@ -598,7 +598,7 @@ class ThemeStudioController extends ChangeNotifier {
       final picked = await _pickBounded(const ['ttf', 'otf'], themeFontByteCap);
       if (picked != null) await useFont(role, picked.name, picked.bytes);
     } on ThemeImportException catch (e) {
-      fail(themeImportProblemText(e, english: AppLocale.isEnglish));
+      fail(themeImportProblemText(e, english: AppLocale.usesEnglishFallback));
     } on Object {
       fail(_t('读取字体失败。', 'Could not read the font.'));
     }

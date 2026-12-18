@@ -137,5 +137,7 @@
   "searchNeedsSlimShown": "Đã thu gọn ở chế độ đơn giản",
   "searchKwSlimMode": "đơn giản,gọn gàng,ẩn,thu gọn,quá nhiều tính năng,cồng kềnh,companion,phòng,tavern,pet,đảo cá voi,cộng đồng,diễn đàn",
   "searchKwPetFade": "mờ,dần mờ,trong suốt,lúc nào cũng rõ",
-  "searchKwAgents": "Agent,Claude,Codex,Antigravity,agy,Agent bên ngoài,đăng nhập Agent,chế độ phân quyền,bỏ qua quyền"
+  "searchKwAgents": "Agent,Claude,Codex,Antigravity,agy,Agent bên ngoài,đăng nhập Agent,chế độ phân quyền,bỏ qua quyền",
+  "searchKwAgentChannels": "kênh tùy chỉnh,kênh bên thứ ba,trung chuyển bên thứ ba,trạm trung chuyển,trạm tổng hợp,API Key,đăng nhập chính thức,OAuth,cổng cục bộ,đổi kênh",
+  "searchKwPairComputer": "máy tính, quét mã, ghép đôi, desktop, mạng nội bộ"
 }

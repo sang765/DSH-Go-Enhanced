@@ -86,7 +86,7 @@ class _ThemeStudioPreviewState extends State<ThemeStudioPreview> {
   late final _draft = TextEditingController(
     text: AppLocale.current.languageCode == 'vi'
         ? 'Dọn lại thư mục này giúp tôi'
-        : AppLocale.isEnglish
+        : AppLocale.usesEnglishFallback
         ? 'Tidy up this folder'
         : '帮我整理一下这个文件夹',
   );
@@ -137,7 +137,7 @@ class _ThemeStudioPreviewState extends State<ThemeStudioPreview> {
                       ? studioPreviewTitle
                       : AppLocale.current.languageCode == 'vi'
                       ? 'Trò chuyện mới'
-                      : AppLocale.isEnglish
+                      : AppLocale.usesEnglishFallback
                       ? 'New chat'
                       : '新对话'),
                 Expanded(
@@ -190,7 +190,7 @@ class _ThemeStudioPreviewState extends State<ThemeStudioPreview> {
             image: true,
             label: AppLocale.current.languageCode == 'vi'
                 ? 'Xem trước giao diện'
-                : AppLocale.isEnglish
+                : AppLocale.usesEnglishFallback
                 ? 'Theme preview'
                 : '主题预览',
             child: DecoratedBox(
@@ -224,7 +224,7 @@ class _ThemeStudioPreviewState extends State<ThemeStudioPreview> {
 
 String get studioPreviewTitle => AppLocale.current.languageCode == 'vi'
     ? 'Xem trước trực tiếp'
-    : AppLocale.isEnglish
+    : AppLocale.usesEnglishFallback
     ? 'Live preview'
     : '实时预览';
 
@@ -234,7 +234,7 @@ class _Conversation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final english = AppLocale.isEnglish;
+    final english = AppLocale.usesEnglishFallback;
     final vietnamese = AppLocale.current.languageCode == 'vi';
     final style = DshThemeStyle.of(context);
     final shapes = style.shapes;

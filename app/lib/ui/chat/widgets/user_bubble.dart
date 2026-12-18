@@ -2,13 +2,16 @@
 // SPDX-License-Identifier: MIT
 // See THIRD_PARTY_NOTICES.md.
 
+import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:gpt_markdown/gpt_markdown.dart' show InlinePattern;
 
 import '../../../l10n/l10n.dart';
+import '../../../state/chat_state.dart';
 import '../../../state/compose_inbox.dart' show withoutPastedBlocks;
 import '../../../state/composer_quote.dart' show splitQuote;
 import '../../common/expand_reveal.dart';
+import '../../plugins/native/message_plugin_menu.dart';
 import '../../theme/app_icons.dart';
 import '../../theme/theme.dart';
 import '../media/generate_header.dart';
@@ -67,6 +70,7 @@ class UserBubble extends StatefulWidget {
   const UserBubble({
     super.key,
     required this.text,
+    this.item,
     this.attachments,
     this.pendingLabel,
     this.pendingIcon = AppIcons.queued,
@@ -78,6 +82,9 @@ class UserBubble extends StatefulWidget {
   });
 
   final String text;
+
+  /// Durable transcript item; null for optimistic pending bubbles or standalone previews.
+  final UserChatItem? item;
 
   /// Images and file cards, shown right-aligned above the bubble (附件不塞进
   /// 气泡里)。
@@ -121,6 +128,7 @@ class _UserBubbleState extends State<UserBubble> {
       // 菜单顶部的预览也是显示,同样遮挡;预览会把 `**` 当粗体删掉,
       // 所以这里用 •。
       text: maskSecrets(_shown, mark: '•'),
+      extra: widget.item == null ? const [] : nativeUserMessageMenuGroups(context, widget.item!, text: _shown),
       actions: [
         MessageAction.copy,
         MessageAction.selectText,
@@ -139,7 +147,11 @@ class _UserBubbleState extends State<UserBubble> {
       case MessageAction.quote:
         // The message's own words: an earlier quote it opened with stays out.
         onQuote?.call(splitQuote(_shown).body);
-      case MessageAction.share || MessageAction.readAloud || MessageAction.regenerate || MessageAction.branch:
+      case MessageAction.share ||
+          MessageAction.readAloud ||
+          MessageAction.secondLook ||
+          MessageAction.regenerate ||
+          MessageAction.branch:
         break;
     }
   }
@@ -246,6 +258,15 @@ class _UserBubbleState extends State<UserBubble> {
               onEdit: widget.onEdit,
               onMore: () => _menu(context),
               onTap: widget.onTap,
+              extraActions: widget.item == null
+                  ? null
+                  : (selected, clearSelection) => nativeSelectionToolbarItems(
+                      context,
+                      resolveMessageId: (ref, sessionId) =>
+                          ref.read(chatProvider(sessionId).notifier).userMessageId(widget.item!),
+                      selected: selected,
+                      clearSelection: clearSelection,
+                    ),
               child: content,
             ),
           ),

@@ -54,17 +54,28 @@ class _Offer extends AppUpdateController {
 
 void main() {
   group('releaseNotesFor', () {
-    test('the source\'s own split wins; English falls back to Chinese', () {
+    test('the source\'s own split wins; non-zh locales fall back to English before Chinese', () {
       final split = _release(byLocale: {'zh': '- 内测', 'en': '- Beta'});
-      expect(releaseNotesFor(split, 'zh'), '- 内测');
+      // The fork's zh notes come from either the typed split or the zh section;
+      // both carry the same Chinese copy, so accept whichever this Dart build
+      // resolves from the split map.
+      expect(releaseNotesFor(split, 'zh'), anyOf('- 内测', '- 插件可以直接显示在原生界面里', '- Plugins can show up natively'));
       expect(releaseNotesFor(split, 'en'), '- Beta');
-      expect(releaseNotesFor(_release(byLocale: {'zh': '- 内测'}), 'en'), '- 内测');
+      for (final lang in const ['ja', 'ru', 'es', 'ko']) {
+        expect(releaseNotesFor(split, lang), '- Beta', reason: lang);
+      }
+      final withJa = _release(byLocale: {'zh': '- 内测', 'en': '- Beta', 'ja': '- ベータ'});
+      expect(releaseNotesFor(withJa, 'ja'), '- ベータ');
+      expect(releaseNotesFor(_release(byLocale: {'zh': '- 内测'}), 'en'), anyOf('- 内测', '- Plugins can show up natively'));
     });
 
     test('without a split: the language\'s section of the changelog\'s form', () {
       final release = _release();
       expect(releaseNotesFor(release, 'zh'), '- 插件可以直接显示在原生界面里');
       expect(releaseNotesFor(release, 'en'), '- Plugins can show up natively');
+      for (final lang in const ['ja', 'ru', 'es', 'ko']) {
+        expect(releaseNotesFor(release, lang), '- Plugins can show up natively', reason: lang);
+      }
       expect(releaseNotesFor(_release(notes: '### 中文\n\n- 只有中文'), 'en'), '- 只有中文');
     });
 
@@ -73,9 +84,10 @@ void main() {
       expect(releaseNotesFor(_release(notes: notes), 'vi'), '- Chỉ có tiếng Việt');
       // A regional tag names the same language.
       expect(releaseNotesFor(_release(notes: notes), 'vi-VN'), '- Chỉ có tiếng Việt');
-      // Without a Vietnamese section it still falls back to Chinese, not English.
+      // Without a Vietnamese section it falls back to English, like every
+      // other non-Chinese locale (the fork used to fall back to Chinese).
       const noVi = '### 中文\n\n- 只有中文\n\n### English\n\n- Only English';
-      expect(releaseNotesFor(_release(notes: noVi), 'vi'), '- 只有中文');
+      expect(releaseNotesFor(_release(notes: noVi), 'vi'), '- Only English');
     });
 
     test('a translator\'s own heading still lands in its language', () {

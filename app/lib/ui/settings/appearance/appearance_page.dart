@@ -142,7 +142,7 @@ class AppearancePage extends ConsumerWidget {
           SettingsSection(
             title: AppLocale.current.languageCode == 'vi'
                 ? 'Gói giao diện & Xưởng'
-                : AppLocale.isEnglish
+                : AppLocale.usesEnglishFallback
                 ? 'Theme Packs & Workshop'
                 : '主题包与创意工坊',
             children: const [ThemePacksSection()],

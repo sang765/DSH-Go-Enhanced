@@ -49,7 +49,7 @@ class _ThemeStudioJsonSheetState extends State<ThemeStudioJsonSheet> with FieldP
   }
 
   void _check(String text) {
-    final english = AppLocale.isEnglish;
+    final english = AppLocale.usesEnglishFallback;
     final vietnamese = AppLocale.current.languageCode == 'vi';
     _note = null;
     _parsed = null;
@@ -105,7 +105,7 @@ class _ThemeStudioJsonSheetState extends State<ThemeStudioJsonSheet> with FieldP
       setState(() {
         _note = AppLocale.current.languageCode == 'vi'
             ? 'Đã sao chép.'
-            : AppLocale.isEnglish
+            : AppLocale.usesEnglishFallback
             ? 'Copied.'
             : '已复制。';
       });
@@ -132,7 +132,7 @@ class _ThemeStudioJsonSheetState extends State<ThemeStudioJsonSheet> with FieldP
 
   @override
   Widget build(BuildContext context) {
-    final english = AppLocale.isEnglish;
+    final english = AppLocale.usesEnglishFallback;
     final vietnamese = AppLocale.current.languageCode == 'vi';
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;

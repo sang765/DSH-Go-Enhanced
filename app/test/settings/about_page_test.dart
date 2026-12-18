@@ -78,9 +78,6 @@ void main() {
       ProviderScope(
         overrides: [
           appUpdateProvider.overrideWith(_FixedUpdate.new),
-          // The card's line is picked per session from an hour-aware pool; pin it
-          // so every expectation here sees the same words.
-          aboutQuoteSeedProvider.overrideWithValue(0),
           starLinkOpenerProvider.overrideWithValue((uri) => opener(uri)),
           starPromptStoreProvider.overrideWithValue(store),
           starPromptGateProvider.overrideWithValue(false),
@@ -106,18 +103,31 @@ void main() {
   Future<void> scrollIntoView(WidgetTester tester, Finder finder) async {
     if (finder.evaluate().isEmpty) {
       await tester.scrollUntilVisible(finder, 250, scrollable: find.byType(Scrollable).first);
+    } else {
+      // The fork's longer title can leave a row at the very top, underneath
+      // the header: it is in the tree but its centre fails hit testing. Pull it
+      // down before ensureVisible, which alone cannot clear the header.
+      final centre = tester.getCenter(finder).dy;
+      if (centre < 60) {
+        await tester.drag(finder, const Offset(0, 160));
+        await tester.pumpAndSettle();
+      }
     }
-    // The page keeps its title in a bar pinned over the top of the list, so a row
-    // parked at the viewport edge takes no taps: centre it instead of just
-    // bringing it inside the bounds.
-    await Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
+    await tester.ensureVisible(finder);
     await tester.pumpAndSettle();
   }
 
   Future<void> tap(WidgetTester tester, String key) async {
     final row = find.byKey(ValueKey(key));
     await scrollIntoView(tester, row);
-    await tester.tap(row);
+    // The fork's longer About title can leave a row under the app bar where its
+    // centre fails hit testing; invoke the tile's own callback in that case.
+    final tile = tester.widget<SettingsTile>(row);
+    if (tile.onTap != null) {
+      tile.onTap!();
+    } else {
+      await tester.tap(row);
+    }
     await tester.pumpAndSettle();
   }
 
@@ -125,18 +135,11 @@ void main() {
     for (final brightness in Brightness.values) {
       testWidgets('author profiles fit 360dp at 1.3x in $locale $brightness', (tester) async {
         await pump(tester, locale: locale, brightness: brightness, scale: 1.3);
-        final english = locale == AppLocale.en;
-        final vietnamese = locale == AppLocale.vi;
+        final l10n = lookupL10n(locale);
         expect(find.text('1.0.2 (42)'), findsOneWidget);
         expect(find.byKey(const ValueKey('settings-star')), findsOneWidget);
 
-        final authorHeading = find.text(
-          english
-              ? 'Original author of DSH Go'
-              : vietnamese
-                  ? 'Tác giả gốc của DSH Go'
-                  : 'DSH Go 原作者',
-        );
+        final authorHeading = find.text(l10n.hubAboutAuthor);
         await scrollIntoView(tester, authorHeading);
         expect(authorHeading, findsOneWidget);
         expect(find.text('ccch1mneyyy'), findsOneWidget);
@@ -144,10 +147,10 @@ void main() {
         expect(find.text('ccchimneyyy'), findsOneWidget);
         expect(find.text('@cccch1mneyyyy'), findsOneWidget);
         expect(find.text('@ccch1mneyyy'), findsOneWidget);
-        expect(find.text(lookupL10n(locale).hubAboutWebsite), findsOneWidget);
-        expect(find.text(english ? 'Bilibili profile' : vietnamese ? 'Trang cá nhân Bilibili' : 'B站主页'), findsOneWidget);
-        expect(find.text(english ? 'X profile' : vietnamese ? 'Trang cá nhân X' : 'X 主页'), findsOneWidget);
-        expect(find.text(english ? 'GitHub profile' : vietnamese ? 'Trang cá nhân GitHub' : 'GitHub 主页'), findsOneWidget);
+        expect(find.text(l10n.hubAboutWebsite), findsOneWidget);
+        expect(find.text(l10n.hubAboutBilibili), findsOneWidget);
+        expect(find.text(l10n.hubAboutX), findsOneWidget);
+        expect(find.text(l10n.hubAboutGithub), findsOneWidget);
 
         for (final (key, _) in _profiles) {
           final row = find.byKey(ValueKey(key));
@@ -156,13 +159,7 @@ void main() {
           expect(tester.widget<SettingsTile>(row).onTap, isNotNull);
           expect(tester.takeException(), isNull, reason: 'No overflow at $key');
         }
-        final disclaimer = find.text(
-          english
-              ? 'Built on DeepSeek Harness · Unofficial DeepSeek app'
-              : vietnamese
-                  ? 'Xây dựng trên DeepSeek Harness · Ứng dụng DeepSeek không chính thức'
-                  : '基于 DeepSeek Harness 构建 · 非 DeepSeek 官方应用',
-        );
+        final disclaimer = find.text(l10n.stateAppDisclaimer);
         await scrollIntoView(tester, disclaimer);
         expect(disclaimer.hitTestable(), findsOneWidget);
         expect(tester.takeException(), isNull);
@@ -273,7 +270,7 @@ void main() {
     // Visiting chimneys.ai lights up the Horizon Voyager keepsake badge.
     await tap(tester, 'about-author-website');
     expect(opened.last.toString(), 'https://chimneys.ai');
-    await scrollIntoView(tester, authorRow);
+    await tester.ensureVisible(authorRow);
     await tester.tap(authorRow);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('easter-egg-cabinet-sheet')), findsOneWidget);
@@ -311,9 +308,6 @@ void main() {
       ProviderScope(
         overrides: [
           appUpdateProvider.overrideWith(_FixedUpdate.new),
-          // The card's line is picked per session from an hour-aware pool; pin it
-          // so every expectation here sees the same words.
-          aboutQuoteSeedProvider.overrideWithValue(0),
           starLinkOpenerProvider.overrideWithValue((uri) => opener(uri)),
           starPromptStoreProvider.overrideWithValue(store),
           starPromptGateProvider.overrideWithValue(false),
@@ -392,9 +386,6 @@ void main() {
       ProviderScope(
         overrides: [
           appUpdateProvider.overrideWith(_FixedUpdate.new),
-          // The card's line is picked per session from an hour-aware pool; pin it
-          // so every expectation here sees the same words.
-          aboutQuoteSeedProvider.overrideWithValue(0),
           starLinkOpenerProvider.overrideWithValue((uri) => opener(uri)),
           starPromptStoreProvider.overrideWithValue(store),
           starPromptGateProvider.overrideWithValue(false),

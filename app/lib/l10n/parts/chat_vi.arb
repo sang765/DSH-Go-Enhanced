@@ -453,5 +453,8 @@
   "chatPresetFallbackNoDefault": "Chưa đặt preset mặc định, hội thoại mới này tạm dùng 「{used}」",
   "chatDictateMore": "Nói tiếp",
   "chatDictateMoreHint": "Thêm lời nói vào bản nháp",
-  "chatKeyContextSemantics": "Đã dùng {percent} ngữ cảnh"
+  "chatKeyContextSemantics": "Đã dùng {percent} ngữ cảnh",
+  "chatAllowSessionBypass": "Cho phép tất cả trong phiên này",
+  "chatAllowSimilar": "Cho phép loại này",
+  "chatAllowSimilarRule": "Cho phép loại này · {rule}"
 }

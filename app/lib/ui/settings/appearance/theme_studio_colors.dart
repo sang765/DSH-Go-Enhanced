@@ -322,7 +322,7 @@ class _ThemeStudioColorsSheetState extends State<ThemeStudioColorsSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final english = AppLocale.isEnglish;
+    final english = AppLocale.usesEnglishFallback;
     final vietnamese = AppLocale.current.languageCode == 'vi';
     final theme = Theme.of(context);
     final known = {
@@ -457,7 +457,7 @@ class _ColorRow extends StatelessWidget {
         children: [
           Semantics(
             button: true,
-            label: vietnamese ? 'Chọn $name' : AppLocale.isEnglish ? 'Pick $name' : '选择$name',
+            label: vietnamese ? 'Chọn $name' : AppLocale.usesEnglishFallback ? 'Pick $name' : '选择$name',
             child: InkResponse(
               key: ValueKey('theme-color-swatch-$id'),
               radius: 22,
@@ -514,7 +514,7 @@ class _ColorRow extends StatelessWidget {
                     key: ValueKey('theme-color-clear-$id'),
                     tooltip: vietnamese
                         ? 'Đặt lại mặc định'
-                        : AppLocale.isEnglish
+                        : AppLocale.usesEnglishFallback
                         ? 'Follow the default'
                         : '恢复默认',
                     icon: Icon(AppIcons.clear, size: 18, color: scheme.onSurfaceVariant),
@@ -552,7 +552,7 @@ class _ColorPickerState extends State<_ColorPicker> {
 
   @override
   Widget build(BuildContext context) {
-    final english = AppLocale.isEnglish;
+    final english = AppLocale.usesEnglishFallback;
     final vietnamese = AppLocale.current.languageCode == 'vi';
     final theme = Theme.of(context);
     final color = _color.toColor(alpha: _alpha);

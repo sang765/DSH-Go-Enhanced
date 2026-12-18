@@ -1,0 +1,20 @@
+{
+  "@@locale": "vi",
+  "companionHiveLineChoose": "«{room}» đang chờ bạn quyết định: {question} ({options})",
+  "companionHiveLinePaused": "«{room}» đã trao đổi qua lại nhiều lần, tạm dừng. Tiếp tục chứ?",
+  "companionHiveCard": "Nhóm «{room}», {status}",
+  "companionHiveHelpersAllAbout": "Trên thiết bị đang sử dụng",
+  "companionHiveLineAllow": "{agent} đang đứng trong 「{room}」, chờ Bạn nhấn cho phép, đi xem chứ?",
+  "companionHiveLineDone": "「{room}」xong rồi: {result}",
+  "companionHiveHelpers": "Mặc định nhờ ai giúp",
+  "companionHiveHelpersCount": "{count} người",
+  "companionHiveLineTrouble": "Trong \"{room}\", {agent} không làm tiếp được: {reason}",
+  "companionHiveLineDonePlain": "\"{room}\" xong rồi, đi xem nào?",
+  "companionHiveHelpersAbout": "Để cô ấy nhờ Agent làm việc; khi không nói rõ muốn gọi ai thì dùng mấy Agent này.",
+  "companionHiveHelpersNotHere": "Không có trên thiết bị này",
+  "companionHiveLineDecide": "Bên 「{room}」 đang chờ bạn quyết định: {question}",
+  "companionHiveLineStuck": "「{room}」 đang bị kẹt ở 「{task}」, bạn có muốn tôi nhắc một tiếng không?",
+  "companionHiveAway": "{device} chưa kết nối",
+  "companionHiveHelpersAll": "Tìm tất cả đã đăng nhập",
+  "companionHiveHelpersNobody": "Kết nối thiết bị có Agent thì mới chọn được ở đây."
+}

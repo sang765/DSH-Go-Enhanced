@@ -1358,5 +1358,15 @@
   "companionGreetWorkshopLikes": "Tin vui nè! Tác phẩm Workshop của bạn đã nhận {total} lượt thích rồi — mọi người đều mê lắm.",
   "companionGreetWorkshopLikesWork": "Tin vui nè! “{title}” của bạn đã nhận {total} lượt thích rồi — mọi người đều mê lắm.",
   "companionGreetWorkshopDownloads": "Wow, tác phẩm Workshop của bạn đã được mọi người cài tới {total} lần rồi, đỉnh thật!",
-  "companionGreetWorkshopDownloadsWork": "Wow, “{title}” của bạn đã được mọi người cài tới {total} lần rồi, đỉnh thật!"
+  "companionGreetWorkshopDownloadsWork": "Wow, “{title}” của bạn đã được mọi người cài tới {total} lần rồi, đỉnh thật!",
+  "companionMindImagesHint": "Sau khi bật, cô ấy có thể giúp bạn xem ảnh trong thư viện",
+  "companionLightNoModel": "Không tìm thấy model này ở phía kia, hãy kiểm tra tên model và địa chỉ.",
+  "companionMindOther": "Model khác",
+  "companionMindWorks": "Đã thông, dùng được rồi.",
+  "companionLightNoCredit": "Tài khoản hết số dư rồi, nạp thêm rồi quay lại nhé.",
+  "companionMindOtherHint": "Điền địa chỉ và Key để kết nối với bất kỳ dịch vụ nào",
+  "companionMindFailed": "Thử không thành công: {detail}",
+  "companionLightUnreachable": "Không kết nối được với phía mô hình, hãy kiểm tra xem mạng và địa chỉ đã đúng chưa.",
+  "companionMindImages": "Có thể xem hình ảnh",
+  "companionMindUse": "Dùng nó"
 }

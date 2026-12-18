@@ -116,7 +116,7 @@ String? _fieldName(String path) {
     if (base == null) return null;
     return vietnamese
         ? '$base (${studioText(zh, en)})'
-        : AppLocale.isEnglish
+        : AppLocale.usesEnglishFallback
         ? '$base ($en)'
         : '$base（$zh）';
   }
@@ -128,7 +128,7 @@ String _plain(String number) => number.replaceFirst(RegExp(r'\.0$'), '');
 /// [message] from the pack parser, said the way the studio's controls are labelled. A message in a form this
 /// does not know comes back as it was.
 String studioProblemText(String message) {
-  final english = AppLocale.isEnglish;
+  final english = AppLocale.usesEnglishFallback;
   final vietnamese = AppLocale.current.languageCode == 'vi';
   final unknown = RegExp(r'^Unknown theme\.json field: (.+)$').firstMatch(message);
   if (unknown != null) {
