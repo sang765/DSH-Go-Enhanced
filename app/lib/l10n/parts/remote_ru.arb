@@ -568,5 +568,9 @@
   "remoteGitBranchCreateInvalid": "Недопустимое название ветки",
   "remoteGitBranchRemote": "Удалённая ветка",
   "remoteGitBranchRemoteEmpty": "Нет удалённых веток",
-  "remoteGitBranchWorktree": "Подключённое рабочее дерево"
+  "remoteGitBranchWorktree": "Подключённое рабочее дерево",
+  "remotePrivateKeySavedKeep": "Закрытый ключ сохранён (оставьте пустым, чтобы сохранить)",
+  "remotePasswordSavedKeep": "Пароль сохранён (оставьте пустым, чтобы сохранить)",
+  "remotePassphraseSavedKeep": "Парольная фраза сохранена (оставьте пустой, чтобы сохранить)",
+  "remoteAttachTokenSavedKeep": "Токен входа сохранён (оставьте пустым, чтобы сохранить)"
 }

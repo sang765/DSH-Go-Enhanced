@@ -2349,6 +2349,116 @@ class L10nVi extends L10n {
   String get agentLoginFailed => 'Lần này đăng nhập không được';
 
   @override
+  String get agentBackendChecking => 'Đang kiểm tra…';
+
+  @override
+  String get agentBackendBroken => 'Kiểm tra thất bại';
+
+  @override
+  String get agentBackendNeedsComponent => 'Đã tìm thấy CLI · cần thành phần';
+
+  @override
+  String get agentScanRescan => 'Quét lại';
+
+  @override
+  String get agentScanRescanning => 'Đang quét…';
+
+  @override
+  String get agentScanCliGroup => 'CLI và đường dẫn';
+
+  @override
+  String get agentScanExecutablePath => 'Đường dẫn chương trình';
+
+  @override
+  String get agentScanSourceOverride => 'Đường dẫn tùy chỉnh';
+
+  @override
+  String get agentScanSourceEnv => 'Biến môi trường';
+
+  @override
+  String get agentScanSourceNative => 'Cài đặt chính thức';
+
+  @override
+  String get agentScanOffPathTag => 'Không có trong PATH';
+
+  @override
+  String get agentScanOffPathHint =>
+      'CLI này nằm trong thư mục công cụ chuẩn trên máy nhưng không có trong PATH của terminal hiện tại. DSH Go vẫn gọi nó trực tiếp được.';
+
+  @override
+  String agentScanNeedsComponentHint(String name) {
+    return 'Đã phát hiện $name CLI trên máy; cài thêm thành phần runtime để dùng trong DSH Go.';
+  }
+
+  @override
+  String get agentScanInstallComponent => 'Cài thành phần runtime';
+
+  @override
+  String get agentScanBrokenFallback =>
+      'Đã tìm thấy chương trình nhưng kiểm tra phiên bản hoặc khởi chạy bị lỗi. Có thể quét lại hoặc chỉ định đường dẫn thực thi bên dưới.';
+
+  @override
+  String get agentScanCustomPath => 'Đường dẫn CLI tùy chỉnh';
+
+  @override
+  String get agentScanAutoDetect => 'Tự động phát hiện';
+
+  @override
+  String get agentScanCustomPathHint =>
+      'Nhập đường dẫn đầy đủ tới tệp thực thi. Để trống để khôi phục tự động phát hiện.';
+
+  @override
+  String get agentScanBrowseFile => 'Chọn tệp';
+
+  @override
+  String get agentScanSaveAndCheck => 'Lưu và kiểm tra';
+
+  @override
+  String get agentScanResetAuto => 'Khôi phục tự động phát hiện';
+
+  @override
+  String get agentScanPathSaved => 'Đã cập nhật đường dẫn CLI';
+
+  @override
+  String get agentScanPathReset => 'Đã khôi phục tự động phát hiện';
+
+  @override
+  String get agentScanManualConfig => 'Cấu hình đường dẫn engine';
+
+  @override
+  String get agentScanManualConfigHint => 'Chỉ định đường dẫn tệp thực thi cho Claude, Codex… trên máy chủ này';
+
+  @override
+  String get agentWslTitle => 'WSL';
+
+  @override
+  String get agentWslScanToggle => 'Quét CLI trong WSL';
+
+  @override
+  String get agentWslNoAutoWake =>
+      'Chỉ quét các bản phân phối đang chạy; bản đang ngủ hiện ảnh chụp lần trước và không tự đánh thức.';
+
+  @override
+  String get agentWslRunning => 'Đang chạy';
+
+  @override
+  String get agentWslAsleep => 'Đang ngủ · ảnh chụp';
+
+  @override
+  String get agentWslNoClis => 'Không tìm thấy Agent CLI nào';
+
+  @override
+  String get agentWslNoDistros => 'Không tìm thấy bản phân phối WSL nào';
+
+  @override
+  String get agentWslFoundIn => 'Đã cài trong WSL';
+
+  @override
+  String agentWslToggleFailed(String detail) {
+    return 'Không đổi được quét WSL: $detail';
+  }
+
+  @override
   String get channelOfficial => 'Đăng nhập chính thức';
 
   @override
@@ -11534,6 +11644,119 @@ class L10nVi extends L10n {
   String get desktopSoundsSection => 'Âm thanh';
 
   @override
+  String get desktopKeyPasteAttachment => 'Dán ảnh hoặc tệp';
+
+  @override
+  String get desktopDropTitle => 'Thả để đính kèm';
+
+  @override
+  String desktopDropTitleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Thả để đính kèm $count tệp');
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopDropHint => 'Hỗ trợ ảnh và tệp thông dụng';
+
+  @override
+  String get desktopDropImagesOnlyHint => 'Chỗ này chỉ hỗ trợ ảnh';
+
+  @override
+  String get desktopFoldersNotSupported => 'Chưa hỗ trợ đính kèm thư mục trực tiếp';
+
+  @override
+  String get desktopStepPrefs => 'Tùy chọn';
+
+  @override
+  String get desktopBack => 'Quay lại';
+
+  @override
+  String get desktopAutoStart => 'Tự khởi động khi đăng nhập';
+
+  @override
+  String get desktopAutoStartHint =>
+      'Khởi động cùng Windows và thu nhỏ xuống khay hệ thống để máy chủ này luôn sẵn sàng';
+
+  @override
+  String get desktopReopenWizard => 'Mở lại trình hướng dẫn cài đặt';
+
+  @override
+  String get desktopReopenWizardHint =>
+      'Kiểm tra lại Agent trên máy, tùy chọn máy tính, kết nối điện thoại và tường lửa';
+
+  @override
+  String get desktopPrefsTitle => 'Cấu hình máy tính theo thói quen của bạn';
+
+  @override
+  String get desktopPrefsText =>
+      'Xem trước giao diện và thói quen chạy nền ngay bây giờ — có thể chỉnh lại bất cứ lúc nào trong Cài đặt.';
+
+  @override
+  String get desktopPrefsAutoUpdate => 'Tự động kiểm tra bản cập nhật máy tính';
+
+  @override
+  String get desktopPrefsAutoUpdateHint => 'Kiểm tra im lặng mỗi ngày, hỗ trợ cập nhật một chạm ngay trong ứng dụng';
+
+  @override
+  String desktopScanSummaryReady(int count) {
+    return '$count đã sẵn sàng';
+  }
+
+  @override
+  String desktopScanSummaryInstallable(int count) {
+    return '$count cài được một chạm';
+  }
+
+  @override
+  String desktopScanSummarySignIn(int count) {
+    return '$count cần đăng nhập';
+  }
+
+  @override
+  String get desktopPhoneStepsTitle => 'Kết nối trong ba bước';
+
+  @override
+  String get desktopPhoneStep1 => 'Mở DSH Go trên điện thoại và vào mục Thiết bị';
+
+  @override
+  String get desktopPhoneStep2 => 'Bấm Quét ở góc trên bên phải, hướng camera vào mã QR bên trái';
+
+  @override
+  String get desktopPhoneStep3 =>
+      'Kết nối trực tiếp trong cùng mạng nội bộ, ra ngoài tự chuyển sang chuyển tiếp mã hóa';
+
+  @override
+  String get desktopFirewallAllowed => 'Đã cho phép kết nối vào từ mạng nội bộ';
+
+  @override
+  String get desktopReadyCardAgents => 'Agent trên máy';
+
+  @override
+  String get desktopReadyCardAgentsNone => 'Có thể cài bất cứ lúc nào ở mục Agent';
+
+  @override
+  String get desktopReadyCardDesktop => 'Thói quen máy tính';
+
+  @override
+  String get desktopReadyCardPhone => 'Kết nối điện thoại';
+
+  @override
+  String get desktopReadyCardPhoneLater => 'Có thể quét mã sau ở mục Thiết bị';
+
+  @override
+  String desktopUpdateAvailablePill(String version) {
+    return 'Có bản mới $version';
+  }
+
+  @override
+  String desktopUpdateReadyPill(String version) {
+    return 'Bản mới $version đã sẵn sàng';
+  }
+
+  @override
+  String get desktopWindowTrayHardwareRender => 'Khôi phục hiển thị phần cứng và khởi động lại';
+
+  @override
   String get desktopWindowTrayOpen => 'Mở';
 
   @override
@@ -11543,7 +11766,13 @@ class L10nVi extends L10n {
   String get desktopWindowTrayQuit => 'Thoát';
 
   @override
+  String get desktopWindowTraySoftwareRender => 'Khởi động lại với hiển thị phần mềm';
+
+  @override
   String get desktopWindowTrayTip => 'DSH Go';
+
+  @override
+  String get desktopWindowTrayCheckUpdate => 'Kiểm tra cập nhật';
 
   @override
   String get automaticDiagnosticsRecover => 'Khôi phục bản ghi cục bộ';
@@ -15572,6 +15801,65 @@ class L10nVi extends L10n {
 
   @override
   String get hiveMsgSessionReset => 'Phiên gốc chưa được khôi phục, đã tiếp tục trong phiên mới';
+
+  @override
+  String roomSeatActions(String name) {
+    return 'Quản lý thành viên $name';
+  }
+
+  @override
+  String get roomSeatRebind => 'Gắn lại vào hội thoại mới';
+
+  @override
+  String get roomSeatRebindAbout => 'Xóa liên kết hội thoại cũ, lần nói tới sẽ mở hội thoại mới nối tiếp';
+
+  @override
+  String get roomSeatRebindAgent => 'Đổi sang Agent khác';
+
+  @override
+  String get roomSeatRebindAgentAbout => 'Giữ chỗ và lịch sử, giao cho một Agent đang trực tuyến khác tiếp quản';
+
+  @override
+  String get roomSeatRemove => 'Xoá khỏi nhóm';
+
+  @override
+  String roomSeatRemoveTitle(String name) {
+    return 'Xoá $name?';
+  }
+
+  @override
+  String get roomSeatRemoveBody =>
+      'Các việc đang làm sẽ trả về bảng công việc cho thành viên khác; lịch sử nói trong nhóm và hội thoại riêng của Agent đó vẫn được giữ.';
+
+  @override
+  String get roomSeatRemoveConfirm => 'Xoá';
+
+  @override
+  String get roomDelete => 'Xóa nhóm';
+
+  @override
+  String roomDeleteTitle(String title) {
+    return 'Xóa nhóm «$title»?';
+  }
+
+  @override
+  String get roomDeleteBody =>
+      'Sẽ dừng công việc đang chạy trong nhóm và xóa lịch sử thảo luận, bảng công việc và tệp đính kèm của nhóm; hội thoại riêng và tệp trong vùng làm việc của từng Agent vẫn được giữ. Xóa xong không thể khôi phục.';
+
+  @override
+  String get roomDeleteConfirm => 'Xóa nhóm';
+
+  @override
+  String get hivePairSshNode => 'Kết nối như máy tính';
+
+  @override
+  String get hivePairSshNodeAbout =>
+      'Kết nối trực tiếp với dịch vụ Agent trên máy chủ này để đồng bộ giữa các thiết bị mà không cần SSH';
+
+  @override
+  String hivePairSshNodeDone(String name) {
+    return 'Đã kết nối $name';
+  }
 
   @override
   String get hostDetailsConnectionType => 'Loại kết nối';
@@ -25774,6 +26062,18 @@ class L10nVi extends L10n {
   String get remotePrivateKey => 'Khóa riêng tư';
 
   @override
+  String get remotePrivateKeySavedKeep => 'Đã lưu khóa riêng tư (để trống để giữ nguyên)';
+
+  @override
+  String get remotePasswordSavedKeep => 'Đã lưu mật khẩu (để trống để giữ nguyên)';
+
+  @override
+  String get remotePassphraseSavedKeep => 'Đã lưu cụm mật khẩu khóa riêng tư (để trống để giữ nguyên)';
+
+  @override
+  String get remoteAttachTokenSavedKeep => 'Đã lưu token đăng nhập (để trống để giữ nguyên)';
+
+  @override
   String get remoteShow => 'Hiện';
 
   @override
@@ -35897,6 +36197,15 @@ class L10nVi extends L10n {
   String updateDownloadingPercent(int percent) {
     return 'Đang tải $percent%';
   }
+
+  @override
+  String get updateDesktopInstallRestart => 'Cài đặt và khởi động lại';
+
+  @override
+  String get updateDesktopInstallingNote => 'Đang mở trình cài đặt; ứng dụng sẽ tự đóng và mở lại khi cập nhật xong.';
+
+  @override
+  String get updateDesktopOpenInstaller => 'Mở trình cài đặt thủ công';
 
   @override
   String get usageStatsTitle => 'Gửi thống kê sử dụng ẩn danh';
