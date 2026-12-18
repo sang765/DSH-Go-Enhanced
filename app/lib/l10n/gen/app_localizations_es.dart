@@ -17455,6 +17455,13 @@ class L10nEs extends L10n {
   String get iconShortcutFailed => 'No se pudo añadir. Inténtalo más tarde.';
 
   @override
+  String get launchOff => 'Desactivar la pantalla de inicio';
+
+  @override
+  String get launchOffHint =>
+      'En un arranque en frío no se reproduce la pantalla de inicio: se entra directo a la interfaz; abrir la app y el motor es un poco más rápido. Se aplica desde el próximo inicio.';
+
+  @override
   String get searchKwLaunchScreen =>
       'pantalla de inicio,animación de inicio,arranque,pantalla de bienvenida,sonido de inicio,video de inicio';
 
@@ -39277,6 +39284,9 @@ class L10nEs extends L10n {
   String get wallpaperCustom => 'Personalizado';
 
   @override
+  String get wallpaperSystem => 'Usar el fondo del dispositivo';
+
+  @override
   String get wallpaperFrame => 'Ajustar posición';
 
   @override
@@ -39360,6 +39370,9 @@ class L10nEs extends L10n {
 
   @override
   String get wallpaperUnavailable => 'No se pudo abrir la galería';
+
+  @override
+  String get wallpaperSystemUnavailable => 'No se pudo leer el fondo del dispositivo';
 
   @override
   String get wallpaperBroken => 'No se puede leer';

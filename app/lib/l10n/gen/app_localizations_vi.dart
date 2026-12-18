@@ -17215,6 +17215,13 @@ class L10nVi extends L10n {
   String get iconShortcutFailed => 'Không thêm được. Thử lại sau.';
 
   @override
+  String get launchOff => 'Tắt màn hình khởi động';
+
+  @override
+  String get launchOffHint =>
+      'Khởi động lạnh vào thẳng giao diện, không phát màn hình khởi động — mở app và engine nhanh hơn một chút. Áp dụng từ lần khởi động tiếp theo';
+
+  @override
   String get searchKwLaunchScreen => 'splash,startup,màn hình khởi động,hoạt ảnh khởi động,màn hình mở đầu';
 
   @override
@@ -38618,6 +38625,9 @@ class L10nVi extends L10n {
   String get wallpaperCustom => 'Tùy chỉnh';
 
   @override
+  String get wallpaperSystem => 'Dùng hình nền thiết bị';
+
+  @override
   String get wallpaperFrame => 'Đặt lại vị trí';
 
   @override
@@ -38700,6 +38710,9 @@ class L10nVi extends L10n {
 
   @override
   String get wallpaperUnavailable => 'Không mở được ảnh của bạn';
+
+  @override
+  String get wallpaperSystemUnavailable => 'Không đọc được hình nền của máy';
 
   @override
   String get wallpaperBroken => 'Không đọc được';

@@ -30253,6 +30253,18 @@ abstract class L10n {
   /// **'没能添加，稍后再试'**
   String get iconShortcutFailed;
 
+  /// No description provided for @launchOff.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭启动画面'**
+  String get launchOff;
+
+  /// No description provided for @launchOffHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'冷启动不再播放启动画面，直接进入界面，打开 App 和引擎都会快一点。从下次启动开始生效。'**
+  String get launchOffHint;
+
   /// No description provided for @searchKwLaunchScreen.
   ///
   /// In zh, this message translates to:
@@ -66837,6 +66849,12 @@ abstract class L10n {
   /// **'自定义'**
   String get wallpaperCustom;
 
+  /// No description provided for @wallpaperSystem.
+  ///
+  /// In zh, this message translates to:
+  /// **'使用设备壁纸'**
+  String get wallpaperSystem;
+
   /// No description provided for @wallpaperFrame.
   ///
   /// In zh, this message translates to:
@@ -66998,6 +67016,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'无法打开相册'**
   String get wallpaperUnavailable;
+
+  /// No description provided for @wallpaperSystemUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法读取设备壁纸'**
+  String get wallpaperSystemUnavailable;
 
   /// No description provided for @wallpaperBroken.
   ///

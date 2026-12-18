@@ -2,6 +2,8 @@
 
 #include <flutter/standard_method_codec.h>
 
+#include <fstream>
+#include <iterator>
 #include <optional>
 #include <string>
 #include <thread>
@@ -17,6 +19,7 @@ namespace {
 constexpr UINT_PTR kShowFallbackTimer = 1;
 constexpr UINT kFirewallDoneMessage = WM_APP + 102;
 constexpr char kWindowsChannelName[] = "dsh/windows";
+constexpr char kWallpaperChannelName[] = "dsh/wallpaper_system";
 
 const flutter::EncodableValue* FindValue(const flutter::EncodableMap* map,
                                          const char* key) {
@@ -77,6 +80,35 @@ bool ParseTrayItems(const flutter::EncodableValue* raw_items,
 
 }  // namespace
 
+// The desktop wallpaper's file: the path Windows keeps, else the transcoded copy it
+// writes under %APPDATA% when the original can't be used as-is. Nothing set: empty.
+std::wstring WallpaperFilePath() {
+  WCHAR path[MAX_PATH] = {};
+  if (!::SystemParametersInfoW(SPI_GETDESKWALLPAPER, MAX_PATH, path, 0) ||
+      path[0] == L'\0') {
+    return L"";
+  }
+  return path;
+}
+
+std::wstring WallpaperTranscodedPath() {
+  WCHAR appdata[MAX_PATH] = {};
+  if (::GetEnvironmentVariableW(L"APPDATA", appdata, MAX_PATH) == 0) {
+    return L"";
+  }
+  return std::wstring(appdata) +
+         L"\\Microsoft\\Windows\\Themes\\TranscodedWallpaper";
+}
+
+std::vector<uint8_t> ReadFileBytes(const std::wstring& path) {
+  std::ifstream in(path, std::ios::binary);
+  if (!in) {
+    return {};
+  }
+  return std::vector<uint8_t>(std::istreambuf_iterator<char>(in),
+                              std::istreambuf_iterator<char>());
+}
+
 FlutterWindow::FlutterWindow(const flutter::DartProject& project)
     : project_(project) {}
 
@@ -100,6 +132,7 @@ bool FlutterWindow::OnCreate() {
   alive_->store(true, std::memory_order_release);
   RegisterPlugins(flutter_controller_->engine());
   RegisterWindowsChannel();
+  RegisterWallpaperChannel();
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
   // Dart shows the window once it has put it where it was last (lib/desktop/window.dart);
@@ -138,6 +171,10 @@ void FlutterWindow::OnDestroy() {
     windows_channel_->SetMethodCallHandler(nullptr);
     windows_channel_.reset();
   }
+  if (wallpaper_channel_) {
+    wallpaper_channel_->SetMethodCallHandler(nullptr);
+    wallpaper_channel_.reset();
+  }
   if (flutter_controller_) {
     flutter_controller_ = nullptr;
   }
@@ -154,6 +191,39 @@ void FlutterWindow::RegisterWindowsChannel() {
       [this](const auto& call, auto result) {
         HandleWindowsCall(call, std::move(result));
       });
+}
+
+void FlutterWindow::RegisterWallpaperChannel() {
+  wallpaper_channel_ =
+      std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+          flutter_controller_->engine()->messenger(), kWallpaperChannelName,
+          &flutter::StandardMethodCodec::GetInstance());
+  wallpaper_channel_->SetMethodCallHandler(
+      [this](const auto& call, auto result) {
+        HandleWallpaperCall(call, std::move(result));
+      });
+}
+
+// `read` → the desktop wallpaper's bytes (a picture), or null when none can be read.
+void FlutterWindow::HandleWallpaperCall(
+    const flutter::MethodCall<flutter::EncodableValue>& call,
+    std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result) {
+  if (call.method_name() != "read") {
+    result->NotImplemented();
+    return;
+  }
+  for (const std::wstring& path :
+       {WallpaperFilePath(), WallpaperTranscodedPath()}) {
+    if (path.empty()) {
+      continue;
+    }
+    std::vector<uint8_t> bytes = ReadFileBytes(path);
+    if (!bytes.empty()) {
+      result->Success(flutter::EncodableValue(std::move(bytes)));
+      return;
+    }
+  }
+  result->Success(nullptr);
 }
 
 void FlutterWindow::HandleWindowsCall(

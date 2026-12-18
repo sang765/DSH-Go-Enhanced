@@ -7,6 +7,7 @@
 //          │  ▭▭  │    │▒ ▭▭ ▒│      apart, each a third of the card's inner width, a sketch
 //          ╰──────╯    ╰──────╯      of the chat on each; the one in use ringed in the accent
 //            默认         自定义
+//   用设备壁纸                                ›
 //   调整位置                                 ›     ┐
 //   模糊                                   30%     │
 //   ━━━━━━━━━●──────────────────────────────       │ only while the custom one is in use
@@ -32,11 +33,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/l10n.dart';
 import '../../../performance/performance_state.dart';
+import '../../../state/android_features.dart';
 import '../../../state/wallpaper_state.dart';
 import '../../../wallpaper/custom_wallpaper.dart';
 import '../../../wallpaper/wallpaper_frames.dart';
 import '../../../wallpaper/wallpaper_look.dart';
 import '../../../wallpaper/wallpaper_render.dart';
+import '../../../wallpaper/wallpaper_system.dart';
 import '../../../wallpaper/wallpaper_video.dart';
 import '../../common/brief_notice.dart';
 import '../../common/expand_reveal.dart';
@@ -135,18 +138,41 @@ class _WallpaperSectionState extends ConsumerState<WallpaperSection> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
-    final text = switch (problem) {
-      null => l10n.wallpaperChanged,
-      LaunchImportProblem.cancelled => null,
-      LaunchImportProblem.unavailable => l10n.wallpaperUnavailable,
-      // A picture over 15 MB; a clip over 30 (only where clips are taken).
-      LaunchImportProblem.tooLarge => l10n.wallpaperTooLarge,
-      LaunchImportProblem.overLimit => l10n.wallpaperOverLimit,
-      LaunchImportProblem.unsupported => videos ? l10n.wallpaperUnsupportedMedia : l10n.wallpaperUnsupported,
-      LaunchImportProblem.unreadable => l10n.wallpaperUnreadable,
-    };
+    final text = _notice(l10n, problem, system: false, videos: videos);
     if (text != null) messenger?.showBriefNotice(text);
   }
+
+  /// The device's own wallpaper (the phone's, the computer's) becomes the picture in use.
+  Future<void> _useDevice() async {
+    if (_busy) return;
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    setState(() => _busy = true);
+    LaunchImportProblem? problem;
+    try {
+      problem = await ref.read(customWallpaperProvider.notifier).useDevice();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+    final text = _notice(l10n, problem, system: true, videos: false);
+    if (text != null) messenger?.showBriefNotice(text);
+  }
+
+  /// What a finished pick (or device-wallpaper read) says: null when nothing to show. A picture
+  /// over 15 MB; a clip over 30 (only where clips are taken). The device's wallpaper can't be
+  /// taken where there is none (a live wallpaper, none set, or the platform doesn't answer);
+  /// it comes in as a still picture only.
+  String? _notice(L10n l10n, LaunchImportProblem? problem, {required bool system, required bool videos}) =>
+      switch (problem) {
+        null => l10n.wallpaperChanged,
+        LaunchImportProblem.cancelled => null,
+        LaunchImportProblem.unavailable => system ? l10n.wallpaperSystemUnavailable : l10n.wallpaperUnavailable,
+        LaunchImportProblem.tooLarge => l10n.wallpaperTooLarge,
+        LaunchImportProblem.overLimit => l10n.wallpaperOverLimit,
+        LaunchImportProblem.unsupported =>
+          system || !videos ? l10n.wallpaperUnsupported : l10n.wallpaperUnsupportedMedia,
+        LaunchImportProblem.unreadable => l10n.wallpaperUnreadable,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -214,6 +240,12 @@ class _WallpaperSectionState extends ConsumerState<WallpaperSection> {
           onDefault: () => unawaited(notifier.use(false)),
           onCustom: stored == null ? () => unawaited(_choose()) : () => unawaited(notifier.use(true)),
         ),
+        if (systemWallpaperOn(ref.watch(operatingSystemProvider)))
+          SettingsTile(
+            key: const ValueKey('wallpaper-system'),
+            title: l10n.wallpaperSystem,
+            onTap: _busy ? null : () => unawaited(_useDevice()),
+          ),
         ExpandReveal(
           open: on,
           child: Column(

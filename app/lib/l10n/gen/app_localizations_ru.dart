@@ -18000,6 +18000,13 @@ class L10nRu extends L10n {
   String get iconShortcutFailed => 'Не удалось добавить. Повторите позже.';
 
   @override
+  String get launchOff => 'Отключить экран запуска';
+
+  @override
+  String get launchOffHint =>
+      'При холодном запуске экран запуска не проигрывается — сразу интерфейс; приложение и движок запускаются чуть быстрее. Действует со следующего запуска.';
+
+  @override
   String get searchKwLaunchScreen =>
       'заставка,экран запуска,анимация запуска,приветственный экран,звук запуска,видео запуска';
 
@@ -40586,6 +40593,9 @@ class L10nRu extends L10n {
   String get wallpaperCustom => 'Свои';
 
   @override
+  String get wallpaperSystem => 'Использовать обои устройства';
+
+  @override
   String get wallpaperFrame => 'Кадрировать';
 
   @override
@@ -40669,6 +40679,9 @@ class L10nRu extends L10n {
 
   @override
   String get wallpaperUnavailable => 'Не удалось открыть галерею';
+
+  @override
+  String get wallpaperSystemUnavailable => 'Не удалось прочитать обои устройства';
 
   @override
   String get wallpaperBroken => 'Не читается';

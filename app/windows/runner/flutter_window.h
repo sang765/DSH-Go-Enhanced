@@ -29,6 +29,7 @@ class FlutterWindow : public Win32Window {
 
  private:
   void RegisterWindowsChannel();
+  void RegisterWallpaperChannel();
   void HandleWindowsCall(
       const flutter::MethodCall<flutter::EncodableValue>& call,
       std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result);
@@ -51,6 +52,9 @@ class FlutterWindow : public Win32Window {
   // Native `dsh/windows` channel (firewall elevation and system tray).
   std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
       windows_channel_;
+  // Native `dsh/wallpaper_system` channel (the desktop wallpaper as picture bytes).
+  std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>>
+      wallpaper_channel_;
   WindowsTray tray_;
   std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>>
       pending_firewall_result_;

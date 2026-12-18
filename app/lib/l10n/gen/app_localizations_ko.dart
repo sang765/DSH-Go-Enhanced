@@ -16536,6 +16536,12 @@ class L10nKo extends L10n {
   String get iconShortcutFailed => '추가하지 못했어요. 잠시 후 다시 시도해 주세요';
 
   @override
+  String get launchOff => '시작 화면 끄기';
+
+  @override
+  String get launchOffHint => '콜드 스타트에서 시작 화면을 재생하지 않고 바로 화면으로 들어가요. 앱과 엔진이 조금 더 빨라져요. 다음 시작부터 적용돼요.';
+
+  @override
   String get searchKwLaunchScreen => '시작 화면,스플래시,실행 화면,시작 애니메이션,환영 화면,시작 소리,시작 동영상,launch screen';
 
   @override
@@ -36962,6 +36968,9 @@ class L10nKo extends L10n {
   String get wallpaperCustom => '사용자 지정';
 
   @override
+  String get wallpaperSystem => '기기 배경화면 사용';
+
+  @override
   String get wallpaperFrame => '위치 조정';
 
   @override
@@ -37042,6 +37051,9 @@ class L10nKo extends L10n {
 
   @override
   String get wallpaperUnavailable => '앨범을 열 수 없어요';
+
+  @override
+  String get wallpaperSystemUnavailable => '기기 배경화면을 읽을 수 없어요';
 
   @override
   String get wallpaperBroken => '읽을 수 없음';

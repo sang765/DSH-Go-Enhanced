@@ -16461,6 +16461,12 @@ class L10nZh extends L10n {
   String get iconShortcutFailed => '没能添加，稍后再试';
 
   @override
+  String get launchOff => '关闭启动画面';
+
+  @override
+  String get launchOffHint => '冷启动不再播放启动画面，直接进入界面，打开 App 和引擎都会快一点。从下次启动开始生效。';
+
+  @override
   String get searchKwLaunchScreen => '开屏,启动动画,闪屏,开机画面,欢迎画面,启动声音,开屏视频';
 
   @override
@@ -36796,6 +36802,9 @@ class L10nZh extends L10n {
   String get wallpaperCustom => '自定义';
 
   @override
+  String get wallpaperSystem => '使用设备壁纸';
+
+  @override
   String get wallpaperFrame => '调整位置';
 
   @override
@@ -36876,6 +36885,9 @@ class L10nZh extends L10n {
 
   @override
   String get wallpaperUnavailable => '无法打开相册';
+
+  @override
+  String get wallpaperSystemUnavailable => '无法读取设备壁纸';
 
   @override
   String get wallpaperBroken => '无法读取';

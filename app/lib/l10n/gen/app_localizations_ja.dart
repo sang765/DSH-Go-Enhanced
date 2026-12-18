@@ -16505,6 +16505,12 @@ class L10nJa extends L10n {
   String get iconShortcutFailed => '追加できませんでした。しばらくしてから再試行してください。';
 
   @override
+  String get launchOff => '起動画面をオフにする';
+
+  @override
+  String get launchOffHint => 'コールドスタート時に起動画面を再生せず、すぐ画面に入ります。アプリとエンジンの起動が少し速くなります。次回の起動から有効。';
+
+  @override
   String get searchKwLaunchScreen => '起動画面,スプラッシュ,起動アニメーション,起動音声,起動動画';
 
   @override
@@ -36904,6 +36910,9 @@ class L10nJa extends L10n {
   String get wallpaperCustom => 'カスタム';
 
   @override
+  String get wallpaperSystem => '端末の壁紙を使う';
+
+  @override
   String get wallpaperFrame => '位置を調整';
 
   @override
@@ -36985,6 +36994,9 @@ class L10nJa extends L10n {
 
   @override
   String get wallpaperUnavailable => '写真ライブラリを開けませんでした';
+
+  @override
+  String get wallpaperSystemUnavailable => '端末の壁紙を読み込めませんでした';
 
   @override
   String get wallpaperBroken => '読み込めません';

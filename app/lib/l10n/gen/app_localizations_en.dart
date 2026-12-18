@@ -17247,6 +17247,13 @@ class L10nEn extends L10n {
   String get iconShortcutFailed => 'Couldn’t add it. Try again later.';
 
   @override
+  String get launchOff => 'Turn off the launch screen';
+
+  @override
+  String get launchOffHint =>
+      'Cold starts go straight to the interface without playing the launch screen; opening the app and the engine get a little faster. Applies from the next launch.';
+
+  @override
   String get searchKwLaunchScreen => 'splash,startup,launch animation,opening screen,launch sound,launch video';
 
   @override
@@ -38616,6 +38623,9 @@ class L10nEn extends L10n {
   String get wallpaperCustom => 'Custom';
 
   @override
+  String get wallpaperSystem => 'Use device wallpaper';
+
+  @override
   String get wallpaperFrame => 'Reposition';
 
   @override
@@ -38699,6 +38709,9 @@ class L10nEn extends L10n {
 
   @override
   String get wallpaperUnavailable => 'Couldn’t open your photos';
+
+  @override
+  String get wallpaperSystemUnavailable => 'Couldn’t read the device wallpaper';
 
   @override
   String get wallpaperBroken => 'Can’t be read';
