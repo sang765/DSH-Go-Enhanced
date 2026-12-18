@@ -24,6 +24,7 @@ export 'agent_backends_scan_state.dart'
     show
         AgentBackendsScanController,
         AgentBackendsScanState,
+        agentBackendsConnectionProvider,
         agentBackendsScanProvider,
         agentDetectErrorReason,
         agentScanClockProvider;
@@ -83,7 +84,7 @@ final agentBackendsRefreshProvider = NotifierProvider<AgentBackendsRefresh, int>
 /// Backed by [agentBackendsScanProvider] for Stale-While-Revalidate instant
 /// display and two-phase progressive per-backend probing.
 final agentBackendsProvider = FutureProvider.autoDispose<AgentBackendsSnapshot?>((ref) {
-  final connection = ref.watch(activeConnectionProvider).value;
+  final connection = ref.watch(agentBackendsConnectionProvider);
   if (connection == null || !connection.client.canReachAgentBackends) return null;
   final controller = ref.read(agentBackendsScanProvider.notifier);
   controller.ensureActivated();
@@ -100,7 +101,7 @@ final agentBackendsProvider = FutureProvider.autoDispose<AgentBackendsSnapshot?>
 final activeAgentBackendProvider = Provider<String?>((ref) {
   final choice = ref.watch(agentBackendChoiceProvider);
   if (choice == null) return null;
-  final connection = ref.watch(activeConnectionProvider).value;
+  final connection = ref.watch(agentBackendsConnectionProvider);
   return connection?.client.canReachAgentBackends == true ? choice : null;
 });
 
@@ -338,7 +339,7 @@ class AgentChatController extends Notifier<AgentChatView> {
   @override
   AgentChatView build() {
     final backend = ref.watch(activeAgentBackendProvider);
-    final connection = ref.watch(activeConnectionProvider).value;
+    final connection = ref.watch(agentBackendsConnectionProvider);
     _host = ref.watch(activeHostProvider);
     _backend = backend ?? '';
     _cache = ref.read(agentTranscriptCacheProvider);
@@ -1319,7 +1320,7 @@ class AgentChatController extends Notifier<AgentChatView> {
 
   Future<List<int>?> image(String id) async {
     final key = state.session?.key;
-    final connection = ref.read(activeConnectionProvider).value;
+    final connection = ref.read(agentBackendsConnectionProvider);
     if (key == null || connection == null) return null;
     try {
       return await connection.client.agentImage(key, id);
