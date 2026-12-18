@@ -22,6 +22,7 @@ class LanguageSettingsTile extends ConsumerWidget {
     AppLanguage.system => l10n.localeSystem,
     AppLanguage.zh => l10n.localeZh,
     AppLanguage.en => l10n.localeEn,
+    AppLanguage.vi => l10n.localeVi,
     AppLanguage.ja => l10n.localeJa,
     AppLanguage.ru => l10n.localeRu,
     AppLanguage.es => l10n.localeEs,

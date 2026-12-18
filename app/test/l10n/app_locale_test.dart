@@ -17,9 +17,10 @@ void main() {
   });
 
   group('AppLocale.resolve', () {
-    test('a fixed choice wins over the system for all 6 locales', () {
+    test('a fixed choice wins over the system for all 7 locales', () {
       expect(AppLocale.resolve(AppLocale.en, const [Locale('zh', 'CN')]), AppLocale.en);
       expect(AppLocale.resolve(AppLocale.zhCN, const [Locale('en', 'US')]), AppLocale.zhCN);
+      expect(AppLocale.resolve(AppLocale.vi, const [Locale('en', 'US')]), AppLocale.vi);
       expect(AppLocale.resolve(AppLocale.ja, const [Locale('zh', 'CN')]), AppLocale.ja);
       expect(AppLocale.resolve(AppLocale.ru, const [Locale('zh', 'CN')]), AppLocale.ru);
       expect(AppLocale.resolve(AppLocale.es, const [Locale('zh', 'CN')]), AppLocale.es);
@@ -38,6 +39,7 @@ void main() {
 
     test('the first matching system language decides; unsupported languages fall back to English', () {
       expect(AppLocale.resolve(null, const [Locale('ja', 'JP'), Locale('zh')]), AppLocale.ja);
+      expect(AppLocale.resolve(null, const [Locale('vi', 'VN')]), AppLocale.vi);
       expect(AppLocale.resolve(null, const [Locale('ru', 'RU'), Locale('en')]), AppLocale.ru);
       expect(AppLocale.resolve(null, const [Locale('es', 'MX')]), AppLocale.es);
       expect(AppLocale.resolve(null, const [Locale('ko', 'KR')]), AppLocale.ko);
@@ -49,10 +51,11 @@ void main() {
   });
 
   group('AppLanguage', () {
-    test('parses all 7 options and defaults unknown values to system', () {
+    test('parses all 8 options and defaults unknown values to system', () {
       expect(AppLanguage.parse('system'), AppLanguage.system);
       expect(AppLanguage.parse('zh'), AppLanguage.zh);
       expect(AppLanguage.parse('en'), AppLanguage.en);
+      expect(AppLanguage.parse('vi'), AppLanguage.vi);
       expect(AppLanguage.parse('ja'), AppLanguage.ja);
       expect(AppLanguage.parse('ru'), AppLanguage.ru);
       expect(AppLanguage.parse('es'), AppLanguage.es);
@@ -63,6 +66,7 @@ void main() {
       expect(AppLanguage.system.locale, isNull);
       expect(AppLanguage.zh.locale, AppLocale.zhCN);
       expect(AppLanguage.en.locale, AppLocale.en);
+      expect(AppLanguage.vi.locale, AppLocale.vi);
       expect(AppLanguage.ja.locale, AppLocale.ja);
       expect(AppLanguage.ru.locale, AppLocale.ru);
       expect(AppLanguage.es.locale, AppLocale.es);
@@ -82,6 +86,10 @@ void main() {
     expect(appL10n.commonItemCount(1), '1 item');
     expect(appL10n.commonItemCount(3), '3 items');
     expect(appL10n.monthDay(DateTime(2026, 3, 5)), 'Mar 5');
+    AppLocale.use(AppLocale.vi);
+    expect(AppLocale.current, AppLocale.vi);
+    expect(appL10n.localeTitle, 'Ngôn ngữ');
+    expect(appL10n.commonCancel, 'Hủy');
 
     for (final locale in const [AppLocale.ja, AppLocale.ru, AppLocale.es, AppLocale.ko]) {
       AppLocale.use(locale);
@@ -161,7 +169,7 @@ void main() {
     expect(text, '取消');
   });
 
-  testWidgets('the language picker lists all 7 options and stores the choice', (tester) async {
+  testWidgets('the language picker lists all 8 options and stores the choice', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(
       ProviderScope(
@@ -177,13 +185,20 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('settings-language')));
     await tester.pumpAndSettle();
 
-    for (final label in const ['跟随系统', '简体中文', 'English', '日本語', 'Русский', 'Español', '한국어']) {
+    for (final label in const ['跟随系统', '简体中文', 'English', 'Tiếng Việt', '日本語', 'Русский', 'Español', '한국어']) {
       expect(find.text(label), findsWidgets, reason: label);
     }
 
-    await tester.tap(find.byKey(const ValueKey('language-option-en')));
+    await tester.tap(find.byKey(const ValueKey('language-option-vi')));
     await tester.pumpAndSettle();
     var prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString(AppLanguageController.prefsKey), 'vi');
+
+    await tester.tap(find.byKey(const ValueKey('settings-language')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('language-option-en')));
+    await tester.pumpAndSettle();
+    prefs = await SharedPreferences.getInstance();
     expect(prefs.getString(AppLanguageController.prefsKey), 'en');
 
     await tester.tap(find.byKey(const ValueKey('settings-language')));

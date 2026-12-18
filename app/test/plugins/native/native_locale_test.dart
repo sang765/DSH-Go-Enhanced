@@ -213,8 +213,9 @@ void main() {
     locale.close();
   });
 
-  test('explicit ja/ru/es/ko languages emit their own locale tags', () async {
+  test('explicit vi/ja/ru/es/ko languages emit their own locale tags', () async {
     for (final (language, expected) in const [
+      (AppLanguage.vi, 'vi'),
       (AppLanguage.ja, 'ja'),
       (AppLanguage.ru, 'ru'),
       (AppLanguage.es, 'es'),
