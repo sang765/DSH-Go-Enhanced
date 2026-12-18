@@ -38,6 +38,8 @@
   "iconShortcutSettings": "設定を開く",
   "iconShortcutUnsupported": "このホーム画面はショートカット追加に対応していません",
   "iconShortcutFailed": "追加できませんでした。しばらくしてから再試行してください。",
+  "launchOff": "起動画面をオフにする",
+  "launchOffHint": "コールドスタート時に起動画面を再生せず、すぐ画面に入ります。アプリとエンジンの起動が少し速くなります。次回の起動から有効。",
   "searchKwLaunchScreen": "起動画面,スプラッシュ,起動アニメーション,起動音声,起動動画",
   "searchKwIconShortcut": "ショートカット,カスタムアイコン,ホーム画面画像,アイコン変更"
 }

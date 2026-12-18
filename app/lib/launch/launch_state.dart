@@ -18,6 +18,9 @@
 // 不能各有主题），所以只铺页面底色；Android 13+ 由原生把下一次启动的启动主题换成所选图标
 // 自己的（launch/LaunchThemes.kt），那时系统画的就是它。没有图标时，App 在动画开头把图标淡入。
 //
+// 关闭启动画面（设置 › 启动画面 › 关闭启动画面）：begin 后直接返回 null —— 没有层、没有
+// 动画，App 首帧就是页面本身；systemSplash 为 true 时系统启动画面一交出就 reveal 完 done。
+//
 // 没有原生侧（测试、其他平台）或这次不是冷启动：没有启动画面，RootGate 照旧。
 
 import 'dart:async';
@@ -26,6 +29,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'custom_launch.dart';
 import 'launch_media.dart';
@@ -185,6 +189,22 @@ class LaunchChannel {
   }
 }
 
+/// The stored 关闭启动画面 switch (设置 › 启动画面): off, a cold start plays no launch screen —
+/// the app's first frame is the page itself, the system's splash hands straight over, and the
+/// engine boots under none of it. The picture choice ([CustomLaunch]) keeps as it is; the switch
+/// takes effect from the next cold start, which reads it here before the providers exist.
+abstract final class LaunchScreenOff {
+  static const prefsKey = 'launch_screen_off';
+
+  static Future<bool> load([SharedPreferences? prefs]) async {
+    try {
+      return (prefs ?? await SharedPreferences.getInstance()).getBool(prefsKey) ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+}
+
 /// Where the launch screen is.
 enum LaunchPhase {
   /// The system's picture, redrawn: waiting for Android 12+'s splash to hand over.
@@ -282,13 +302,16 @@ class LaunchController extends ChangeNotifier {
   static void resetGaveUp() => _gaveUp = false;
 
   /// main(): asks the native side what the launch window shows. Null when there's no launch
-  /// screen this time (no native side, a warm start).
+  /// screen this time (no native side, a warm start, or it is switched off).
   static Future<LaunchController?> begin({LaunchChannel channel = const LaunchChannel(), Size? screen}) async {
     try {
       final customFuture = CustomLaunch.load().catchError((Object _) => null);
       unawaited(customFuture);
+      // Read alongside `begin`: a switched-off launch screen must not wait on it.
+      final offFuture = LaunchScreenOff.load();
       final snapshot = await LaunchSnapshot.fromMap(await channel.begin());
       if (snapshot == null) return null;
+      if (await offFuture) return _beginOff(channel, snapshot);
       final stored = await customFuture;
       final custom = stored != null && stored.on ? stored : null;
       if (_gaveUp) {
@@ -304,6 +327,32 @@ class LaunchController extends ChangeNotifier {
       unawaited(channel.done());
       return null;
     }
+  }
+
+  /// 关闭启动画面: nothing draws over the app — no controller, so nothing anywhere waits for the
+  /// launch screen. The system's splash still lies over the app's first frame: hand it over as
+  /// soon as it asks (reveal, then done); with none to hand over (8–11, HarmonyOS, iOS), done
+  /// at once.
+  static Future<LaunchController?> _beginOff(LaunchChannel channel, LaunchSnapshot snapshot) async {
+    snapshot.icon?.dispose();
+    if (!snapshot.systemSplash) {
+      unawaited(channel.done());
+      return null;
+    }
+    var finished = false;
+    late final Timer timer;
+    void finish() {
+      if (finished) return;
+      finished = true;
+      timer.cancel();
+      channel.stopListening();
+      unawaited(channel.reveal().then<void>((_) => channel.done()));
+    }
+
+    channel.listen((icon, {removed = false}) => finish());
+    // The system took its splash away itself without handing it over: finished anyway.
+    timer = Timer(const Duration(seconds: 2), finish);
+    return null;
   }
 
   static Size _screen() {

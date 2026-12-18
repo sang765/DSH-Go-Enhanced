@@ -6,6 +6,7 @@
 //          │DSH Go│    │ ▒▒▒▒ │      apart, each a third of the card's inner width; the one
 //          ╰──────╯    ╰──────╯      in use ringed in the accent
 //            默认         自定义
+//   关闭启动画面                              ◉
 //   适配方式                    ( 填满 | 居中 )     ┐
 //   调整位置                               ›     │
 //   背景色                        ◐ ● ○ ●         │ only while the custom one is in use
@@ -81,6 +82,7 @@ class _LaunchScreenSectionState extends ConsumerState<LaunchScreenSection> {
     final custom = ref.watch(customLaunchProvider).value;
     final on = custom != null && custom.on;
     final notifier = ref.read(customLaunchProvider.notifier);
+    final off = ref.watch(launchScreenOffProvider);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -96,6 +98,13 @@ class _LaunchScreenSectionState extends ConsumerState<LaunchScreenSection> {
               : custom.fit == LaunchFit.fill
               ? () => unawaited(showLaunchEditor(context, custom))
               : () {},
+        ),
+        SettingsSwitchTile(
+          key: const ValueKey('launch-off'),
+          title: l10n.launchOff,
+          subtitle: l10n.launchOffHint,
+          value: off,
+          onChanged: (v) => unawaited(ref.read(launchScreenOffProvider.notifier).set(v)),
         ),
         ExpandReveal(
           open: on,
