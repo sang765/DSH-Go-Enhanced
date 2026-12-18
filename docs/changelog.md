@@ -1,5 +1,19 @@
 # 更新日志 · Changelog
 
+## 2.1.0-sub.2 · 2026-12-18
+
+### 中文
+
+- **修复语言选择列表缺少越南语。** 上游多语言合并覆盖了语言设置，导致「设置 › 语言」的底部选择面板里不再显示 **Tiếng Việt**；现已恢复越南语选项，Android 原生通知文字也重新跟随越南语。
+
+### English
+
+- **Fixed the Vietnamese option missing from the language picker.** The upstream multilang merge replaced the language settings and dropped **Tiếng Việt** from the bottom sheet; the Vietnamese option is restored, and Android native notification text follows Vietnamese again.
+
+### Tiếng Việt
+
+- **Sửa lỗi mất lựa chọn tiếng Việt trong bảng chọn ngôn ngữ.** Bản gộp đa ngôn ngữ từ upstream đã ghi đè phần cài đặt ngôn ngữ, khiến **Tiếng Việt** không còn hiện trong bảng chọn ở «Cài đặt › Ngôn ngữ»; lựa chọn tiếng Việt đã được khôi phục, và văn bản thông báo gốc trên Android cũng theo tiếng Việt trở lại.
+
 ## 2.1.0-sub.1 · 2026-12-18
 
 ### 中文
