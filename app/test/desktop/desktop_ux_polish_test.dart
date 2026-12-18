@@ -420,11 +420,10 @@ void main() {
       await _settle(tester, 5);
       expect(find.text('关闭窗口时收进托盘'), findsOneWidget);
       expect(DesktopWindow.instance.closeToTray.value, isTrue);
-      // The fork's extra settings rows shift this tile under a desktop overlay
-      // after settling; re-scroll it clear just before the tap.
-      await tester.scrollUntilVisible(closeToTray, 250, scrollable: scrollable);
-      await tester.ensureVisible(closeToTray);
-      await _settle(tester, 2);
+      // The fork's extra settings rows push this tile under the desktop header
+      // when scrolled to the top edge; centre it so the tap hits the switch.
+      await Scrollable.ensureVisible(tester.element(closeToTray), alignment: 0.5);
+      await _settle(tester, 5);
       await tester.tap(closeToTray);
       await _settle(tester, 10);
       expect(DesktopWindow.instance.closeToTray.value, isFalse);
