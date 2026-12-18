@@ -205,8 +205,16 @@ class SettingsController extends Notifier<AppSettings> {
     return const AppSettings(autoStartLocalExplicit: false);
   }
 
-  static CompanionMind? _mind(String? stored, Map<String, String> providerKeys) =>
-      stored == null ? null : CompanionMind.fromJson(jsonDecode(stored) as Map<String, Object?>, providerKeys);
+  static CompanionMind? _mind(String? stored, Map<String, String> providerKeys) {
+    if (stored == null) return null;
+    try {
+      return CompanionMind.fromJson(jsonDecode(stored) as Map<String, Object?>, providerKeys);
+    } catch (_) {
+      // A corrupted secure-storage entry must not fail startup; the rest of
+      // the credentials still load and the mind choice is simply dropped.
+      return null;
+    }
+  }
 
   Future<_Credentials> _readCredentials(ProviderKeyVault vault) async {
     if (vault is SecureProviderKeyVault && vault.sharesAppSecureStorage) {
