@@ -4,7 +4,6 @@
 // switch row stores its choice.
 
 import 'package:dsh_app/launch/launch_state.dart';
-import 'package:dsh_app/state/launch_screen_state.dart';
 import 'package:dsh_app/ui/settings/appearance/launch_screen_section.dart';
 import 'package:dsh_app/ui/settings/settings_widgets.dart';
 import 'package:flutter/material.dart';

@@ -311,7 +311,7 @@ class LaunchController extends ChangeNotifier {
       final offFuture = LaunchScreenOff.load();
       final snapshot = await LaunchSnapshot.fromMap(await channel.begin());
       if (snapshot == null) return null;
-      if (await offFuture) return _beginOff(channel, snapshot);
+      if (await offFuture) return await _beginOff(channel, snapshot);
       final stored = await customFuture;
       final custom = stored != null && stored.on ? stored : null;
       if (_gaveUp) {
