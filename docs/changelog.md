@@ -16,8 +16,8 @@
 
 ### Tiếng Việt
 
-- **Đồng bộ DSH Go 2.1.0 từ upstream.** Thêm Hive — hợp tác đa Agent với quyền theo từng席位, ứng dụng Windows desktop, kênh mô hình Agent tùy chỉnh và cổng chuyển đổi giao thức loopback, cùng trải nghiệm đổi Agent tức thì.
-- **Đã内置 tiếng Nhật, Nga, Tây Ban Nha và Hàn**, cộng với tiếng Việt vốn có của nhánh này — tổng cộng sáu ngôn ngữ giao diện. Toàn bộ 485 chuỗi mới từ upstream đã được dịch sang tiếng Việt.
+- **Đồng bộ DSH Go 2.1.0 từ upstream.** Thêm Hive — hợp tác đa Agent với quyền theo từng ghế, ứng dụng Windows desktop, kênh mô hình Agent tùy chỉnh và cổng chuyển đổi giao thức loopback, cùng trải nghiệm đổi Agent tức thì.
+- **Đã có sẵn tiếng Nhật, Nga, Tây Ban Nha và Hàn**, cộng với tiếng Việt vốn có của nhánh này — tổng cộng sáu ngôn ngữ giao diện. Toàn bộ 485 chuỗi mới từ upstream đã được dịch sang tiếng Việt.
 - **Nhánh này vẫn là DSH Go Enhanced**, bản fork không chính thức; ghi chú và cách xưng "Bạn" vẫn giữ nguyên. Với base mới 2.1.0, bộ đếm sub đặt lại thành `2.1.0-sub.1`.
 
 
