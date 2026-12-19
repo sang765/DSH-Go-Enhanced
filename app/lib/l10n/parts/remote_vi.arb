@@ -608,5 +608,8 @@
   "remotePrivateKeySavedKeep": "Đã lưu khóa riêng tư (để trống để giữ nguyên)",
   "remotePasswordSavedKeep": "Đã lưu mật khẩu (để trống để giữ nguyên)",
   "remotePassphraseSavedKeep": "Đã lưu cụm mật khẩu khóa riêng tư (để trống để giữ nguyên)",
-  "remoteAttachTokenSavedKeep": "Đã lưu token đăng nhập (để trống để giữ nguyên)"
+  "remoteAttachTokenSavedKeep": "Đã lưu token đăng nhập (để trống để giữ nguyên)",
+  "remoteAgentsOnly": "Chỉ Agent",
+  "remoteAgentsOnlyHelp": "Bỏ qua DSH, chỉ kết nối máy chủ Agent từ xa (Antigravity, Codex, Claude, Hive, v.v.), cần Node 22+.",
+  "remoteAgentsOnlyConnected": "Đã kết nối SSH (chỉ Agent)"
 }

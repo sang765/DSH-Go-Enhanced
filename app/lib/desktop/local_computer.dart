@@ -129,7 +129,7 @@ class LocalHost {
   }
 
   /// Tells this computer's host to stop (and stops `run.mjs` retries), waiting briefly for it to exit.
-  Future<void> stop({Duration timeout = const Duration(seconds: 4)}) async {
+  Future<void> stop({Duration timeout = const Duration(milliseconds: 1500)}) async {
     final deadline = DateTime.now().add(timeout);
     if (await _installed() != null) {
       try {
@@ -150,9 +150,11 @@ class LocalHost {
     final connection = found.connection(uri);
     var wait = false;
     try {
+      final minRequest = timeout < const Duration(milliseconds: 300) ? timeout : const Duration(milliseconds: 300);
       final budget = left();
-      if (budget == Duration.zero) return;
-      final response = await connection.postJson('/dsh-go/v1/agent-host', const {'action': 'stop'}, timeout: budget);
+      final requestTimeout = budget < minRequest ? minRequest : budget;
+      if (requestTimeout <= Duration.zero) return;
+      final response = await connection.postJson('/dsh-go/v1/agent-host', const {'action': 'stop'}, timeout: requestTimeout);
       wait = response.statusCode == 200 || response.statusCode == 503;
     } on DshException {
       return;

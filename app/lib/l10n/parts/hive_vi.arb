@@ -197,5 +197,10 @@
   "roomDeleteConfirm": "Xóa nhóm",
   "hivePairSshNode": "Kết nối như máy tính",
   "hivePairSshNodeAbout": "Kết nối trực tiếp với dịch vụ Agent trên máy chủ này để đồng bộ giữa các thiết bị mà không cần SSH",
-  "hivePairSshNodeDone": "Đã kết nối {name}"
+  "hivePairSshNodeDone": "Đã kết nối {name}",
+  "roomManage": "Quản lý nhóm",
+  "roomSeatRename": "Đổi tên",
+  "roomSeatRenameTitle": "Đổi tên {name}",
+  "roomSeatRenameHint": "Nhập tên gọi mới",
+  "roomSeatRenameCaption": "Để trống để trở về tên mặc định; tránh dấu cách để tiện @nhắc đến"
 }
