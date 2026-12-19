@@ -72,6 +72,17 @@ object LaunchScreen {
     /** This launch's splash shows the chosen icon (Android 13+, its own splash theme in place). */
     @Volatile private var systemIcon = false
 
+    /** 关闭启动画面 (设置 › 启动画面), in Flutter's shared_preferences store (lib/launch/launch_state.dart). */
+    private const val FLUTTER_PREFS = "FlutterSharedPreferences"
+    private const val K_OFF = "flutter.launch_screen_off"
+
+    /** The launch screen is switched off: nothing draws it, no icon is rendered or waited for. */
+    private fun off(context: Context?): Boolean = try {
+        context?.getSharedPreferences(FLUTTER_PREFS, Context.MODE_PRIVATE)?.getBoolean(K_OFF, false) == true
+    } catch (_: Exception) {
+        false
+    }
+
     private val main = Handler(Looper.getMainLooper())
     private var seen = false
     private var active = false
@@ -118,7 +129,10 @@ object LaunchScreen {
         val dpi = LaunchGeometry.iconDpi(sdk, metrics.densityDpi)
         val app = activity.applicationContext
         val iconRes = mipmapOf(variant)
-        icon = FutureTask { render(app, iconRes, dpi, iconPx) }.also { thread(name = "dsh-launch-icon", isDaemon = true) { it.run() } }
+        // 关闭启动画面: no launch screen draws the icon, so don't spend the cold start rendering it.
+        if (!off(app)) {
+            icon = FutureTask { render(app, iconRes, dpi, iconPx) }.also { thread(name = "dsh-launch-icon", isDaemon = true) { it.run() } }
+        }
         val splashExit = sdk >= LaunchGeometry.SPLASH_SDK && listenForSplash(activity)
         info = mapOf(
             "active" to true,
@@ -285,6 +299,11 @@ object LaunchScreen {
     internal fun begin(result: MethodChannel.Result) {
         if (!active) {
             result.success(mapOf("active" to false))
+            return
+        }
+        if (off(appContext)) {
+            // 关闭启动画面: answer at once, without waiting for an icon or the auto-start decision.
+            result.success(info + mapOf("icon" to null, "coldEngine" to false))
             return
         }
         val task = icon

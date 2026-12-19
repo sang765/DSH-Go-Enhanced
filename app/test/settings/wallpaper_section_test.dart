@@ -1,7 +1,8 @@
 // 设置 › 主题 › 壁纸: the two phones are measured (a symmetric pair on the page's picker grid,
 // column for column with the launch screen's), the rows and sliders sit 16 from the card on both
 // sides, choosing / switching / sliding work through the stored state, a refused file says why,
-// and the card is drawn light and dark with and without a picture. Goldens:
+// the device's own wallpaper comes in as the picture where the platform answers, and the card
+// is drawn light and dark with and without a picture. Goldens:
 //
 //   flutter test --update-goldens test/settings/wallpaper_section_test.dart
 
@@ -9,6 +10,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:dsh_app/l10n/l10n.dart';
+import 'package:dsh_app/state/android_features.dart';
 import 'package:dsh_app/state/app_icon_state.dart';
 import 'package:dsh_app/state/wallpaper_state.dart';
 import 'package:dsh_app/ui/common/app_sheet.dart';
@@ -32,7 +34,8 @@ import '../shell/golden_harness.dart';
 import '../wallpaper/support.dart';
 
 class _Import extends WallpaperImport {
-  _Import(this.next) : super(directory: () async => Directory.systemTemp);
+  _Import(this.next, {Future<Directory> Function()? directory})
+    : super(directory: directory ?? () async => Directory.systemTemp);
 
   (CustomWallpaper?, LaunchImportProblem?) next;
   int picks = 0;
@@ -81,6 +84,7 @@ void main() {
     CustomWallpaper? stored,
     Brightness brightness = Brightness.light,
     bool animations = false,
+    String os = 'linux',
   }) async {
     SharedPreferences.setMockInitialValues({if (stored != null) CustomWallpaper.prefsKey: jsonOf(stored)});
     usePhoneSurface(tester);
@@ -92,6 +96,7 @@ void main() {
         overrides: [
           wallpaperImportProvider.overrideWithValue(import),
           launcherIconChannelProvider.overrideWithValue(const _Launcher()),
+          operatingSystemProvider.overrideWithValue(os),
         ],
       ),
     );
@@ -356,6 +361,55 @@ void main() {
       );
       expect(find.text('无法读取'), findsOneWidget);
       expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('device wallpaper', () {
+    const channel = MethodChannel('dsh/wallpaper_system');
+
+    void mockRead(File? file) {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'read') return file?.readAsBytesSync();
+        return null;
+      });
+      addTearDown(
+        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, null),
+      );
+    }
+
+    testWidgets('the row only shows where the device has one to take', (tester) async {
+      await pump(tester, os: 'ohos');
+      expect(find.byKey(const ValueKey('wallpaper-system')), findsNothing);
+      await pump(tester, os: 'android');
+      expect(find.byKey(const ValueKey('wallpaper-system')), findsOneWidget);
+    });
+
+    testWidgets('it takes the device wallpaper and turns the picture on', (tester) async {
+      mockRead(File(brightFixture));
+      final dir = Directory.systemTemp.createTempSync('wallpaper-device');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      import = _Import((null, null), directory: () async => dir);
+      await pump(tester, os: 'android');
+      await tester.ensureVisible(find.byKey(const ValueKey('wallpaper-system')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('wallpaper-system')));
+      await settle(tester);
+      expect(selected(tester, 'wallpaper-custom'), isTrue);
+      expect(find.text('壁纸已更换'), findsOneWidget);
+      final saved = (await CustomWallpaper.load())!;
+      expect(saved.on, isTrue);
+      expect(File(saved.path).parent.path, dir.path);
+    });
+
+    testWidgets('nothing to take: says so, nothing changes', (tester) async {
+      mockRead(null);
+      await pump(tester, os: 'android');
+      await tester.ensureVisible(find.byKey(const ValueKey('wallpaper-system')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('wallpaper-system')));
+      await settle(tester);
+      expect(find.text('无法读取设备壁纸'), findsOneWidget);
+      expect(selected(tester, 'wallpaper-default'), isTrue);
     });
   });
 

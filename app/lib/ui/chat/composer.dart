@@ -16,6 +16,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../desktop/platform.dart';
+import '../../desktop/ui/desktop_paste.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../performance/performance_state.dart';
@@ -96,6 +97,8 @@ class Composer extends ConsumerStatefulWidget {
     this.runningHint,
     this.modeLabel,
     this.onContentInserted,
+    this.onDesktopPaste,
+    this.hasDesktopClipboardAttachment,
     this.maxLines = 6,
     this.hardwareEnterSends = false,
     this.sendWhenEmpty = false,
@@ -175,6 +178,15 @@ class Composer extends ConsumerStatefulWidget {
   /// Images from the keyboard (screenshots, stickers); null takes none.
   final ValueChanged<KeyboardInsertedContent>? onContentInserted;
 
+  /// Desktop Ctrl/Cmd+V and right-click Paste hook for clipboard images/files.
+  /// Returns `true` if clipboard held an attachment, `false` to fall back to
+  /// normal text paste.
+  final Future<bool> Function()? onDesktopPaste;
+
+  /// Optional fast probe so right-click menu still offers Paste when the
+  /// desktop clipboard holds only an image or files (no plain text).
+  final Future<bool> Function()? hasDesktopClipboardAttachment;
+
   /// Visible editor lines. Multiline text remains scrollable when limited.
   final int maxLines;
 
@@ -243,6 +255,7 @@ class _ComposerState extends ConsumerState<Composer> with SingleTickerProviderSt
   // over the arrow keys. A real SHIFT+arrow chord stays with the framework.
   bool _imeSelectLatch = false;
   bool _shiftHadArrow = false;
+  bool _pasting = false;
   // Keep the editor and its input connection when the footer changes the layout.
   final _fieldKey = GlobalKey();
 
@@ -446,6 +459,23 @@ class _ComposerState extends ConsumerState<Composer> with SingleTickerProviderSt
       return KeyEventResult.ignored;
     }
     final keys = HardwareKeyboard.instance;
+    final onDesktopPaste = widget.onDesktopPaste;
+    final dictating = widget.voice?.active ?? false;
+    if (isDesktop && onDesktopPaste != null && !dictating && isDesktopPasteKeyEvent(event)) {
+      if (!_pasting) {
+        _pasting = true;
+        final editable =
+            (FocusManager.instance.primaryFocus ?? widget.focusNode)?.context?.findAncestorStateOfType<EditableTextState>();
+        unawaited(
+          performDesktopPaste(
+            editable: editable,
+            onPasteAttachment: onDesktopPaste,
+            cause: SelectionChangedCause.keyboard,
+          ).whenComplete(() => _pasting = false),
+        );
+      }
+      return KeyEventResult.handled;
+    }
     // Enter is always for editing here. Esc closes instead of stopping the turn.
     if (widget.fullscreen) {
       if (key != LogicalKeyboardKey.escape) return KeyEventResult.ignored;
@@ -735,6 +765,18 @@ class _ComposerState extends ConsumerState<Composer> with SingleTickerProviderSt
                         allowedMimeTypes: const ['image/png', 'image/jpeg', 'image/gif', 'image/webp'],
                       ),
                       null => null,
+                    },
+                    contextMenuBuilder: (context, editableTextState) {
+                      final onDesktopPaste = widget.onDesktopPaste;
+                      if (isDesktop && onDesktopPaste != null && !dictating && phase != VoicePhase.starting) {
+                        return buildDesktopPasteContextMenu(
+                          context,
+                          editableTextState,
+                          onPasteAttachment: onDesktopPaste,
+                          hasAttachment: widget.hasDesktopClipboardAttachment,
+                        );
+                      }
+                      return AdaptiveTextSelectionToolbar.editableText(editableTextState: editableTextState);
                     },
                     readOnly: dictating || phase == VoicePhase.starting,
                     expands: fullscreen,

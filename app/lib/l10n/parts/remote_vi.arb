@@ -604,5 +604,9 @@
   "execHostErrConnRefused": "Máy này từ chối kết nối, xác nhận dịch vụ SSH đang mở",
   "execHostErrNetwork": "Không kết nối được máy này, kiểm tra mạng",
   "execHostErrPrepare": "Chưa chuẩn bị được môi trường thực thi trên máy này",
-  "execHostErrUnavailable": "Không kết nối được máy này"
+  "execHostErrUnavailable": "Không kết nối được máy này",
+  "remotePrivateKeySavedKeep": "Đã lưu khóa riêng tư (để trống để giữ nguyên)",
+  "remotePasswordSavedKeep": "Đã lưu mật khẩu (để trống để giữ nguyên)",
+  "remotePassphraseSavedKeep": "Đã lưu cụm mật khẩu khóa riêng tư (để trống để giữ nguyên)",
+  "remoteAttachTokenSavedKeep": "Đã lưu token đăng nhập (để trống để giữ nguyên)"
 }

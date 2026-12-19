@@ -568,5 +568,9 @@
   "remoteGitBranchCreateInvalid": "El nombre de la rama no es válido",
   "remoteGitBranchRemote": "Rama remota",
   "remoteGitBranchRemoteEmpty": "Sin ramas remotas",
-  "remoteGitBranchWorktree": "Árbol de trabajo vinculado"
+  "remoteGitBranchWorktree": "Árbol de trabajo vinculado",
+  "remotePrivateKeySavedKeep": "Clave privada guardada (déjala vacía para conservarla)",
+  "remotePasswordSavedKeep": "Contraseña guardada (déjala vacía para conservarla)",
+  "remotePassphraseSavedKeep": "Frase de paso guardada (déjala vacía para conservarla)",
+  "remoteAttachTokenSavedKeep": "Token de acceso guardado (déjalo vacío para conservarlo)"
 }

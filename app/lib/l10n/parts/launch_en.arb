@@ -40,6 +40,8 @@
   "iconShortcutSettings": "Settings",
   "iconShortcutUnsupported": "This home screen doesn’t take shortcuts",
   "iconShortcutFailed": "Couldn’t add it. Try again later.",
+  "launchOff": "Turn off the launch screen",
+  "launchOffHint": "Cold starts go straight to the interface without playing the launch screen; opening the app and the engine get a little faster. Applies from the next launch.",
   "searchKwLaunchScreen": "splash,startup,launch animation,opening screen,launch sound,launch video",
   "searchKwIconShortcut": "shortcut,custom icon,home screen picture"
 }

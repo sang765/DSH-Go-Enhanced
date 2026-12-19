@@ -568,5 +568,9 @@
   "remoteGitBranchCreateInvalid": "사용할 수 없는 브랜치 이름입니다",
   "remoteGitBranchRemote": "원격 브랜치",
   "remoteGitBranchRemoteEmpty": "원격 브랜치가 없습니다",
-  "remoteGitBranchWorktree": "연결된 워크트리"
+  "remoteGitBranchWorktree": "연결된 워크트리",
+  "remotePrivateKeySavedKeep": "개인 키가 저장되어 있어요 (비워 두면 유지)",
+  "remotePasswordSavedKeep": "비밀번호가 저장되어 있어요 (비워 두면 유지)",
+  "remotePassphraseSavedKeep": "개인 키 암호가 저장되어 있어요 (비워 두면 유지)",
+  "remoteAttachTokenSavedKeep": "로그인 토큰이 저장되어 있어요 (비워 두면 유지)"
 }

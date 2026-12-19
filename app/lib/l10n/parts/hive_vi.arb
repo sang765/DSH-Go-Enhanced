@@ -181,5 +181,21 @@
   "hiveMsgTaskRefusedNote": "Lần trước thao tác không được phép, bạn có thể đổi cách hoặc xác nhận lại",
   "hiveMsgNotice": "Tin nhắn Hive",
   "hiveMsgContextRoom": "Nhóm 「{room}」",
-  "hiveMsgSessionReset": "Phiên gốc chưa được khôi phục, đã tiếp tục trong phiên mới"
+  "hiveMsgSessionReset": "Phiên gốc chưa được khôi phục, đã tiếp tục trong phiên mới",
+  "roomSeatActions": "Quản lý thành viên {name}",
+  "roomSeatRebind": "Gắn lại vào hội thoại mới",
+  "roomSeatRebindAbout": "Xóa liên kết hội thoại cũ, lần nói tới sẽ mở hội thoại mới nối tiếp",
+  "roomSeatRebindAgent": "Đổi sang Agent khác",
+  "roomSeatRebindAgentAbout": "Giữ chỗ và lịch sử, giao cho một Agent đang trực tuyến khác tiếp quản",
+  "roomSeatRemove": "Xoá khỏi nhóm",
+  "roomSeatRemoveTitle": "Xoá {name}?",
+  "roomSeatRemoveBody": "Các việc đang làm sẽ trả về bảng công việc cho thành viên khác; lịch sử nói trong nhóm và hội thoại riêng của Agent đó vẫn được giữ.",
+  "roomSeatRemoveConfirm": "Xoá",
+  "roomDelete": "Xóa nhóm",
+  "roomDeleteTitle": "Xóa nhóm «{title}»?",
+  "roomDeleteBody": "Sẽ dừng công việc đang chạy trong nhóm và xóa lịch sử thảo luận, bảng công việc và tệp đính kèm của nhóm; hội thoại riêng và tệp trong vùng làm việc của từng Agent vẫn được giữ. Xóa xong không thể khôi phục.",
+  "roomDeleteConfirm": "Xóa nhóm",
+  "hivePairSshNode": "Kết nối như máy tính",
+  "hivePairSshNodeAbout": "Kết nối trực tiếp với dịch vụ Agent trên máy chủ này để đồng bộ giữa các thiết bị mà không cần SSH",
+  "hivePairSshNodeDone": "Đã kết nối {name}"
 }

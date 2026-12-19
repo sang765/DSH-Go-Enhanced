@@ -27,6 +27,7 @@ Flutter 的 `MethodChannel` 即使 iOS 未注册同名通道也能编译通过�
 | `dsh/update` | Android 应用内安装器 | iOS 更新入口需单独设计，不能复用 APK 安装 |
 | `dsh/web-files` | 仅 Android WebView 显式连接此选择器 | 核对 iOS WebKit 文件上传实际行为 |
 | `dsh/windows` | 仅 Windows 桌面端（系统托盘、窗口控制与防火墙提权）；`Platform.isWindows` 门控 | 无需移植 |
+| `dsh/wallpaper_system` | 仅 Android 与 Windows 的「使用设备壁纸」选项；iOS 不显示该行，调用缺失时按无壁纸处理 | iOS 不向 App 开放读取系统壁纸，无需移植 |
 
 同名通道的**方法**也需核对：`dsh/media` 的 `saveVideoFile` 已补成 iOS 相册写入（编译和静态契约已验证，实际相册写入尚未做）；`dsh/voice` 的 `streamingPcm` 仍缺少 iOS 原生实时 PCM 帧（调用方捕获失败后回退到原来的识别方式）；`dsh/pet_overlay` 的 `configureCompanion` 和 `reloadPack` 在 iOS 宠物画中画中尚无对应处理，因此 iOS 设置不再提供网页伙伴悬浮渲染选择，控制器也不会启动该路线。App 内伙伴页面不受此限制。`dsh/notify/actions` 在 iOS 注册为空事件流，不属于缺失通道。
 

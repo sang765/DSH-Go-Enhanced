@@ -10,6 +10,7 @@ import '../performance/performance_state.dart';
 import '../wallpaper/custom_wallpaper.dart';
 import '../wallpaper/wallpaper_import.dart';
 import '../wallpaper/wallpaper_render.dart';
+import '../wallpaper/wallpaper_system.dart';
 
 export '../wallpaper/wallpaper_import.dart' show LaunchImportProblem;
 
@@ -44,7 +45,35 @@ class CustomWallpaperController extends AsyncNotifier<CustomWallpaper?> {
     final useAtStart = _useRevision;
     // Read any saved appearance before opening the picker for the first time.
     if (!state.hasValue) await _current;
-    final (wallpaper, problem) = await ref.read(wallpaperImportProvider).pick();
+    return _accept(await ref.read(wallpaperImportProvider).pick(), pick, useAtStart);
+  }
+
+  /// The device's own wallpaper (the phone's, the computer's) becomes the picture in use: read
+  /// from the platform ([readSystemWallpaper]), then in like a pick. Null when it did, else why
+  /// not — [LaunchImportProblem.unavailable] when the device has no wallpaper to take (a live
+  /// wallpaper, none set, or the platform doesn't answer), else what the import refused.
+  Future<LaunchImportProblem?> useDevice() async {
+    final pick = ++_nextPick;
+    final useAtStart = _useRevision;
+    // Read any saved appearance before reading the wallpaper for the first time.
+    if (!state.hasValue) await _current;
+    final bytes = await readSystemWallpaper();
+    if (bytes == null) return LaunchImportProblem.unavailable;
+    return _accept(
+      await ref.read(wallpaperImportProvider).keep(Stream<List<int>>.fromIterable([bytes])),
+      pick,
+      useAtStart,
+    );
+  }
+
+  /// [imported] (a pick's, or the device wallpaper's, outcome) becomes the wallpaper in use,
+  /// keeping the current look; the old file goes once the new one is saved.
+  Future<LaunchImportProblem?> _accept(
+    (CustomWallpaper?, LaunchImportProblem?) imported,
+    int pick,
+    int useAtStart,
+  ) async {
+    final (wallpaper, problem) = imported;
     if (wallpaper == null) return problem ?? LaunchImportProblem.unreadable;
     final current = state.value;
     if (pick < _latestAcceptedPick) {

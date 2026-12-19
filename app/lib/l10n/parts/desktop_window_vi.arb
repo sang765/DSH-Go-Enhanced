@@ -3,5 +3,8 @@
   "desktopWindowTrayQuit": "Thoát",
   "desktopWindowTrayTip": "DSH Go",
   "desktopWindowTrayOpen": "Mở",
-  "desktopWindowTrayPair": "Ghép đôi điện thoại"
+  "desktopWindowTrayPair": "Ghép đôi điện thoại",
+  "desktopWindowTrayHardwareRender": "Khôi phục hiển thị phần cứng và khởi động lại",
+  "desktopWindowTraySoftwareRender": "Khởi động lại với hiển thị phần mềm",
+  "desktopWindowTrayCheckUpdate": "Kiểm tra cập nhật"
 }

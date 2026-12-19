@@ -87,5 +87,8 @@
   "updateOpenPermissionSettings": "Bật lên",
   "updateNoAbiPackage": "Chưa có gói {abi} cho bản phát hành này. Xem trang phát hành.",
   "updateNoPackage": "Chưa có gói cho bản phát hành này. Xem trang phát hành.",
-  "updateDownloadingPercent": "Đang tải {percent}%"
+  "updateDownloadingPercent": "Đang tải {percent}%",
+  "updateDesktopInstallRestart": "Cài đặt và khởi động lại",
+  "updateDesktopInstallingNote": "Đang mở trình cài đặt; ứng dụng sẽ tự đóng và mở lại khi cập nhật xong.",
+  "updateDesktopOpenInstaller": "Mở trình cài đặt thủ công"
 }

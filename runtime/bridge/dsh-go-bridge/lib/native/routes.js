@@ -293,7 +293,7 @@ export function createNativeRoutes(core, { beginUsage = () => () => {} } = {}) {
     if (typeof body.pkg !== "string" || !PKG.test(body.pkg)) fail(400, "bad-request", "pkg is not a package name");
     if (typeof body.id !== "string" || !ID.test(body.id)) fail(400, "bad-request", "id is not an id");
     const surfaceKey = SURFACE_KEYS[body.surface];
-    if (surfaceKey === undefined) fail(400, "bad-request", "surface must be a supported contribution or view");
+    if (surfaceKey === undefined) fail(400, "bad-request", `surface must be ${Object.keys(SURFACE_KEYS).join(", ")}`);
     const isPanel = body.surface === "panel" || body.surface === "chat.views";
     if (body.action !== undefined && (!isPanel || typeof body.action !== "string" || body.action.length < 1 || body.action.length > 64)) fail(400, "bad-request", "action is a 1-64 character string, panel or chat.views only");
     if (body.value !== undefined) {

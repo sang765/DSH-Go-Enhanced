@@ -568,5 +568,9 @@
   "remoteGitBranchCreateInvalid": "ブランチ名を使用できません",
   "remoteGitBranchRemote": "リモートブランチ",
   "remoteGitBranchRemoteEmpty": "リモートブランチがありません",
-  "remoteGitBranchWorktree": "リンクされているワークツリー"
+  "remoteGitBranchWorktree": "リンクされているワークツリー",
+  "remotePrivateKeySavedKeep": "秘密鍵を保存済み（空欄で維持）",
+  "remotePasswordSavedKeep": "パスワードを保存済み（空欄で維持）",
+  "remotePassphraseSavedKeep": "パスフレーズを保存済み（空欄で維持）",
+  "remoteAttachTokenSavedKeep": "ログイントークンを保存済み（空欄で維持）"
 }

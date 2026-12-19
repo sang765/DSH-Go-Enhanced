@@ -40,5 +40,7 @@
   "searchKwLaunchScreen": "splash,startup,màn hình khởi động,hoạt ảnh khởi động,màn hình mở đầu",
   "searchKwIconShortcut": "shortcut,custom icon,lối tắt,biểu tượng tùy chỉnh,ảnh màn hình chính",
   "launchSound": "Phát âm thanh",
-  "launchSoundHint": "Dùng âm thanh có sẵn trong video; sẽ im lặng khi máy bạn để chế độ im lặng hoặc rung"
+  "launchSoundHint": "Dùng âm thanh có sẵn trong video; sẽ im lặng khi máy bạn để chế độ im lặng hoặc rung",
+  "launchOff": "Tắt màn hình khởi động",
+  "launchOffHint": "Khởi động lạnh vào thẳng giao diện, không phát màn hình khởi động — mở app và engine nhanh hơn một chút. Áp dụng từ lần khởi động tiếp theo"
 }

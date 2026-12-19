@@ -1,10 +1,14 @@
 // 设置 › 主题 › 启动画面: the user's own launch screen (lib/launch/custom_launch.dart), and
 // whether it is the one in use.
 
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../launch/custom_launch.dart';
 import '../launch/launch_import.dart';
+import '../launch/launch_state.dart';
 
 final launchImportProvider = Provider<LaunchImport>((ref) => LaunchImport());
 
@@ -106,5 +110,31 @@ class CustomLaunchController extends AsyncNotifier<CustomLaunch?> {
     _pendingSave = save.then<void>((_) {}, onError: (Object _) {});
     state = AsyncData(custom);
     return save;
+  }
+}
+
+/// 设置 › 启动画面 › 关闭启动画面: the launch screen (default or custom) doesn't play at a cold
+/// start — the app shows straight away, and the engine boots under none of it. A switch of its
+/// own, since it applies without any [CustomLaunch] too. Read again at every cold start
+/// ([LaunchScreenOff.load]), so it takes effect from the next one.
+final launchScreenOffProvider = NotifierProvider<LaunchScreenOffController, bool>(LaunchScreenOffController.new);
+
+class LaunchScreenOffController extends Notifier<bool> {
+  @override
+  bool build() {
+    unawaited(_load());
+    return false;
+  }
+
+  Future<void> _load() async {
+    final stored = await LaunchScreenOff.load();
+    if (state != stored) state = stored;
+  }
+
+  /// Stored first, then shown: the switch says what the next cold start will do.
+  Future<void> set(bool off) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(LaunchScreenOff.prefsKey, off);
+    state = off;
   }
 }

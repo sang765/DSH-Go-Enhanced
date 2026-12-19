@@ -38,6 +38,8 @@
   "iconShortcutSettings": "Ajustes",
   "iconShortcutUnsupported": "Esta pantalla de inicio no admite accesos directos",
   "iconShortcutFailed": "No se pudo añadir. Inténtalo más tarde.",
+  "launchOff": "Desactivar la pantalla de inicio",
+  "launchOffHint": "En un arranque en frío no se reproduce la pantalla de inicio: se entra directo a la interfaz; abrir la app y el motor es un poco más rápido. Se aplica desde el próximo inicio.",
   "searchKwLaunchScreen": "pantalla de inicio,animación de inicio,arranque,pantalla de bienvenida,sonido de inicio,video de inicio",
   "searchKwIconShortcut": "acceso directo,icono personalizado,imagen en pantalla de inicio,cambiar icono"
 }
