@@ -2459,6 +2459,25 @@ class L10nVi extends L10n {
   }
 
   @override
+  String get agentStartupTitle => 'Mục khởi động mặc định';
+
+  @override
+  String get agentStartupSubtitle => 'Engine được mở ngay khi mở ứng dụng';
+
+  @override
+  String get agentStartupNote =>
+      'Lưu riêng theo từng máy; chuyển cuộc trò chuyện tạm thời hoặc mở lịch sử sẽ không ghi đè thiết lập này.';
+
+  @override
+  String get agentStartupLastUsed => 'Theo lần dùng gần nhất';
+
+  @override
+  String get agentStartupLastUsedSubtitle => 'Mở lại đúng engine bạn dùng gần nhất khi khởi động';
+
+  @override
+  String get agentStartupUnavailable => 'Hiện chưa phát hiện được, có thể giữ hoặc chọn lại';
+
+  @override
   String get channelOfficial => 'Đăng nhập chính thức';
 
   @override
@@ -15808,6 +15827,23 @@ class L10nVi extends L10n {
   }
 
   @override
+  String get roomManage => 'Quản lý nhóm';
+
+  @override
+  String get roomSeatRename => 'Đổi tên';
+
+  @override
+  String roomSeatRenameTitle(String name) {
+    return 'Đổi tên $name';
+  }
+
+  @override
+  String get roomSeatRenameHint => 'Nhập tên gọi mới';
+
+  @override
+  String get roomSeatRenameCaption => 'Để trống để trở về tên mặc định; tránh dấu cách để tiện @nhắc đến';
+
+  @override
   String get roomSeatRebind => 'Gắn lại vào hội thoại mới';
 
   @override
@@ -24972,12 +25008,22 @@ class L10nVi extends L10n {
   String get remoteAttachOnly => 'Chỉ gắn vào';
 
   @override
+  String get remoteAgentsOnly => 'Chỉ Agent';
+
+  @override
   String get remoteManagedHelp =>
       'Khởi động hoặc dùng lại DSH do ứng dụng quản lý. Không tự thay instance đang chạy mà không dùng lại được.';
 
   @override
   String get remoteAttachOnlyHelp =>
       'Chỉ chuyển tiếp tới cổng cố định trên 127.0.0.1 từ xa—không khởi động, dừng hay restart DSH.';
+
+  @override
+  String get remoteAgentsOnlyHelp =>
+      'Bỏ qua DSH, chỉ kết nối máy chủ Agent từ xa (Antigravity, Codex, Claude, Hive, v.v.), cần Node 22+.';
+
+  @override
+  String get remoteAgentsOnlyConnected => 'Đã kết nối SSH (chỉ Agent)';
 
   @override
   String get remoteDshPort => 'Cổng DSH từ xa';

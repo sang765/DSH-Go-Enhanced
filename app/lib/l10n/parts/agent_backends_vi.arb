@@ -157,5 +157,11 @@
   "agentWslNoClis": "Không tìm thấy Agent CLI nào",
   "agentWslNoDistros": "Không tìm thấy bản phân phối WSL nào",
   "agentWslFoundIn": "Đã cài trong WSL",
-  "agentWslToggleFailed": "Không đổi được quét WSL: {detail}"
+  "agentWslToggleFailed": "Không đổi được quét WSL: {detail}",
+  "agentStartupUnavailable": "Hiện chưa phát hiện được, có thể giữ hoặc chọn lại",
+  "agentStartupTitle": "Mục khởi động mặc định",
+  "agentStartupSubtitle": "Engine được mở ngay khi mở ứng dụng",
+  "agentStartupNote": "Lưu riêng theo từng máy; chuyển cuộc trò chuyện tạm thời hoặc mở lịch sử sẽ không ghi đè thiết lập này.",
+  "agentStartupLastUsed": "Theo lần dùng gần nhất",
+  "agentStartupLastUsedSubtitle": "Mở lại đúng engine bạn dùng gần nhất khi khởi động"
 }
