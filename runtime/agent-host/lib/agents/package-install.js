@@ -23,7 +23,10 @@ export function managerCommand(name, { env = process.env } = {}) {
   const rawPath = env[pathKeyOf(env)] ?? '';
   const pathDirs = splitPathEnv(rawPath);
   const home = homedir();
-  const fallbackDirs = rawPath === '' ? [] : (process.platform === 'win32'
+  // The test-only host probe switch also keeps host fallback dirs out of a hermetic fixture.
+  const noHostProbe = Object.entries(env).some(([key, value]) => key.toUpperCase() === 'DSH_GO_NO_HOST_ENV_PROBE'
+    && typeof value === 'string' && ['1', 'true'].includes(value.trim().toLowerCase()));
+  const fallbackDirs = rawPath === '' || noHostProbe ? [] : (process.platform === 'win32'
     ? [
       env.APPDATA && join(env.APPDATA, 'npm'),
       env.PNPM_HOME,
