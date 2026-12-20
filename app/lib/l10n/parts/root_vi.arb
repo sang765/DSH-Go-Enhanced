@@ -1,0 +1,64 @@
+{
+  "@@locale": "vi",
+  "rootTerminalTitle": "Terminal Root",
+  "rootTerminalRevokedTitle": "Quyền Root đã bị thu hồi",
+  "rootTerminalRevokedBody": "Plugin Root đã bị tắt hoặc gỡ bỏ, hoặc engine đã vào chế độ an toàn, nên mọi tiến trình Root đều đã kết thúc. Hãy bật lại plugin Root để mở lại.",
+  "rootTerminalDenied": "Trình quản lý root đã từ chối cấp quyền",
+  "rootSettingsTitle": "Quyền Root",
+  "rootSettingsProviders": "Mở khóa bởi",
+  "rootSettingsAuthorized": "Cấp quyền Root",
+  "rootSettingsAuthorizedYes": "Đã cấp",
+  "rootSettingsAuthorizedNo": "Chưa cấp",
+  "rootSettingsAuthorizedDone": "Đã được cấp quyền Root",
+  "rootSettingsActivePty": "Các terminal Root đang chạy",
+  "rootSettingsPolicy": "Xác nhận yêu cầu từ plugin",
+  "rootPolicyAskEveryTime": "Hỏi mỗi lần",
+  "rootPolicyAskForWrites": "Chỉ hỏi với thao tác ghi và lệnh",
+  "rootPolicyTimedSession": "Không hỏi trong 15 phút",
+  "rootPolicyTimedSessionUntil": "Không hỏi đến {time}; khóa màn hình sẽ kết thúc",
+  "@rootPolicyTimedSessionUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rootSettingsBridge": "Cho plugin gửi yêu cầu Root",
+  "rootSettingsBridgeHint": "Khi tắt, plugin không gửi được yêu cầu Root nào. Khi bật, mỗi yêu cầu vẫn được xác nhận theo cách đã đặt ở trên.",
+  "rootSettingsOpenTerminal": "Mở terminal Root",
+  "rootSettingsRevokeAll": "Kết thúc mọi tiến trình Root",
+  "rootSettingsRevoked": "Mọi tiến trình Root đã kết thúc",
+  "rootSettingsFailed": "Không hoàn tất ({code})",
+  "@rootSettingsFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "rootAuthorizeRiskTitle": "Cấp quyền Root cho DSH Go?",
+  "rootAuthorizeRiskBody": "Trình quản lý root sẽ hỏi tiếp. Sau khi cấp, các plugin Root được bật có thể đọc/ghi tệp hệ thống và chạy lệnh với UID 0, vẫn theo cách xác nhận bạn đã đặt.",
+  "rootAuthorizeRiskAction": "Cho phép Root",
+  "rootPolicyRiskTitle": "Nới lỏng xác nhận cho yêu cầu Root?",
+  "rootPolicyRiskBody": "Một số thao tác Root từ plugin sẽ không còn hỏi bạn từng cái nữa. Một lần lầm có thể hỏng hệ thống hoặc lộ dữ liệu. Bạn có thể đổi lại sang hỏi mỗi lần bất cứ lúc nào.",
+  "rootPolicyRiskAction": "Nới lỏng xác nhận",
+  "rootTerminalRiskTitle": "Mở terminal Root?",
+  "rootTerminalRiskBody": "Đây là terminal UID 0 của điện thoại này, nằm ngoài mọi hộp cát. Mọi lệnh đều tác động trực tiếp lên hệ thống và có thể khiến điện thoại không khởi động được.",
+  "rootTerminalRiskAction": "Mở terminal Root",
+  "androidShellRootRiskTitle": "Cho AI Shell chạy lệnh với quyền Root?",
+  "androidShellRootRiskBody": "Lệnh AI khởi chạy sẽ chạy với UID 0 và có thể đổi bất kỳ tệp hệ thống nào. Mỗi lệnh vẫn cần bạn xác nhận; hãy đọc kỹ trước khi xác nhận.",
+  "androidShellRootRiskAction": "Dùng Root",
+  "selfUpdateRootRiskTitle": "Cài bản cập nhật âm thầm với Root?",
+  "selfUpdateRootRiskBody": "Bản cập nhật đã kiểm tra chữ ký này sẽ được cài trực tiếp với UID 0, không hiện hộp thoại xác nhận của hệ thống. Trình quản lý root có thể hỏi trước.",
+  "selfUpdateRootRiskAction": "Cài với Root",
+  "androidShellRootBackend": "Root",
+  "androidShellErrorRootPluginRequired": "Plugin Root đã bị tắt hoặc gỡ bỏ. Hãy bật lại, hoặc chuyển về Shizuku / ADB.",
+  "androidShellErrorRootCancelled": "Đã hủy quyền Root",
+  "androidShellErrorRootStartFailed": "Kênh Root không khởi động được; hãy kiểm tra trình quản lý root đã cấp quyền chưa",
+  "androidShellRootHint": "Kênh Root chạy lệnh với UID 0, mỗi lệnh vẫn cần xác nhận; chỉ khả dụng khi plugin Root đang bật.",
+  "androidShellConnectRoot": "Kết nối kênh Root",
+  "androidShellRootAvailable": "Plugin Root đã bật",
+  "selfUpdateRoot": "Root",
+  "selfUpdateSecurityNoteRoot": "Mọi cách cài đều chịu ràng buộc bởi chữ ký và chính sách bảo mật của hệ thống, không cách nào hứa bỏ qua bước quét. Cách Root đến từ plugin Root đã bật; nếu thất bại sẽ không tự đổi cách.",
+  "selfUpdateRootHint": "Chỉ cài các bản cập nhật đã xác minh của ứng dụng này, với UID 0. Trình quản lý root có thể yêu cầu cấp quyền."
+}

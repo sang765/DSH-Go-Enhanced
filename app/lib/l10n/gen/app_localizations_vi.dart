@@ -7394,6 +7394,15 @@ class L10nVi extends L10n {
   String get chatDeepSeekKeyMissing => 'Chưa có khóa API DeepSeek';
 
   @override
+  String get chatStillOnApiKeyChannel => 'Cuộc trò chuyện này vẫn dùng kênh API Key';
+
+  @override
+  String get chatUseDeepSeekAccount => 'Dùng tài khoản DeepSeek';
+
+  @override
+  String get chatMovedToDeepSeekAccount => 'Không có API Key; đã chuyển sang tài khoản DeepSeek của bạn';
+
+  @override
   String get chatOutputLimitReached => 'Đã đạt giới hạn đầu ra';
 
   @override
@@ -19430,6 +19439,251 @@ class L10nVi extends L10n {
   }
 
   @override
+  String get plugslotsSurfaceSettingsItems => 'Mục cài đặt';
+
+  @override
+  String get plugslotsSurfaceChatHeaderActions => 'Nút trên thanh đầu trò chuyện';
+
+  @override
+  String get plugslotsSurfaceEmptyStateStarters => 'Gợi ý trò chuyện mới';
+
+  @override
+  String get plugslotsSurfaceQuickPanelEntries => 'Mục bảng điều khiển nhanh';
+
+  @override
+  String get plugslotsSurfaceDrawerShortcuts => 'Lối tắt ngăn kéo';
+
+  @override
+  String get plugslotsSurfaceDrawerSessionBadge => 'Huy hiệu danh sách phiên';
+
+  @override
+  String get plugslotsSurfaceOverviewCards => 'Thẻ tổng quan';
+
+  @override
+  String get plugslotsSurfaceFilesActions => 'Thao tác tệp';
+
+  @override
+  String get plugslotsSurfaceDiffActions => 'Thao tác khác biệt';
+
+  @override
+  String get plugslotsSurfaceArtifactsActions => 'Thao tác kết quả';
+
+  @override
+  String get plugslotsSurfaceTerminalToolbar => 'Thanh công cụ terminal';
+
+  @override
+  String get plugslotsSurfaceComposerCommands => 'Lệnh gạch chéo';
+
+  @override
+  String get plugslotsSurfaceComposerMentions => 'Nguồn @ nhắc đến';
+
+  @override
+  String get plugslotsSurfaceMessageFences => 'Khối hiển thị tin nhắn';
+
+  @override
+  String get plugslotsSurfaceComposerDocks => 'Thanh dock ô nhập';
+
+  @override
+  String get plugslotsSurfaceThemes => 'Chủ đề';
+
+  @override
+  String get plugslotsSurfaceCanvases => 'Canvas ngoại tuyến';
+
+  @override
+  String plugslotsPluginSource(String plugin) {
+    return 'Từ $plugin';
+  }
+
+  @override
+  String get plugslotsMoreSettings => 'Thêm cài đặt plugin';
+
+  @override
+  String get plugslotsHeaderMore => 'Thêm thao tác plugin';
+
+  @override
+  String get plugslotsQuickPanelSection => 'Lối tắt plugin';
+
+  @override
+  String get plugslotsDrawerShortcuts => 'Lối tắt plugin';
+
+  @override
+  String get plugslotsTerminalToolbar => 'Lệnh plugin';
+
+  @override
+  String get plugslotsTerminalRunConfirmTitle => 'Chạy lệnh trong terminal?';
+
+  @override
+  String plugslotsTerminalRunConfirmBody(String plugin, String cwd, String command) {
+    return '$plugin muốn chạy trong $cwd:\n$command';
+  }
+
+  @override
+  String get plugslotsTerminalRunAction => 'Chạy';
+
+  @override
+  String get plugslotsFilesActions => 'Thao tác tệp plugin';
+
+  @override
+  String get plugslotsDiffActions => 'Thao tác khác biệt plugin';
+
+  @override
+  String get plugslotsArtifactsActions => 'Thao tác kết quả plugin';
+
+  @override
+  String plugslotsWantsDiff(String plugin) {
+    return '$plugin muốn đọc phần khác biệt này';
+  }
+
+  @override
+  String plugslotsFenceExpand(String plugin) {
+    return 'Mở rộng chế độ xem $plugin';
+  }
+
+  @override
+  String get plugslotsFenceSource => 'Xem nguồn';
+
+  @override
+  String get plugslotsFenceLoading => 'Đang tải chế độ xem plugin…';
+
+  @override
+  String get plugslotsDockPin => 'Ghim thanh dock';
+
+  @override
+  String get plugslotsHeaderPin => 'Ghim nút trên thanh đầu';
+
+  @override
+  String get plugslotsDrawerPin => 'Ghim lối tắt ngăn kéo';
+
+  @override
+  String plugslotsPinLimit(int max) {
+    return 'Tối đa $max mục được ghim ở đây';
+  }
+
+  @override
+  String get plugslotsExternalAgentHint => 'Đang dùng plugin từ bridge máy chủ hiện tại';
+
+  @override
+  String plugslotsAttachFailed(String plugin) {
+    return 'Không thể đính kèm tệp từ $plugin';
+  }
+
+  @override
+  String plugslotsAttachLimit(int count) {
+    return 'Tối đa $count tệp mỗi lần, mỗi tệp 8 MiB';
+  }
+
+  @override
+  String get plugslotsPromptSubmit => 'OK';
+
+  @override
+  String get plugslotsPromptCancel => 'Hủy';
+
+  @override
+  String get plugslotsBeforeSendSwitch => 'Kiểm tra tin nhắn trước khi gửi';
+
+  @override
+  String get plugslotsBeforeSendSubtitle => 'Cho phép xem lại hoặc chỉnh bản nháp trước khi gửi (mặc định tắt)';
+
+  @override
+  String plugslotsBeforeSendBlocked(String plugin, String warning) {
+    return '$plugin chặn gửi: $warning';
+  }
+
+  @override
+  String get plugslotsBeforeSendSendAnyway => 'Bỏ qua và gửi';
+
+  @override
+  String plugslotsBeforeSendConfirmTitle(String plugin) {
+    return 'Kiểm tra trước khi gửi từ $plugin';
+  }
+
+  @override
+  String get plugslotsBeforeSendUseModified => 'Dùng thay đổi và gửi';
+
+  @override
+  String get plugslotsBeforeSendSendOriginal => 'Gửi bản gốc';
+
+  @override
+  String plugslotsBeforeSendModifiedToast(String plugin) {
+    return '$plugin đã cập nhật bản nháp của bạn; hãy xem lại trước khi gửi';
+  }
+
+  @override
+  String get plugslotsClearData => 'Xóa dữ liệu plugin';
+
+  @override
+  String get plugslotsClearDataDone => 'Đã xóa dữ liệu plugin';
+
+  @override
+  String get plugslotsThemesSection => 'Chủ đề plugin';
+
+  @override
+  String get plugslotsThemesEmpty => 'Chưa cài chủ đề plugin nào';
+
+  @override
+  String get plugslotsThemePreview => 'Xem trước';
+
+  @override
+  String get plugslotsThemeApply => 'Áp dụng chủ đề';
+
+  @override
+  String get plugslotsThemeSafeModeFallback => 'Chủ đề plugin bị tạm dừng ở chế độ an toàn';
+
+  @override
+  String get plugslotsThemeUnavailableFallback => 'Chủ đề plugin không khả dụng; đã khôi phục giao diện mặc định';
+
+  @override
+  String get plugslotsCanvasLoading => 'Đang tải canvas plugin…';
+
+  @override
+  String get plugslotsCanvasUnavailable => 'Canvas plugin không được hỗ trợ trên nền tảng này';
+
+  @override
+  String get plugslotsCanvasFallbackAction => 'Mở bảng điều khiển gốc';
+
+  @override
+  String get plugslotsCanvasCrashed => 'Canvas plugin ngừng phản hồi';
+
+  @override
+  String plugslotsCanvasCircuitOpen(String plugin) {
+    return 'Canvas của $plugin lỗi nhiều lần và đã bị tạm dừng';
+  }
+
+  @override
+  String get plugslotsCanvasOffline => 'Không thể tải tài sản canvas plugin lúc này';
+
+  @override
+  String plugslotsCanvasOpenLinkTitle(String host) {
+    return 'Mở liên kết ngoài $host?';
+  }
+
+  @override
+  String get plugslotsCanvasRetry => 'Tải lại';
+
+  @override
+  String get marketFlagBeforeSend => 'Kiểm tra tin nhắn trước khi gửi';
+
+  @override
+  String get marketFlagBeforeSendBody =>
+      'Khai báo hook kiểm tra trước khi gửi, có thể xem hoặc chỉnh bản nháp sau khi bạn bật rõ ràng';
+
+  @override
+  String get marketFlagCanvas => 'Canvas sandbox ngoại tuyến';
+
+  @override
+  String get marketFlagCanvasBody =>
+      'Bao gồm chế độ xem canvas cục bộ với tài sản tĩnh đi kèm và không có quyền truy cập mạng';
+
+  @override
+  String get marketFeatureNativeCanvas => 'Canvas ngoại tuyến';
+
+  @override
+  String get marketFeatureNativeTheme => 'Chủ đề';
+
+  @override
+  String get marketFeatureNativeHooks => 'Hook vòng đời';
+
+  @override
   String get nearbyThisChat => 'Cuộc trò chuyện này';
 
   @override
@@ -26472,6 +26726,9 @@ class L10nVi extends L10n {
   String get remoteDirectoryErrUnavailable => 'Máy chủ này không thể duyệt thư mục ở đây';
 
   @override
+  String get remoteDirectorySystemPicker => 'Chọn trong cửa sổ hệ thống';
+
+  @override
   String get remoteWorkspaceErrUnsupported => 'Máy chủ này không hỗ trợ thao tác này';
 
   @override
@@ -27419,6 +27676,163 @@ class L10nVi extends L10n {
   @override
   String get askAiQuestionRemote =>
       'Kết nối máy tính hoặc máy chủ của riêng tôi thế nào, và khác gì với chính điện thoại này?';
+
+  @override
+  String get rootTerminalTitle => 'Terminal Root';
+
+  @override
+  String get rootTerminalRevokedTitle => 'Quyền Root đã bị thu hồi';
+
+  @override
+  String get rootTerminalRevokedBody =>
+      'Plugin Root đã bị tắt hoặc gỡ bỏ, hoặc engine đã vào chế độ an toàn, nên mọi tiến trình Root đều đã kết thúc. Hãy bật lại plugin Root để mở lại.';
+
+  @override
+  String get rootTerminalDenied => 'Trình quản lý root đã từ chối cấp quyền';
+
+  @override
+  String get rootSettingsTitle => 'Quyền Root';
+
+  @override
+  String get rootSettingsProviders => 'Mở khóa bởi';
+
+  @override
+  String get rootSettingsAuthorized => 'Cấp quyền Root';
+
+  @override
+  String get rootSettingsAuthorizedYes => 'Đã cấp';
+
+  @override
+  String get rootSettingsAuthorizedNo => 'Chưa cấp';
+
+  @override
+  String get rootSettingsAuthorizedDone => 'Đã được cấp quyền Root';
+
+  @override
+  String get rootSettingsActivePty => 'Các terminal Root đang chạy';
+
+  @override
+  String get rootSettingsPolicy => 'Xác nhận yêu cầu từ plugin';
+
+  @override
+  String get rootPolicyAskEveryTime => 'Hỏi mỗi lần';
+
+  @override
+  String get rootPolicyAskForWrites => 'Chỉ hỏi với thao tác ghi và lệnh';
+
+  @override
+  String get rootPolicyTimedSession => 'Không hỏi trong 15 phút';
+
+  @override
+  String rootPolicyTimedSessionUntil(String time) {
+    return 'Không hỏi đến $time; khóa màn hình sẽ kết thúc';
+  }
+
+  @override
+  String get rootSettingsBridge => 'Cho plugin gửi yêu cầu Root';
+
+  @override
+  String get rootSettingsBridgeHint =>
+      'Khi tắt, plugin không gửi được yêu cầu Root nào. Khi bật, mỗi yêu cầu vẫn được xác nhận theo cách đã đặt ở trên.';
+
+  @override
+  String get rootSettingsOpenTerminal => 'Mở terminal Root';
+
+  @override
+  String get rootSettingsRevokeAll => 'Kết thúc mọi tiến trình Root';
+
+  @override
+  String get rootSettingsRevoked => 'Mọi tiến trình Root đã kết thúc';
+
+  @override
+  String rootSettingsFailed(String code) {
+    return 'Không hoàn tất ($code)';
+  }
+
+  @override
+  String get rootAuthorizeRiskTitle => 'Cấp quyền Root cho DSH Go?';
+
+  @override
+  String get rootAuthorizeRiskBody =>
+      'Trình quản lý root sẽ hỏi tiếp. Sau khi cấp, các plugin Root được bật có thể đọc/ghi tệp hệ thống và chạy lệnh với UID 0, vẫn theo cách xác nhận bạn đã đặt.';
+
+  @override
+  String get rootAuthorizeRiskAction => 'Cho phép Root';
+
+  @override
+  String get rootPolicyRiskTitle => 'Nới lỏng xác nhận cho yêu cầu Root?';
+
+  @override
+  String get rootPolicyRiskBody =>
+      'Một số thao tác Root từ plugin sẽ không còn hỏi bạn từng cái nữa. Một lần lầm có thể hỏng hệ thống hoặc lộ dữ liệu. Bạn có thể đổi lại sang hỏi mỗi lần bất cứ lúc nào.';
+
+  @override
+  String get rootPolicyRiskAction => 'Nới lỏng xác nhận';
+
+  @override
+  String get rootTerminalRiskTitle => 'Mở terminal Root?';
+
+  @override
+  String get rootTerminalRiskBody =>
+      'Đây là terminal UID 0 của điện thoại này, nằm ngoài mọi hộp cát. Mọi lệnh đều tác động trực tiếp lên hệ thống và có thể khiến điện thoại không khởi động được.';
+
+  @override
+  String get rootTerminalRiskAction => 'Mở terminal Root';
+
+  @override
+  String get androidShellRootRiskTitle => 'Cho AI Shell chạy lệnh với quyền Root?';
+
+  @override
+  String get androidShellRootRiskBody =>
+      'Lệnh AI khởi chạy sẽ chạy với UID 0 và có thể đổi bất kỳ tệp hệ thống nào. Mỗi lệnh vẫn cần bạn xác nhận; hãy đọc kỹ trước khi xác nhận.';
+
+  @override
+  String get androidShellRootRiskAction => 'Dùng Root';
+
+  @override
+  String get selfUpdateRootRiskTitle => 'Cài bản cập nhật âm thầm với Root?';
+
+  @override
+  String get selfUpdateRootRiskBody =>
+      'Bản cập nhật đã kiểm tra chữ ký này sẽ được cài trực tiếp với UID 0, không hiện hộp thoại xác nhận của hệ thống. Trình quản lý root có thể hỏi trước.';
+
+  @override
+  String get selfUpdateRootRiskAction => 'Cài với Root';
+
+  @override
+  String get androidShellRootBackend => 'Root';
+
+  @override
+  String get androidShellErrorRootPluginRequired =>
+      'Plugin Root đã bị tắt hoặc gỡ bỏ. Hãy bật lại, hoặc chuyển về Shizuku / ADB.';
+
+  @override
+  String get androidShellErrorRootCancelled => 'Đã hủy quyền Root';
+
+  @override
+  String get androidShellErrorRootStartFailed =>
+      'Kênh Root không khởi động được; hãy kiểm tra trình quản lý root đã cấp quyền chưa';
+
+  @override
+  String get androidShellRootHint =>
+      'Kênh Root chạy lệnh với UID 0, mỗi lệnh vẫn cần xác nhận; chỉ khả dụng khi plugin Root đang bật.';
+
+  @override
+  String get androidShellConnectRoot => 'Kết nối kênh Root';
+
+  @override
+  String get androidShellRootAvailable => 'Plugin Root đã bật';
+
+  @override
+  String get selfUpdateRoot => 'Root';
+
+  @override
+  String get selfUpdateSecurityNoteRoot =>
+      'Mọi cách cài đều chịu ràng buộc bởi chữ ký và chính sách bảo mật của hệ thống, không cách nào hứa bỏ qua bước quét. Cách Root đến từ plugin Root đã bật; nếu thất bại sẽ không tự đổi cách.';
+
+  @override
+  String get selfUpdateRootHint =>
+      'Chỉ cài các bản cập nhật đã xác minh của ứng dụng này, với UID 0. Trình quản lý root có thể yêu cầu cấp quyền.';
 
   @override
   String get phoneRuntimeUpgradeBase =>

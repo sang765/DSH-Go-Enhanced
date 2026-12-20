@@ -456,5 +456,8 @@
   "chatKeyContextSemantics": "Đã dùng {percent} ngữ cảnh",
   "chatAllowSessionBypass": "Cho phép tất cả trong phiên này",
   "chatAllowSimilar": "Cho phép loại này",
-  "chatAllowSimilarRule": "Cho phép loại này · {rule}"
+  "chatAllowSimilarRule": "Cho phép loại này · {rule}",
+  "chatStillOnApiKeyChannel": "Cuộc trò chuyện này vẫn dùng kênh API Key",
+  "chatUseDeepSeekAccount": "Dùng tài khoản DeepSeek",
+  "chatMovedToDeepSeekAccount": "Không có API Key; đã chuyển sang tài khoản DeepSeek của bạn"
 }

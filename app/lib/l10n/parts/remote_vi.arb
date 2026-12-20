@@ -454,6 +454,7 @@
   "remoteDirectoryErrUnreadable": "Không thể mở thư mục này",
   "remoteDirectoryErrExists": "Đã tồn tại thư mục với tên này",
   "remoteDirectoryErrUnavailable": "Máy chủ này không thể duyệt thư mục ở đây",
+  "remoteDirectorySystemPicker": "Chọn trong cửa sổ hệ thống",
   "remoteWorkspaceErrUnsupported": "Máy chủ này không hỗ trợ thao tác này",
   "remoteWorkspaceAllChats": "Tất cả trò chuyện",
   "remoteWorkspaceSwitcherSemantics": "Workspace: {name}. Đổi workspace",
