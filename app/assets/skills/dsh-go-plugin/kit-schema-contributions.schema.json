@@ -1879,6 +1879,66 @@
           "const": 128
         }
       }
+    },
+    "chatViewEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "anchor",
+        "title",
+        "ready",
+        "live"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "anchor": {
+          "enum": [
+            "message.after",
+            "message.before",
+            "turn.after",
+            "composer.above",
+            "chat.overlay"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 16
+        },
+        "icon": {
+          "$ref": "#/$defs/iconName"
+        },
+        "hint": {
+          "type": "object",
+          "properties": {
+            "role": {
+              "enum": [
+                "user",
+                "assistant"
+              ]
+            },
+            "tools": {
+              "type": "array",
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "maxLength": 64
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "ready": {
+          "type": "boolean"
+        },
+        "live": {
+          "type": "boolean"
+        }
+      }
     }
   }
 }

@@ -1559,6 +1559,57 @@
           "$ref": "#/$defs/backends"
         }
       }
+    },
+    "chatView": {
+      "type": "object",
+      "required": [
+        "id",
+        "anchor"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "anchor": {
+          "enum": [
+            "message.after",
+            "message.before",
+            "turn.after",
+            "composer.above",
+            "chat.overlay"
+          ],
+          "description": "Where in chat the view is mounted."
+        },
+        "title": {
+          "$ref": "#/$defs/text",
+          "description": "<= 16 characters, optional."
+        },
+        "icon": {
+          "$ref": "#/$defs/iconName"
+        },
+        "hint": {
+          "type": "object",
+          "properties": {
+            "role": {
+              "enum": [
+                "user",
+                "assistant"
+              ]
+            },
+            "tools": {
+              "type": "array",
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "maxLength": 64
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Advisory filter for the app; view() remains authoritative."
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

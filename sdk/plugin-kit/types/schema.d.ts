@@ -826,6 +826,20 @@ export interface ManifestCanvas {
   backends?: ManifestBackends
 }
 
+export interface ManifestChatView {
+  id: ManifestId
+  /** Where in chat the view is mounted. */
+  anchor: "message.after" | "message.before" | "turn.after" | "composer.above" | "chat.overlay"
+  /** <= 16 characters, optional. */
+  title?: ManifestText
+  icon?: ManifestIconName
+  /** Advisory filter for the app; view() remains authoritative. */
+  hint?: {
+    role?: "user" | "assistant"
+    tools?: string[]
+  }
+}
+
 /** dsh-go native plugin manifest (package.json "dshGo"), protocol v1 */
 export interface Manifest {
   /** Protocol major version. */
@@ -1697,6 +1711,19 @@ export interface ContributionsLimits {
   storageValueBytes?: 65536
   storageKeysPerScope?: 256
   storageSessionsPerPlugin?: 128
+}
+
+export interface ContributionsChatViewEntry {
+  id: ContributionsId
+  anchor: "message.after" | "message.before" | "turn.after" | "composer.above" | "chat.overlay"
+  title: string | null
+  icon?: ContributionsIconName
+  hint?: {
+    role?: "user" | "assistant"
+    tools?: string[]
+  }
+  ready: boolean
+  live: boolean
 }
 
 /** GET /dsh-go/v1/contributions response, protocol v1 */

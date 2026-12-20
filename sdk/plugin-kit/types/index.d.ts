@@ -92,7 +92,6 @@ export interface McpServerSpec {
 export interface RegisteredMcpServer {
   pkg: string
   id: string
-  id: string
   name: string
   command: string
   args: string[]
