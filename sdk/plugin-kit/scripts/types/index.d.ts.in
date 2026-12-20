@@ -163,6 +163,10 @@ export interface PanelDefinition<D = Record<string, unknown>> {
 /** A live view mounted in chat at one of the fixed anchors. `null` means "draw nothing here". */
 export interface ChatViewDefinition<D = Record<string, unknown>> {
   view: View | null | ((scope: Scope, caps: Caps) => View | null | Promise<View | null>)
+  data?: DataFunction<D>
+  actions?: Record<string, InvokeHandler>
+}
+
 export interface CanvasDefinition<D = Record<string, unknown>> {
   data?: DataFunction<D>
   actions?: Record<string, InvokeHandler>

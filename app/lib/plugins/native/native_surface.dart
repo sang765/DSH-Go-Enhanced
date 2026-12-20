@@ -243,7 +243,6 @@ class NativeSurfaceController extends Notifier<NativeSurfaceState> {
   HostRef? _host;
   NativeSurfaceState? _retained;
 
-  bool get _panel => key.surface == NativeSurface.panel || key.surface == NativeSurface.chatView;
   bool get _readsView =>
       key.surface == NativeSurface.panel ||
       key.surface == NativeSurface.chatView ||

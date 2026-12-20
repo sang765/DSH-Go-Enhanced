@@ -93,7 +93,7 @@ import '../../plugins/native/native_model.dart' show NativeSurface;
 import '../plugins/native/native_dock_slot.dart';
 import '../plugins/native/native_empty_starters.dart';
 import '../plugins/native/native_taps.dart'
-    show NativeAttachmentComposerHost, NativeBackendComposerHost, NativeComposerHost, NativeComposerScope, runNativeAction, runNativeTap;
+    show NativeAttachmentComposerHost, NativeBackendComposerHost, NativeComposerScope, runNativeAction, runNativeTap;
 import '../plugins/seats/plugin_overlay_layer.dart';
 import '../plugins/view/plugin_view.dart' show PluginActionSource;
 import '../remote/host_status.dart';
