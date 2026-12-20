@@ -158,6 +158,10 @@ abstract final class DshGoSurfaces {
   static const themes = 'themes';
   static const canvases = 'canvases';
 
+  /// What an app that draws the newer places says in [DshGoCaps.surfaces]. A bridge moves a panel
+  /// that asked only for [DshGoPanel.pluginPage] somewhere else for an app that doesn't list it.
+  static const all = [...v1, composerTools, sessionActions, turnNote, chatView, DshGoPanel.pluginPage, ...v15];
+
   static const v15 = [
     settingsItems,
     chatHeaderActions,
