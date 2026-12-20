@@ -1,5 +1,25 @@
 # 更新日志 · Changelog
 
+## 2.2.0-sub.1 · 2026-12-20
+
+### 中文
+
+- **同步上游 DSH Go 2.2.0。** 带来跨网自建加密盲中继与 WebRTC P2P 直连升级、免装 DSH 的内置 DSH Remote 接入、桌面端 SSH 蜂巢，以及 NA v1.5 插件自由度拓展（全接缝插槽、外部 Agent 原生 UI 平权、钩子/KV/主题包、离线画布）与多后端 MCP 共享。
+- **补齐越南语翻译。** 上游新增的 89 条界面字符串已全部译成越南语，并恢复合并时丢失的 5 条既有本地化字符串；同步市场插件 Schema 与 lockfile，使 CI 的逐字节校验通过。
+- 本分支仍是 DSH Go Enhanced，非官方 fork；随上游 2.2.0 新基线，子版本号重置为 `2.2.0-sub.1`。
+
+### English
+
+- **Synced upstream DSH Go 2.2.0.** Brings cross-network self-hosted encrypted blind relays with WebRTC P2P upgrade, built-in DSH Remote without installing DSH, desktop SSH Hive, the NA v1.5 plugin expansion (all UI seams, external-agent native UI parity, hooks/KV/theme packs, offline canvases) and multi-backend MCP sharing.
+- **Vietnamese translations completed.** All 89 new upstream strings are translated into Vietnamese, 5 pre-existing localization strings dropped by the merge are restored, and the market plugin schemas and lockfile are synced so CI's byte-for-byte checks pass.
+- This branch is still DSH Go Enhanced, an unofficial fork; with the new 2.2.0 base, the sub counter resets to `2.2.0-sub.1`.
+
+### Tiếng Việt
+
+- **Đồng bộ DSH Go 2.2.0 từ upstream.** Mang relay tự host mã hóa qua khác mạng với nâng cấp P2P WebRTC, DSH Remote tích hợp sẵn không cần cài DSH, Hive SSH trên desktop, mở rộng plugin NA v1.5 (mọi seam giao diện, UI gốc ngang quyền cho Agent ngoài, hook/KV/gói chủ đề, canvas ngoại tuyến) và chia sẻ MCP đa backend.
+- **Đã dịch đầy đủ tiếng Việt.** 89 chuỗi giao diện mới từ upstream đã được dịch sang tiếng Việt; khôi phục 5 chuỗi bản địa hóa cũ bị mất trong lúc gộp; đồng bộ schema plugin của market và lockfile để các kiểm tra từng byte của CI đạt.
+- Nhánh này vẫn là DSH Go Enhanced, bản fork không chính thức; với base mới 2.2.0, bộ đếm sub đặt lại thành `2.2.0-sub.1`.
+
 ## 2.1.2-sub.1 · 2026-12-19
 
 ### 中文
