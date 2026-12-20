@@ -187,6 +187,13 @@
             "additionalProperties": false
           }
         },
+        "chat.views": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/chatView"
+          }
+        },
         "settings.items": {
           "type": "array",
           "maxItems": 4,
@@ -1139,54 +1146,150 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "backdropTop": { "$ref": "#/$defs/hexColor" },
-        "backdropBottom": { "$ref": "#/$defs/hexColor" },
-        "glowPrimary": { "$ref": "#/$defs/hexColor" },
-        "glowSecondary": { "$ref": "#/$defs/hexColor" },
-        "surface": { "$ref": "#/$defs/hexColor" },
-        "onSurface": { "$ref": "#/$defs/hexColor" },
-        "onSurfaceVariant": { "$ref": "#/$defs/hexColor" },
-        "outline": { "$ref": "#/$defs/hexColor" },
-        "outlineVariant": { "$ref": "#/$defs/hexColor" },
-        "primary": { "$ref": "#/$defs/hexColor" },
-        "onPrimary": { "$ref": "#/$defs/hexColor" },
-        "primaryContainer": { "$ref": "#/$defs/hexColor" },
-        "onPrimaryContainer": { "$ref": "#/$defs/hexColor" },
-        "userBubble": { "$ref": "#/$defs/hexColor" },
-        "onUserBubble": { "$ref": "#/$defs/hexColor" },
-        "assistantBubble": { "$ref": "#/$defs/hexColor" },
-        "onAssistantBubble": { "$ref": "#/$defs/hexColor" },
-        "codeWellBg": { "$ref": "#/$defs/hexColor" },
-        "codeWellHeader": { "$ref": "#/$defs/hexColor" },
-        "codeWellFg": { "$ref": "#/$defs/hexColor" },
-        "codeWellBorder": { "$ref": "#/$defs/hexColor" },
-        "link": { "$ref": "#/$defs/hexColor" },
-        "heading": { "$ref": "#/$defs/hexColor" },
-        "rule": { "$ref": "#/$defs/hexColor" },
-        "userBubbleBorder": { "$ref": "#/$defs/hexColor" },
-        "assistantBorder": { "$ref": "#/$defs/hexColor" },
-        "composerFill": { "$ref": "#/$defs/hexColor" },
-        "composerBorder": { "$ref": "#/$defs/hexColor" },
-        "sendButton": { "$ref": "#/$defs/hexColor" },
-        "onSendButton": { "$ref": "#/$defs/hexColor" },
-        "inlineCodeBg": { "$ref": "#/$defs/hexColor" },
-        "inlineCodeFg": { "$ref": "#/$defs/hexColor" },
-        "patternInk": { "$ref": "#/$defs/hexColor" },
-        "cardFill": { "$ref": "#/$defs/hexColorAlpha" },
-        "chromeFill": { "$ref": "#/$defs/hexColorAlpha" },
-        "sheetFill": { "$ref": "#/$defs/hexColorAlpha" },
-        "hairline": { "$ref": "#/$defs/hexColor" },
-        "textTertiary": { "$ref": "#/$defs/hexColor" },
-        "success": { "$ref": "#/$defs/hexColor" },
-        "warning": { "$ref": "#/$defs/hexColor" },
-        "danger": { "$ref": "#/$defs/hexColor" },
-        "info": { "$ref": "#/$defs/hexColor" },
-        "syntaxKeyword": { "$ref": "#/$defs/hexColor" },
-        "syntaxString": { "$ref": "#/$defs/hexColor" },
-        "syntaxNumber": { "$ref": "#/$defs/hexColor" },
-        "syntaxComment": { "$ref": "#/$defs/hexColor" },
-        "syntaxFunction": { "$ref": "#/$defs/hexColor" },
-        "syntaxType": { "$ref": "#/$defs/hexColor" }
+        "backdropTop": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "backdropBottom": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "glowPrimary": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "glowSecondary": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "surface": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "onSurface": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "onSurfaceVariant": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "outline": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "outlineVariant": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "primary": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "onPrimary": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "primaryContainer": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "onPrimaryContainer": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "userBubble": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "onUserBubble": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "assistantBubble": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "onAssistantBubble": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "codeWellBg": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "codeWellHeader": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "codeWellFg": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "codeWellBorder": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "link": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "heading": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "rule": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "userBubbleBorder": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "assistantBorder": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "composerFill": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "composerBorder": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "sendButton": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "onSendButton": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "inlineCodeBg": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "inlineCodeFg": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "patternInk": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "cardFill": {
+          "$ref": "#/$defs/hexColorAlpha"
+        },
+        "chromeFill": {
+          "$ref": "#/$defs/hexColorAlpha"
+        },
+        "sheetFill": {
+          "$ref": "#/$defs/hexColorAlpha"
+        },
+        "hairline": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "textTertiary": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "success": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "warning": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "danger": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "info": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "syntaxKeyword": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "syntaxString": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "syntaxNumber": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "syntaxComment": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "syntaxFunction": {
+          "$ref": "#/$defs/hexColor"
+        },
+        "syntaxType": {
+          "$ref": "#/$defs/hexColor"
+        }
       }
     },
     "themeSurface": {
@@ -1194,10 +1297,25 @@
       "additionalProperties": false,
       "properties": {
         "preset": {
-          "enum": ["glass", "paper", "flat", "outlined", "elevated"]
+          "enum": [
+            "glass",
+            "paper",
+            "flat",
+            "outlined",
+            "elevated"
+          ]
         },
         "pattern": {
-          "enum": ["none", "dots", "grid", "lines", "diagonal", "grain", "cross", "waves"]
+          "enum": [
+            "none",
+            "dots",
+            "grid",
+            "lines",
+            "diagonal",
+            "grain",
+            "cross",
+            "waves"
+          ]
         },
         "patternOpacity": {
           "type": "number",
@@ -1205,10 +1323,20 @@
           "maximum": 0.15
         },
         "backdropGradient": {
-          "enum": ["vertical", "diagonal", "horizontal", "radial"]
+          "enum": [
+            "vertical",
+            "diagonal",
+            "horizontal",
+            "radial"
+          ]
         },
         "glowLayout": {
-          "enum": ["corners", "top", "bottom", "center"]
+          "enum": [
+            "corners",
+            "top",
+            "bottom",
+            "center"
+          ]
         }
       }
     },
@@ -1217,34 +1345,82 @@
       "additionalProperties": false,
       "properties": {
         "userStyle": {
-          "enum": ["soft", "outlined", "accent", "minimal", "gradient"]
+          "enum": [
+            "soft",
+            "outlined",
+            "accent",
+            "minimal",
+            "gradient"
+          ]
         },
         "assistantStyle": {
-          "enum": ["plain", "card", "leftRule", "quote", "glass"]
+          "enum": [
+            "plain",
+            "card",
+            "leftRule",
+            "quote",
+            "glass"
+          ]
         },
         "cornerStyle": {
-          "enum": ["squircle", "round", "bevel"]
+          "enum": [
+            "squircle",
+            "round",
+            "bevel"
+          ]
         },
         "bubbleCorners": {
-          "enum": ["uniform", "tail", "leaf"]
+          "enum": [
+            "uniform",
+            "tail",
+            "leaf"
+          ]
         },
         "headerStyle": {
-          "enum": ["glass", "ghost", "outlined", "minimal"]
+          "enum": [
+            "glass",
+            "ghost",
+            "outlined",
+            "minimal"
+          ]
         },
         "composerStyle": {
-          "enum": ["floatingGlass", "solidPaper", "outlined"]
+          "enum": [
+            "floatingGlass",
+            "solidPaper",
+            "outlined"
+          ]
         },
         "sendButtonStyle": {
-          "enum": ["primary", "ink", "tonal", "outlined"]
+          "enum": [
+            "primary",
+            "ink",
+            "tonal",
+            "outlined"
+          ]
         },
         "sendButtonShape": {
-          "enum": ["circle", "squircle", "square"]
+          "enum": [
+            "circle",
+            "squircle",
+            "square"
+          ]
         },
         "codeBlockStyle": {
-          "enum": ["well", "outlined", "card"]
+          "enum": [
+            "well",
+            "outlined",
+            "card"
+          ]
         },
         "turnDivider": {
-          "enum": ["none", "hairline", "dashed", "dots", "fade"]
+          "enum": [
+            "none",
+            "hairline",
+            "dashed",
+            "dots",
+            "fade"
+          ]
         },
         "corners": {
           "type": "number",
@@ -1274,7 +1450,13 @@
           "description": "<= 80 characters"
         },
         "extends": {
-          "enum": ["paper", "bamboo-celadon", "terminal-noir", "sakura-card", "amber-cafe"]
+          "enum": [
+            "paper",
+            "bamboo-celadon",
+            "terminal-noir",
+            "sakura-card",
+            "amber-cafe"
+          ]
         },
         "seed": {
           "$ref": "#/$defs/hexColor"
@@ -1377,6 +1559,57 @@
           "$ref": "#/$defs/backends"
         }
       }
+    },
+    "chatView": {
+      "type": "object",
+      "required": [
+        "id",
+        "anchor"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "anchor": {
+          "enum": [
+            "message.after",
+            "message.before",
+            "turn.after",
+            "composer.above",
+            "chat.overlay"
+          ],
+          "description": "Where in chat the view is mounted."
+        },
+        "title": {
+          "$ref": "#/$defs/text",
+          "description": "<= 16 characters, optional."
+        },
+        "icon": {
+          "$ref": "#/$defs/iconName"
+        },
+        "hint": {
+          "type": "object",
+          "properties": {
+            "role": {
+              "enum": [
+                "user",
+                "assistant"
+              ]
+            },
+            "tools": {
+              "type": "array",
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "maxLength": 64
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Advisory filter for the app; view() remains authoritative."
+        }
+      },
+      "additionalProperties": false
     }
   }
 }
