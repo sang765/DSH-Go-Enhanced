@@ -81,17 +81,14 @@ abstract class L10n {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -44851,6 +44848,12 @@ abstract class L10n {
   /// **'仅转发到远端 127.0.0.1 指定端口，不启停或重启 DSH。'**
   String get remoteAttachOnlyHelp;
 
+  /// No description provided for @remoteAgentsOnlyHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'跳过 DSH，仅连接远端 Agent 主机（Antigravity、Codex、Claude、蜂群等），需要 Node 22+。'**
+  String get remoteAgentsOnlyHelp;
+
   /// No description provided for @remoteAgentsOnlyConnected.
   ///
   /// In zh, this message translates to:
@@ -46237,6 +46240,12 @@ abstract class L10n {
   /// **'远程 · {platform}'**
   String remoteRemotePlatform(String platform);
 
+  /// No description provided for @remoteRelaySwitchWarning.
+  ///
+  /// In zh, this message translates to:
+  /// **'DSH Remote 一次只连一台主机，切换会断开上一台'**
+  String get remoteRelaySwitchWarning;
+
   /// No description provided for @remoteConnectComputer.
   ///
   /// In zh, this message translates to:
@@ -46440,6 +46449,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'没能刷新主机列表'**
   String get remoteErrRefreshHosts;
+
+  /// No description provided for @remoteSwitchWarning.
+  ///
+  /// In zh, this message translates to:
+  /// **'一次只连一台主机，切换会断开上一台'**
+  String get remoteSwitchWarning;
 
   /// No description provided for @remoteHostOfflineHint.
   ///
@@ -48336,6 +48351,18 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'扫码配对电脑'**
   String get remotePairEntry;
+
+  /// No description provided for @remotePairEntryHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'扫电脑上 Remote 插件的二维码，免注册 Remote 账号（需先登录 DeepSeek）'**
+  String get remotePairEntryHint;
+
+  /// No description provided for @remotePairAddComputer.
+  ///
+  /// In zh, this message translates to:
+  /// **'扫码添加电脑'**
+  String get remotePairAddComputer;
 
   /// No description provided for @remotePairTitle.
   ///

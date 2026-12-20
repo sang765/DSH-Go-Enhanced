@@ -24551,6 +24551,10 @@ class L10nJa extends L10n {
   String get remoteAttachOnlyHelp => 'リモートの 127.0.0.1 の指定ポートへ転送のみ行い、DSH の起動・停止・再起動は行いません。';
 
   @override
+  String get remoteAgentsOnlyHelp =>
+      'DSH をスキップし、リモートのエージェントホストのみを使用します（Antigravity、Codex、Claude、Hive など）。Node 22+ が必要です。';
+
+  @override
   String get remoteAgentsOnlyConnected => 'SSH 接続済み（Agent のみ）';
 
   @override
@@ -25339,6 +25343,9 @@ class L10nJa extends L10n {
   }
 
   @override
+  String get remoteRelaySwitchWarning => 'DSH Remote は一度に1台のホストのみ接続します。切り替えると前の接続は切断されます';
+
+  @override
   String get remoteConnectComputer => 'パソコンやサーバーに接続';
 
   @override
@@ -25447,6 +25454,9 @@ class L10nJa extends L10n {
 
   @override
   String get remoteErrRefreshHosts => 'ホスト一覧を更新できませんでした';
+
+  @override
+  String get remoteSwitchWarning => '一度に1台のホストのみ接続します。切り替えると前の接続は切断されます';
 
   @override
   String remoteHostOfflineHint(String name) {
@@ -26493,6 +26503,12 @@ class L10nJa extends L10n {
 
   @override
   String get remotePairEntry => 'QR コードでパソコンをペアリング';
+
+  @override
+  String get remotePairEntryHint => 'パソコンの Remote プラグインの QR コードを読み取ります。Remote アカウント不要（先に DeepSeek へログインが必要）';
+
+  @override
+  String get remotePairAddComputer => 'QR スキャンでパソコンを追加';
 
   @override
   String get remotePairTitle => 'パソコンをペアリング';

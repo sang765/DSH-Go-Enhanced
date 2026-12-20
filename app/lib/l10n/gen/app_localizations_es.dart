@@ -25920,6 +25920,10 @@ class L10nEs extends L10n {
       'Solo reenvía a un puerto fijo en 127.0.0.1 remoto; nunca inicia, detiene ni reinicia DSH.';
 
   @override
+  String get remoteAgentsOnlyHelp =>
+      'Omite DSH y usa solo el host de agentes remoto (Antigravity, Codex, Claude, Hive, etc.). Requiere Node 22+.';
+
+  @override
   String get remoteAgentsOnlyConnected => 'Conectado por SSH (solo agentes)';
 
   @override
@@ -26748,6 +26752,9 @@ class L10nEs extends L10n {
   }
 
   @override
+  String get remoteRelaySwitchWarning => 'DSH Remote se conecta a un host a la vez; cambiar desconectará el anterior.';
+
+  @override
   String get remoteConnectComputer => 'Conectar equipo o servidor';
 
   @override
@@ -26858,6 +26865,9 @@ class L10nEs extends L10n {
 
   @override
   String get remoteErrRefreshHosts => 'No se pudo actualizar la lista de hosts';
+
+  @override
+  String get remoteSwitchWarning => 'Solo se conecta a un host a la vez; cambiar desconectará el anterior.';
 
   @override
   String remoteHostOfflineHint(String name) {
@@ -28013,6 +28023,13 @@ class L10nEs extends L10n {
 
   @override
   String get remotePairEntry => 'Emparejar equipo con QR';
+
+  @override
+  String get remotePairEntryHint =>
+      'Escanea el código QR del plugin Remote en tu equipo; sin cuenta Remote (inicia sesión en DeepSeek primero).';
+
+  @override
+  String get remotePairAddComputer => 'Añadir equipo con QR';
 
   @override
   String get remotePairTitle => 'Emparejar un equipo';

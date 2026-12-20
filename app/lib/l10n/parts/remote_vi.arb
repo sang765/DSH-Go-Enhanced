@@ -612,5 +612,16 @@
   "remoteAttachTokenSavedKeep": "Đã lưu token đăng nhập (để trống để giữ nguyên)",
   "remoteAgentsOnly": "Chỉ Agent",
   "remoteAgentsOnlyHelp": "Bỏ qua DSH, chỉ kết nối máy chủ Agent từ xa (Antigravity, Codex, Claude, Hive, v.v.), cần Node 22+.",
-  "remoteAgentsOnlyConnected": "Đã kết nối SSH (chỉ Agent)"
+  "remoteAgentsOnlyConnected": "Đã kết nối SSH (chỉ Agent)",
+  "remoteSshConnectionMode": "Chế độ kết nối",
+  "remoteSshModeAgentHostHelp": "Không cần DSH — máy chủ cần Node 22+; tự quản lý agent và có thể tham gia Hive",
+  "remoteSshAgentHostFooter": "Chỉ cần Node 22+ trên máy chủ — sẽ cài đặt agent host nhẹ khi kết nối lần đầu.",
+  "remoteSshJoinHive": "Tự động tham gia Hive",
+  "remoteSshJoinHiveHelp": "Lên lịch agent của máy chủ này trong Hive trực tiếp mà không cần đổi máy chủ",
+  "remoteRemoveHost": "Xóa máy chủ",
+  "remoteRemoveHostTitle": "Xóa “{name}”?",
+  "remoteRemoveHostBody": "Thao tác này thu hồi quyền giữa thiết bị này và máy chủ, không ảnh hưởng các thiết bị khác trong tài khoản. Bạn có thể ghép đôi hoặc đăng nhập lại sau.",
+  "remoteHostRemoved": "Đã xóa “{name}”",
+  "remoteErrRemoveHostUnsupported": "Má chủ này hiện chưa hỗ trợ xóa máy chủ trực tiếp. Hãy quản lý trong bảng điều khiển web.",
+  "remoteOpenConsoleShort": "Bảng điều khiển web"
 }

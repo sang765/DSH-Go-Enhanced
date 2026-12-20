@@ -1,5 +1,7 @@
 {
   "remotePairEntry": "Pair a computer by scanning",
+  "remotePairAddComputer": "Add a computer by scanning",
+  "remotePairEntryHint": "Scan the QR code in your computer’s Remote plugin. No Remote account needed (sign in to DeepSeek first).",
   "remotePairTitle": "Pair a computer",
   "remotePairSubtitle": "No Remote account needed; your DeepSeek password and tokens are never sent.",
   "remotePairNeedsDeepSeek": "Sign in to DeepSeek first",

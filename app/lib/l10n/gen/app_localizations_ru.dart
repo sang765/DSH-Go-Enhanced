@@ -26648,6 +26648,10 @@ class L10nRu extends L10n {
       'Только перенаправляет трафик на заданный порт 127.0.0.1 на сервере — не запускает, не останавливает и не перезапускает DSH.';
 
   @override
+  String get remoteAgentsOnlyHelp =>
+      'Пропускает DSH и использует только удалённый хост агентов (Antigravity, Codex, Claude, Hive и др.). Требуется Node 22+.';
+
+  @override
   String get remoteAgentsOnlyConnected => 'Подключено по SSH (только Agent)';
 
   @override
@@ -27520,6 +27524,10 @@ class L10nRu extends L10n {
   }
 
   @override
+  String get remoteRelaySwitchWarning =>
+      'DSH Remote подключается к одному хосту за раз. Переключение отключит предыдущий.';
+
+  @override
   String get remoteConnectComputer => 'Подключить компьютер или сервер';
 
   @override
@@ -27630,6 +27638,10 @@ class L10nRu extends L10n {
 
   @override
   String get remoteErrRefreshHosts => 'Не удалось обновить список хостов';
+
+  @override
+  String get remoteSwitchWarning =>
+      'Подключение возможно только к одному хосту за раз. Переключение отключит предыдущий.';
 
   @override
   String remoteHostOfflineHint(String name) {
@@ -28814,6 +28826,13 @@ class L10nRu extends L10n {
 
   @override
   String get remotePairEntry => 'Сопрячь компьютер по QR';
+
+  @override
+  String get remotePairEntryHint =>
+      'Отсканируйте QR-код в плагине Remote на компьютере. Аккаунт Remote не нужен (сначала войдите в DeepSeek).';
+
+  @override
+  String get remotePairAddComputer => 'Добавить компьютер по QR';
 
   @override
   String get remotePairTitle => 'Сопряжение с компьютером';

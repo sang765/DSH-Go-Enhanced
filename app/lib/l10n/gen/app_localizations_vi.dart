@@ -11335,6 +11335,83 @@ class L10nVi extends L10n {
   String get computerRename => 'Tên';
 
   @override
+  String get computerScanConnectSubtitle => 'Tự nhận diện mã QR của DSH Go desktop và DSH Remote';
+
+  @override
+  String computerErrRelayAuth(String name) {
+    return 'Relay đã từ chối mã truy cập của $name. Kiểm tra mã và ghép đôi lại.';
+  }
+
+  @override
+  String computerErrRelayBusy(String name) {
+    return 'Relay của $name đang bận. Vui lòng thử lại sau.';
+  }
+
+  @override
+  String get computerPairRelay => 'Relay';
+
+  @override
+  String get computerPairRelayTokenTitle => 'Cần mã truy cập relay';
+
+  @override
+  String get computerPairRelayTokenBody =>
+      'Relay tự host này yêu cầu mã truy cập. Nhập mã để tiếp tục ghép đôi; mã chỉ được lưu trong bộ nhớ an toàn của thiết bị này.';
+
+  @override
+  String get computerPairRelayTokenHint => 'Nhập mã truy cập relay';
+
+  @override
+  String get computerPairRelayTokenSubmit => 'Tiếp tục ghép đôi';
+
+  @override
+  String get computerPairErrRelayAuthInvalid => 'Mã truy cập relay không hợp lệ. Kiểm tra và thử lại.';
+
+  @override
+  String get computerPairErrRelayBusy => 'Relay đang bận. Vui lòng thử lại sau.';
+
+  @override
+  String get computerPairErrRelayUnreachable =>
+      'Không thể kết nối tới máy tính này. Đảm bảo máy đang online và relay có thể truy cập được.';
+
+  @override
+  String get computerRelayUrlLabel => 'URL relay tự host (không bắt buộc)';
+
+  @override
+  String get computerRelayUrlHelp => 'Để trống để chỉ dùng LAN — không cần đăng nhập, độc lập với DSH Remote';
+
+  @override
+  String get computerRelayTokenLabel => 'Mã truy cập relay (không bắt buộc)';
+
+  @override
+  String get computerScopeLanOnly => 'Chỉ LAN';
+
+  @override
+  String get computerScopeCrossNetwork => 'Khác mạng';
+
+  @override
+  String get computerScopeRelay => 'Relay tự host';
+
+  @override
+  String get computerPairScope => 'Phạm vi';
+
+  @override
+  String get computerPairLanOnlyHint =>
+      'Mã QR này chỉ dùng được trong cùng LAN. Để truy cập qua di động hoặc từ xa, bật Relay tự host (không cần đăng nhập) hoặc đăng nhập DSH Remote trong mục Thiết bị trên máy tính.';
+
+  @override
+  String get computerPairRelayCrossNetHint =>
+      'Kết nối trực tiếp trong cùng LAN và tự động chuyển sang relay tự host được mã hóa khi ở ngoài nhà.';
+
+  @override
+  String get computerSectionLanOnlyFooter =>
+      'Máy được đánh dấu Chỉ LAN cần cùng Wi-Fi với điện thoại này. Để truy cập từ xa, bật Relay tự host (không cần đăng nhập) hoặc DSH Remote trong mục Thiết bị trên máy tính, hoặc sửa URL relay ở bên phải.';
+
+  @override
+  String computerPairedLanOnlyNotice(String name) {
+    return 'Đã kết nối với “$name” (chỉ LAN) · Bật Relay tự host hoặc DSH Remote trên máy tính để truy cập từ xa';
+  }
+
+  @override
   String get desktopChats => 'Hội thoại';
 
   @override
@@ -11780,6 +11857,181 @@ class L10nVi extends L10n {
   String desktopUpdateReadyPill(String version) {
     return 'Bản mới $version đã sẵn sàng';
   }
+
+  @override
+  String get desktopCrossNetworkSection => 'Khác mạng';
+
+  @override
+  String get desktopRelayTitle => 'Relay tự host';
+
+  @override
+  String get desktopRelayNoLoginBadge => 'Không cần đăng nhập';
+
+  @override
+  String get desktopRelayHint => 'Không cần tài khoản — nhập URL relay để truy cập mã hóa qua khác mạng';
+
+  @override
+  String get desktopRelayDeployNote =>
+      'Triển khai độc lập bằng Docker hoặc Cloudflare Workers — không phụ thuộc DSH Remote';
+
+  @override
+  String get desktopRelayStatusOff => 'Tắt';
+
+  @override
+  String get desktopRelayStatusStandby => 'Chờ';
+
+  @override
+  String get desktopRelayStatusConnecting => 'Đang kết nối…';
+
+  @override
+  String get desktopRelayStatusConnected => 'Đã kết nối';
+
+  @override
+  String get desktopRelayStatusError => 'Lỗi';
+
+  @override
+  String get desktopRelayConfigure => 'Cấu hình';
+
+  @override
+  String get desktopRelayUrlLabel => 'URL relay';
+
+  @override
+  String get desktopRelayUrlHint => 'https://relay.example.com';
+
+  @override
+  String get desktopRelayInvalidUrl =>
+      'Nhập URL relay https:// hợp lệ (http:// chỉ được phép với máy chủ local/riêng tư)';
+
+  @override
+  String get desktopRelayTokenLabel => 'Mã truy cập (không bắt buộc)';
+
+  @override
+  String get desktopRelayTokenHint => 'Chỉ khi relay yêu cầu RELAY_TOKEN';
+
+  @override
+  String get desktopRelayTokenKeepHint => 'Đã cấu hình — để trống để giữ nguyên';
+
+  @override
+  String get desktopRelayTokenConfigured => 'Đã cấu hình mã';
+
+  @override
+  String get desktopRelayTokenClear => 'Xóa mã';
+
+  @override
+  String get desktopRelayTokenWillClear => 'Mã sẽ bị xóa khi lưu';
+
+  @override
+  String get desktopRelaySaveFailed => 'Không lưu được cài đặt relay. Vui lòng thử lại.';
+
+  @override
+  String get desktopJoinRelayTokenBody => 'Relay trong liên kết này yêu cầu mã truy cập. Nhập mã để tiếp tục tham gia.';
+
+  @override
+  String get desktopJoinRelayAuthFailed => 'Không thể tham gia; relay đã từ chối mã truy cập';
+
+  @override
+  String get desktopRemoteAccountTitle => 'DSH Remote';
+
+  @override
+  String get desktopRemoteOptionalBadge => 'Không bắt buộc';
+
+  @override
+  String get desktopRemoteAccountHint =>
+      'Kết nối nhiều máy tính qua khác mạng với một tài khoản, hoặc dùng máy chủ tự host';
+
+  @override
+  String get desktopRemoteHostOnline => 'Má chủ đang online';
+
+  @override
+  String get desktopRemoteHostOnlyBadge => 'Chế độ máy đã ghép đôi';
+
+  @override
+  String get desktopRemoteHostOnlyHint =>
+      'Online qua ghép đôi QR bằng điện thoại; điện thoại có thể kết nối từ xa. Đăng nhập bằng tài khoản để tham gia Hive của các máy cùng tài khoản.';
+
+  @override
+  String get desktopRemoteServerLabel => 'URL máy chủ';
+
+  @override
+  String get desktopRemoteServerApply => 'Áp dụng';
+
+  @override
+  String get desktopRemoteInvalidServer =>
+      'Nhập URL máy chủ https:// hợp lệ (http:// chỉ được phép với máy chủ local/riêng tư)';
+
+  @override
+  String get desktopRemoteOAuthWaiting => 'Hoàn tất đăng nhập trong trình duyệt…';
+
+  @override
+  String get desktopRemotePairStart => 'Ghép đôi bằng QR điện thoại';
+
+  @override
+  String get desktopRemotePairQrHint => 'Quét bằng DSH Go trên điện thoại, rồi nhập mã 8 chữ số hiển thị ở đó';
+
+  @override
+  String desktopRemotePairClaimedBy(String name) {
+    return 'Đã được quét bởi “$name”';
+  }
+
+  @override
+  String get desktopRemotePairCodeHint => 'Nhập mã 8 chữ số';
+
+  @override
+  String get desktopRemotePairConfirm => 'Xác nhận ghép đôi';
+
+  @override
+  String get desktopRemotePasswordLogin => 'Email và mật khẩu';
+
+  @override
+  String get desktopRemote2faHint => 'Nhập mã xác thực hai yếu tố';
+
+  @override
+  String get desktopRemote2faSubmit => 'Xác minh và đăng nhập';
+
+  @override
+  String get desktopRemoteSiblingHosts => 'Các máy khác trong tài khoản này';
+
+  @override
+  String get desktopRemoteNoSiblingHosts => 'Chưa có máy nào khác — nhấn làm mới để kiểm tra';
+
+  @override
+  String get desktopRemoteJoinHive => 'Tham gia Hive';
+
+  @override
+  String get desktopRemoteDisconnectHive => 'Ngắt kết nối';
+
+  @override
+  String get desktopRemoteInHive => 'Đang ở Hive';
+
+  @override
+  String get desktopRemoteActionFailed => 'Không thể hoàn tất thao tác. Vui lòng thử lại.';
+
+  @override
+  String get desktopRemoteCollapse => 'Ẩn';
+
+  @override
+  String get desktopSshTitle => 'Máy chủ SSH';
+
+  @override
+  String get desktopSshHint => 'Kết nối trực tiếp tới máy chủ của bạn — không cần relay hay DSH';
+
+  @override
+  String get desktopSshLeaveHive => 'Rời Hive';
+
+  @override
+  String get desktopSshHiveEnabled => 'Đã bật Hive';
+
+  @override
+  String get desktopSshHiveUnverified => 'Chưa xác minh dấu vân tay';
+
+  @override
+  String get desktopPairScopeLanOnly => 'QR chỉ LAN · Bật Relay tự host hoặc DSH Remote ở bên phải để truy cập từ xa';
+
+  @override
+  String get desktopPairScopeRelay => 'Bao gồm relay tự host · Sẵn sàng khác mạng';
+
+  @override
+  String get desktopPairScopeLanWithRemote => 'QR LAN · Đang dùng khác mạng qua DSH Remote';
 
   @override
   String get desktopWindowTrayHardwareRender => 'Khôi phục hiển thị phần cứng và khởi động lại';
@@ -27326,6 +27578,47 @@ class L10nVi extends L10n {
 
   @override
   String get execHostErrUnavailable => 'Không kết nối được máy này';
+
+  @override
+  String get remoteSshConnectionMode => 'Chế độ kết nối';
+
+  @override
+  String get remoteSshModeAgentHostHelp =>
+      'Không cần DSH — máy chủ cần Node 22+; tự quản lý agent và có thể tham gia Hive';
+
+  @override
+  String get remoteSshAgentHostFooter =>
+      'Chỉ cần Node 22+ trên máy chủ — sẽ cài đặt agent host nhẹ khi kết nối lần đầu.';
+
+  @override
+  String get remoteSshJoinHive => 'Tự động tham gia Hive';
+
+  @override
+  String get remoteSshJoinHiveHelp => 'Lên lịch agent của máy chủ này trong Hive trực tiếp mà không cần đổi máy chủ';
+
+  @override
+  String get remoteRemoveHost => 'Xóa máy chủ';
+
+  @override
+  String remoteRemoveHostTitle(String name) {
+    return 'Xóa “$name”?';
+  }
+
+  @override
+  String get remoteRemoveHostBody =>
+      'Thao tác này thu hồi quyền giữa thiết bị này và máy chủ, không ảnh hưởng các thiết bị khác trong tài khoản. Bạn có thể ghép đôi hoặc đăng nhập lại sau.';
+
+  @override
+  String remoteHostRemoved(String name) {
+    return 'Đã xóa “$name”';
+  }
+
+  @override
+  String get remoteErrRemoveHostUnsupported =>
+      'Má chủ này hiện chưa hỗ trợ xóa máy chủ trực tiếp. Hãy quản lý trong bảng điều khiển web.';
+
+  @override
+  String get remoteOpenConsoleShort => 'Bảng điều khiển web';
 
   @override
   String get remotePairEntry => 'Ghép máy tính bằng cách quét mã';
