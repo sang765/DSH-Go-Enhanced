@@ -11246,6 +11246,304 @@ class L10nVi extends L10n {
   String get companionHiveHelpersNobody => 'Kết nối thiết bị có Agent thì mới chọn được ở đây.';
 
   @override
+  String get companionToolHiveLook => 'Xem Hive';
+
+  @override
+  String get companionToolHiveStart => 'Lập nhóm Hive';
+
+  @override
+  String get companionToolHiveSay => 'Nhắn trong nhóm';
+
+  @override
+  String get companionToolHiveAnswer => 'Truyền đạt quyết định';
+
+  @override
+  String get companionToolHiveStop => 'Dừng tác vụ nhóm';
+
+  @override
+  String get companionToolHiveInvite => 'Mời vào nhóm';
+
+  @override
+  String get companionToolHiveKick => 'Loại thành viên';
+
+  @override
+  String get companionToolHiveConfig => 'Điều chỉnh cấu hình thành viên';
+
+  @override
+  String get companionToolHiveTask => 'Quản lý tác vụ nhóm';
+
+  @override
+  String get companionToolHiveDelete => 'Xóa nhóm Hive';
+
+  @override
+  String get companionToolRemember => 'Ghi nhớ việc này';
+
+  @override
+  String get companionToolRecall => 'Xem lại ký ức';
+
+  @override
+  String get companionToolForget => 'Quên ghi chép này';
+
+  @override
+  String get companionToolReminder => 'Đặt lời nhắc';
+
+  @override
+  String get companionToolPhotos => 'Xem album ảnh';
+
+  @override
+  String get companionToolMapOpen => 'Mở bản đồ';
+
+  @override
+  String companionToolHiveLookCounts(int devices, int rooms) {
+    return '$devices thiết bị · $rooms nhóm';
+  }
+
+  @override
+  String companionToolHiveLookFullCounts(int devices, int agents, int rooms) {
+    return '$devices thiết bị · $agents Agent · $rooms nhóm';
+  }
+
+  @override
+  String get companionToolBadgeJoined => '+ Vào nhóm';
+
+  @override
+  String get companionToolBadgeRemoved => '- Đã loại';
+
+  @override
+  String get companionToolBadgeResetSession => 'Phiên mới';
+
+  @override
+  String get companionToolBadgeTaskCreated => 'Thêm tác vụ';
+
+  @override
+  String get companionToolBadgeTaskAssigned => 'Giao tác vụ';
+
+  @override
+  String get companionToolBadgeWatching => 'Đang theo sát';
+
+  @override
+  String get companionToolBadgeUnwatched => 'Bỏ theo sát';
+
+  @override
+  String get companionToolBadgeDefault => 'Mặc định lại';
+
+  @override
+  String get companionToolBadgeStopped => 'Đã dừng mọi thành viên';
+
+  @override
+  String get companionToolBadgeDeleted => 'Đã xóa nhóm';
+
+  @override
+  String get companionToolOpenRoom => 'Mở nhóm chat';
+
+  @override
+  String companionToolCatHive(int count) {
+    return '$count mục Hive';
+  }
+
+  @override
+  String companionToolCatMemory(int count) {
+    return '$count mục ký ức';
+  }
+
+  @override
+  String companionToolCatDevice(int count) {
+    return '$count mục trên máy';
+  }
+
+  @override
+  String companionToolCatHost(int count) {
+    return '$count mục trên máy chủ';
+  }
+
+  @override
+  String companionToolFailedCount(int count) {
+    return '$count mục thất bại';
+  }
+
+  @override
+  String get companionToolNeedsApproval => 'Chờ bạn xác nhận';
+
+  @override
+  String get companionToolFieldRoom => 'Nhóm';
+
+  @override
+  String get companionToolFieldMember => 'Thành viên';
+
+  @override
+  String get companionToolFieldMembers => 'Thành viên';
+
+  @override
+  String get companionToolFieldDevice => 'Thiết bị';
+
+  @override
+  String get companionToolFieldModel => 'Mô hình';
+
+  @override
+  String get companionToolFieldEffort => 'Mức suy nghĩ';
+
+  @override
+  String get companionToolFieldCwd => 'Thư mục làm việc';
+
+  @override
+  String get companionToolFieldMode => 'Quyền hạn';
+
+  @override
+  String get companionToolFieldTask => 'Tác vụ';
+
+  @override
+  String get companionToolFieldMessage => 'Nội dung';
+
+  @override
+  String get companionToolFieldReset => 'Phiên';
+
+  @override
+  String get companionToolFieldCandidates => 'Thành viên trùng tên';
+
+  @override
+  String get companionHiveModeSplit => 'Phân công';
+
+  @override
+  String get companionHiveModeEach => 'Tự trả lời';
+
+  @override
+  String get companionHiveStateWorking => 'Đang thực hiện';
+
+  @override
+  String get companionHiveStateDecide => 'Chờ bạn quyết định';
+
+  @override
+  String get companionHiveStateApprove => 'Chờ bạn cho phép';
+
+  @override
+  String get companionHiveStatePaused => 'Đã tạm dừng';
+
+  @override
+  String get companionHiveStateDone => 'Đã hoàn thành';
+
+  @override
+  String get companionHiveStateIdle => 'Chờ lệnh';
+
+  @override
+  String get companionHiveActionEnter => 'Vào nhóm chat';
+
+  @override
+  String get companionHiveActionStop => 'Dừng lại';
+
+  @override
+  String get companionHiveActionResume => 'Tiếp tục';
+
+  @override
+  String get companionHiveResumePrompt => 'Hãy tiếp tục công việc vừa rồi nhé';
+
+  @override
+  String get companionHiveWatchOn => 'Đang theo sát';
+
+  @override
+  String get companionHiveWatchOff => 'Theo sát';
+
+  @override
+  String get companionHiveActionReport => 'Nhờ bạn đồng hành báo cáo';
+
+  @override
+  String companionHiveAskStatusPrompt(String room) {
+    return 'Xem giúp mình 「$room」 hiện tiến triển thế nào';
+  }
+
+  @override
+  String companionHiveMoreRooms(int count) {
+    return '+$count nhóm nữa';
+  }
+
+  @override
+  String get companionHiveAddMember => 'Thêm thành viên';
+
+  @override
+  String get companionHiveHubTitle => 'Bàn chỉ huy Hive';
+
+  @override
+  String get companionHiveAutoApprove => 'Chế độ tự duyệt';
+
+  @override
+  String get companionHiveAutoApproveOnHint =>
+      'Đã bật: bạn đồng hành thêm/loại thành viên, đổi quyền và xóa nhóm không cần xác nhận từng lần';
+
+  @override
+  String get companionHiveAutoApproveOffHint =>
+      'Trước khi loại thành viên, xóa nhóm hoặc bật toàn quyền, sẽ có lời nhắc bạn xác nhận trước';
+
+  @override
+  String get companionHiveHubDevices => 'Thiết bị trực tuyến và tải';
+
+  @override
+  String get companionHiveHubNewRoom => 'Tạo nhóm Hive';
+
+  @override
+  String get companionHiveHubRooms => 'Nhóm đang hoạt động và đang theo sát';
+
+  @override
+  String get companionHiveHubEmpty => 'Chưa có nhóm Hive nào đang hoạt động';
+
+  @override
+  String get companionHiveHubEmptySub =>
+      'Mời vài Agent vào nhóm phối hợp, hoặc nói trực tiếp với bạn đồng điều bạn muốn làm.';
+
+  @override
+  String companionHiveHubDeviceLoad(int agents, int busy) {
+    return '$agents trực tuyến · $busy đang bận';
+  }
+
+  @override
+  String companionHiveHubDeviceIdle(int agents) {
+    return '$agents trực tuyến · rảnh';
+  }
+
+  @override
+  String get companionHiveHubDeviceOffline => 'Chưa kết nối';
+
+  @override
+  String get companionHiveHubOpenMap => 'Mở bản đồ Hive đầy đủ';
+
+  @override
+  String companionHiveBadgeLabel(int rooms) {
+    return 'Hive, $rooms nhóm đang hoạt động';
+  }
+
+  @override
+  String companionHiveBadgeAttention(int count) {
+    return 'Hive, $count mục chờ bạn';
+  }
+
+  @override
+  String get companionProcessShowTitle => 'Hiện suy nghĩ và quá trình công cụ';
+
+  @override
+  String get companionProcessShowHint =>
+      'Khi bật, hiện các bước suy nghĩ và chi tiết gọi công cụ của cô ấy trong hội thoại và trên sân khấu';
+
+  @override
+  String get companionProcessToggleShow => 'Hiện suy nghĩ và quá trình công cụ';
+
+  @override
+  String get companionProcessToggleHide => 'Ẩn suy nghĩ và quá trình công cụ';
+
+  @override
+  String get companionProcessThinkingHeader => 'Quá trình suy nghĩ';
+
+  @override
+  String companionProcessThinkingSpan(String span) {
+    return 'Suy nghĩ $span';
+  }
+
+  @override
+  String get companionProcessThinkingActive => 'Đang suy nghĩ…';
+
+  @override
+  String companionProcessToolsHeader(int count) {
+    return 'Bước công cụ · $count';
+  }
+
+  @override
   String get computerThisComputer => 'Máy tính này';
 
   @override
@@ -16156,6 +16454,86 @@ class L10nVi extends L10n {
   @override
   String hivePairSshNodeDone(String name) {
     return 'Đã kết nối $name';
+  }
+
+  @override
+  String get roomAddMember => 'Thêm thành viên';
+
+  @override
+  String get roomAddMemberAction => 'Thêm vào nhóm';
+
+  @override
+  String get roomNoMembers => 'Nhóm chưa có thành viên nào';
+
+  @override
+  String get roomNoMembersAbout => 'Thêm một Agent để tiếp tục phối hợp';
+
+  @override
+  String get roomSeatConfigure => 'Cấu hình thành viên';
+
+  @override
+  String get roomSeatConfigureAbout => 'Điều chỉnh biệt danh, mô hình, mức suy nghĩ, thư mục làm việc và quyền hạn';
+
+  @override
+  String roomSeatConfigureTitle(String name) {
+    return 'Cấu hình $name';
+  }
+
+  @override
+  String get roomMemberBackend => 'Chọn Agent';
+
+  @override
+  String get roomMemberBackendHint =>
+      'Có thể thêm nhiều thực thể của cùng một Agent, mỗi thực thể có hội thoại và cấu hình riêng';
+
+  @override
+  String get roomMemberNameLabel => 'Biệt danh thành viên';
+
+  @override
+  String get roomMemberNameHint => 'Để trống sẽ tự cấp biệt danh';
+
+  @override
+  String get roomMemberNameInvalidAt => 'Biệt danh không được chứa @';
+
+  @override
+  String get roomMemberModelCustomHint => 'Để trống sẽ theo mặc định, hoặc nhập ID mô hình';
+
+  @override
+  String get roomMemberModelCustom => 'ID mô hình tùy chỉnh';
+
+  @override
+  String get roomMemberCwdFollowRoom => 'Theo thư mục nhóm';
+
+  @override
+  String get roomMemberCwdBrowse => 'Duyệt thư mục';
+
+  @override
+  String get roomMemberCwdPathHint => 'Để trống sẽ theo thư mục nhóm, hoặc nhập đường dẫn';
+
+  @override
+  String get roomMemberCwdResetNote =>
+      'Đổi thư mục làm việc sẽ mở phiên mới cho thành viên này; thảo luận và ngữ cảnh trong nhóm vẫn được giữ.';
+
+  @override
+  String get roomMemberSave => 'Lưu cấu hình';
+
+  @override
+  String get roomMemberRemoveFromDraft => 'Loại khỏi danh sách';
+
+  @override
+  String get hiveNewRoomMembers => 'Thành viên và cấu hình đã chọn';
+
+  @override
+  String hiveNewRoomAddAnother(String name) {
+    return 'Thêm $name nữa';
+  }
+
+  @override
+  String get hiveNewRoomTapToConfigure => 'Chạm để cấu hình mô hình, thư mục hoặc biệt danh';
+
+  @override
+  String hiveRoomSeatLimitReached(int count) {
+    return 'Mỗi nhóm tối đa $count thành viên';
   }
 
   @override
