@@ -98,7 +98,6 @@
   "companionHiveBadgeLabel": "Hive, {rooms} nhóm đang hoạt động",
   "companionHiveBadgeAttention": "Hive, {count} mục chờ bạn",
   "companionProcessShowTitle": "Hiện suy nghĩ và quá trình công cụ",
-  "companionProcessShowHint": "Khi bật, hiện các bước suy nghĩ và chi tiết gọi công cụ của cô ấy trong hội thoại và trên sân khấu",
   "companionProcessToggleShow": "Hiện suy nghĩ và quá trình công cụ",
   "companionProcessToggleHide": "Ẩn suy nghĩ và quá trình công cụ",
   "companionProcessThinkingHeader": "Quá trình suy nghĩ",

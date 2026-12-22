@@ -8456,6 +8456,21 @@ class L10nVi extends L10n {
   String get companionLogSearch => 'Tìm trong nhật ký trò chuyện';
 
   @override
+  String get companionLogLatest => 'Về tin mới nhất';
+
+  @override
+  String get companionLogProcess => 'Suy nghĩ và công cụ';
+
+  @override
+  String get companionStarterDay => 'Mình muốn kể cho bạn nghe về hôm nay';
+
+  @override
+  String get companionStarterPlan => 'Giúp mình sắp xếp việc cần làm hôm nay';
+
+  @override
+  String get companionStarterTale => 'Kể mình nghe chuyện gì đó đi';
+
+  @override
   String get companionLogNoMatch => 'Không tìm thấy record nào liên quan.';
 
   @override
@@ -8846,10 +8861,6 @@ class L10nVi extends L10n {
   String get companionModelTitle => 'Model của cô ấy';
 
   @override
-  String get companionModelFullHint =>
-      'Model cho cuộc trò chuyện của cô ấy; lời cô ấy nói về màn hình và việc ghi nhớ cũng dùng chung';
-
-  @override
   String get companionModelFlash => 'DeepSeek Flash';
 
   @override
@@ -8915,9 +8926,6 @@ class L10nVi extends L10n {
   @override
   String get companionHostUnavailable =>
       'Mình chưa thể bắt đầu cuộc trò chuyện này qua máy tính của bạn. Hãy kiểm tra kết nối và bản cập nhật, hoặc chuyển sang Nhẹ trong Cách cô ấy nói chuyện.';
-
-  @override
-  String get companionMenuRestartLightHint => 'Bắt đầu cuộc trò chuyện mới và giữ lại các bản ghi cũ';
 
   @override
   String get companionMenuRestartLightConfirm =>
@@ -9051,9 +9059,6 @@ class L10nVi extends L10n {
 
   @override
   String get companionAlwaysOnHint => 'Giữ cô ấy trong thanh thông báo để bạn trả lời được cả khi đã rời phòng.';
-
-  @override
-  String get companionAlwaysOnRunning => 'Cô ấy đang ở với bạn trong thông báo';
 
   @override
   String get companionAlwaysOnNoNotify => 'Thông báo đang tắt; hãy bật lên để trả lời cô ấy ở đó';
@@ -9624,6 +9629,9 @@ class L10nVi extends L10n {
 
   @override
   String get companionTasksEmpty => 'Bạn chưa nhờ mình làm gì cả.';
+
+  @override
+  String get companionTasksEmptyHint => 'Chỉ cần nói với mình “Gọi mình dậy lúc chín sáng mai” là được.';
 
   @override
   String get companionTasksEarlier => 'Việc vặt trước đó';
@@ -11071,6 +11079,18 @@ class L10nVi extends L10n {
   String get companionAppearanceBackdrop => 'Phông nền căn phòng';
 
   @override
+  String get companionAppearanceTalk => 'Kiểu trò chuyện';
+
+  @override
+  String get companionTalkPage => 'Chỉ chữ';
+
+  @override
+  String get companionTalkBubbles => 'Bong bóng tin nhắn';
+
+  @override
+  String get companionTalkSample => 'Được chứ.\n\nTừ từ nói, mình đang nghe đây.';
+
+  @override
   String get companionBackdropTheme => 'Dải màu không khí';
 
   @override
@@ -11120,9 +11140,6 @@ class L10nVi extends L10n {
 
   @override
   String get companionBindSessionTitle => 'Gắn cuộc trò chuyện có sẵn';
-
-  @override
-  String get companionBindSessionHint => 'Quay lại cuộc trò chuyện bạn đồng hành trước đó trên máy chủ này';
 
   @override
   String get companionBindSessionSheetHint =>
@@ -11516,10 +11533,6 @@ class L10nVi extends L10n {
 
   @override
   String get companionProcessShowTitle => 'Hiện suy nghĩ và quá trình công cụ';
-
-  @override
-  String get companionProcessShowHint =>
-      'Khi bật, hiện các bước suy nghĩ và chi tiết gọi công cụ của cô ấy trong hội thoại và trên sân khấu';
 
   @override
   String get companionProcessToggleShow => 'Hiện suy nghĩ và quá trình công cụ';
@@ -11970,10 +11983,14 @@ class L10nVi extends L10n {
   String get desktopTipCopyPath => 'Trong thẻ thay đổi, bấm chuột phải vào một tệp để sao chép đường dẫn của nó';
 
   @override
-  String get desktopTipShortcuts => 'Enter để gửi, Shift+Enter để xuống dòng, nhấn Ctrl+/ để xem tất cả phím tắt';
+  String desktopTipShortcuts(String keys) {
+    return 'Enter để gửi, Shift+Enter để xuống dòng, nhấn $keys để xem tất cả phím tắt';
+  }
 
   @override
-  String get desktopTipSearch => 'Nhấn Ctrl+K để tìm cuộc trò chuyện, dùng phím mũi tên chọn rồi nhấn Enter để mở';
+  String desktopTipSearch(String keys) {
+    return 'Nhấn $keys để tìm cuộc trò chuyện, dùng phím mũi tên chọn rồi nhấn Enter để mở';
+  }
 
   @override
   String get desktopAgentRunningHintBusy => 'Đang tạo · nhấn chuột phải vào Gửi để ngắt';
@@ -11991,10 +12008,14 @@ class L10nVi extends L10n {
   String get desktopActivityTipEditResend => 'Nhấn chuột phải vào tin nhắn đã gửi để sửa rồi gửi lại';
 
   @override
-  String get desktopActivityTipSearch => 'Nhấn Ctrl+K để tìm nhanh hội thoại trước';
+  String desktopActivityTipSearch(String keys) {
+    return 'Nhấn $keys để tìm nhanh hội thoại trước';
+  }
 
   @override
-  String get desktopActivityTipShortcuts => 'Nhấn Ctrl+/ để xem tất cả phím tắt';
+  String desktopActivityTipShortcuts(String keys) {
+    return 'Nhấn $keys để xem tất cả phím tắt';
+  }
 
   @override
   String get desktopFirewallMissingTitle => 'Cho phép truy cập mạng nội bộ';
@@ -12330,6 +12351,85 @@ class L10nVi extends L10n {
 
   @override
   String get desktopPairScopeLanWithRemote => 'QR LAN · Đang dùng khác mạng qua DSH Remote';
+
+  @override
+  String get macAutoStartHint => 'Tự khởi động khi đăng nhập, không mở cửa sổ, để máy chủ trên máy luôn sẵn sàng';
+
+  @override
+  String get macCloseToMenuBar => 'Vẫn chạy khi đóng cửa sổ';
+
+  @override
+  String get macCloseToMenuBarHint =>
+      'Máy chủ vẫn ở nền; mở lại từ Dock hoặc biểu tượng trên thanh menu. Tắt tùy chọn này thì đóng cửa sổ sẽ thoát hẳn';
+
+  @override
+  String get macMenuAbout => 'Giới thiệu về DSH Go';
+
+  @override
+  String get macMenuBringAllToFront => 'Đưa tất cả cửa sổ ra phía trước';
+
+  @override
+  String get macMenuCloseWindow => 'Đóng cửa sổ';
+
+  @override
+  String get macMenuCopy => 'Sao chép';
+
+  @override
+  String get macMenuCut => 'Cắt';
+
+  @override
+  String get macMenuEdit => 'Sửa';
+
+  @override
+  String get macMenuFile => 'Tệp';
+
+  @override
+  String get macMenuFullScreen => 'Vào toàn màn hình';
+
+  @override
+  String get macMenuHelp => 'Trợ giúp';
+
+  @override
+  String get macMenuHide => 'Ẩn DSH Go';
+
+  @override
+  String get macMenuHideOthers => 'Ẩn các ứng dụng khác';
+
+  @override
+  String get macMenuMinimize => 'Thu nhỏ';
+
+  @override
+  String get macMenuPaste => 'Dán';
+
+  @override
+  String get macMenuQuit => 'Thoát DSH Go';
+
+  @override
+  String get macMenuRedo => 'Làm lại';
+
+  @override
+  String get macMenuSelectAll => 'Chọn tất cả';
+
+  @override
+  String get macMenuServices => 'Dịch vụ';
+
+  @override
+  String get macMenuSettings => 'Cài đặt…';
+
+  @override
+  String get macMenuShowAll => 'Hiện tất cả';
+
+  @override
+  String get macMenuUndo => 'Hoàn tác';
+
+  @override
+  String get macMenuView => 'Hiển thị';
+
+  @override
+  String get macMenuWindow => 'Cửa sổ';
+
+  @override
+  String get macMenuZoom => 'Thu phóng';
 
   @override
   String get desktopWindowTrayHardwareRender => 'Khôi phục hiển thị phần cứng và khởi động lại';
@@ -15688,6 +15788,16 @@ class L10nVi extends L10n {
   String get harmonyPluginVoiceUnavailable => 'Thiết bị này không nghe giúp bạn được';
 
   @override
+  String get hiveDesktopChat => 'Mở cuộc trò chuyện trong DSH Desktop chính thức, hoặc nhắn tin cho nó trong nhóm.';
+
+  @override
+  String get hiveUseCurrentDsh => 'Dùng cuộc trò chuyện DSH hiện tại';
+
+  @override
+  String get hiveUseCurrentDshAbout =>
+      'Giữ nguyên ngữ cảnh và cài đặt của cuộc trò chuyện này. Sau khi tham gia, các thành viên khác có thể đọc các tin nhắn mới.';
+
+  @override
   String get hiveTitle => 'Hive';
 
   @override
@@ -15722,9 +15832,7 @@ class L10nVi extends L10n {
   String get hiveLastHour => '1 giờ gần đây';
 
   @override
-  String hiveBackToNow(String time) {
-    return '$time · Về hiện tại';
-  }
+  String get hiveBackToNow => 'Về hiện tại';
 
   @override
   String get hiveJustNow => 'Vừa xong';
@@ -16030,6 +16138,36 @@ class L10nVi extends L10n {
   String get roomLess => 'Thu gọn';
 
   @override
+  String roomAsks(String who, String to) {
+    return '$who hỏi $to';
+  }
+
+  @override
+  String roomReplies(String who, String to) {
+    return '$who trả lời $to';
+  }
+
+  @override
+  String roomTells(String who, String to) {
+    return '$who nói với $to';
+  }
+
+  @override
+  String roomAsksYou(String who) {
+    return '$who hỏi bạn';
+  }
+
+  @override
+  String roomRepliesYou(String who) {
+    return '$who trả lời bạn';
+  }
+
+  @override
+  String roomTellsYou(String who) {
+    return '$who nói với bạn';
+  }
+
+  @override
   String roomWorking(String agent, String task) {
     return '$agent đang làm $task';
   }
@@ -16224,6 +16362,14 @@ class L10nVi extends L10n {
   }
 
   @override
+  String get roomLatest => 'Mới nhất';
+
+  @override
+  String roomMadeCount(int count) {
+    return '$count tệp';
+  }
+
+  @override
   String get roomMade => 'Kết quả';
 
   @override
@@ -16236,11 +16382,6 @@ class L10nVi extends L10n {
   String get hiveNowTitle => 'Đang diễn ra';
 
   @override
-  String hiveLastHourCount(int count) {
-    return '$count cập nhật';
-  }
-
-  @override
   String get roomDigestProgress => 'Tiến triển';
 
   @override
@@ -16248,9 +16389,6 @@ class L10nVi extends L10n {
 
   @override
   String get roomDigestYours => 'Chờ bạn';
-
-  @override
-  String get roomDigestNothing => 'Chưa có việc nào xong';
 
   @override
   String roomDigestSilent(String agent, String task, int minutes) {
@@ -16521,15 +16659,9 @@ class L10nVi extends L10n {
   String get roomMemberRemoveFromDraft => 'Loại khỏi danh sách';
 
   @override
-  String get hiveNewRoomMembers => 'Thành viên và cấu hình đã chọn';
-
-  @override
   String hiveNewRoomAddAnother(String name) {
     return 'Thêm $name nữa';
   }
-
-  @override
-  String get hiveNewRoomTapToConfigure => 'Chạm để cấu hình mô hình, thư mục hoặc biệt danh';
 
   @override
   String hiveRoomSeatLimitReached(int count) {
@@ -30495,6 +30627,365 @@ class L10nVi extends L10n {
 
   @override
   String get autoResumeUntitled => 'Phiên chưa đặt tên';
+
+  @override
+  String get skydiveTitle => 'Skydive';
+
+  @override
+  String get skydiveSignIn => 'Đăng nhập ChatGPT';
+
+  @override
+  String get skydiveLoginHint => 'Cần gói đăng ký hỗ trợ Skydive; thông tin đăng nhập được mã hóa lưu trên máy này';
+
+  @override
+  String get skydiveLoginWaiting => 'Đang chờ trình duyệt ủy quyền';
+
+  @override
+  String get skydiveLoginOk => 'Đã đăng nhập ChatGPT';
+
+  @override
+  String get skydiveLoginFailed => 'Đăng nhập thất bại';
+
+  @override
+  String get skydiveLoggedOut => 'Đã đăng xuất khỏi tài khoản ChatGPT';
+
+  @override
+  String get skydiveAccount => 'Tài khoản ChatGPT';
+
+  @override
+  String skydiveAccountId(String id) {
+    return 'Tài khoản $id';
+  }
+
+  @override
+  String skydiveExpires(String date) {
+    return 'Ủy quyền đến $date';
+  }
+
+  @override
+  String get skydiveExpiring => 'Sắp hết hạn';
+
+  @override
+  String get skydiveFree => 'Gói miễn phí có thể không dùng được Skydive';
+
+  @override
+  String get skydiveLoginAgain => 'Đăng nhập lại bằng trình duyệt';
+
+  @override
+  String get skydivePasteCallback => 'Dán liên kết gọi lại';
+
+  @override
+  String get skydivePasteCallbackHint => 'Dùng khi trình duyệt không tự quay lại đây';
+
+  @override
+  String get skydiveCopyAuth => 'Sao chép liên kết ủy quyền';
+
+  @override
+  String get skydiveCopyAuthHint => 'Đăng nhập bằng trình duyệt khác';
+
+  @override
+  String get skydiveCopySuccess => 'Đã sao chép liên kết ủy quyền';
+
+  @override
+  String get skydivePasteHelp =>
+      'Sau khi đăng nhập, sao chép liên kết bắt đầu bằng localhost:1455 trong thanh địa chỉ của trình duyệt';
+
+  @override
+  String get skydivePaste => 'Dán';
+
+  @override
+  String get skydivePasteEmpty => 'Hãy dán liên kết gọi lại trước';
+
+  @override
+  String get skydiveLoginFinish => 'Hoàn tất đăng nhập';
+
+  @override
+  String get skydivePickScreen => 'Cách điều khiển';
+
+  @override
+  String get skydiveBackground => 'Màn hình nền';
+
+  @override
+  String get skydivePrivileged => 'Màn hình chính';
+
+  @override
+  String get skydiveAccessibility => 'Màn hình chính · Trợ năng';
+
+  @override
+  String get skydiveBackgroundHint => 'Thao tác trên một màn hình riêng, bạn vẫn dùng điện thoại như bình thường';
+
+  @override
+  String get skydiveMainHint => 'Thao tác ngay trên màn hình trước mặt bạn';
+
+  @override
+  String get skydiveAccessHint => 'Cũng là màn hình trước mắt, không cần Shizuku';
+
+  @override
+  String get skydiveNeedsChannel => 'Kết nối Shizuku, ADB không dây hoặc Root trước';
+
+  @override
+  String get skydiveNeedsAccess => 'Bật dịch vụ trợ năng trước';
+
+  @override
+  String get skydiveConnect => 'Kết nối';
+
+  @override
+  String get skydiveEnable => 'Bật';
+
+  @override
+  String get skydiveOpenSettings => 'Mở Cài đặt';
+
+  @override
+  String get skydiveTaskHint => 'Bạn muốn Skydive giúp gì?';
+
+  @override
+  String get skydiveVoiceHintText => 'Gõ việc cần làm, hoặc bỏ trống rồi nói trực tiếp';
+
+  @override
+  String get skydivePromptBattery => 'Mở Cài đặt để xem pin';
+
+  @override
+  String get skydiveBrowser => 'Trình duyệt';
+
+  @override
+  String get skydivePromptBrowser => 'Về màn hình chính rồi mở trình duyệt';
+
+  @override
+  String get skydiveVersion => 'Phiên bản hệ điều hành';
+
+  @override
+  String get skydivePromptVersion => 'Mở Cài đặt để xem phiên bản hệ điều hành';
+
+  @override
+  String get skydiveVoice => 'Giọng nói trực tiếp';
+
+  @override
+  String get skydiveMicBlocked => 'Quyền micrô bị từ chối';
+
+  @override
+  String get skydiveMicDenied => 'Chưa cấp quyền micrô';
+
+  @override
+  String get skydiveStart => 'Bắt đầu';
+
+  @override
+  String get skydiveSubtitle => 'Sau khi bắt đầu, màn hình đã chọn sẽ được chia sẻ cho ChatGPT';
+
+  @override
+  String get skydiveVoiceSubtitle => 'Sau khi bắt đầu, màn hình và âm thanh micrô sẽ được chia sẻ cho ChatGPT';
+
+  @override
+  String get skydiveSharing => 'Đang chia sẻ màn hình đã chọn với ChatGPT';
+
+  @override
+  String get skydiveVoiceSharing => 'Đang chia sẻ màn hình và âm thanh micrô với ChatGPT';
+
+  @override
+  String get skydiveConnecting => 'Đang kết nối';
+
+  @override
+  String get skydiveReconnecting => 'Đang kết nối lại';
+
+  @override
+  String get skydiveApproval => 'Chờ bạn xác nhận';
+
+  @override
+  String get skydivePaused => 'Tạm dừng an toàn';
+
+  @override
+  String get skydiveMic => 'Micrô';
+
+  @override
+  String get skydiveSpeaker => 'Loa ngoài';
+
+  @override
+  String get skydiveListening => 'Nói thẳng điều bạn muốn làm';
+
+  @override
+  String get skydiveInterrupt => 'Ngắt lời đang đọc';
+
+  @override
+  String skydiveClearDrawings(int count) {
+    return 'Xóa đánh dấu $count';
+  }
+
+  @override
+  String get skydiveFollowUp => 'Thêm chỉ dẫn…';
+
+  @override
+  String get skydiveResume => 'Nhập chỉ dẫn để tiếp tục…';
+
+  @override
+  String get skydiveDraft => 'Kết nối xong sẽ gửi được…';
+
+  @override
+  String get skydiveBlocked => 'Đã chặn';
+
+  @override
+  String get skydiveHandoff => 'Chuyển sang màn hình chính tiếp quản';
+
+  @override
+  String get skydiveDeny => 'Từ chối';
+
+  @override
+  String get skydiveApprove => 'Cho phép';
+
+  @override
+  String skydiveLastStop(String reason) {
+    return 'Đã dừng · $reason';
+  }
+
+  @override
+  String get skydiveSendFailed => 'Không gửi được; nội dung bạn nhập vẫn được giữ';
+
+  @override
+  String get skydiveStopFailed => 'Không dừng được phiên. Hãy thử lại.';
+
+  @override
+  String get skydiveHandoffFailed => 'Không chuyển được sang màn hình chính. Hãy thử lại.';
+
+  @override
+  String get skydiveTranscript => 'Bản ghi phiên';
+
+  @override
+  String skydiveHistory(int count) {
+    return 'Lịch sử · $count';
+  }
+
+  @override
+  String get skydiveLatest => 'Về tin mới nhất';
+
+  @override
+  String get skydiveSpeed => 'Tốc độ';
+
+  @override
+  String get skydiveStandard => 'Tiêu chuẩn';
+
+  @override
+  String get skydiveFast => 'Nhanh';
+
+  @override
+  String get skydiveCost => 'Chế độ nhanh tốn nhiều hạn mức hơn';
+
+  @override
+  String get skydiveReasoning => 'Suy luận';
+
+  @override
+  String get skydiveLow => 'Thấp';
+
+  @override
+  String get skydiveMedium => 'Trung bình';
+
+  @override
+  String get skydiveHigh => 'Cao';
+
+  @override
+  String get skydiveDraw => 'Đánh dấu';
+
+  @override
+  String get skydiveOverlay => 'Viên nang';
+
+  @override
+  String get skydivePointer => 'Con trỏ';
+
+  @override
+  String get skydivePointerFast => 'Ưu tiên tốc độ';
+
+  @override
+  String get skydivePointerSmooth => 'Ưu tiên mượt mà';
+
+  @override
+  String get skydiveGlow => 'Viền phát sáng';
+
+  @override
+  String get skydiveSketchCaption => 'Chế độ tiết kiệm pin đang bật';
+
+  @override
+  String get skydiveOverlayMissing => 'Chưa bật Trợ năng hoặc cửa sổ nổi nên chỉ hiển thị trong ứng dụng này';
+
+  @override
+  String get skydiveLocked => 'Phiên đang chạy; dừng rồi mới đổi được';
+
+  @override
+  String get skydivePlayback => 'Phát phản hồi bằng giọng nói';
+
+  @override
+  String get skydiveExperiment => 'Ưu tiên Skydive cho tác vụ trên điện thoại';
+
+  @override
+  String get skydiveOptions => 'Tùy chọn nâng cao';
+
+  @override
+  String get skydiveSettings => 'Cho phép thao tác trong Cài đặt hệ thống';
+
+  @override
+  String get skydiveSettingsHint => 'Chỉ mở cho Cài đặt hệ thống; các trang tài chính và bảo mật vẫn được bảo vệ';
+
+  @override
+  String get skydiveContext => 'Trợ giúp giao diện thông minh';
+
+  @override
+  String get skydiveContextHint =>
+      'Dùng thông tin điều khiển trên màn hình để định vị và xác nhận thao tác; chỉ đính kèm theo chỉ dẫn bạn gõ';
+
+  @override
+  String get skydiveInitialApp => 'Ứng dụng mở đầu trên màn hình nền';
+
+  @override
+  String get skydiveInitialAppHint => 'Ví dụ: com.android.settings';
+
+  @override
+  String get skydiveTest => 'Kiểm tra kết nối';
+
+  @override
+  String get skydiveTesting => 'Đang kiểm tra';
+
+  @override
+  String get skydiveCheck => 'Tự kiểm tra';
+
+  @override
+  String get skydivePassed => 'Kết nối bình thường';
+
+  @override
+  String get skydiveFailed => 'Tự kiểm tra thất bại';
+
+  @override
+  String skydiveHandshake(int time) {
+    return 'Bắt tay $time ms';
+  }
+
+  @override
+  String skydiveReady(int time) {
+    return 'Sẵn sàng $time ms';
+  }
+
+  @override
+  String get skydiveUnknownError => 'Lỗi không xác định';
+
+  @override
+  String get skydiveHintPlan => 'Hãy kiểm tra xem gói và khu vực của bạn có hỗ trợ Skydive không.';
+
+  @override
+  String get skydiveHintAuth => 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại qua trình duyệt.';
+
+  @override
+  String get skydiveHintRtc => 'Không kết nối được kênh thời gian thực. Nếu dùng proxy, hãy kiểm tra chuyển tiếp UDP.';
+
+  @override
+  String skydiveFrames(int count) {
+    return '$count khung hình';
+  }
+
+  @override
+  String skydiveForeground(String name) {
+    return 'Ứng dụng nền trước · $name';
+  }
+
+  @override
+  String get skydiveActions => 'Thao tác gần đây';
+
+  @override
+  String get skydiveClearActions => 'Xóa hết';
 
   @override
   String get slimTitle => 'Chế độ gọn';

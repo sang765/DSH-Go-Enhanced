@@ -2,8 +2,6 @@
 
 #include <flutter/standard_method_codec.h>
 
-#include <fstream>
-#include <iterator>
 #include <optional>
 #include <string>
 #include <thread>
@@ -20,7 +18,7 @@ namespace {
 
 constexpr UINT_PTR kShowFallbackTimer = 1;
 constexpr UINT kFirewallDoneMessage = WM_APP + 102;
-constexpr char kWindowsChannelName[] = "dsh/windows";
+constexpr char kDesktopChannelName[] = "dsh/desktop";
 constexpr char kWallpaperChannelName[] = "dsh/wallpaper_system";
 
 const flutter::EncodableValue* FindValue(const flutter::EncodableMap* map,
@@ -214,7 +212,7 @@ void FlutterWindow::OnDestroy() {
 void FlutterWindow::RegisterWindowsChannel() {
   windows_channel_ =
       std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
-          flutter_controller_->engine()->messenger(), kWindowsChannelName,
+          flutter_controller_->engine()->messenger(), kDesktopChannelName,
           &flutter::StandardMethodCodec::GetInstance());
   windows_channel_->SetMethodCallHandler(
       [this](const auto& call, auto result) {
@@ -233,7 +231,7 @@ void FlutterWindow::RegisterWallpaperChannel() {
       });
 }
 
-// `read` → the desktop wallpaper's bytes (a picture), or null when none can be read.
+// `read` -> the desktop wallpaper's bytes (a picture), or null when none can be read.
 void FlutterWindow::HandleWallpaperCall(
     const flutter::MethodCall<flutter::EncodableValue>& call,
     std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result) {
