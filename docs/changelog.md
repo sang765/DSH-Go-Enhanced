@@ -1,5 +1,25 @@
 # 更新日志 · Changelog
 
+## 2.3.2-sub.1 · 2026-12-23
+
+### 中文
+
+- **同步上游 DSH Go 2.2.0 → 2.3.2。** 带来蜂巢 Super Agent 总控台与同后端多实例成员、Linux x64 AppImage 与 macOS 桌面端（Apple 芯片与 Intel）、WebDSH 与官方 DSH Desktop 接入、Skydive 实验室进主线、群聊可选气泡或纯文字，以及千问 / 智谱 / MiniMax / xAI 媒体渠道与跨主机消息投递可靠性修复；并包含 2.3.2 的 Android 启动闪退修复与 Skydive 后台屏 UID 校验修复。
+- **补齐越南语翻译。** 两次合并新增的 288 条界面字符串（蜂巢指挥台、Skydive、macOS 桌面等）已全部译成越南语，并清理上游已移除的过期键；iOS 通道契约随上游 `dsh/windows` → `dsh/desktop` 更名同步，Windows 运行器在 `dsh/desktop` 基础上保留本分支的设备壁纸通道。
+- 本分支仍是 DSH Go Enhanced，非官方 fork；随上游 2.3.2 新基线，子版本号重置为 `2.3.2-sub.1`。
+
+### English
+
+- **Synced upstream DSH Go 2.2.0 → 2.3.2.** Brings the Hive Super Agent command center with multi-instance members per backend, Linux x64 AppImage and macOS desktop builds (Apple silicon & Intel), WebDSH and official DSH Desktop integration, the Skydive lab, per-room bubble or plain-text chat, the Qwen / Zhipu / MiniMax / xAI media channels and cross-host delivery reliability fixes; plus 2.3.2's Android startup crash fix and the Skydive background-screen UID validation fix.
+- **Vietnamese translations completed.** All 288 interface strings added across the two merges (Hive command center, Skydive, macOS desktop and more) are translated into Vietnamese, stale keys removed upstream are cleaned up; the iOS channel contract follows upstream's `dsh/windows` → `dsh/desktop` rename, and the Windows runner keeps this fork's device-wallpaper channel on top of the `dsh/desktop` base.
+- This branch is still DSH Go Enhanced, an unofficial fork; with the new 2.3.2 base, the sub counter resets to `2.3.2-sub.1`.
+
+### Tiếng Việt
+
+- **Đồng bộ DSH Go 2.2.0 → 2.3.2 từ upstream.** Mang bàn chỉ huy Hive Super Agent với nhiều thực thể thành viên trên cùng backend, bản Linux x64 AppImage và desktop macOS (Apple silicon & Intel), tích hợp WebDSH và DSH Desktop chính thức, phòng thí nghiệm Skydive, chat trong nhóm chọn bong bóng hoặc chữ thuần, các kênh media Qwen / Zhipu / MiniMax / xAI và sửa độ tin cậy chuyển tin qua máy chủ khác; kèm bản sửa crash khởi động Android và sửa kiểm tra UID màn hình nền Skydive của 2.3.2.
+- **Đã dịch đầy đủ tiếng Việt.** 288 chuỗi giao diện mới từ hai lần gộp (bàn chỉ huy Hive, Skydive, desktop macOS và hơn nữa) đã được dịch sang tiếng Việt, dọn các khoá cũ upstream đã bỏ; hợp đồng kênh iOS theo đổi tên `dsh/windows` → `dsh/desktop` của upstream, runner Windows giữ kênh hình nền thiết bị của fork trên nền `dsh/desktop`.
+- Nhánh này vẫn là DSH Go Enhanced, bản fork không chính thức; với base mới 2.3.2, bộ đếm sub đặt lại thành `2.3.2-sub.1`.
+
 ## 2.2.0-sub.1 · 2026-12-20
 
 ### 中文
