@@ -62,6 +62,11 @@ esac
 pubspec=$(sed -nE 's/^version:[[:space:]]*([^[:space:]]+).*/\1/p' "$APP/pubspec.yaml" | head -1 | tr -d '\r')
 version="${build_name:-${pubspec%%+*}}"
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || die "build name must be X.Y.Z or X.Y.Z-pre: $version"
+# CFBundleShortVersionString must stay numeric X.Y.Z: a pre-release suffix like the
+# fork's `-sub.1` ends up rewritten in the plist (`2.3.2.1`) and the update check then
+# reads it as unparseable and calls every install a downgrade. Keep the suffix in
+# DSH_APP_VERSION (what the app reports) and out of the plist.
+plist_version="${version%%-*}"
 if [[ -n "$build_number" ]]; then
   [[ "$build_number" =~ ^[0-9]+$ ]] && ((10#$build_number >= 2 && 10#$build_number <= 2100000000)) \
     || die "build number must be 2..2100000000: $build_number"
@@ -72,7 +77,7 @@ else
   code=$(python3 "$ROOT/tooling/build_number.py")
 fi
 
-build_args=(build macos --release --no-pub --build-name "$version" --build-number "$code"
+build_args=(build macos --release --no-pub --build-name "$plist_version" --build-number "$code"
   "--dart-define=DSH_APP_VERSION=$version+$code")
 [[ -z "$entry" ]] || build_args+=(-t "$entry")
 
