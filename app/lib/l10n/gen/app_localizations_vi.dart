@@ -30919,6 +30919,31 @@ class L10nVi extends L10n {
   String get skydiveSettings => 'Cho phép thao tác trong Cài đặt hệ thống';
 
   @override
+  String get skydivePermissions => 'Quyền thao tác';
+
+  @override
+  String get skydivePermissionsHint => 'DSH Go, cài đặt hệ thống, hộp thoại cấp quyền và hơn nữa';
+
+  @override
+  String get skydiveLiveGrants => 'Tự lưu, áp dụng từ lần bắt đầu phiên trực tiếp kế tiếp';
+
+  @override
+  String get skydiveOwnAppHint => 'Có thể xem hội thoại, đổi cài đặt, và nhấn «Dừng» và «Xác nhận»';
+
+  @override
+  String get skydiveSystemUi => 'Giao diện cấp quyền và bảo mật của hệ thống';
+
+  @override
+  String get skydiveProtectedHint =>
+      'Cho phép thao tác với các ứng dụng trong danh sách bảo vệ tích hợp, có thể gây thiệt hại tài chính. Chặn tùy chỉnh vẫn có hiệu lực';
+
+  @override
+  String get skydiveSecretsHint => 'Chỉ ở chế độ Trợ năng màn hình chính, có thể nhập chữ vào ô nhập nhạy cảm';
+
+  @override
+  String get skydiveAccessDisconnected => 'Trợ năng đã bật nhưng dịch vụ chưa kết nối';
+
+  @override
   String get skydiveSettingsHint => 'Chỉ mở cho Cài đặt hệ thống; các trang tài chính và bảo mật vẫn được bảo vệ';
 
   @override
@@ -30933,6 +30958,34 @@ class L10nVi extends L10n {
 
   @override
   String get skydiveInitialAppHint => 'Ví dụ: com.android.settings';
+
+  @override
+  String get skydivePickApp => 'Chọn ứng dụng';
+
+  @override
+  String get skydiveAppMissing => 'Không tìm thấy ứng dụng này, hãy chọn lại.';
+
+  @override
+  String get skydiveAppLaunchFailed =>
+      'Ứng dụng không mở được trên màn hình nền, hãy chọn ứng dụng khác hoặc dùng màn hình chính.';
+
+  @override
+  String get skydiveFloatingPreview => 'Xem trước nổi';
+
+  @override
+  String get skydivePreview => 'Xem trước màn hình nền';
+
+  @override
+  String get skydivePreviewWaiting => 'Đang chờ hình màn hình nền…';
+
+  @override
+  String get skydivePreviewFailed => 'Máy này không hiển thị được phần xem trước, phiên màn hình nền vẫn đang chạy.';
+
+  @override
+  String get skydiveAppNoResults => 'Không tìm thấy ứng dụng, có thể nhập đầy đủ tên gói rồi nhấn Enter.';
+
+  @override
+  String get skydiveAppListFailed => 'Tải danh sách ứng dụng thất bại, có thể nhập đầy đủ tên gói rồi nhấn Enter.';
 
   @override
   String get skydiveTest => 'Kiểm tra kết nối';
@@ -30963,7 +31016,8 @@ class L10nVi extends L10n {
   String get skydiveUnknownError => 'Lỗi không xác định';
 
   @override
-  String get skydiveHintPlan => 'Hãy kiểm tra xem gói và khu vực của bạn có hỗ trợ Skydive không.';
+  String get skydiveHintForbidden =>
+      'Máy chủ đã từ chối kết nối (403). Có thể liên quan đến phiên bản ứng dụng, quyền tài khoản hoặc khu vực của bạn.';
 
   @override
   String get skydiveHintAuth => 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại qua trình duyệt.';
