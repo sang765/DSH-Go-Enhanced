@@ -9143,6 +9143,7 @@
   "porchSharePulseHint": "Một nhịp tim ẩn danh, làm mới mỗi ngày, không giữ IP",
   "porchHidden": "Lặn khỏi tầm nhìn",
   "porchHiddenHint": "Gỡ thẻ của bạn và dừng nhịp tim; nhật ký vẫn còn",
+  "porchMailPaused": "Hộp thư tạm dừng. Ghép đôi và thăm nhà không dùng được, danh thiếp vẫn hoạt động.",
   "porchFailOffline": "Không lên được mặt nước — thử lại sau nhé",
   "porchFailInviteInvalid": "Đây không phải mã ghép đôi",
   "porchFailInviteExpired": "Mã này hết hạn rồi — xin bạn bè mã mới",

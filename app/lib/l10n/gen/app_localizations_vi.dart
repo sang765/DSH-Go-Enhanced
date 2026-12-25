@@ -31473,6 +31473,9 @@ class L10nVi extends L10n {
   String get porchHiddenHint => 'Gỡ thẻ của bạn và dừng nhịp tim; nhật ký vẫn còn';
 
   @override
+  String get porchMailPaused => 'Hộp thư tạm dừng. Ghép đôi và thăm nhà không dùng được, danh thiếp vẫn hoạt động.';
+
+  @override
   String get porchFailOffline => 'Không lên được mặt nước — thử lại sau nhé';
 
   @override

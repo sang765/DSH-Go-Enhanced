@@ -292,5 +292,6 @@
   "porchHostCap": "Đón trực tiếp tối đa mỗi ngày",
   "porchHostCapNote": "Khách vượt giới hạn vẫn ghé như thường; chuyến đó do companion của họ hoàn tất ở phía họ, không tốn chỉ tiêu của bạn.",
   "porchShareMemories": "Khi ghé thăm, cô ấy có thể kể chuyện của hai người",
-  "porchShareMemoriesHint": "Cô ấy chọn một chuyện nhỏ gần đây để kể, ẩn đi thông tin riêng tư"
+  "porchShareMemoriesHint": "Cô ấy chọn một chuyện nhỏ gần đây để kể, ẩn đi thông tin riêng tư",
+  "porchMailPaused": "Hộp thư tạm dừng. Ghép đôi và thăm nhà không dùng được, danh thiếp vẫn hoạt động."
 }
