@@ -1,5 +1,31 @@
 # 更新日志 · Changelog
 
+## 2.3.3-sub.1 · 2026-12-25
+
+### 中文
+
+- **同步上游 DSH Go 2.3.3。** Skydive 实验室保存操控权限并支持后台屏悬浮预览，移除固定客户端版本头、改进 403 提示并默认开启实时语音；稳定 OpenAI 官方登录的提示缓存前缀，修复网关缓存统计。
+- **修复 macOS 桌面端自更新。** 构建时把预发布后缀（`-sub.1`）从 `CFBundleShortVersionString` 中剥离，plist 保持纯数字版本号，避免应用内更新把每一个新包误判为降级；`DSH_APP_VERSION` 仍保留完整版本名。
+- **上游两处维护。** 按渠道清理 GitHub 已归档的旧安卓安装包；暂停官方信箱轮询，复用公开计数和工坊预览缓存。
+- **补齐越南语翻译。** 2.3.3 新增的 18 条 Skydive 字符串和 1 条信箱暂停提示已译成越南语，并清理 1 条上游已移除的过期键。共 19 项本地化改动，`l10n_merge.py --check` 通过（12176 键）。
+- 本分支仍是 DSH Go Enhanced，非官方 fork；随上游 2.3.3 新基线，子版本号重置为 `2.3.3-sub.1`。
+
+### English
+
+- **Synced upstream DSH Go 2.3.3.** Skydive saves control permissions and adds a floating background-screen preview, removes the pinned client version header, improves 403 hints and enables real-time voice by default; stabilizes the OpenAI login prompt cache prefix and fixes gateway cache statistics.
+- **Fixed macOS desktop self-update.** The build strips the pre-release suffix (`-sub.1`) from `CFBundleShortVersionString` so the plist keeps a numeric version and the in-app updater no longer treats each new disk image as a downgrade; `DSH_APP_VERSION` still carries the full version name.
+- **Two upstream maintenance items.** Archived Android APKs are pruned per release channel on GitHub; official mailbox polling is paused while public counts and workshop previews reuse cached results.
+- **Vietnamese translations completed.** The 18 new Skydive strings and the paused-mailbox notice from 2.3.3 are translated into Vietnamese, and one stale upstream key is removed. 19 localization changes in total; `l10n_merge.py --check` passes (12,176 keys).
+- This branch is still DSH Go Enhanced, an unofficial fork; with the new 2.3.3 base, the sub counter resets to `2.3.3-sub.1`.
+
+### Tiếng Việt
+
+- **Đồng bộ DSH Go 2.3.3 từ upstream.** Skydive lưu quyền thao tác và thêm xem trước nổi màn hình nền, bỏ header phiên bản ứng dụng cố định, cải thiện thông báo 403 và bật giọng nói realtime theo mặc định; ổn định tiền tố cache đăng nhập OpenAI và sửa thống kê cache gateway.
+- **Sửa cập nhật tự động trên macOS.** Bản dựng loại hậu tố pre-release (`-sub.1`) khỏi `CFBundleShortVersionString` để plist giữ số phiên bản thuần số và trình cập nhật không còn coi mỗi gói mới là hạ cấp; `DSH_APP_VERSION` vẫn giữ tên phiên bản đầy đủ.
+- **Hai thay đổi bảo trì từ upstream.** Dọn APK Android cũ đã lưu trữ trên GitHub theo từng kênh; tạm dừng thăm dò hộp thư chính thức và tái sử dụng cache cho bộ đếm công khai và xem trước workshop.
+- **Đã dịch đầy đủ tiếng Việt.** 18 chuỗi Skydive mới và thông báo hộp thư tạm dừng của 2.3.3 đã được dịch sang tiếng Việt, đồng thời xoá 1 khoá cũ upstream đã bỏ. Tổng cộng 19 thay đổi bản địa hoá; `l10n_merge.py --check` đạt (12.176 khoá).
+- Nhánh này vẫn là DSH Go Enhanced, bản fork không chính thức; với base mới 2.3.3, bộ đếm sub đặt lại thành `2.3.3-sub.1`.
+
 ## 2.3.2-sub.1 · 2026-12-23
 
 ### 中文
